@@ -60,7 +60,7 @@ On iPhone, iPad, Mac and Android, select two languages during setup. **Two-way t
 - **Quick access to voice on iPhone.** In [Action button settings](https://support.apple.com/guide/iphone/use-and-customize-the-action-button-iphe89d61d66/ios), select Shortcut and then Conversation in Kat. The action opens Voice with the selected pair. Tap the microphone to record.
 - **System selection translation.** On iOS and iPadOS 18.4 or later, tap **Open Settings** on the empty **Text** tab or **Default translation app** in Kat settings. In [Default Apps](https://support.apple.com/en-us/121430), choose **Translation → Kat translator**. **No thanks** dismisses the suggestion. Select text in another app and tap **Translate**. Kat shows the translation in the system sheet. Tap **Copy** or, in an editable field that permits it, **Replace selection**. The extension uses Apple’s on-device language packs. It has no access to Kat’s ChatGPT account. [iPhone checks in Russian](benchmarks/ios-system-selection-2026-12-27/README.ru.md).
 - Measurements and limitations on iPhone 17 Pro and M1 Max, in Russian ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)).
-- **Android selections.** Pick Kat in the system text selection menu. Review the text and tap Translate to start the selected mode.
+- **Android selections.** Pick Kat in the system text selection menu. Review the text and tap Translate to start the selected mode. Editors that allow replacement can receive the completed translation with Replace selection.
 
 ## How Kat chooses models
 

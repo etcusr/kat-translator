@@ -108,7 +108,11 @@ If a download needs a connection, tap Network settings to open the Android Inter
 
 ## Share or select text in the development build
 
-Select text in another app and look for Kat translator under More in the selection menu. You can also choose Share → Kat translator. Review or edit the text and check the languages and translation mode before tapping Translate. Back returns to the original app. If the selected language pair has no offline model in Offline mode, Kat opens language setup. Sharing an attachment alone is unsupported.
+Select text in another app and look for Kat translator under More in the selection menu. You can also choose Share → Kat translator. Review or edit the text and check the languages and translation mode before tapping Translate. Back returns to the original app. If the selected language pair has no offline model in Offline mode, Kat opens language setup.
+
+In an editor that allows replacement, tap **Replace selection** below the finished translation to send it back. The button applies to the exact original selection and preserves surrounding whitespace. After editing the source, for very long results or in read-only apps, use Copy. Back sends no replacement. A single shared image opens a separate preview.
+
+Kat keeps recent outgoing audio and image copies in its private cache so another window can open while the receiving app reads them. It removes copies at least an hour old on a later launch or export. Android can reclaim cache storage earlier.
 
 ## Returning to Text in the development build
 
