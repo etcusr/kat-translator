@@ -1,5 +1,12 @@
 package org.openoffline.translator.android
 
+private val directionWhitespace = Regex("\\s+")
+
+/** A URL or an address is not evidence that the author is writing in Latin script. */
+internal fun directionSample(text: String): String =
+    text.take(4000).split(directionWhitespace)
+        .filterNot { "://" in it || '@' in it || it.startsWith("www.", ignoreCase = true) }.joinToString(" ")
+
 /** A pair is a stable user choice. Inferred directions belong only to one result. */
 internal data class DialogPair(val first: String, val second: String) {
     init { require(first != second && first != "auto" && second != "auto") }
@@ -10,8 +17,7 @@ internal data class DialogPair(val first: String, val second: String) {
     }
     fun from(source: String) = source to (other(source) ?: throw ChooseDirection())
     fun detect(text: String, classifier: (String) -> String?): String? {
-        val sample = text.take(4000).split(Regex("\\s+"))
-            .filterNot { "://" in it || '@' in it || it.startsWith("www.") }.joinToString(" ")
+        val sample = directionSample(text)
         val letters = sample.filter(Char::isLetter)
         if (letters.length < 2 || letters.length < 4 && sample.any(Char::isDigit)) return null
         val russian = letters.count { it in 'А'..'я' || it == 'ё' || it == 'Ё' }
