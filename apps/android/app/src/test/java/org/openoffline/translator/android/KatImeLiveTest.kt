@@ -117,6 +117,25 @@ class KatImeLiveTest {
         assertTrue(part.hasSignal(audio))
     }
 
+    @Test fun silentSliceBreaksOverlapsWithoutLosingTheUnfinishedTail() {
+        val t = KatImeTranscript()
+        assertEquals("Нет.", t.accept("Нет.", false))
+        assertEquals("", t.accept("", true))
+        assertEquals("Нет, нельзя.", t.accept("Нет, нельзя.", true))
+        assertEquals("", t.accept("Позвони мне…", false))
+        assertEquals("", t.accept(" ", false))
+        assertEquals("Позвони мне… Позвони мне завтра.", t.accept("Позвони мне завтра.", true))
+        assertEquals("Нет. Нет, нельзя. Позвони мне… Позвони мне завтра.", t.original)
+        assertFalse(t.hasTail)
+    }
+
+    @Test fun incompleteAmountCannotSwallowADifferentValueOnTheNextCut() {
+        val t = KatImeTranscript()
+        assertEquals("", t.accept("Цена 12.50…", false))
+        assertEquals("Цена 12.50 1250 рублей.", t.accept("1250 рублей.", true))
+        assertEquals("Цена 12.50 1250 рублей.", t.original)
+    }
+
     @Test fun missingTranslationDoesNotOfferAnIncompleteReply() {
         val t = KatImeTranscript()
         t.accept("один", false)
@@ -127,6 +146,31 @@ class KatImeLiveTest {
         assertEquals("Один. Два. Три.", t.original)
         assertTrue(t.translationFailed)
         assertNull(t.translation)
+    }
+
+    @Test fun uncertainSpeechKeepsTheOriginalAndWithdrawsTheWholeSuggestion() {
+        val t = KatImeTranscript()
+        t.accept("Сначала.", false)
+        t.translated("First.")
+        t.accept("Нет <unk>…", false, uncertain = true)
+        assertTrue(t.reviewRequired)
+        assertTrue(t.translationFailed)
+        assertNull(t.translation)
+        t.accept("Продолжение.", false)
+        t.translated("A later translation.")
+        assertEquals("Сначала. Нет <unk>… Продолжение.", t.original)
+        assertNull(t.translation)
+    }
+
+    @Test fun trailingDraftNeverSplitsAPriceVersionOrUrlAtAPeriod() {
+        for (ending in listOf("Цена 12.50…", "Версия 4.2...", "Сайт kat.example…")) {
+            val t = KatImeTranscript()
+            val complete = "Он ответил «Хорошо!»"
+            assertEquals(complete, t.accept("$complete $ending", false))
+            assertEquals("$complete $ending", t.original)
+            assertEquals(ending, t.flush())
+            assertEquals("", t.flush())
+        }
     }
 
     @Test fun delayedVadLeavesTheBeginningOfTheNextWordInTheNextBlock() {

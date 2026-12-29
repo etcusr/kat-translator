@@ -14,6 +14,7 @@ class SpeechStream {
         require(samples.isNotEmpty() && samples.all { it.isFinite() })
         return offerValidated(samples)
     }
+    fun offer(audio: SpeechAudio): Boolean = offerValidated(audio.samples)
     /** SpeechAudio already validated this PCM; avoid scanning a long recording on the UI thread. */
     @Synchronized internal fun offerValidated(samples:FloatArray):Boolean {
         if(closed || stopped.get())return false
@@ -27,14 +28,23 @@ class SpeechStream {
         if(next===end) { queue.offer(end);return null }
         return next.takeUnless { stopped.get() }
     }
+    /** A failed output has no consumer left. Drop queued PCM and reject further synthesis. */
+    internal inline fun drain(write:(FloatArray)->Unit) {
+        try {
+            while(true)write(take() ?: return)
+        } catch(failure:Throwable) {
+            stop()
+            throw failure
+        }
+    }
 }
 
 /** Estimate one gain from at least 0.8 s, or the whole utterance if shorter.
+ * Silent opening chunks pass through without locking the gain for the rest of the text.
  * Keep that gain and the existing soft limiter for every subsequent chunk and for replay/export. */
 class StreamingSpeechLoudness {
     private var gain:Double?=null
     private var sampleRate=0
-    private var ready=false
     private var finished=false
     private val pending=mutableListOf<FloatArray>()
     private var count=0
@@ -42,21 +52,28 @@ class StreamingSpeechLoudness {
         check(!finished)
         if(sampleRate==0)sampleRate=audio.sampleRate
         require(sampleRate==audio.sampleRate)
-        if(ready)return normalize(audio.samples)
+        if(gain!=null)return normalize(audio.samples)
         pending+=audio.samples;count+=audio.samples.size
         return if(count>=sampleRate*4/5)flush() else null
     }
     fun finish():SpeechAudio? { if(finished)return null;finished=true;return if(count>0)flush() else null }
     private fun flush():SpeechAudio {
-        val samples=FloatArray(count);var offset=0
-        pending.forEach { it.copyInto(samples,offset);offset+=it.size }
+        // A complete first sentence usually arrives in one buffer. Gain analysis is read-only.
+        val single=pending.singleOrNull()
+        val samples=single ?: FloatArray(count).also { joined ->
+            var offset=0
+            pending.forEach { it.copyInto(joined,offset);offset+=it.size }
+        }
         pending.clear();count=0
-        gain=SpeechLoudness.gain(samples,sampleRate);ready=true
-        return normalize(samples)
+        gain=SpeechLoudness.gain(samples,sampleRate)
+        return normalize(samples,owned=single==null)
     }
-    private fun normalize(samples:FloatArray):SpeechAudio {
+    private fun normalize(samples:FloatArray,owned:Boolean=false):SpeechAudio {
         val value=gain ?: return SpeechAudio(samples,sampleRate)
-        return SpeechAudio(FloatArray(samples.size) { SpeechLoudness.adjusted(samples[it],value) },sampleRate)
+        // Only a freshly joined buffer belongs to us. Never mutate the caller's PCM.
+        val output=if(owned)samples else FloatArray(samples.size)
+        for(i in samples.indices)output[i]=SpeechLoudness.adjusted(samples[i],value)
+        return SpeechAudio(output,sampleRate)
     }
 }
 

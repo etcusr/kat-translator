@@ -12,12 +12,16 @@ object AudioHistoryRetention {
         require(limit in 0..10000 && days in 0..365)
         val oldest=if(days==0)Long.MIN_VALUE else now-days*86_400_000L
         val retained=linkedSetOf<String>()
-        for(entry in entries.withIndex().sortedWith(compareByDescending<IndexedValue<AudioRetentionEntry>>{it.value.time}.thenBy{it.index})){
-            if(entry.value.time<oldest)continue
-            for(path in listOfNotNull(entry.value.translationPath,entry.value.originalPath)){
-                if(limit>0 && retained.size>=limit)return retained
-                retained+=path
-            }
+        // Restored and freshly inserted histories normally have newest entries first.
+        // Fall back to a stable sort for imports or a clock adjustment.
+        val ordered = if ((1 until entries.size).all { entries[it-1].time >= entries[it].time })
+            entries else entries.sortedByDescending { it.time }
+        for (entry in ordered) {
+            if (entry.time < oldest) break
+            entry.translationPath?.let { retained += it }
+            if (limit > 0 && retained.size >= limit) break
+            entry.originalPath?.let { retained += it }
+            if (limit > 0 && retained.size >= limit) break
         }
         return retained
     }

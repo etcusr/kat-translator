@@ -12,6 +12,16 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
         }
     }
 
+    /** Repeated standalone lines share an inference only within this fallback, after the
+     * contextual pass. Preserve order and check cancellation even for cached lines. */
+    fun anchors(guard: () -> Unit, translate: (String) -> String): List<String> {
+        val translated = mutableMapOf<String,String>()
+        return parts.map { part ->
+            guard()
+            translated.getOrPut(part) { translate(part) }
+        }
+    }
+
     /** Unique invariant numbers/identifiers flag misplaced content, not translated spellings. */
     private fun markersMatch(groups: List<String>): Boolean {
         fun positions(texts: List<String>): Map<String,List<Int>> {
@@ -48,6 +58,29 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
             if(counts[index+1] > 1 && current - error(boundary+1) > margin) return false
         }
         return true
+    }
+
+    /** A simple list has no other digits that could be mistaken for a boundary. */
+    private fun listItem(text: String, index: Int, punctuation: Char): Boolean {
+        val prefix = (index + 1).toString() + punctuation
+        if(!text.startsWith(prefix) || text.getOrNull(prefix.length)?.isWhitespace() != true) return false
+        val body = text.substring(prefix.length)
+        return body.any(Char::isLetter) && body.none(Char::isDigit) && !newline.containsMatchIn(body)
+    }
+
+    /** Restore list breaks only when the entire sequence survives, in order. */
+    private fun numberedListGroups(whole: String): List<String>? {
+        val target = whole.trim()
+        val punctuation = target.getOrNull(1)?.takeIf { it == ')' || it == '.' } ?: return null
+        val starts = listNumber.findAll(target).take(parts.size + 1).map { it.range.first }.toList()
+        if(starts.size != parts.size || starts.first() != 0) return null
+        val groups = starts.mapIndexed { i, start ->
+            if(start > 0 && !target[start-1].isWhitespace()) return null
+            val item = target.substring(start, starts.getOrNull(i+1) ?: target.length).trimEnd()
+            if(!listItem(item, i, punctuation)) return null
+            item
+        }
+        return checkedGroups(groups, target.length)
     }
 
     /** Recover repeated numbered headings without translating the parts again.
@@ -89,8 +122,11 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
             if(ends[i]>=end || target.substring(ends[i],end).isBlank()) return null
             target.substring(starts[i],end)
         }
+        return checkedGroups(groups, target.length)
+    }
+
+    private fun checkedGroups(groups: List<String>, targetTotal: Int): List<String>? {
         val sourceTotal = parts.sumOf(String::length)
-        val targetTotal = target.length
         if(parts.zip(groups).any { (a,b) ->
             (b.trim().length.toDouble()/targetTotal)/(a.length.toDouble()/sourceTotal) !in 0.25..4.0
         } || !markersMatch(groups)) return null
@@ -99,6 +135,15 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
 
     /** Preserve the whole contextual translation as-is except for hard breaks. */
     fun contextual(whole: String, from: String, to: String): String? {
+        // Check these anchors even when the line count matches: a repeated
+        // number and a missing number can otherwise cancel each other out.
+        if(parts.size in 3..64 && parts.first().startsWith('1')) {
+            val punctuation = parts.first().getOrNull(1)
+            if((punctuation == ')' || punctuation == '.') &&
+                parts.indices.all { listItem(parts[it], it, punctuation) }) {
+                return numberedListGroups(whole)?.let(::join)
+            }
+        }
         of(whole)?.takeIf { it.parts.size == parts.size }?.let { return if(markersMatch(it.parts)) join(it.parts) else numberedHeadingGroups(whole)?.let(::join) }
         numberedHeadingGroups(whole)?.let { return join(it) }
         val counts = parts.map { maxOf(1, sentences(it, from).size) }
@@ -108,24 +153,24 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
         val groups = counts.map { count ->
             targets.subList(offset, offset + count).joinToString("").also { offset += count }
         }
-        val sourceTotal = parts.sumOf(String::length).coerceAtLeast(1)
-        val targetTotal = whole.length.coerceAtLeast(1)
-        if(parts.zip(groups).any { (input, output) ->
-            val ratio = (output.trim().length.toDouble() / targetTotal) / (input.length.toDouble() / sourceTotal)
-            ratio !in 0.25..4.0
-        }) return null
-        return if(markersMatch(groups)) join(groups) else null
+        return checkedGroups(groups, whole.length)?.let(::join)
     }
 
     /** Partition intact whole-document output using paragraph-only anchor translations. */
     fun align(whole: String, anchors: List<String>, from: String, to: String): String? {
+        if(anchors.size != parts.size || parts.size > 64) return null
         val target = sentences(whole, to)
-        if(anchors.size != parts.size || parts.size > 64 || target.size !in parts.size..128) return null
+        if(target.size !in parts.size..128) return null
         fun grams(value: String): Set<String> {
             val chars = value.lowercase(java.util.Locale.ROOT).filter(Char::isLetterOrDigit)
-            return if(chars.length < 3) setOf(chars).filter(String::isNotEmpty).toSet()
-                else chars.windowed(3).toSet()
+            if(chars.length < 3) return if(chars.isEmpty()) emptySet() else setOf(chars)
+            return buildSet { for(i in 0..chars.length-3) add(chars.substring(i,i+3)) }
         }
+        // Different anchors can consider exactly the same target span. Bound
+        // reuse by total text length, independent of the number of candidates.
+        data class Span(val text: String, val grams: Set<String>)
+        val spans = mutableMapOf<Int, Span>()
+        var remaining = 32 * 1024
         data class Candidate(val score: Double, val texts: List<String>)
         var states = mapOf(0 to Candidate(0.0, emptyList()))
         anchors.map(::grams).forEachIndexed { index, anchor ->
@@ -135,11 +180,18 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
                 val maximum = minOf(target.size - (parts.size - index - 1), begin + maxOf(6, count + 3))
                 var group = ""
                 for(end in (begin + 1)..maximum) {
-                    group += target[end - 1]
-                    val other = grams(group)
+                    val key = begin * (target.size + 1) + end
+                    val cached = spans[key]
+                    group = cached?.text ?: (group + target[end - 1])
+                    val other = cached?.grams ?: grams(group)
+                    if(cached == null && group.length <= remaining) {
+                        spans[key] = Span(group, other)
+                        remaining -= group.length
+                    }
                     val denominator = anchor.size + other.size
                     if(denominator == 0) continue
-                    val similarity = 2.0 * anchor.intersect(other).size / denominator
+                    val common = if(anchor.size <= other.size) anchor.count { it in other } else other.count { it in anchor }
+                    val similarity = 2.0 * common / denominator
                     if(similarity < 0.35) continue
                     val score = prior.score + similarity
                     if(score > (next[end]?.score ?: -1.0)) next[end] = Candidate(score, prior.texts + group)
@@ -177,6 +229,7 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
     }
 
     companion object {
+        private val listNumber = Regex("""\p{Nd}+""")
         private val markerPattern = Regex("""(?<![\p{L}\p{N}])[A-Z]{1,6}[0-9]*(?![\p{L}\p{N}])|(?<![0-9])[0-9]+(?:[.,][0-9]+)?(?![0-9])""")
         private val newline = Regex("\\r\\n|[\\n\\r\\u000B\\u000C\\u0085\\u2028\\u2029]")
         fun of(text: String): ParagraphTranslation? {

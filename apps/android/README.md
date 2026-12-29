@@ -16,11 +16,29 @@ Install the APK over the previous official app to keep your models, voices and h
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 
-## Translation during dictation in the next version
+## Android 0.8.3 (43)
+
+In Text, choose Detect language to translate with VoxNexus when it supports both languages. For other supported offline pairs, Kat uses an installed Index 9B or offers its download. A manual Index choice stays active. Editing a draft cancels the pending translation. Clear a language search with × to get back to the full list.
+
+Automatic speech recognition can use another installed TinyASR pack for English. For short English clips with speech before the first recognized word, the EN–RU–UK pack can run one extra pass to recover a missing opening. A missing transcript on a calibration clip counts against that model, so comparison can continue. If the usual fallback for Fluid fails calibration, Auto can use another installed model that passed the test. Kat also handles Russian ordinals with nonbreaking hyphens and checks negative amounts more carefully.
+
+Voices lists the current language pair first. Search by language name or code to find a voice. The bulk download action is hidden during search. If an old voice disappears from the catalog, Kat picks a compatible alternative. A valid manual choice keeps priority even if the voice needs downloading again.
+
+The keyboard preserves paragraphs and indentation in translated selections. If the editor changes the draft while finishing composition, Kat cancels the replacement. When Fluid Speech returns uncertain text, the keyboard displays the transcript for review.
+
+The keyboard can use the script of pasted text to choose the translation direction. For example, with Russian and Chinese selected, Chinese text translates into Russian even on the Russian layout. A warning appears above the translation if VoxNexus detects conflicting amounts or times. Only the selected text goes into your message.
+
+In two-way mode, Kat checks the writing system if Android cannot identify the language. When either language could match, you can choose the direction manually. Exact codes now come first in language search. Regional tags such as `en_US` and `pt-BR` work too. Clearing a result cancels its pending translation.
+
+On devices with enough free memory, the keyboard keeps TinyASR and VoxNexus loaded between phrases in one dictation. It releases them under memory pressure or when memory saving is enabled. When reading the original aloud with audio history off, Kat skips a separate copy of the complete recording.
+
+[Pixel 9 Pro results and build checks (Russian)](../../docs/benchmarks/android-quality-2026-12-29/README.ru.md)
+
+## Translation during dictation in 0.8.3
 
 Open the Kat keyboard and tap the microphone. The original and translation appear as you speak. Kat splits the recording at pauses or works in short sections when speech is continuous. Tap **Stop** to finish processing the remaining audio. Tap either result to insert the complete text. Cancel keeps the field unchanged.
 
-Android’s on-device recognizer shows each section once it is complete. Fluid Speech Pro receives sections shorter than 30 seconds. The keyboard still accepts up to ten minutes overall. The published 0.8.2 release translates after you stop.
+Android’s on-device recognizer shows each section once it is complete. Fluid Speech Pro receives sections shorter than 30 seconds. The keyboard still accepts up to ten minutes overall. In 0.8.2, translation started after you stopped.
 
 ## 0.8.2 · Kat keyboard
 
@@ -74,6 +92,8 @@ For on-demand loading, open Settings → Memory and diagnostics and turn on Memo
 
 ## Quick setup in the development build
 
+In a short window or with large text, scroll to the end of the form for download information and actions. With enough space, they stay at the bottom of the screen.
+
 Tap Settings → Quick setup to review languages, recommended packages and the download size. Back or Later returns to Settings. Opening this screen starts no download. The same wizard is available under Models. For language search, the download panel makes room for the keyboard. Select a language or dismiss the keyboard to see the updated size.
 
 If a speed check is incomplete, tap Check again. Both language searches, your selections and the recognition switch stay in place. Later keeps your saved plan. If the current pair already has an offline model, choose Text to translate without a speech download.
@@ -88,13 +108,21 @@ If a download needs a connection, tap Network settings to open the Android Inter
 
 ## Share or select text in the development build
 
-Select text in another app and look for Kat translator under More in the selection menu. You can also choose Share → Kat translator. Review or edit the text and check the languages and translation mode before tapping Translate. Back returns to the original app. If the selected language pair has no offline model in Offline mode, Kat opens language setup. Sharing an attachment alone is unsupported.
+Select text in another app and look for Kat translator under More in the selection menu. You can also choose Share → Kat translator. Review or edit the text and check the languages and translation mode before tapping Translate. Back returns to the original app. If the selected language pair has no offline model in Offline mode, Kat opens language setup.
+
+In an editor that allows replacement, tap **Replace selection** below the finished translation to send it back. The button applies to the exact original selection and preserves surrounding whitespace. After editing the source, for very long results or in read-only apps, use Copy. Back sends no replacement. A single shared image opens a separate preview.
+
+Kat keeps recent outgoing audio and image copies in its private cache so another window can open while the receiving app reads them. It removes copies at least an hour old on a later launch or export. Android can reclaim cache storage earlier.
 
 ## Returning to Text in the development build
 
 When you switch apps, your draft stays available while Android keeps Kat running. If Android ends the process, return through Recents. Text shows the completed result again if it is still in history and Save translation text is enabled. Editing the original prevents an old result from returning. You can share an unsaved sample again from the source app. Tap Translate to start a new translation.
 
 ## History limits in the development build
+
+Use the search field in History to find words in the original and translation together. For example, “метро subway” finds a saved Russian sentence containing “метро” whose English translation contains “subway”. Long entries show the matching passage. Tap Show full text to expand both sides. The copy buttons always use the complete text.
+
+In Camera, repeated text is translated once per offline photo, with each label kept in place. A steady viewfinder rechecks even a visually similar frame after a short pause. With two-way translation enabled, an empty image prompts you to adjust the shot.
 
 In Settings → Translation history, enter a limit and tap Done on the numeric keyboard. The keyboard closes and the history settings stay open. Text and image limits are independent. Keeping two texts and one picture leaves the older entry with text only. New limits take effect when you exit Settings.
 

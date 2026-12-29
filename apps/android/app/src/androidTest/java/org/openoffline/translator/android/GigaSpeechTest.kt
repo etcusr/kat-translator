@@ -22,11 +22,7 @@ class GigaSpeechTest {
     private val inst get()=InstrumentationRegistry.getInstrumentation()
     private val context get()=inst.targetContext
     private val model get()=File(context.getExternalFilesDir(null),"packages/gigaam-v3-int8").path
-    private fun vad():String {
-        val file=File(context.noBackupFilesDir,"silero_vad.onnx")
-        if(!file.isFile)context.assets.open("silero_vad.onnx").use { input -> file.outputStream().use { input.copyTo(it) } }
-        return file.path
-    }
+    private fun vad():String = speechDetector(context).path
     private fun fixture():FloatArray {
         val file=File.createTempFile("giga-test-",".wav",context.cacheDir)
         try {

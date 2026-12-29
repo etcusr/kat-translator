@@ -12,7 +12,11 @@ data class PackageLanguageSetup(
     val primaryIds: List<String> get() = (listOf(primaryId) + extraPrimaryIds).distinct()
     val languages: List<String> get() = (primaryIds + targetIds).distinct()
     val pairs: List<Pair<String, String>> get() = primaryIds.flatMap { p -> targetIds.filter { it !in primaryIds }.map { p to it } }
-    fun withActivePair(source: String, target: String) = copy(targetIds = (targetIds + source + target).distinct().filter { it !in primaryIds })
+    fun withActivePair(source: String, target: String): PackageLanguageSetup {
+        val own = primaryIds
+        // Auto is a detector setting, never a package language.
+        return copy(targetIds = (targetIds + source + target).distinct().filter { it != "auto" && it !in own })
+    }
     /** A repair wizard starts with the pair the user just selected; retain previous
      * language coverage and never silently switch the active pair back to an old one. */
     fun forSelectedPair(source:String,target:String):PackageLanguageSetup {
@@ -69,14 +73,12 @@ data class PackageLanguageSetup(
                 if (model == null) missingRecognition += language else selected[model.id] = model
             }
             if (speech) {
-                val candidates = available.filter { it.category == PackageCategory.VOICE && it.supports(language) }
-                val voice = candidates.firstOrNull { it.id == selectedVoices[language] }
-                    ?: PackageVoiceDefaults.preferred(candidates, language) { it.id in installedIDs }
+                val voice = PackageVoiceDefaults.resolve(available, language, selectedVoices[language]) { it.id in installedIDs }
                 if (voice == null) missingSpeech += language else selected[voice.id] = voice
             }
         }
         return PackageSetupPlan(selected.values.toList(), missingTranslation.distinct(), missingRecognition, missingSpeech,
-            languages.size >= 2 && primaryId.isNotBlank() && (onlineOnly || translation != null) && missingTranslation.isEmpty())
+            pairs.isNotEmpty() && primaryId.isNotBlank() && (onlineOnly || translation != null) && missingTranslation.isEmpty())
     }
 
     companion object {
@@ -115,13 +117,22 @@ data class PackageSetupProgress(val totalBytes: Long, val receivedBytes: Long, v
 
 /** Same selected-voice-per-language rule as language setup, including shared multilingual files. */
 object PackageVoiceDownloads {
-    fun plan(catalog: List<OfflinePackage>, selectedVoices: Map<String, String> = emptyMap()): PackageSetupPlan {
-        val voices = catalog.filter { it.category == PackageCategory.VOICE && it.unavailableReason == null }
-        val selected = voices.flatMap { it.languages }.distinct().mapNotNull { language ->
-            voices.firstOrNull { it.id == selectedVoices[language] && it.supports(language) }
-                ?: PackageVoiceDefaults.preferred(voices.filter { it.supports(language) }, language)
+    fun plan(
+        catalog: List<OfflinePackage>,
+        selectedVoices: Map<String, String> = emptyMap(),
+        installedIDs: Set<String> = emptySet(),
+    ): PackageSetupPlan {
+        val byLanguage = linkedMapOf<String, MutableList<OfflinePackage>>()
+        for (voice in catalog) {
+            if (voice.category != PackageCategory.VOICE) continue
+            for (language in voice.languages) byLanguage.getOrPut(language) { mutableListOf() }.add(voice)
+        }
+        val missing = mutableListOf<String>()
+        val selected = byLanguage.mapNotNull { (language, candidates) ->
+            PackageVoiceDefaults.resolve(candidates, language, selectedVoices[language]) { it.id in installedIDs }
+                .also { if (it == null) missing += language }
         }.distinctBy { it.id }
-        return PackageSetupPlan(selected, emptyList(), emptyList(), emptyList(), selected.isNotEmpty())
+        return PackageSetupPlan(selected, emptyList(), emptyList(), missing, selected.isNotEmpty())
     }
 }
 
@@ -134,8 +145,21 @@ object PackageVoiceDefaults {
         candidates: List<OfflinePackage>,
         language: String,
         installed: (OfflinePackage) -> Boolean = { false },
+    ): OfflinePackage? = resolve(candidates, language, null, installed)
+
+    /** Keep a supported manual choice even if its files need downloading again.
+     * A stale ID or an unavailable backend cannot synthesize, even with an old receipt. */
+    fun resolve(
+        candidates: List<OfflinePackage>,
+        language: String,
+        selectedId: String?,
+        installed: (OfflinePackage) -> Boolean = { false },
     ): OfflinePackage? {
-        val options = candidates.filter(installed).ifEmpty { candidates }
+        val usable = candidates.filter {
+            it.category == PackageCategory.VOICE && it.unavailableReason == null && it.supports(language)
+        }
+        if (selectedId != null) usable.firstOrNull { it.id == selectedId }?.let { return it }
+        val options = usable.filter(installed).ifEmpty { usable }
         val preferred = when (language) {
             "ru" -> options.firstOrNull { it.id == RUSSIAN }
             "en" -> options.firstOrNull { it.id == ENGLISH }

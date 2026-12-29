@@ -77,6 +77,23 @@ object RecognitionRouting {
         } ?: preferred
     }
 
+    /** Runtime only. A shared pack still minimizes the setup download, but an existing
+     * English pack can decode a recording while that shared pack is absent. */
+    fun installedFallback(catalog: List<OfflinePackage>, language: String, preferred: String,
+                          compact: String?, allowFullWhisper: Boolean, installed: (String) -> Boolean): String? {
+        val candidates = buildList {
+            if (preferred in whisperIds) add(whisperIds.first())
+            compact?.let(::add)
+            if (language == "en") TinySpeechPack.entries.filter { language in it.languages }.forEach { add(it.id) }
+            add(requiredId("auto"))
+            add(requiredId(language))
+            if (allowFullWhisper) addAll(whisperIds)
+        }
+        return candidates.distinct().firstOrNull { id ->
+            id != preferred && installed(id) && recommended(catalog, language, id) != null
+        }
+    }
+
     fun recommended(catalog: List<OfflinePackage>, language: String, id: String = requiredId(language)): OfflinePackage? {
         return catalog.firstOrNull { it.id == id && it.category == PackageCategory.RECOGNITION &&
             (language != "auto" || (it.backend != ECONOMY && it.backend != FluidExperimentPackage.BACKEND)) && (language == "auto" || it.supports(language)) &&

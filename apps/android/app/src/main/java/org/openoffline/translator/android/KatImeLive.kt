@@ -117,27 +117,58 @@ internal class KatImeTranscript {
     private var unfinished = ""
     var translationFailed = false
         private set
+    var reviewRequired = false
+        private set
     val hasTail get() = unfinished.isNotEmpty()
     val original get() = if (hasTail) "$source $unfinished".trimStart() else source.toString()
     val translation get() = target.toString().takeIf { !translationFailed && it.isNotBlank() }
 
-    fun accept(raw: String, overlap: Boolean): String {
-        if (raw.isBlank()) return ""
+    fun accept(raw: String, overlap: Boolean, uncertain: Boolean = false): String {
+        if (uncertain) {
+            // A single unverified block invalidates the whole suggested reply.
+            reviewRequired = true
+            translationFailed = true
+            target.clear()
+        }
+        if (raw.isBlank()) {
+            // An empty final slice separates the next overlap from earlier words.
+            previous = ""
+            return ""
+        }
         val resuming = hasTail
-        val words = if (resuming) resume(raw.trim(), overlap)
-            else RecordedSpeechSegments.newWords(previous, raw, overlap)
+        val words = when {
+            resuming && previous.isBlank() -> "$unfinished ${raw.trim()}"
+            resuming -> resume(raw.trim(), overlap)
+            else -> RecordedSpeechSegments.newWords(previous, raw, overlap)
+        }
+        previous = raw
         unfinished = ""
         // A recognizer can finish an incomplete phrase with an ellipsis.
         // Show it now but wait one block before translating it. Never defer
         // a whole string of unfinished blocks or change completed sentences.
         if (words.endsWith("...") || words.endsWith("…")) {
-            val split = words.trimEnd('.', '…').indexOfLast { it in ".!?。！？" } + 1
+            val split = completedPrefix(words.trimEnd('.', '…'))
             if (split > 0 || !resuming) {
                 unfinished = words.substring(split).trim()
                 return commit(words.take(split))
             }
         }
         return commit(words)
+    }
+
+    /** A dot inside a price, version or address cannot end the translated prefix.
+     * Keep any closing quote with the sentence that preceded the unfinished tail. */
+    private fun completedPrefix(text: String): Int {
+        for (i in text.indices.reversed()) {
+            val mark = text[i]
+            if (mark !in ".!?。！？؟۔।॥") continue
+            var end = i + 1
+            while (end < text.length && text[end] in ")]}»\"'”’」』）】") end++
+            if (mark == '.' && (text.getOrNull(i - 1) == '.' ||
+                    end < text.length && !text[end].isWhitespace())) continue
+            return end
+        }
+        return 0
     }
 
     private fun resume(next: String, overlap: Boolean): String {
@@ -153,7 +184,7 @@ internal class KatImeTranscript {
             return "$unfinished $next"
         }
         // Keep the original casing and the recognition of the complete ending.
-        val punctuation = last.takeLastWhile { it in ".,;:!?…。，；：！？" }
+        val punctuation = last.takeLastWhile { it in ".,;:!?…。，；：！？؟۔।॥" }
         val rest = right.drop(shared).joinToString(" ")
         return "$prefix$punctuation $rest".trimEnd()
     }
@@ -166,7 +197,6 @@ internal class KatImeTranscript {
         val sentence = RecordingPreview.sentence(words)
         if (source.isNotEmpty()) source.append(' ')
         source.append(sentence)
-        previous = sentence
         return sentence
     }
 

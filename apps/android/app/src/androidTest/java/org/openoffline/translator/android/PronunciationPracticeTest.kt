@@ -34,6 +34,29 @@ class PronunciationPracticeTest {
         assertNull(PracticeGuide.reading(context,"東京","ja").latin)
     }
 
+    @Test fun wordRangesAndPagesPreserveTheOriginal() {
+        val phrase="Gate A320, Cafe\u0301! 𐐀."
+        assertEquals(listOf("Gate","A320","Cafe\u0301","𐐀"),pronunciationWords(phrase,"en").map { phrase.substring(it) })
+        val long=(phrase+" 👩‍👩‍👧‍👦\n").repeat(100)
+        val pages=pronunciationPages(long,"en")
+        assertTrue(pages.size>1)
+        assertEquals(long,pages.joinToString(""))
+        assertTrue(pages.none { it.first().isLowSurrogate() || it.last().isHighSurrogate() ||
+            it.startsWith('\u0301') || it.startsWith('\u200d') || it.endsWith('\u200d') })
+    }
+
+    @Test fun defaultVoiceCannotOverrideTheCatalogWritingSystem() {
+        fun voice(tag:String)=Voice(tag,Locale.forLanguageTag(tag),400,200,false,emptySet())
+        for((language,alternate) in listOf("sr" to "sr-Latn","uz" to "uz-Cyrl",
+            "hi" to "hi-Latn","ur" to "ur-Latn","zh" to "zh-Hant")) {
+            val local=voice(language)
+            val wrong=voice(alternate)
+            assertEquals(local,practiceVoice(setOf(local,wrong),language,wrong))
+            assertNull(practiceVoice(setOf(wrong),language,wrong))
+            assertEquals(wrong,practiceVoice(setOf(local,wrong),alternate,local))
+        }
+    }
+
     @Test fun offlineVoicePolicyAndOriginalThaiWordRanges() {
         val locale=Locale.forLanguageTag("th-TH")
         val local=Voice("local",locale,400,200,false,emptySet())

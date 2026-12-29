@@ -46,7 +46,7 @@ internal object VoxSpokenClock {
     private val englishWhole=Regex("""(?<![\p{L}\d:])(0?[1-9]|1[012]|${englishHours.joinToString("|")})(?:\h*([ap])\.?m\.?|\h+(?:o['’]clock\h+)?in the\h+(morning|afternoon|evening)|\h+(noon|midnight))(?![\p{L}\d:])""",RegexOption.IGNORE_CASE)
     private val russianWhole=Regex("""(?<![\p{L}\d:])(0?[1-9]|1[012]|${russianHours.keys.sorted().joinToString("|")})(?:\h+час(?:а|ов)?)?\h+(утра|дня|вечера|ночи)(?![\p{L}\d:])""",RegexOption.IGNORE_CASE)
     private val englishHalf=Regex("""\bhalf\h+past\h+([1-9]|1[012]|${englishHours.joinToString("|")})(?:\h*([ap])\.?m\.?|\h+in the\h+(morning|afternoon|evening))?(?=\h*(?:[.,!?;]|$))""",RegexOption.IGNORE_CASE)
-    private val explicitMinutes=Regex("""(?<![\d:])(0?[1-9]|1[0-2]):([0-5]\d)\s*([ap])\.?m\.?(?!\p{L})""",RegexOption.IGNORE_CASE)
+    private val explicitMinutes=Regex("""(?<![\p{L}\d:])(0?[1-9]|1[0-2]):([0-5][0-9])(?:\h*([ap])\.?m\.?|\h+in\h+the\h+(morning|afternoon|evening)|\h+(утра|дня|вечера|ночи))(?![\p{L}\d:])""",RegexOption.IGNORE_CASE)
     private val clockTimes=Regex("""(?<![\d:])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])""")
 
     private fun englishHalfText(text:String,requiresDaypart:Boolean=false,allowUnpunctuatedEnd:Boolean=true):String =
@@ -82,10 +82,6 @@ internal object VoxSpokenClock {
                 }
                 "$h:00"
             }
-            result=explicitMinutes.replace(result){m->
-                val h=m.groupValues[1].toInt()%12+if(m.groupValues[3].equals("p",true))12 else 0
-                "$h:${m.groupValues[2]}"
-            }
         } else result=russianWhole.replace(result){m->
             val w=m.groupValues[1].lowercase(Locale.ROOT)
             val hour=w.toIntOrNull() ?: russianHours[w] ?: return@replace m.value
@@ -97,7 +93,20 @@ internal object VoxSpokenClock {
             }
             "$h:00"
         }
-        return result
+        // Compare the same instant even when a translation keeps a 12-hour
+        // clock and spells the daypart out. Never carry a marker across lines.
+        return explicitMinutes.replace(result) { m ->
+            val hour=m.groupValues[1].toInt()
+            val period=m.groups[3] ?: m.groups[4] ?: m.groups[5] ?: return@replace m.value
+            val h=when(period.value.lowercase(Locale.ROOT)) {
+                "a" -> hour%12
+                "p","afternoon","дня" -> hour%12+12
+                "вечера","evening" -> if(hour<12)hour+12 else return@replace m.value
+                "ночи" -> if(hour<=5 || hour==12)hour%12 else return@replace m.value
+                else -> return@replace m.value // Morning already uses the same digits.
+            }
+            "$h:${m.groupValues[2]}"
+        }
     }
 
     fun times(text:String):List<String> = clockTimes.findAll(text).map{

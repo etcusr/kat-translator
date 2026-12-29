@@ -14,8 +14,8 @@ internal class EnglishPronunciation(private val bytes: ByteArray) {
         offsets = starts
     }
     private fun lookup(word: String): List<String>? {
-        val key = word.lowercase(Locale.ROOT).replace('’', '\'').toByteArray(Charsets.UTF_8)
-        if (key.isEmpty() || key.any { it !in 97.toByte()..122.toByte() && it != 39.toByte() }) return null
+        if (word.isEmpty() || word.any { it !in 'a'..'z' && it != '\'' }) return null
+        val key = word.toByteArray(Charsets.US_ASCII)
         var lo = 0
         var hi = offsets.size
         while (lo < hi) {
@@ -69,11 +69,14 @@ internal class EnglishPronunciation(private val bytes: ByteArray) {
         val ru=StringBuilder()
         var known=false
         var unknown=false
+        // Only reuse sound pairs inside this page. Never retain a user's words in the dictionary.
+        val soundsByWord=mutableMapOf<String,Pair<String,String>>()
         var cursor=0
         for (match in words.findAll(text)) {
             val start=match.range.first
             ipa.append(text,cursor,start);ru.append(text,cursor,start)
-            val value=lookup(match.value)?.let(::sounds)
+            val word=match.value.lowercase(Locale.ROOT).replace('’','\'').replace('‘','\'').replace('ʼ','\'')
+            val value=soundsByWord[word] ?: lookup(word)?.let(::sounds)?.also { soundsByWord[word]=it }
             if(value != null) { ipa.append(value.first);ru.append(value.second);known=true }
             else { ipa.append(match.value);ru.append(match.value);unknown=true }
             cursor=match.range.last+1
@@ -83,7 +86,9 @@ internal class EnglishPronunciation(private val bytes: ByteArray) {
     }
 
     companion object {
-        private val words = Regex("""\p{L}+(?:['’]\p{L}+)*""")
+        // Treat codes, ordinals and combining marks as part of the word. Otherwise
+        // "1st" ends with the dictionary reading for "street" and "Café" loses its accent.
+        private val words = Regex("""[\p{L}\p{M}\p{N}]+(?:['’‘][\p{L}\p{M}\p{N}]+)*""")
         private val phones = mapOf(
             "AA" to ("ɑ" to "а"),
             "AE" to ("æ" to "э"),

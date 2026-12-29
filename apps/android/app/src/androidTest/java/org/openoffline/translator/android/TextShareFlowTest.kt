@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.ViewModelProvider
@@ -51,6 +52,57 @@ class TextShareFlowTest {
         assertNull(share.putExtra(Intent.EXTRA_TEXT, " \n\t").incomingText())
         assertNull(incoming(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_TEXT, "not a selection").incomingText())
         assertNull(incoming(Intent.ACTION_SEND, "image/png").putExtra(Intent.EXTRA_TEXT, "caption").incomingText())
+    }
+
+    @Test fun replacementRequiresAnExplicitlyWritableProcessTextRequest() {
+        val intent = incoming(Intent.ACTION_PROCESS_TEXT)
+        assertFalse(intent.editableSelection())
+        assertFalse(intent.putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true).editableSelection())
+        assertTrue(intent.putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false).editableSelection())
+        assertFalse(intent.setAction(Intent.ACTION_SEND).editableSelection())
+    }
+
+    @Test fun writableEditorReceivesOnlyTheConfirmedFinalTranslation() {
+        assumeTrue(context.packageName.endsWith(".acceptance") &&
+            InstrumentationRegistry.getArguments().getString("generatedSelection") == "1")
+        val text = "  Доброе утро!\n"
+        val intent = incoming(Intent.ACTION_PROCESS_TEXT).setClass(context, MainActivity::class.java)
+            .putExtra(Intent.EXTRA_PROCESS_TEXT, text)
+            .putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false)
+        ActivityScenario.launchActivityForResult<MainActivity>(intent).use { scenario ->
+            lateinit var state: TranslatorState
+            scenario.onActivity { state = ViewModelProvider(it)[TranslatorState::class.java] }
+            compose.waitUntil(30_000) { state.packages.restored.value && !state.busy }
+            compose.onNodeWithTag("text.replaceSelection").assertDoesNotExist()
+            compose.runOnIdle {
+                state.setHistory(false)
+                state.changeAutomaticSpeech(false)
+                state.changeTwoWay(false)
+                state.chooseLanguage("ru", true)
+                state.chooseLanguage("en", false)
+                state.selectTranslation("vox")
+                state.translate()
+                assertNull(state.replacementFor(text))
+            }
+            compose.waitUntil(30_000) { !state.busy }
+            compose.runOnIdle {
+                assertNull(state.error)
+                assertTrue(state.output.isNotBlank())
+                assertNotNull(state.replacementFor(text))
+                state.input = "Изменённый черновик"
+                assertNull(state.replacementFor(text))
+                state.input = text
+                assertNull(state.replacementFor(text))
+                state.translate()
+            }
+            compose.waitUntil(30_000) { !state.busy }
+            val expected = compose.runOnIdle { "  " + state.output.trim() + "\n" }
+            scenario.recreate()
+            compose.onNodeWithTag("text.replaceSelection").performScrollTo().performClick()
+            val result = scenario.result
+            assertEquals(android.app.Activity.RESULT_OK, result.resultCode)
+            assertEquals(expected, requireNotNull(result.resultData).getStringExtra(Intent.EXTRA_PROCESS_TEXT))
+        }
     }
 
     @Test fun sharedTextIsEditableAndRecreationKeepsTheDraft() {

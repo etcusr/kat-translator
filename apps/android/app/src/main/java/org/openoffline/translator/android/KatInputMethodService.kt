@@ -39,6 +39,7 @@ class KatInputMethodService : InputMethodService() {
     private class Action {
         @Volatile var engine: KatImeEngine? = null
         @Volatile var mic: PcmRecorder? = null
+        var trimmed = false // inference executor only
         @Volatile var stopping = false
         val cuts = KatImeSpeechCuts()
         val transcript = KatImeTranscript()
@@ -87,6 +88,17 @@ class KatInputMethodService : InputMethodService() {
     override fun onFinishInput() {
         clearAction()
         super.onFinishInput()
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        val current = active ?: return
+        if (!inference.isShutdown) inference.execute {
+            if (active === current) {
+                current.trimmed = true
+                current.engine?.trimMemory()
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -176,7 +188,11 @@ class KatInputMethodService : InputMethodService() {
     // Only invoked on the inference executor. The engine is shared by previews and final decoding.
     private fun Action.engine(): KatImeEngine {
         check(active === this)
-        return engine ?: KatImeEngine(application).also { engine = it; check(active === this) }
+        return engine ?: KatImeEngine(application).also {
+            engine = it
+            check(active === this)
+            if (trimmed) it.trimMemory()
+        }
     }
 
     private fun listen(action: Action) {
@@ -268,11 +284,13 @@ class KatInputMethodService : InputMethodService() {
                         } catch (e: NoSpeechDetected) {
                             ""
                         }
-                        action.transcript.accept(recognized, part.overlap)
+                        action.transcript.accept(recognized, part.overlap, engine.reviewRequired)
                     }
                     val original = action.transcript.original
                     if (original.isNotBlank()) action.display { keyboard?.liveOriginal(original) }
-                    if (delta.isNotBlank() && !action.transcript.translationFailed && active === action) {
+                    if (action.transcript.reviewRequired) {
+                        action.display { keyboard?.liveTranslation(null, reviewRequired = true) }
+                    } else if (delta.isNotBlank() && !action.transcript.translationFailed && active === action) {
                         val answer = try { engine.translate(delta, fromVoice = true) } catch (_: Exception) { null }
                         action.transcript.translated(answer)
                         val text = action.transcript.translation
@@ -299,7 +317,11 @@ class KatInputMethodService : InputMethodService() {
         inference.execute { engine.close() }
         action.engine = null
         keyboard?.results(text, engine.sourceCode, engine.targetCode, true, translation,
-            if (translation == null) "Не удалось перевести. Проверьте модель в Kat." else null)
+            when {
+                action.transcript.reviewRequired -> "Проверьте распознанный текст. Перевод приостановлен."
+                translation == null -> "Не удалось перевести. Проверьте модель в Kat."
+                else -> null
+            }, checkAmounts = engine.checkAmounts)
     }
 
     private fun translate(action: Action, text: String) {
@@ -313,7 +335,8 @@ class KatInputMethodService : InputMethodService() {
                 val target = engine.targetCode
                 action.display {
                     val preview = editor?.forPreview(translated) ?: return@display
-                    keyboard?.results(text, engine.sourceCode, target, false, translation = preview)
+                    keyboard?.results(text, engine.sourceCode, target, false, translation = preview,
+                        checkAmounts = engine.checkAmounts)
                 }
             } catch (_: Exception) {
                 action.display {

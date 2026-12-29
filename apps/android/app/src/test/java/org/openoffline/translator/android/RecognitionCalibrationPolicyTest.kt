@@ -1,9 +1,87 @@
 package org.openoffline.translator.android
+import java.io.File
+import java.util.concurrent.CancellationException
 import org.junit.Assert.*
 import org.junit.Test
+import org.openoffline.translator.android.packages.PackageCatalog
+import org.openoffline.translator.inference.NoSpeechDetected
+import org.openoffline.translator.inference.TinySpeechPack
 class RecognitionCalibrationPolicyTest {
     private fun score(id:String,edits:Int,cost:Long,critical:Int=0,complete:Int=4)=
         CalibrationPolicy.Score(id,edits,100,critical,complete,4,cost,100)
+    @Test fun fluidCanRecoverViaAQualifiedInstalledModelWhenTheBaselineFailed() {
+        val tiny = TinySpeechPack.EAST.id
+        val giga = "gigaam-v3-int8"
+        val fluid = org.openoffline.translator.android.packages.FluidExperimentPackage.ID
+        val whisper = "whisper-large-v3-turbo-q8_0"
+        val scores = listOf(score(tiny, 0, 100, critical = 1), score(giga, 3, 300), score(fluid, 0, 200))
+        for (long in listOf(false, true)) {
+            val installed = setOf(tiny, giga, fluid, "unmeasured")
+            assertEquals(giga, CalibrationPolicy.fluidFallback(installed, tiny, scores, long))
+            assertNull(CalibrationPolicy.fluidFallback(installed - giga, tiny, scores, long))
+            assertNull(CalibrationPolicy.fluidFallback(installed, tiny, scores.filterNot { it.id == giga }, long))
+            assertEquals(if (long) whisper else giga,
+                CalibrationPolicy.fluidFallback(installed + whisper, giga, scores, long))
+            assertEquals(giga, CalibrationPolicy.fluidFallback(installed + whisper, tiny,
+                scores + score(whisper, 2, 100, complete = 3), long))
+        }
+    }
+
+    @Test fun pairedEnglishPixelScoresFavorParakeetWhileBothPassTheCriticalTokenCheck() {
+        val tiny = CalibrationPolicy.Score(TinySpeechPack.EAST.id, 9, 89, 0, 4, 4, 162, 322)
+        val parakeet = CalibrationPolicy.Score("parakeet-v2-en-int8", 4, 89, 0, 4, 4, 754, 1802)
+        assertEquals(parakeet.id, CalibrationPolicy.choose(listOf(tiny, parakeet), tiny.id))
+        assertEquals(tiny.id, CalibrationPolicy.choose(listOf(tiny, parakeet.copy(critical=1)), parakeet.id))
+    }
+
+    @Test fun noSpeechIsAMeasuredMissWhileInterruptedOrFailedTrialsAbort() {
+        val miss=CalibrationPolicy.measuredText { throw NoSpeechDetected() }
+        assertEquals("",miss)
+        assertEquals("Нет.",CalibrationPolicy.measuredText { "Нет." })
+        val words=CalibrationPolicy.tokens(miss)
+        assertEquals(2,CalibrationPolicy.edits(listOf("не","разрешено"),words))
+        val bad=score("missed",2,10,complete=3)
+        assertEquals("complete",CalibrationPolicy.choose(listOf(bad,score("complete",3,300)),"missed"))
+        assertThrows(CancellationException::class.java) {
+            CalibrationPolicy.measuredText { throw CancellationException() }
+        }
+        assertThrows(IllegalStateException::class.java) {
+            CalibrationPolicy.measuredText { error("Decoder failed") }
+        }
+    }
+
+    @Test fun onlyEnglishEastNeedsFreshCalibrationAfterTheEndpointChange() {
+        var root=File(System.getProperty("user.dir")!!)
+        while(!File(root,"assets/catalogs/models.json").exists()) root=root.parentFile ?: error("No catalog")
+        val catalog=PackageCatalog.load { File(root,"assets/catalogs/$it").readText() }
+        val east=catalog.single { it.id==TinySpeechPack.EAST.id }
+        val latin=catalog.single { it.id==TinySpeechPack.LATIN.id }
+        for (version in listOf("35","36","current")) {
+            for (lang in listOf("ru","uk")) assertEquals(version,CalibrationPolicy.decoderContract(version,lang,listOf(east)))
+            assertEquals(version,CalibrationPolicy.decoderContract(version,"en",listOf(latin)))
+            assertEquals("$version-east-en-onset-v1",CalibrationPolicy.decoderContract(version,"en",listOf(east)))
+        }
+    }
+
+    @Test fun realGigaPackageAndSavedMeasurementsUseTheRussianQualityFloor() {
+        var root=File(System.getProperty("user.dir")!!)
+        while(!File(root,"assets/catalogs/models.json").exists()) root=root.parentFile ?: error("No catalog")
+        val catalog=PackageCatalog.load { File(root,"assets/catalogs/$it").readText() }
+        val giga=catalog.single { it.id=="gigaam-v3-int8" }
+        val tiny=catalog.single { it.id==TinySpeechPack.EAST.id }
+        val models=listOf(giga,tiny)
+        assertEquals(mapOf(giga.id to 61.0/786,tiny.id to 58.0/786),CalibrationPolicy.broadQuality("ru",models))
+        val scores=listOf(score(giga.id,0,290),score(tiny.id,0,300))
+        val previous=CalibrationResult("existing",giga.id,scores)
+        assertEquals(previous.copy(winner=tiny.id),CalibrationPolicy.ranked("ru",models,previous))
+        for(i in giga.parts.indices) {
+            val changed=giga.parts.toMutableList()
+            changed[i]=changed[i].copy(sha256="0".repeat(64))
+            val different=listOf(giga.copy(parts=changed),tiny)
+            assertEquals(setOf(tiny.id),CalibrationPolicy.broadQuality("ru",different).keys)
+            assertEquals(previous,CalibrationPolicy.ranked("ru",different,previous))
+        }
+    }
     @Test fun incompleteExecutionsCannotPublishANewComparison() {
         val expected=listOf("tiny","fluid")
         assertTrue(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4,"fluid" to 4),4))

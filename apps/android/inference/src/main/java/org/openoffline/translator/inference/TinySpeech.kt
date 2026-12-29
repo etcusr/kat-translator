@@ -82,11 +82,40 @@ enum class TinySpeechPack(val slug: String, val bytes: Long, val expandedBytes: 
     }
 }
 
-// Supply a 300 ms VAD lead-in at 16 kHz without waiting or editing the recording.
-internal fun tinySpeechInput(samples: FloatArray, compactEnglish: Boolean): FloatArray {
-    val silence = 4800
-    val tail = if (compactEnglish && samples.size <= 30 * 16000) silence else 0
-    return FloatArray(silence + samples.size + tail).also { samples.copyInto(it, destinationOffset = silence) }
+// Pad in memory without delaying recording or editing saved audio.
+internal fun tinySpeechInput(samples: FloatArray, compactEnglish: Boolean, recoverOnset: Boolean = false): FloatArray {
+    val shortEnglish = compactEnglish && samples.size <= 30 * 16000
+    val lead = if (shortEnglish && recoverOnset) 6400 else 4800
+    val tail = if (shortEnglish) 4800 else 0
+    return FloatArray(lead + samples.size + tail).also { samples.copyInto(it, destinationOffset = lead) }
+}
+
+internal data class TinyDraft(val text: String, val firstWordSeconds: Double) {
+    // Word timestamps include 300 ms of silence. Require a gap of at least 900 ms in
+    // the actual recording and sustained signal in the first 400 ms, not a transient.
+    fun missedOnset(samples: FloatArray): Boolean {
+        if (samples.size !in 16000..30 * 16000 || !firstWordSeconds.isFinite() ||
+            firstWordSeconds < 1.2 || firstWordSeconds > samples.size / 16000.0 + .3) return false
+        var active = 0
+        for (window in 0 until 20) {
+            var energy = 0f
+            for (i in window * 320 until (window + 1) * 320) energy += samples[i] * samples[i]
+            if (energy >= 320 * .01f * .01f && ++active >= 8) return true
+        }
+        return false
+    }
+
+    // Only accept an earlier reading if it adds words and preserves the recognized ending.
+    fun withRecoveredStart(other: TinyDraft): TinyDraft {
+        if (!other.firstWordSeconds.isFinite() || other.firstWordSeconds < 0 ||
+            other.firstWordSeconds + .4 > firstWordSeconds || other.text.isBlank()) return this
+        val tokens = Regex("[\\p{L}\\p{N}]+")
+        fun words(input: String) = tokens.findAll(input.lowercase(Locale.ROOT)).map { it.value }.toList()
+        val before = words(text)
+        val after = words(other.text)
+        if (before.size < 2 || after.size <= before.size || before.takeLast(2) != after.takeLast(2)) return this
+        return other
+    }
 }
 
 private object TinyNative {
@@ -142,10 +171,22 @@ internal class TinySpeech : AutoCloseable {
         require(language in pack.languages && samples.isNotEmpty())
         val model = prepare(pack, path, detector, guard)
         val compactEnglish = pack == TinySpeechPack.EAST && language == "en"
-        val pcm = tinySpeechInput(samples, compactEnglish)
-        val file = TinyNative.begin(model, pcm, pack.decoderCode(language), if (compactEnglish) 3 else 4)
+        fun run(recover: Boolean): TinyDraft {
+            guard()
+            return decode(model, tinySpeechInput(samples, compactEnglish, recover), pack.decoderCode(language),
+                if (compactEnglish) 3 else 4, guard)
+        }
+        val first = run(false)
+        if (first.text.isBlank()) throw NoSpeechDetected()
+        if (!compactEnglish || !first.missedOnset(samples)) return first.text
+        return first.withRecoveredStart(run(true)).text
+    }
+
+    private fun decode(model: Long, pcm: FloatArray, language: String, beam: Int, guard: () -> Unit): TinyDraft {
+        val file = TinyNative.begin(model, pcm, language, beam)
         check(file != 0L) { "Could not start tinyasr" }
         val text = StringBuilder()
+        var onset = Double.NaN
         try {
             while (true) {
                 guard()
@@ -154,12 +195,13 @@ internal class TinySpeech : AutoCloseable {
                 val words = JSONArray(block.toString(Charsets.UTF_8))
                 for (i in 0 until words.length()) {
                     val word = words.getJSONObject(i)
+                    if (text.isEmpty()) onset = word.optDouble("start", Double.NaN)
                     if (text.isNotEmpty() && !word.optBoolean("join", false)) text.append(' ')
                     text.append(word.getString("text"))
                 }
             }
             guard()
-            return text.toString().trim().also { if (it.isBlank()) throw NoSpeechDetected() }
+            return TinyDraft(text.toString().trim(), onset)
         } finally {
             TinyNative.end(file)
         }

@@ -31,34 +31,15 @@ internal fun imeDirection(
     pair: DialogPair, text: String, fromVoice: Boolean, voice: String = "ru", layout: String? = null,
 ): Pair<String, String> {
     if (fromVoice) return voice to (pair.other(voice) ?: pair.second)
-    fun script(sample: String): String? {
-        val letters = sample.filter(Char::isLetter)
-        if (letters.isEmpty()) return null
-        val cyrillic = letters.count { it.code in 0x0400..0x052F }
-        val latin = letters.count { it.code < 0x250 || it.code in 0x1e00..0x1eff }
-        val candidates = when {
-            cyrillic * 10 >= letters.length * 7 -> cyrillicLanguages
-            latin * 10 >= letters.length * 7 -> latinLanguages
-            else -> return null
-        }
-        val first = pair.first in candidates
-        val second = pair.second in candidates
-        return when {
-            first && !second -> pair.first
-            second && !first -> pair.second
-            !first -> null
-            pair.other("ru") == "uk" && letters.any { it.lowercaseChar() in "іїєґ" } -> "uk"
-            pair.other("ru") == "uk" && letters.any { it.lowercaseChar() in "ыъэё" } -> "ru"
-            layout == pair.second -> pair.second
-            else -> pair.first
-        }
+    val sample = directionSample(text)
+    val (letters, firstMatches, secondMatches) = scriptCounts(pair, sample)
+    val source = when {
+        letters == 0 || maxOf(firstMatches, secondMatches) * 10 < letters * 7 -> pair.first
+        firstMatches != secondMatches -> if (firstMatches > secondMatches) pair.first else pair.second
+        pair.other("ru") == "uk" && sample.any { it.lowercaseChar() in "іїєґ" } -> "uk"
+        pair.other("ru") == "uk" && sample.any { it.lowercaseChar() in "ыъэё" } -> "ru"
+        layout == pair.second -> pair.second
+        else -> pair.first
     }
-    // DialogPair skips short inputs, including “Hi 5” and “Я”. Keep links and addresses opaque.
-    val source = pair.detect(text, ::script) ?: if (text.count(Char::isLetter) < 4 &&
-        '@' !in text && "://" !in text && !text.startsWith("www.")) script(text) else null
-    return pair.from(source ?: pair.first)
+    return pair.from(source)
 }
-
-private val cyrillicLanguages = setOf("ru", "uk", "be", "bg", "mk", "kk", "ky", "mn", "tg", "os", "tt")
-private val latinLanguages = setOf("en", "de", "fr", "es", "tr", "it", "pt", "pl", "vi", "nl", "ro",
-    "sv", "id", "ms", "tl", "cs", "da", "hu", "fi", "no", "sk", "ca", "lt", "sl", "et", "sq", "lv", "hr")

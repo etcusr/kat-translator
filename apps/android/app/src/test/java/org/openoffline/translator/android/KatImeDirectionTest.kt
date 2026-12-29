@@ -16,6 +16,30 @@ class KatImeDirectionTest {
         }
     }
 
+    @Test fun pastedScriptsAndShortSamplesCanReverseTheDirection() {
+        for ((language, message) in listOf(
+            "zh" to "明天几点出发？", "zh" to "𠀀", "ja" to "明日は何時ですか？",
+            "th" to "สวัสดี", "ar" to "السلام عليكم", "el" to "Καλημέρα",
+            "hi" to "नमस्ते", "he" to "תודה", "ko" to "안녕하세요", "ka" to "გამარჯობა",
+        )) {
+            val pair = DialogPair("ru", language)
+            assertEquals(language to "ru", imeDirection(pair, message, false, layout = "ru"))
+            assertEquals("ru" to language, imeDirection(pair, "Да", false))
+        }
+        assertEquals("ja" to "zh", imeDirection(DialogPair("zh","ja"), "明日の天気", false))
+        assertEquals("zh" to "ja", imeDirection(DialogPair("zh","ja"), "明日", false))
+        assertEquals("sr-Latn" to "sr", imeDirection(DialogPair("sr","sr-Latn"), "Hvala", false))
+        assertEquals("uz-Cyrl" to "uz", imeDirection(DialogPair("uz","uz-Cyrl"), "Раҳмат", false))
+    }
+
+    @Test fun opaqueTokensDoNotOverruleOneLetterOrForceLatinScript() {
+        val pair = DialogPair("ru", "en")
+        assertEquals("ru" to "en", imeDirection(pair, "WWW.EXAMPLE.COM user@example.com", false))
+        assertEquals("en" to "ru", imeDirection(pair, "I https://пример.рф", false))
+        assertEquals("ru" to "en", imeDirection(pair, "пять FIVE", false, layout="en"))
+        assertEquals("ru" to "zh", imeDirection(DialogPair("ru","zh"), "да 对的", false))
+    }
+
     @Test fun explicitPairIsKeptForAmbiguousText() {
         val pair = DialogPair("en", "ru")
         for (text in listOf("123", "yes нет", "https://example.com")) {

@@ -6,7 +6,6 @@ import java.util.Locale
 /** Conservative EN/RU review of explicit time and amount markers. Do not compare
  * unrelated bare numbers or claim an unsupported word form is a mismatch. */
 internal object VoxNumericReview {
-    private val digits=Regex("""(?<!\d)(?:(?<!\p{L})[+-])?\d+(?:[ \u00a0\u202f]\d{3}(?!\d))*(?:[.,:/]\d+)*""")
     private val aliases=mapOf(
         "$" to "USD","usd" to "USD","dollar" to "USD","dollars" to "USD","доллар" to "USD","доллара" to "USD","долларов" to "USD",
         "€" to "EUR","eur" to "EUR","euro" to "EUR","euros" to "EUR","евро" to "EUR",
@@ -23,17 +22,19 @@ internal object VoxNumericReview {
     private val prefixMarker=Regex("""(?<!\p{L})(?:USD|EUR|RUB|VND|[$€₽₫])$""",RegexOption.IGNORE_CASE)
     private fun amountPairs(text:String):List<String> {
         val pairs=ArrayList<String>()
-        val matches=digits.findAll(text).take(257).toList()
+        val matches=VoxCurrencyAssociation.digits.findAll(text).take(257).toList()
         if(matches.size>256)return emptyList()
         for(match in matches) {
-            val value=VoxCurrencyAssociation.normalizeNumber(match.value) ?: continue
-            val before=text.substring(maxOf(0,match.range.first-12),match.range.first).trimEnd()
+            val start=maxOf(0,match.range.first-12)
+            val before=text.substring(start,match.range.first).trimEnd()
             val after=text.substring(match.range.last+1,minOf(text.length,match.range.last+36)).trimStart()
             val suffix=marker.find(after)?.takeIf{it.range.first==0}?.value?.lowercase(Locale.ROOT)?.let{aliases[it]}
-            val prefix=prefixMarker.find(before)?.value?.lowercase(Locale.ROOT)?.let{aliases[it]}
+            val prefixMatch=prefixMarker.find(before)
+            val prefix=prefixMatch?.value?.lowercase(Locale.ROOT)?.let{aliases[it]}
             // Do not guess if the same number is next to two different units.
             if(suffix!=null && prefix!=null && suffix!=prefix)return emptyList()
             val kind=suffix ?: prefix ?: continue
+            val value=VoxCurrencyAssociation.normalizeNumber(text,match,prefixMatch?.let { start+it.range.first }) ?: continue
             pairs.add("$kind:$value")
         }
         return pairs.sorted()

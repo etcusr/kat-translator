@@ -34,6 +34,8 @@
 
 **Interface.** Fixed the [compact language picker](benchmarks/windows-interaction-2026-12-29/README.md), online draft line breaks and handling of long pauses. When available memory drops, Auto considers calibration results for the remaining recognizers. Local speech prepares the next phrase during playback.
 
+**29 December 2026 · Android 0.8.3 (43) release candidate.** Auto now chooses the offline model from the detected language. Editing a draft or clearing its result cancels the pending translation. Language search recognizes regional tags. The keyboard considers the script of pasted text, preserves paragraphs and flags conflicting amounts and times. With enough free memory, it keeps TinyASR and VoxNexus loaded between phrases in a single dictation. In short windows, Quick setup actions scroll with the form. History can search both sides of each entry. Offline Camera reuses repeated labels, and imported audio keeps its timing across decoder packets. Editable selections can receive a confirmed translation. Shared files survive opening another Kat window. Online translations are parsed as data arrives. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
+
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
 
 **29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.
@@ -474,7 +476,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 
 | Target | Project default | Source |
 |---|---|---|
-| Android | **0.8.2 / code42** | `apps/android/app/build.gradle.kts` |
+| Android | **0.8.3 / code43** | `apps/android/app/build.gradle.kts` |
 | iPhone | **1.6.6 / build155** | `apps/ios/Info.plist` |
 | Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` |
 

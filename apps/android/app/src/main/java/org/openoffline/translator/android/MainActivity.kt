@@ -21,6 +21,11 @@ internal fun Intent.incomingText(): String? {
     return getCharSequenceExtra(key)?.toString()?.takeUnless { it.isBlank() }
 }
 
+/** Never return a result to a normal share, or assume an unspecified selection is editable. */
+internal fun Intent.editableSelection(): Boolean =
+    action == Intent.ACTION_PROCESS_TEXT && type == "text/plain" &&
+        !getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true)
+
 /** Separate Android settings entry, so Back returns to the editor that opened the IME. */
 class KatKeyboardSettingsActivity : MainActivity()
 
@@ -63,7 +68,16 @@ open class MainActivity : ComponentActivity() {
                 savedInstanceState.getBoolean(REVIEW_AMOUNTS)
             )
         }
-        setContent { KatApp(translator, openedWithText = text != null || imageEntry, keyboardEntry = this is KatKeyboardSettingsActivity, onSharedClose = { finish() }) { busy ->
+        val selected = if (callingActivity != null && intent.editableSelection()) text else null
+        setContent { KatApp(translator, openedWithText = text != null || imageEntry,
+            keyboardEntry = this is KatKeyboardSettingsActivity, onSharedClose = { finish() },
+            editableSelection = selected, replaceSelection = {
+                // Recheck the draft on click, including an edit just before recomposition.
+                selected?.let(translator::replacementFor)?.let { replacement ->
+                    setResult(RESULT_OK, Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, replacement))
+                    finish()
+                }
+            }) { busy ->
             if (busy) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } }

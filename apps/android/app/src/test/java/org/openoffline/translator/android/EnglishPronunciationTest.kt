@@ -18,6 +18,23 @@ class EnglishPronunciationTest {
         assertFalse(result.unknown)
         assertEquals("ðoʊ θɹu ɹʌf kɑf",dictionary.reading("though through rough cough").ipa)
     }
+    @Test fun codesOrdinalsAndDecomposedAccentsAreNotPartlyTranscribed() {
+        val opaque="1st A320 B2B 3rd Cafe\u0301"
+        val result=dictionary.reading("Gate $opaque!")
+        assertEquals("ɡeɪt $opaque!",result.ipa)
+        assertEquals("гэйт $opaque!",result.cyrillic)
+        assertTrue(result.unknown)
+        assertNull(dictionary.reading(opaque).cyrillic)
+        assertTrue(dictionary.reading("Flight 123").unknown)
+    }
+
+    @Test fun apostropheVariantsAndRepeatedWordsKeepTheSameReading() {
+        val result=dictionary.reading("Don’t, DON'T, donʼt, don‘t.")
+        assertEquals("doʊnt, doʊnt, doʊnt, doʊnt.",result.ipa)
+        assertEquals("доунт, доунт, доунт, доунт.",result.cyrillic)
+        assertFalse(result.unknown)
+    }
+
     @Test fun unknownAndNumbersRemainOriginal() {
         val result = dictionary.reading("Don’t stop; Café Qzxvnotaword 18:35!")
         assertTrue(result.unknown)

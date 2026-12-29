@@ -1563,5 +1563,25 @@
     "en": "The keyboard runs on your device. Download speech and translation models for your chosen languages in Kat.",
     "es": "El teclado funciona en el dispositivo. Descarga en Kat los modelos de reconocimiento y traducción para los idiomas elegidos.",
     "tr": "Klavye cihazınızda çalışır. Seçtiğiniz dillerin konuşma tanıma ve çeviri modellerini Kat üzerinden indirin."
+  },
+  "Очистить поиск": {
+    "en": "Clear search",
+    "es": "Borrar búsqueda",
+    "tr": "Aramayı temizle"
+  },
+  "Проверьте распознанный текст. Перевод приостановлен.": {
+    "en": "Check the transcript. Translation paused.",
+    "es": "Revisa la transcripción. Traducción en pausa.",
+    "tr": "Tanınan metni kontrol edin. Çeviri duraklatıldı."
+  },
+  "Поиск по истории": {
+    "en": "Search history",
+    "es": "Buscar en el historial",
+    "tr": "Geçmişte ara"
+  },
+  "Совпадений нет": {
+    "en": "No matches",
+    "es": "Sin coincidencias",
+    "tr": "Eşleşme yok"
   }
 }

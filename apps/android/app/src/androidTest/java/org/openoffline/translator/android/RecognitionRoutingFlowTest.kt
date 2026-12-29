@@ -66,8 +66,7 @@ class RecognitionRoutingFlowTest {
         try {
             val samples=AudioImport.decode(context,Uri.fromFile(file)){false}
             val dir=File(context.getExternalFilesDir(null),"packages/parakeet-v3-int8").path
-            val vad=File(context.noBackupFilesDir,"silero_vad.onnx")
-            if(!vad.isFile)context.assets.open("silero_vad.onnx").use { input -> vad.outputStream().use { input.copyTo(it) } }
+            val vad=speechDetector(context)
             val long=(1..8).fold(FloatArray(0)) { a,_ -> a+samples+FloatArray(16000) }
             OfflineMedia().use { media ->
                 val result=media.transcribeParakeet(dir,long,vad.path,"en")

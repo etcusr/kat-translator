@@ -48,6 +48,21 @@ class MissingPackageTest {
         assertNull(TranslationLanguages.resolveOffline("ru", "en", AUTO_TRANSLATION) { false })
         assertNull(TranslationLanguages.resolveOffline("ru", "ban", AUTO_TRANSLATION) { true })
     }
+    @Test fun autoDetectionCanStartWithVoxButRoutesTheActualPairAgain() {
+        val onlyVox: (String) -> Boolean = { it == "vox" }
+        assertTrue(TranslationLanguages.canPrepareVox("auto", "en"))
+        assertFalse(TranslationLanguages.canPrepareVox("fi", "en"))
+        assertFalse(TranslationLanguages.canPrepareVox("auto", "fi"))
+        assertEquals("vox", TranslationLanguages.initialModel("auto", "en", AUTO_TRANSLATION, onlyVox))
+        assertEquals("vox", TranslationLanguages.initialModel("auto", "en", AUTO_TRANSLATION) { true })
+        assertNull(TranslationLanguages.initialModel("auto", "fi", AUTO_TRANSLATION, onlyVox))
+        assertNull(TranslationLanguages.initialModel("fi", "en", AUTO_TRANSLATION, onlyVox))
+        assertNull(TranslationLanguages.resolveOffline("auto", "en", AUTO_TRANSLATION, onlyVox))
+        assertEquals("index", TranslationLanguages.resolveOffline("fi", "en", AUTO_TRANSLATION) { true })
+        assertEquals("index", TranslationLanguages.initialModel("auto", "en", "index") { true })
+        assertNull(TranslationLanguages.initialModel("auto", "en", "index", onlyVox))
+        assertNull(TranslationLanguages.resolveOffline("ru", "en", "index", onlyVox))
+    }
     @Test fun noticeActionsAreLocalized() {
         assertEquals("Download",UiStrings.text("Скачать",language="en"))
         assertEquals("Descargando Index 9B · 40%",UiStrings.text("Скачиваю %@ · %@%",null,"es","Index 9B",40))

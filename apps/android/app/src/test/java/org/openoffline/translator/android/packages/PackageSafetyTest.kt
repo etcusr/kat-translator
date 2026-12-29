@@ -8,7 +8,9 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
+import java.net.HttpURLConnection
 import java.net.InetSocketAddress
+import java.net.URL
 import java.nio.file.Files
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicBoolean
@@ -55,6 +57,113 @@ class PackageSafetyTest {
     @Test fun traversalPathsAndAbsolutePathsAreNeverAccepted() {
         listOf("../file", "/file", "a//b", "a/./b", "a/../b", "a\\b", "a\u0000b", "").forEach { assertFalse(it, PackageIntegrity.safePath(it)) }
         assertTrue(PackageIntegrity.safePath("espeak-ng-data/lang/en"))
+    }
+
+    @Test fun shortLastBlockAndNextFileHaveIndependentSizesAndDigests() {
+        val root = temp()
+        try {
+            val large = ByteArray(1024 * 1024 + 17) { (it % 239).toByte() }
+            val first = tar("test/model.bin", large)
+            val archive = first.copyOf(first.size - 1024) + tar("test/tokens.txt", payload)
+            val spec = pack().copy(files = listOf(
+                PackageEntry("model.bin", large.size.toLong(), sha(large)),
+                PackageEntry("tokens.txt", payload.size.toLong(), sha(payload)),
+            ))
+            PackageIntegrity.extractTar(ByteArrayInputStream(archive), root, spec)
+            PackageIntegrity.verifyDirectory(root, spec.files)
+            assertArrayEquals(large, File(root, "model.bin").readBytes())
+            val tokens = File(root, "tokens.txt")
+            assertArrayEquals(payload, tokens.readBytes())
+            tokens.writeBytes(payload.reversedArray())
+            rejects { PackageIntegrity.verifyDirectory(root, spec.files) }
+        } finally { root.deleteRecursively() }
+    }
+
+    private fun response(status: Int, data: ByteArray, tag: String? = null, lostEof: Boolean = false): HttpURLConnection =
+        object : HttpURLConnection(URL("https://fixture.invalid/model")) {
+            override fun connect() {}
+            override fun disconnect() {}
+            override fun usingProxy() = false
+            override fun getResponseCode() = status
+            override fun getHeaderField(name: String): String? = when (name) {
+                "ETag" -> tag
+                "Content-Length" -> data.size.toString()
+                "Content-Range" -> "bytes " + (payload.size - data.size) + "-" + payload.lastIndex + "/" + payload.size
+                else -> null
+            }
+            override fun getInputStream() = object : ByteArrayInputStream(data) {
+                override fun read(bytes: ByteArray, offset: Int, length: Int): Int {
+                    val n = super.read(bytes, offset, length)
+                    if (lostEof && n < 0) throw IOException("Disconnected after final block")
+                    return n
+                }
+            }
+        }
+
+    @Test fun lostEofAfterFinalBlockDoesNotRedownloadTheModel() {
+        val root = temp()
+        try {
+            val reply = response(200, payload, lostEof = true)
+            val spec = part(reply.url.toString())
+            val file = File(root, "partial")
+            var requests = 0
+            ResumableDownload(openConnection = { requests++; reply }).download(spec, file, {}, {})
+            assertEquals(1, requests)
+            PackageIntegrity.verify(file, spec.byteCount, spec.sha256)
+        } finally { root.deleteRecursively() }
+    }
+
+    @Test fun rejectedRangeOrChangedValidatorRestartsWithoutMixingVersions() {
+        val root = temp()
+        try {
+            for (status in listOf(416, 206)) {
+                val file = File(root, "partial").apply { writeBytes(ByteArray(7)) }
+                val tag = File(root, "partial.etag").apply { writeText("\"old\"") }
+                val first = response(status, payload.copyOfRange(7, payload.size), "\"new\"")
+                val restart = response(200, payload, "\"new\"")
+                val replies = listOf(first, restart).iterator()
+                ResumableDownload(openConnection = { replies.next() }).download(part(first.url.toString()), file, {}, {})
+                assertFalse(replies.hasNext())
+                assertEquals("bytes=7-", first.getRequestProperty("Range"))
+                assertEquals("\"old\"", first.getRequestProperty("If-Range"))
+                assertNull(restart.getRequestProperty("Range"))
+                assertNull(restart.getRequestProperty("If-Range"))
+                assertArrayEquals(payload, file.readBytes())
+                assertEquals("\"new\"", tag.readText())
+            }
+        } finally { root.deleteRecursively() }
+    }
+
+    @Test fun pauseBeforeReplacementBodyKeepsBothPartialAndValidator() {
+        val root = temp()
+        try {
+            val partial = payload.copyOf(7)
+            val file = File(root, "partial").apply { writeBytes(partial) }
+            val tag = File(root, "partial.etag").apply { writeText("\"old\"") }
+            val ignored = response(200, payload, "\"new\"")
+            val transfer = ResumableDownload(openConnection = { ignored }, checkNetwork = { throw DownloadStopped() })
+            assertThrows(DownloadStopped::class.java) {
+                transfer.download(part(ignored.url.toString()), file, {}, {})
+            }
+            assertArrayEquals(partial, file.readBytes())
+            assertEquals("\"old\"", tag.readText())
+        } finally { root.deleteRecursively() }
+    }
+
+    @Test fun rangeWithoutReturnedTagKeepsOnlyAStrongValidator() {
+        val root = temp()
+        try {
+            for (saved in listOf("\"v1\"", "W/\"v1\"")) {
+                val file = File(root, "partial").apply { writeBytes(payload.copyOf(7)) }
+                val tag = File(root, "partial.etag").apply { writeText(saved) }
+                val partial = response(206, payload.copyOfRange(7, payload.size))
+                ResumableDownload(openConnection = { partial }).download(part(partial.url.toString()), file, {}, {})
+                val expected = saved.takeUnless { it.startsWith("W/") }
+                assertEquals(expected, partial.getRequestProperty("If-Range"))
+                assertEquals(expected, tag.takeIf { it.exists() }?.readText())
+                assertArrayEquals(payload, file.readBytes())
+            }
+        } finally { root.deleteRecursively() }
     }
 
     @Test fun bzipCrcFailureNeverLeavesAnInstalledDirectory() {
@@ -152,7 +261,7 @@ class PackageSafetyTest {
     }
 
     @Test fun sharedCatalogHasRealHashesAndHonestPlatformConstraints() {
-        var root = File(System.getProperty("user.dir"))
+        var root = File(requireNotNull(System.getProperty("user.dir")))
         while (!File(root, "assets/catalogs/models.json").exists()) root = root.parentFile ?: error("Repository root not found")
         val catalog = PackageCatalog.load { File(root, "assets/catalogs/$it").readText() }
         assertTrue(catalog.size > 75)
