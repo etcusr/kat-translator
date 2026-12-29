@@ -54,6 +54,10 @@ import OfflineCore
     @Published private(set) var needsDirection = false
     @Published var readingOrder: ImageReadingOrder = .standard
     @Published private(set) var readingOrderFallback = false
+    // A region capture always starts in a single pane. The user's file/paste
+    // preference remains independent even after comparing or editing a capture.
+    enum ScreenPresentation { case overlay, compare, text }
+    @Published var screenPresentation: ScreenPresentation?
     @Published var image: NSImage?
     @Published var error: String?
     @Published var editedTranslation: String?
@@ -107,13 +111,14 @@ import OfflineCore
     }
     /// ScreenCaptureKit already provides a correctly oriented, bounded image.
     /// Keep it in memory without a PNG encode/decode cycle on the main actor.
-    func importPixels(_ cg: CGImage) {
+    func importPixels(_ cg: CGImage, screenCapture: Bool = false) {
         // A paste/Services import can arrive before the first model is ready.
         // Never pair the previous translation with the newly selected pixels.
         archiveResultIfNeeded()
         editedTranslation = nil
         translation.clearScene()
         translatedSnapshot = nil
+        screenPresentation = screenCapture ? .overlay : nil
         palette = OverlayPalette(cg)
         pixels = cg; image = NSImage(cgImage: cg, size: NSSize(width: cg.width, height: cg.height))
         selectedGeneration = router.generation
@@ -251,6 +256,7 @@ import OfflineCore
         await close()
         pendingImport = false
         translatedSnapshot = nil
+        screenPresentation = nil
         image = nil; pixels = nil; palette = nil; editedTranslation = nil; translation.clearScene(); archivedRevision = nil; error = nil; readingOrderFallback = false
         await open(modelURL: modelURL)
     }
@@ -291,22 +297,39 @@ import OfflineCore
             return alert.runModal() == .alertSecondButtonReturn
         }
     }
+    func usesImageClipboard(fileOverlay: Bool) -> Bool {
+        screenPresentation.map { $0 != .text } ?? fileOverlay
+    }
+
+    @discardableResult
+    func copyResult(fileOverlay: Bool, to board: NSPasteboard = .general,
+                    confirmOriginal: ((String) -> Bool)? = nil) -> Bool {
+        guard !opening, !recognizing, !translation.working, translation.complete else { return false }
+        if !usesImageClipboard(fileOverlay: fileOverlay) {
+            let text = translatedText
+            guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+            board.clearContents()
+            return board.setString(text, forType: .string)
+        }
+        let data: Data?
+        if let confirmOriginal { data = exportPNG(confirmOriginal: confirmOriginal) }
+        else { data = exportPNG(action: L10n.text("Скопировать изображение")) }
+        guard let data else { return false }
+        // Only replace clipboard contents after rendering and any confirmation.
+        let item = NSPasteboardItem()
+        guard item.setData(data, forType: .png) else { error = CameraError.image.localizedDescription; return false }
+        board.clearContents()
+        guard board.writeObjects([item]) else {
+            error = L10n.text("Не удалось скопировать изображение.")
+            return false
+        }
+        return true
+    }
     func save() {
         guard let data = exportPNG(action: L10n.text("Сохранить перевод…")) else { return }
         let panel = NSSavePanel(); panel.allowedContentTypes = [.png]; panel.nameFieldStringValue = imageExportName()
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { try data.write(to: url, options: .atomic) } catch { self.error = error.localizedDescription }
-    }
-    func shareImage() -> URL? {
-        guard let data = exportPNG(action: L10n.text("Поделиться изображением")) else { return nil }
-        // Reuse the private export lifetime: receiving apps can read after the picker closes.
-        let directory = TextShareExport.directory()
-        let url = directory.appendingPathComponent(imageExportName())
-        do {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try data.write(to: url, options: .atomic); return url
-        }
-        catch { self.error = error.localizedDescription; return nil }
     }
     private func imageExportName() -> String {
         let formatter = DateFormatter()
@@ -538,6 +561,7 @@ struct TranslatedImagePreview: View {
     let image: NSImage
     let blocks: [TranslatedImageBlock]
     @Binding var zoom: CGFloat
+    var centered = false
     @State private var selected: Int?
     @State private var anchor = UnitPoint.center
 
@@ -588,7 +612,7 @@ struct TranslatedImagePreview: View {
                     content(size).frame(minWidth: proxy.size.width, minHeight: proxy.size.height, alignment: .leading)
                 }
             } else {
-                content(size).frame(width: proxy.size.width, height: proxy.size.height, alignment: .leading)
+                content(size).frame(width: proxy.size.width, height: proxy.size.height, alignment: centered ? .center : .leading)
             }
         }
         .onChange(of: zoom) { _,_ in selected = nil }
@@ -602,7 +626,14 @@ struct CameraView: View {
     @ObservedObject var model: CameraModel
     @ObservedObject var translation: ImageTranslationSession
     @AppStorage("showTechnicalInfo") private var showTechnicalInfo = false
-    @AppStorage("macImageShowsOverlay") private var showOverlay = false
+    @AppStorage("macImageShowsOverlay") private var fileOverlay = false
+    @State private var copiedResult: UUID?
+    private var showOverlay: Bool { model.usesImageClipboard(fileOverlay: fileOverlay) }
+    private var singleImage: Bool { model.screenPresentation == .overlay }
+    private var canCopyResult: Bool {
+        translation.complete && !model.recognizing && !model.opening && !translation.working &&
+            (showOverlay || !translatedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+    }
     @State private var splitRatio: CGFloat = 0.5
     @State private var zoom: CGFloat = 1
     @State private var dragStart: CGFloat?
@@ -615,6 +646,50 @@ struct CameraView: View {
         self.app = app; model = app.camera; router = app.camera.router; translation = app.camera.translation
         self.expandTranslation = expandTranslation; self.openModels = openModels
     }
+    private func copyResult() {
+        if model.copyResult(fileOverlay: fileOverlay) { copiedResult = UUID() }
+    }
+
+    private var copyResultButton: some View {
+        let title = showOverlay ? L10n.text("Скопировать изображение") : L10n.text("Скопировать перевод")
+        let symbol = showOverlay ? "photo.on.rectangle" : "doc.on.doc"
+        return Button(action: copyResult) {
+            Image(systemName: copiedResult == nil ? symbol : "checkmark")
+                .frame(width: 28, height: 28)
+        }
+        .keyboardShortcut("c", modifiers: [.command, .shift])
+        .disabled(!canCopyResult)
+        .help(title + " (⇧⌘C)")
+        .accessibilityLabel(title)
+        .accessibilityValue(copiedResult == nil ? "" : L10n.text("Скопировано"))
+        .accessibilityIdentifier(showOverlay ? "image.copyImage" : "image.copyTranslation")
+        .task(id: copiedResult) {
+            guard copiedResult != nil else { return }
+            do { try await Task.sleep(for: .seconds(1.2)); copiedResult = nil }
+            catch { }
+        }
+    }
+
+    @ViewBuilder private var viewPicker: some View {
+        if model.screenPresentation != nil {
+            Picker(L10n.text("Вид перевода"), selection: Binding(
+                get: { model.screenPresentation ?? .overlay },
+                set: { model.screenPresentation = $0 }
+            )) {
+                Text(L10n.text("Перевод")).tag(CameraModel.ScreenPresentation.overlay)
+                Text(L10n.text("Сравнить")).tag(CameraModel.ScreenPresentation.compare)
+                Text(L10n.text("Текст")).tag(CameraModel.ScreenPresentation.text)
+            }
+            .pickerStyle(.segmented).labelsHidden().fixedSize()
+        } else {
+            Picker(L10n.text("Вид перевода"), selection: $fileOverlay) {
+                Text(L10n.text("Текст")).tag(false)
+                Text(L10n.text("На изображении")).tag(true)
+            }
+            .pickerStyle(.segmented).labelsHidden().frame(maxWidth: 250)
+        }
+    }
+
     func withClose(_ action: @escaping () -> Void) -> Self { var copy = self; copy.close = action; return copy }
     var body: some View {
         VStack(spacing: 10) {
@@ -641,13 +716,7 @@ struct CameraView: View {
                 Spacer()
                 HStack(spacing: 8) {
                     ExpandTextButton(enabled: !translatedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, identifier: "image.translation.expand", iconSize: 28, action: expandTranslation)
-                    CopyTextButton(text: translatedText, title: L10n.text("Скопировать перевод"), iconSize: 28)
-                        .help(L10n.text("Скопировать перевод"))
-                        .accessibilityIdentifier("image.copyTranslation")
-                    MacShareButton(prepareFile: { model.shareImage() }, title: L10n.text("Поделиться изображением"), iconSize: CGSize(width: 28, height: 28))
-                        .help(L10n.text("Поделиться изображением"))
-                        .accessibilityIdentifier("image.shareTranslation")
-                        .disabled(!translation.complete)
+                    copyResultButton
                     Button { model.save() } label: {
                         Image(systemName: "square.and.arrow.down").frame(width: 28, height: 28)
                     }.accessibilityLabel(L10n.text("Сохранить перевод…"))
@@ -688,15 +757,16 @@ struct CameraView: View {
                             .accessibilityIdentifier("image.overlay.zoom")
                     }.buttonStyle(.plain).foregroundStyle(KatTheme.accent).padding(.trailing, 10)
                 }
-                Picker(L10n.text("Вид перевода"), selection: $showOverlay) {
-                    Text(L10n.text("Текст")).tag(false)
-                    Text(L10n.text("На изображении")).tag(true)
-                }
-                .pickerStyle(.segmented).labelsHidden().frame(maxWidth: 250)
-                .accessibilityIdentifier("image.viewMode")
-                .onChange(of: showOverlay) { _, visible in
-                    if visible { editingTranslation = false }
-                }
+                viewPicker
+                    .accessibilityIdentifier("image.viewMode")
+                    .onChange(of: showOverlay) { _, visible in
+                        copiedResult = nil
+                        if visible { editingTranslation = false }
+                    }
+                    .onChange(of: model.screenPresentation) { _, _ in
+                        zoom = 1
+                        dragStart = nil
+                    }
             }
             if let warning = model.imageEditWarning {
                 Label(warning, systemImage: "exclamationmark.triangle")
@@ -746,31 +816,38 @@ struct CameraView: View {
                 let minimum = min(240 / available, 0.4)
                 let ratio = min(1 - minimum, max(minimum, splitRatio))
                 HStack(spacing: 0) {
-                    Group {
-                        if let image = model.image { Image(nsImage: image).resizable().scaledToFit().accessibilityIdentifier("image.original") }
-                        else { ContentUnavailableView(L10n.text("Выберите изображение"), systemImage: "photo", description: Text(L10n.text("Откройте файл или вставьте изображение из буфера обмена."))) }
-                    }.frame(width: available * ratio, height: geometry.size.height,
-                            alignment: showOverlay ? .trailing : .center).clipped()
-                    ZStack {
-                        Color.white.opacity(0.04)
-                        Rectangle().fill(.white.opacity(0.12)).frame(width: 1)
-                        Capsule().fill(KatTheme.accent.opacity(0.7)).frame(width: 4, height: 38)
-                    }.frame(width: 16, height: geometry.size.height).contentShape(Rectangle())
-                        .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .global)
-                            .onChanged { value in
-                                if dragStart == nil { dragStart = ratio }
-                                splitRatio = min(1 - minimum, max(minimum, (dragStart ?? ratio) + value.translation.width / available))
-                            }.onEnded { _ in dragStart = nil })
-                        .pointerStyle(.columnResize)
-                        .accessibilityElement().accessibilityLabel(L10n.text("Размер областей изображения"))
-                        .accessibilityValue("\(Int(ratio * 100))%")
-                        .accessibilityIdentifier("image.divider")
-                        .accessibilityAdjustableAction { direction in
-                            splitRatio = min(1 - minimum, max(minimum, ratio + (direction == .increment ? 0.05 : -0.05)))
-                        }
+                    if !singleImage {
+                        Group {
+                            if let image = model.image { Image(nsImage: image).resizable().scaledToFit().accessibilityIdentifier("image.original") }
+                            else { ContentUnavailableView(L10n.text("Выберите изображение"), systemImage: "photo", description: Text(L10n.text("Откройте файл или вставьте изображение из буфера обмена."))) }
+                        }.frame(width: available * ratio, height: geometry.size.height,
+                                alignment: showOverlay ? .trailing : .center).clipped()
+                        ZStack {
+                            Color.white.opacity(0.04)
+                            Rectangle().fill(.white.opacity(0.12)).frame(width: 1)
+                            Capsule().fill(KatTheme.accent.opacity(0.7)).frame(width: 4, height: 38)
+                        }.frame(width: 16, height: geometry.size.height).contentShape(Rectangle())
+                            .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                                .onChanged { value in
+                                    if dragStart == nil { dragStart = ratio }
+                                    splitRatio = min(1 - minimum, max(minimum, (dragStart ?? ratio) + value.translation.width / available))
+                                }.onEnded { _ in dragStart = nil })
+                            .pointerStyle(.columnResize)
+                            .accessibilityElement().accessibilityLabel(L10n.text("Размер областей изображения"))
+                            .accessibilityValue("\(Int(ratio * 100))%")
+                            .accessibilityIdentifier("image.divider")
+                            .accessibilityAdjustableAction { direction in
+                                splitRatio = min(1 - minimum, max(minimum, ratio + (direction == .increment ? 0.05 : -0.05)))
+                            }
+                    }
                     VStack(alignment: .leading, spacing: 0) {
                         if showOverlay, let preview = model.translatedImage() {
-                            TranslatedImagePreview(image: preview, blocks: model.overlayBlocks ?? translation.displayedBlocks, zoom: $zoom)
+                            TranslatedImagePreview(image: preview, blocks: model.overlayBlocks ?? translation.displayedBlocks,
+                                                   zoom: $zoom, centered: singleImage)
+                                .contextMenu {
+                                    Button(L10n.text("Скопировать изображение"), action: copyResult)
+                                        .disabled(!canCopyResult)
+                                }
                                 .id(model.image.map(ObjectIdentifier.init))
                         } else {
                             TextEditor(text: Binding(get: { model.displayedText }, set: { model.editedTranslation = $0 }))
@@ -791,7 +868,7 @@ struct CameraView: View {
                                     .padding(.horizontal, 12)
                             }
                         }
-                    }.frame(width: available * (1 - ratio), height: geometry.size.height)
+                    }.frame(width: singleImage ? geometry.size.width : available * (1 - ratio), height: geometry.size.height)
                 }
             }
 
@@ -803,6 +880,7 @@ struct CameraView: View {
             }
             .onChange(of: model.image.map(ObjectIdentifier.init)) { _, image in
                 zoom = 1
+                copiedResult = nil
                 if image != nil { app.integration.dismissScreenCaptureNotice() }
             }
             .onChange(of: model.readingOrder) { _,_ in model.recognize() }

@@ -291,7 +291,7 @@ final class MacUITests: XCTestCase {
         _ = TISSelectInputSource(TISCopyCurrentASCIICapableKeyboardInputSource().takeRetainedValue())
         defer { _ = TISSelectInputSource(previousInput) }
         let app = XCUIApplication()
-        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en", "-selectedTranslationModel", "index-translate-9b-q4km", "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO", "-historyRecordImages", "NO"]
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-macImageShowsOverlay", "NO", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en", "-selectedTranslationModel", "index-translate-9b-q4km", "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO", "-historyRecordImages", "NO"]
         let board = NSPasteboard.general
         let saved = (board.pasteboardItems ?? []).map { original in
             let item = NSPasteboardItem()
@@ -301,10 +301,10 @@ final class MacUITests: XCTestCase {
         defer { app.terminate(); board.clearContents(); if !saved.isEmpty { board.writeObjects(saved) } }
         app.launch()
         XCTAssertTrue(app.buttons["mode.camera"].waitForExistence(timeout: 25)); app.buttons["mode.camera"].click()
-        let copy = app.buttons["image.copyTranslation"], share = app.buttons["image.shareTranslation"], save = app.buttons["image.saveTranslation"]
+        let copy = app.buttons["image.copyTranslation"], copyImage = app.buttons["image.copyImage"], save = app.buttons["image.saveTranslation"]
         let clear = app.buttons["image.clear"], open = app.buttons["Open image…"], paste = app.buttons["Paste image"]
         XCTAssertTrue(copy.waitForExistence(timeout: 5)); XCTAssertFalse(copy.isEnabled)
-        XCTAssertFalse(share.isEnabled); XCTAssertFalse(save.isEnabled)
+        XCTAssertFalse(copyImage.exists); XCTAssertFalse(save.isEnabled)
         XCTAssertTrue(open.exists); XCTAssertTrue(paste.exists); XCTAssertTrue(clear.exists)
         XCTAssertFalse(app.staticTexts["Image translation"].exists, "Selected Image tab must not repeat its own heading")
         XCTAssertFalse(clear.isEnabled)
@@ -325,7 +325,7 @@ final class MacUITests: XCTestCase {
         XCTAssertTrue(translated.lowercased().contains("библиотек"), translated)
         let expand = app.buttons["image.translation.expand"]
         XCTAssertTrue(expand.exists)
-        for button in [expand, copy, share, save] {
+        for button in [expand, copy, save] {
             XCTAssertTrue(button.isEnabled)
             XCTAssertEqual(button.frame.midY, save.frame.midY, accuracy: 1)
             XCTAssertEqual(button.frame.width, save.frame.width, accuracy: 1)
@@ -346,16 +346,25 @@ final class MacUITests: XCTestCase {
         let zoom = app.buttons["image.overlay.zoom"]
         XCTAssertTrue(zoom.isEnabled)
         zoom.click(); zoom.click()
+        XCTAssertTrue(copyImage.waitForExistence(timeout: 3))
+        XCTAssertFalse(copy.exists)
+        XCTAssertFalse(app.buttons["image.shareTranslation"].exists)
+        copyImage.click()
+        let copied = try XCTUnwrap(board.data(forType: .png))
+        let rendered = try XCTUnwrap(NSBitmapImageRep(data: copied))
+        XCTAssertEqual(rendered.pixelsWide, cg.width)
+        XCTAssertEqual(rendered.pixelsHigh, cg.height)
+        XCTAssertNotEqual(copied, data)
+        XCTAssertNil(board.string(forType: .string))
+        board.clearContents()
+        app.typeKey("c", modifierFlags: [.command, .shift])
+        XCTAssertEqual(board.data(forType: .png), copied)
         mode.buttons.element(boundBy: 0).click()
         XCTAssertTrue(resultEditor.waitForExistence(timeout: 3))
         XCTAssertEqual(resultEditor.value as? String, edited)
         let normal = XCTAttachment(screenshot: app.windows.firstMatch.screenshot()); normal.name = "image-actions"; normal.lifetime = .keepAlways; add(normal)
-        share.click()
-        let sharingMenu = app.popovers["ShareSheet.Popover"].buttons["AirDrop"]
-        XCTAssertTrue(sharingMenu.waitForExistence(timeout: 5), app.debugDescription)
-        XCTAssertFalse(app.buttons["share.close"].exists, "Sharing must open directly without the intermediate export sheet")
-        let sharing = XCTAttachment(screenshot: app.screenshot()); sharing.name = "image-direct-share"; sharing.lifetime = .keepAlways; add(sharing)
-        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertFalse(copyImage.exists)
+        copy.click(); XCTAssertEqual(board.string(forType: .string), edited)
         save.click()
         XCTAssertTrue(app.dialogs.firstMatch.waitForExistence(timeout: 5) || app.sheets.firstMatch.exists)
         app.typeKey(.escape, modifierFlags: [])

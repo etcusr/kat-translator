@@ -262,7 +262,7 @@ import OfflineCore
             languages = request.languages
             await openCamera()
             guard !Task.isCancelled, !isShuttingDown, request.generation == camera.router.generation else { return }
-            camera.importPixels(request.image)
+            camera.importPixels(request.image, screenCapture: true)
         }
     }
     #endif

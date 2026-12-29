@@ -266,6 +266,63 @@ import SwiftUI
         }
     }
 
+    func testRegionPreviewCopiesRenderedPNGAndKeepsFileModeIndependent() async throws {
+        let camera = CameraModel(packages: .shared, backend: IntegrationMT(),
+                                 router: PlanRouter(access: .offline) { _, _, _ in throw PlanFailure.invalid })
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        board.setString("Untouched", forType: .string)
+        let picture = imageFixture()
+        let pixels = try XCTUnwrap(picture.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        let prior = UserDefaults.standard.object(forKey: "macImageShowsOverlay") as? Bool
+        camera.importPixels(pixels, screenCapture: true)
+        XCTAssertEqual(camera.screenPresentation, .overlay)
+        XCTAssertFalse(camera.copyResult(fileOverlay: false, to: board))
+        XCTAssertEqual(board.string(forType: .string), "Untouched")
+        let scene = camera.translation
+        await scene.prepare(FileManager.default.temporaryDirectory, model: .voxNexus)
+        scene.submit([
+            ImageTextBlock(text: "First", box: .init(x: 0.05, y: 0.06, width: 0.9, height: 0.07)),
+            ImageTextBlock(text: "Second", box: .init(x: 0.05, y: 0.56, width: 0.9, height: 0.07))
+        ], source: .english, target: .russian)
+        await scene.waitForIdle()
+        let expected = try XCTUnwrap(camera.exportPNG { _ in false })
+        for mode in [CameraModel.ScreenPresentation.overlay, .compare] {
+            camera.screenPresentation = mode
+            XCTAssertTrue(camera.copyResult(fileOverlay: false, to: board))
+            XCTAssertEqual(try MacImagePasteboard.imageData(board), expected)
+            XCTAssertNil(board.string(forType: .string))
+        }
+        let png = try XCTUnwrap(NSBitmapImageRep(data: expected))
+        XCTAssertEqual(png.pixelsWide, pixels.width)
+        XCTAssertEqual(png.pixelsHigh, pixels.height)
+        camera.editedTranslation = "New first\n\nNew second"
+        XCTAssertTrue(camera.copyResult(fileOverlay: false, to: board))
+        let corrected = try XCTUnwrap(board.data(forType: .png))
+        XCTAssertNotEqual(expected, corrected)
+        camera.screenPresentation = .text
+        XCTAssertTrue(camera.copyResult(fileOverlay: true, to: board))
+        XCTAssertEqual(board.string(forType: .string), camera.translatedText)
+        XCTAssertNil(board.data(forType: .png))
+        camera.screenPresentation = .overlay
+        XCTAssertTrue(camera.copyResult(fileOverlay: false, to: board))
+        XCTAssertEqual(board.data(forType: .png), corrected)
+        camera.editedTranslation = "Joined"
+        XCTAssertFalse(camera.copyResult(fileOverlay: false, to: board, confirmOriginal: { _ in false }))
+        XCTAssertEqual(board.data(forType: .png), corrected)
+        camera.screenPresentation = .compare
+        camera.importPixels(pixels, screenCapture: true)
+        XCTAssertEqual(camera.screenPresentation, .overlay)
+        XCTAssertFalse(camera.copyResult(fileOverlay: false, to: board))
+        XCTAssertEqual(board.data(forType: .png), corrected)
+        camera.importData(try XCTUnwrap(picture.tiffRepresentation))
+        XCTAssertNil(camera.screenPresentation)
+        XCTAssertFalse(camera.usesImageClipboard(fileOverlay: false))
+        XCTAssertTrue(camera.usesImageClipboard(fileOverlay: true))
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "macImageShowsOverlay") as? Bool, prior)
+        await scene.close()
+    }
+
     func testImageExportRequiresConfirmationOnlyForUnmappedEdits() async throws {
         let router = PlanRouter(access: .offline) { _, _, _ in throw PlanFailure.invalid }
         let camera = CameraModel(packages: .shared, backend: IntegrationMT(), router: router)
@@ -2120,6 +2177,7 @@ import SwiftUI
         defer { window.close() }
         for _ in 0..<2400 where !model.camera.translation.complete { try await Task.sleep(for: .milliseconds(25)) }
         XCTAssertTrue(model.usingCamera)
+        XCTAssertEqual(model.camera.screenPresentation, .overlay)
         XCTAssertTrue(model.camera.translation.complete, model.camera.error ?? "Image activation interrupted OCR")
         XCTAssertFalse(model.externalOperation)
         XCTAssertFalse(model.importingScreenImage)
@@ -2131,10 +2189,12 @@ import SwiftUI
         XCTAssertEqual(model.languages.targetID, "en")
         XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
         model.languages = LanguageSelection(sourceID: "en", targetID: "fr", automaticRequested: false)
+        model.camera.screenPresentation = .compare
         // A second capture while Image is already selected must still import.
         model.requestScreenImage(snapshot)
         for _ in 0..<2400 where model.importingScreenImage || model.camera.recognizing || model.camera.translation.working { try await Task.sleep(for: .milliseconds(25)) }
         XCTAssertEqual(model.screenImageRequestID, 2)
+        XCTAssertEqual(model.camera.screenPresentation, .overlay)
         XCTAssertTrue(model.camera.translation.complete)
         XCTAssertEqual(model.camera.target, SpeechLanguage(rawValue: "fr"))
         XCTAssertFalse(model.camera.automaticSource)
