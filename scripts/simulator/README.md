@@ -22,13 +22,14 @@ From the repository root:
 python3 scripts/simulator/run.py
 ```
 
-The command selects the newest installed iOS runtime supporting iPhone 17 Pro, boots its dedicated simulator, opens Simulator or Device Hub (depending on Xcode) and runs three XCTest cases:
+The command selects the newest installed iOS runtime supporting iPhone 17 Pro, boots its dedicated simulator, opens Simulator or Device Hub (depending on Xcode) and runs four XCTest cases:
 
 1. Settings categories, Quick setup opening/closing, model/recognition/OCR/download pages, voice-language search and a voice detail page. Category rows are tapped on their trailing side, outside the title.
 2. Voice/Text/Camera navigation, language-menu search, text retained across mode changes and a simulated Home/return, and opening/closing history.
 3. Russian Text/settings/language-picker layouts in both landscape orientations and portrait, retaining entered text and reachable controls.
+4. Automatic source detection while typing, clearing stale language labels and finding optional voice downloads in Text.
 
-Tests use synthetic English text. Launch arguments select English and suppress automatic model loading and the first-launch wizard **for the simulator process**. Quick setup is still opened through Settings. No weights are downloaded and no recording or translation is started. This is UI coverage, not inference or first-install onboarding acceptance.
+Tests use synthetic English text. Launch arguments select English or Russian and suppress automatic model loading and the first-launch wizard **for the simulator process**. Quick setup is still opened through Settings. No weights are downloaded and no recording or translation is started. This is UI coverage, not inference or first-install onboarding acceptance.
 
 ## Device profiles
 
@@ -50,7 +51,7 @@ python3 scripts/simulator/run.py --skip-build
 python3 scripts/simulator/run.py --headless
 ```
 
-The app build is in `.build/SimulatorDerivedData`. The generated, simulator-only test project is in `.build/KatSimulatorUITests`; each run has a timestamped directory under `runs/`, containing logs, `Navigation.xcresult`, a machine-readable result summary and exported screenshots. The command reports success only if all three navigation tests passed with no skips. Tests and results do not modify the checked-in Xcode projects or shipping app version.
+The app build is in `.build/SimulatorDerivedData`. The generated, simulator-only test project is in `.build/KatSimulatorUITests`; each run has a timestamped directory under `runs/`, containing logs, `Navigation.xcresult`, a machine-readable result summary and exported screenshots. The command reports success only if all four navigation tests passed with no skips. Tests and results do not modify the checked-in Xcode projects or shipping app version.
 
 For interactive use, select **Kat iPhone 17 Pro** in Simulator/Device Hub. For UI work on the owner's Mac, place Simulator on the built-in MacBook display; determine it from the current display layout rather than relying on a remembered display number. Do not overwrite system Accessibility permissions to work around an automation failure.
 

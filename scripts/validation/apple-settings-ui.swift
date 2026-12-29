@@ -597,6 +597,7 @@ final class SettingsNavigationUITests: XCTestCase {
         continueAfterFailure = false
         #if targetEnvironment(simulator)
         // Dedicated UI fixture only; physical-device checks preserve launch defaults.
+        XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
                                "-appInterfaceLanguage", "en", "-showTechnicalInfo", "NO"]
         app.launch()
@@ -708,10 +709,29 @@ final class SettingsNavigationUITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
     private func assertPresent(_ id: String, in app: XCUIApplication) {
+        #if os(iOS)
+        // Scroll only in an already presented category list. A downward
+        // gesture during presentation can dismiss the whole sheet.
+        if id == "settings.category.models", !element(id, in: app).exists,
+           element("settings.category.history", in: app).exists {
+            app.collectionViews.firstMatch.swipeDown()
+        }
+        #endif
         XCTAssertTrue(element(id, in: app).waitForExistence(timeout: 10), "Missing " + id)
     }
     private func tap(_ id: String, in app: XCUIApplication) {
         let item = element(id, in: app)
+        #if os(iOS)
+        // List creates offscreen rows lazily. The shortcut section can push
+        // History and About outside the initial accessibility tree.
+        if id.hasPrefix("settings.category."), !item.waitForExistence(timeout: 2) {
+            for _ in 0..<3 where !item.exists {
+                let list = app.collectionViews.firstMatch
+                if list.exists { list.swipeUp(velocity: .slow) }
+                else { app.swipeUp(velocity: .slow) }
+            }
+        }
+        #endif
         XCTAssertTrue(item.waitForExistence(timeout: 10), "Missing " + id)
         #if os(iOS)
         for _ in 0..<3 where !item.isHittable { app.swipeUp() }

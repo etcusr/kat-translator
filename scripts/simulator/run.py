@@ -17,7 +17,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / ".build/KatSimulatorUITests"
 DERIVED = ROOT / ".build/SimulatorDerivedData"
-BUNDLE = "app.kattranslator"
 DEVICE_NAME = "Kat iPhone 17 Pro"
 DEVICE_PROFILES = {
     "iphone17": (DEVICE_NAME, "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro"),
@@ -179,8 +178,8 @@ def main() -> None:
             raise SystemExit("Simulator/Device Hub viewer missing in the selected Xcode; use --headless")
         subprocess.run(["open", "-a", str(viewer), "--args", "-CurrentDeviceUDID", device], check=True)
     run(logs / "install.log", "xcrun", "simctl", "install", device, str(app))
-    run(logs / "launch.log", "xcrun", "simctl", "launch", "--terminate-running-process", device, BUNDLE,
-        "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en", "-showTechnicalInfo", "NO")
+    # Each XCTest launches Kat with its own defaults. A separate launch
+    # here races the runner's first termination on a busy simulator.
     run(logs / "tests.log", "xcodebuild", "test", "-project", str(project), "-scheme", "Control",
         "-destination", f"platform=iOS Simulator,id={device}", "-derivedDataPath", str(WORK / "Derived"),
         "-resultBundlePath", str(logs / "Navigation.xcresult"), "-parallel-testing-enabled", "NO",
@@ -190,7 +189,7 @@ def main() -> None:
     run(logs / "result-summary.log", "xcrun", "xcresulttool", "get", "test-results", "summary",
         "--path", str(logs / "Navigation.xcresult"))
     summary = json.loads((logs / "result-summary.log").read_text())
-    expected = 4 if args.screenshots else 2 if args.model_check else 3
+    expected = 4 if args.screenshots else 2 if args.model_check else 4
     if summary.get("passedTests", 0) != expected or summary.get("failedTests", 0) or summary.get("skippedTests", 0):
         raise SystemExit(f"Expected {expected} selected tests to pass without skips; inspect the result bundle.")
     run(logs / "screenshots.log", "xcrun", "xcresulttool", "export", "attachments",
