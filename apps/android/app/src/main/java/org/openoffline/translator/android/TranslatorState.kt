@@ -348,7 +348,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private val modelFile=File(app.getExternalFilesDir(null),"Index-Translate-9B.Q4_K_M.gguf")
     private val archiveDir=File(app.filesDir,"history").apply { mkdirs() }
     private val historyMedia=org.openoffline.translator.android.history.HistoryMedia(archiveDir)
-    val exportDir=File(app.cacheDir,"exports").apply { mkdirs() }
+    private val exports=ShareExports(File(app.cacheDir,"exports"))
     private var activeMode by mutableStateOf("voice")
     var mode:String
         get()=activeMode
@@ -584,7 +584,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private var lastRecordingTick=0L
     init {
         worker.execute { val value=chat.connected();ui { chatConnected=value } }
-        restoreHistory(); exportDir.listFiles()?.forEach { it.delete() }
+        restoreHistory()
+        worker.execute { exports.prune() }
         // KatApp observes package restoration and starts warmup after construction.
         // A second activity can receive an already-restored repository synchronously.
     }
@@ -1458,10 +1459,18 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         media.setOnPreparedListener { if(filePlayer===it) { it.playbackParams=android.media.PlaybackParams().setSpeed(speed);it.start();playing=true;playbackPaused=false;playingFile=id } }
         media.setOnCompletionListener { if(filePlayer===it)stopPlayback() };media.setOnErrorListener { failed,_,_ -> if(filePlayer===failed) { stopPlayback();error=text("Не удалось воспроизвести файл.","Could not play the file.") };true };media.prepareAsync()
     }
+    private fun prepareExport(extension:String,ready:(File)->Unit,write:(File)->Unit) {
+        exports.prune()
+        checkCancelled()
+        val file=exports.create(extension) { write(it);checkCancelled() }
+        if(!main.post {
+            if(closed.get() || cancelled.get())file.delete() else ready(file)
+        })file.delete()
+    }
     fun exportAudio(original:Boolean=false,ready:(File)->Unit) {
         val speech=if(original)originalAudio else translatedAudio[mode];if(speech==null || busy)return
         work(text("Подготовка аудио…","Preparing audio…")) {
-            val file=File(exportDir,"${UUID.randomUUID()}.wav");player.exportWav(file,speech,normalizeVolume=original);checkCancelled();ui { if(!cancelled.get())ready(file) }
+            prepareExport("wav",ready) { player.exportWav(it,speech,normalizeVolume=original) }
         }
     }
     private val ticker=object:Runnable { override fun run() {
@@ -1652,7 +1661,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             try {
                 processUtterance(samples,from,language,pair,false,version,automaticSpeech,offerImportedRetry=true)
             } catch(e:Exception) {
-                if(!cancelled.get() && recordAudio)archiveManualSpeech("",from,"voice",true,SpeechLoudness.normalizeRecording(recording))
+                if(!cancelled.get() && recordAudio)archiveManualSpeech("",from,"voice",true,recording,normalizeVolume=true)
                 throw e
             }
         }
@@ -2123,17 +2132,17 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun exportPicture(ready:(File)->Unit) {
         val bitmap=image ?: return;val blocks=ocrBlocks;val texts=translatedBlocks
         work(text("Подготовка изображения…","Preparing image…")) {
-            val rendered=renderPhoto(bitmap,blocks,texts);val file=File(exportDir,"${UUID.randomUUID()}.png")
-            try { file.outputStream().use { out -> check(rendered.compress(Bitmap.CompressFormat.PNG,100,out)) } }
-            finally { rendered.recycle() }
-            checkCancelled();ui { if(!cancelled.get())ready(file) }
+            prepareExport("png",ready) { file ->
+                val rendered=renderPhoto(bitmap,blocks,texts)
+                try { file.outputStream().use { out -> check(rendered.compress(Bitmap.CompressFormat.PNG,100,out)) } }
+                finally { rendered.recycle() }
+            }
         }
     }
     fun saveCameraToGallery() {
         val bitmap=image ?: return;val blocks=ocrBlocks;val texts=translatedBlocks
         cameraNotice=null
         work(text("Сохранение…","Saving…")) {
-            val rendered=renderPhoto(bitmap,blocks,texts)
             val resolver=getApplication<Application>().contentResolver
             val values=android.content.ContentValues().apply {
                 put(android.provider.MediaStore.Images.Media.DISPLAY_NAME,"Kat-${System.currentTimeMillis()}.png")
@@ -2143,11 +2152,24 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             }
             val uri=resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,values) ?: error(text("Не удалось сохранить изображение.","Could not save image."))
             try {
-                resolver.openOutputStream(uri,"w")!!.use { output -> check(rendered.compress(Bitmap.CompressFormat.PNG,100,output)) }
-                checkCancelled();values.clear();values.put(android.provider.MediaStore.Images.Media.IS_PENDING,0);resolver.update(uri,values,null,null)
+                checkCancelled()
+                val rendered=renderPhoto(bitmap,blocks,texts)
+                try {
+                    checkNotNull(resolver.openOutputStream(uri,"w")).use { output ->
+                        check(rendered.compress(Bitmap.CompressFormat.PNG,100,output))
+                    }
+                } finally { rendered.recycle() }
+                checkCancelled()
+                values.clear()
+                values.put(android.provider.MediaStore.Images.Media.IS_PENDING,0)
+                check(resolver.update(uri,values,null,null)>0) {
+                    text("Не удалось сохранить изображение.","Could not save image.")
+                }
                 ui { cameraNotice=text("Изображение сохранено в галерею","Image saved to gallery");status=cameraNotice!! }
-            } catch(e:Exception) { resolver.delete(uri,null,null);throw e }
-            finally { rendered.recycle() }
+            } catch(e:Throwable) {
+                runCatching { resolver.delete(uri,null,null) }
+                throw e
+            }
         }
     }
     fun clearCameraText() { stopLiveCamera();cameraNotice=null;ocrBlocks=emptyList();translatedBlocks=emptyList();inputs["camera"]="";outputs["camera"]="" }
@@ -2157,7 +2179,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun exportImage():File? {
         val bitmap=image ?: return null
         val rendered=renderPhoto(bitmap,ocrBlocks,translatedBlocks)
-        return try { File(exportDir,"translation.png").also { it.outputStream().use { out -> check(rendered.compress(Bitmap.CompressFormat.PNG,100,out)) } } }
+        return try { exports.create("png") { it.outputStream().use { out -> check(rendered.compress(Bitmap.CompressFormat.PNG,100,out)) } } }
         finally { rendered.recycle() }
     }
     // The live viewfinder keeps its single-pass renderer.
@@ -2179,14 +2201,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         })deleteFiles(entry)
     }
 
-    private fun archiveManualSpeech(content:String,language:String,workspace:String,original:Boolean,speech:SpeechAudio) {
+    private fun archiveManualSpeech(content:String,language:String,workspace:String,original:Boolean,speech:SpeechAudio,normalizeVolume:Boolean=false) {
         if(!recordAudio)return
         if(!original)historyTargets[workspace]?.let { (id,text,target) ->
             if(content==text && language==target && history.any { it.id==id } && appendHistorySpeech(id,speech))return
         }
         val id=UUID.randomUUID().toString()
         val name=historyMedia.writeAudio(if(original)"$id-original.wav" else "$id.wav",
-            { player.exportWav(it,speech) },::checkCancelled)
+            { player.exportWav(it,speech,normalizeVolume) },::checkCancelled)
         publishHistory(TranslationEntry(id,if(original && recordHistory)content else "",
             if(!original && recordHistory)content else "",language,System.currentTimeMillis(),language,workspace,
             if(original)null else name,null,if(original)name else null))
