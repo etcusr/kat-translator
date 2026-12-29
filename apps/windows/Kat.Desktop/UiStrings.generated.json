@@ -599,6 +599,16 @@
     "es": "Contraer",
     "tr": "Daralt"
   },
+  "Compare": {
+    "ru": "Сравнить",
+    "es": "Comparar",
+    "tr": "Karşılaştır"
+  },
+  "Compare with original": {
+    "ru": "Сравнить с оригиналом",
+    "es": "Comparar con el original",
+    "tr": "Orijinaliyle karşılaştır"
+  },
   "Connect your own ChatGPT account using the normal browser sign-in. Kat stores the local account grant encrypted for this Windows user. No imported browser cookies or API keys. Entered or selected text and separately approved recognized image text may be sent only in Online/Auto mode; image files and voice remain local.": {
     "ru": "Подключите собственный аккаунт ChatGPT обычным входом через браузер. Kat хранит разрешение в зашифрованном виде для пользователя Windows. Без импорта cookies или API-ключей. Введённый или выделенный текст и отдельно разрешённый распознанный текст изображений отправляются только в Онлайн/Авто; файлы изображений и голос остаются локальными.",
     "es": "Conecta tu cuenta de ChatGPT mediante el inicio de sesión normal en el navegador. Kat almacena la autorización cifrada para este usuario de Windows. Sin importar cookies ni claves API. El texto escrito o seleccionado y el texto reconocido autorizado por separado se envían solo en línea/automático; imágenes y voz permanecen locales.",
@@ -634,6 +644,11 @@
     "es": "Copiar original",
     "tr": "Orijinali kopyala"
   },
+  "Copy translated image": {
+    "ru": "Скопировать картинку с переводом",
+    "es": "Copiar imagen traducida",
+    "tr": "Çevrilmiş görseli kopyala"
+  },
   "Copy translation": {
     "ru": "Скопировать перевод",
     "es": "Copiar traducción",
@@ -658,6 +673,11 @@
     "ru": "Не удалось подключиться к ChatGPT. Проверьте соединение.",
     "es": "No se pudo conectar con ChatGPT. Comprueba la conexión.",
     "tr": "ChatGPT'ye bağlanılamadı. Bağlantıyı kontrol edin."
+  },
+  "Could not copy to the clipboard.": {
+    "ru": "Не удалось скопировать в буфер обмена.",
+    "es": "No se pudo copiar al portapapeles.",
+    "tr": "Panoya kopyalanamadı."
   },
   "Could not delete entry.": {
     "ru": "Не удалось удалить запись.",
@@ -2724,11 +2744,6 @@
     "es": "Ajustes",
     "tr": "Ayarlar"
   },
-  "Share image…": {
-    "ru": "Поделиться изображением…",
-    "es": "Compartir imagen…",
-    "tr": "Görüntüyü paylaş…"
-  },
   "Share original text": {
     "ru": "Поделиться исходным текстом",
     "es": "Compartir texto original",
@@ -3204,6 +3219,11 @@
     "es": "Imagen traducida",
     "tr": "Çevrilmiş görüntü"
   },
+  "Translated image copied.": {
+    "ru": "Картинка с переводом скопирована.",
+    "es": "Se copió la imagen traducida.",
+    "tr": "Çevrilmiş görsel kopyalandı."
+  },
   "Translated image saved.": {
     "ru": "Переведённое изображение сохранено.",
     "es": "Imagen traducida guardada.",
@@ -3313,6 +3333,11 @@
     "ru": "Модель перевода",
     "es": "Modelo de traducción",
     "tr": "Çeviri modeli"
+  },
+  "Translation only": {
+    "ru": "Только перевод",
+    "es": "Solo traducción",
+    "tr": "Yalnızca çeviri"
   },
   "Translation text is empty.": {
     "ru": "Текст перевода пуст.",
