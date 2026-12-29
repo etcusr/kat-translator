@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Security.Cryptography;
 
 namespace Kat.Core;
@@ -43,7 +44,12 @@ public static class ModelDownload
         using var client=new HttpClient(handler){Timeout=TimeSpan.FromHours(2)};
         await StageAsync(client,model,progress,token,pause);
     }
-    internal static async Task StageAsync(HttpClient client,DownloadModel model,IProgress<long>? progress,CancellationToken token,DownloadPauseControl? pause=null)
+    // Keep hashing, filesystem checks, stream continuations and durable flush
+    // off the caller's dispatcher, including synchronously completed reads.
+    internal static Task StageAsync(HttpClient client,DownloadModel model,IProgress<long>? progress,CancellationToken token,DownloadPauseControl? pause=null)
+        =>Task.Run(()=>TransferAsync(client,model,progress,token,pause??new DownloadPauseControl()),token);
+
+    private static async Task TransferAsync(HttpClient client,DownloadModel model,IProgress<long>? progress,CancellationToken token,DownloadPauseControl pause)
     {
         token.ThrowIfCancellationRequested();
         ModelPackageRemoval.RequireOrdinaryAncestors(System.IO.Path.GetDirectoryName(model.Path)!);
@@ -52,14 +58,18 @@ public static class ModelDownload
         if(new DriveInfo(System.IO.Path.GetPathRoot(model.Path)!).AvailableFreeSpace<model.Bytes+16*1024*1024)
             throw new IOException("Not enough local storage for verified download.");
         string part=model.Path+"."+Guid.NewGuid().ToString("N")+".part";
+        bool owned=false;
         try
         {
-            pause??=new DownloadPauseControl();
-            var activeTime=System.Diagnostics.Stopwatch.StartNew();activeTime.Stop();
-            long total=0;var buffer=new byte[1<<20];
+            var activeTime=new System.Diagnostics.Stopwatch();
+            long total=0,lastReport=-100;
+            int recoveries=0;
+            EntityTagHeaderValue? validator=null;
+            var buffer=new byte[1<<20];var eof=new byte[1];
             using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             await using(var write=new FileStream(part,FileMode.CreateNew,FileAccess.Write,FileShare.None,1<<20,FileOptions.Asynchronous))
             {
+                owned=true;
                 while(total<model.Bytes)
                 {
                     token.ThrowIfCancellationRequested();
@@ -72,7 +82,10 @@ public static class ModelDownload
                         {
                             if(!Approved(url,model.Url))throw new InvalidDataException("Download destination is not an approved publisher.");
                             using var request=new HttpRequestMessage(HttpMethod.Get,url);
-                            if(offset>0)request.Headers.Range=new System.Net.Http.Headers.RangeHeaderValue(offset,null);
+                            if(offset>0){
+                                request.Headers.Range=new RangeHeaderValue(offset,null);
+                                if(validator!=null)request.Headers.IfRange=new RangeConditionHeaderValue(validator);
+                            }
                             response=await client.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,segmentToken);
                             if((int)response.StatusCode is 301 or 302 or 303 or 307 or 308)
                             {
@@ -83,6 +96,8 @@ public static class ModelDownload
                             break;
                         }
                         if(response is null)throw new IOException("Publisher did not return a file.");
+                        if(response.StatusCode==HttpStatusCode.OK&&response.Content.Headers.Contains("Content-Range"))
+                            throw new InvalidDataException("Unexpected partial file in complete response.");
                         if(offset>0&&response.StatusCode==HttpStatusCode.OK)
                         {
                             // Servers without Range support may safely restart
@@ -91,32 +106,63 @@ public static class ModelDownload
                         }
                         if(offset==0&&response.StatusCode!=HttpStatusCode.OK)
                             throw new IOException("Publisher did not return a complete file.");
+                        var receivedTag=response.Headers.ETag;
                         if(offset>0){
                             var range=response.Content.Headers.ContentRange;
-                            if(response.StatusCode!=HttpStatusCode.PartialContent||range?.Unit!="bytes"||range.From!=offset||
+                            if(response.StatusCode!=HttpStatusCode.PartialContent||range==null||
+                               !range.Unit.Equals("bytes",StringComparison.OrdinalIgnoreCase)||range.From!=offset||
                                range.To!=model.Bytes-1||range.Length!=model.Bytes)
                                 throw new InvalidDataException("Unexpected publisher resume range.");
+                            if(validator!=null&&receivedTag!=null&&!validator.Equals(receivedTag))
+                                throw new InvalidDataException("Publisher model changed during resume.");
+                        }else{
+                            validator=receivedTag is {IsWeak:false}&&receivedTag.Tag!="*"?receivedTag:null;
                         }
                         if(response.Content.Headers.ContentLength is long length&&length!=model.Bytes-offset)
                             throw new InvalidDataException("Publisher model size is different.");
                         if(response.Content.Headers.ContentEncoding.Count!=0)
                             throw new InvalidDataException("Unexpected publisher content encoding.");
                         await using var read=await response.Content.ReadAsStreamAsync(segmentToken);
-                        while(true)
+                        // Reuse a single idle timer per response. Bound retries to
+                        // interrupted body reads, never hash, protocol or disk errors.
+                        using var idle=CancellationTokenSource.CreateLinkedTokenSource(segmentToken);
+                        while(total<model.Bytes)
                         {
                             segmentToken.ThrowIfCancellationRequested();
                             if(activeTime.Elapsed>TimeSpan.FromHours(2))throw new IOException("Download time limit exceeded.");
-                            using var idle=CancellationTokenSource.CreateLinkedTokenSource(segmentToken);idle.CancelAfter(TimeSpan.FromSeconds(60));
                             int count;
-                            try{count=await read.ReadAsync(buffer,idle.Token);}catch(OperationCanceledException) when(!segmentToken.IsCancellationRequested){throw new IOException("Download stalled.");}
-                            if(count==0)break;
-                            if(total+count>model.Bytes)throw new InvalidDataException("Downloaded model exceeds expected size.");
+                            try{
+                                idle.CancelAfter(TimeSpan.FromSeconds(60));
+                                count=await read.ReadAsync(buffer,idle.Token);
+                                if(count==0)throw new EndOfStreamException("Downloaded model ended before expected size.");
+                                if(count==model.Bytes-total){
+                                    // Verify EOF before crediting the last block. A
+                                    // pause at 100% must never bypass the size check.
+                                    idle.CancelAfter(TimeSpan.FromSeconds(60));
+                                    if(await read.ReadAsync(eof,idle.Token)!=0)
+                                        throw new InvalidDataException("Downloaded model exceeds expected size.");
+                                }
+                            }
+                            catch(OperationCanceledException e) when(!segmentToken.IsCancellationRequested){
+                                throw new IOException("Download stalled.",e);
+                            }
+                            catch(Exception e) when(e is IOException or HttpRequestException){
+                                segmentToken.ThrowIfCancellationRequested();
+                                if(total==0||recoveries>=2)throw;
+                                recoveries++;
+                                break;
+                            }
+                            finally{idle.CancelAfter(Timeout.InfiniteTimeSpan);}
+                            if(count>model.Bytes-total)throw new InvalidDataException("Downloaded model exceeds expected size.");
                             // Commit one bounded chunk completely before honoring
                             // pause/cancel. The exact next Range starts at its end.
                             await write.WriteAsync(buffer.AsMemory(0,count),CancellationToken.None);
-                            hash.AppendData(buffer,0,count);total+=count;progress?.Report(total);
+                            hash.AppendData(buffer,0,count);total+=count;
+                            long now=activeTime.ElapsedMilliseconds;
+                            if(now-lastReport>=100||total==model.Bytes){
+                                progress?.Report(total);lastReport=now;
+                            }
                         }
-                        if(total!=model.Bytes)throw new InvalidDataException("Downloaded model ended before expected size.");
                     }
                     catch(OperationCanceledException) when(!token.IsCancellationRequested&&segmentToken.IsCancellationRequested)
                     {
@@ -130,10 +176,15 @@ public static class ModelDownload
                     throw new InvalidDataException("Downloaded model integrity check failed.");
                 await write.FlushAsync(token);write.Flush(true);
             }
-            token.ThrowIfCancellationRequested();ModelPackageRemoval.RequireOrdinaryAncestors(System.IO.Path.GetDirectoryName(model.Path)!);
-            if(Directory.Exists(model.Path)||File.Exists(model.Path)&&File.GetAttributes(model.Path).HasFlag(FileAttributes.ReparsePoint))throw new IOException("Unexpected model destination.");
+            do{
+                await pause.WaitAsync(token);
+                ModelPackageRemoval.RequireOrdinaryAncestors(System.IO.Path.GetDirectoryName(model.Path)!);
+                if(Directory.Exists(model.Path)||File.Exists(model.Path)&&File.GetAttributes(model.Path).HasFlag(FileAttributes.ReparsePoint))throw new IOException("Unexpected model destination.");
+            }while(pause.Paused);
+            token.ThrowIfCancellationRequested();
             File.Move(part,model.Path,true);
+            owned=false;
         }
-        finally{if(File.Exists(part))File.Delete(part);}
+        finally{if(owned)File.Delete(part);}
     }
 }
