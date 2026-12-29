@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**Quick Input in the next build.** After editing the source, press Enter again to translate it. Editing hides the previous result and checkmark and leaves the clipboard unchanged. Holding Enter submits only once. The window grows to show a longer result unless you saved a size by resizing it yourself. When translating selected text, Kat uses the main window’s two-way pair unless you saved separate quick-window languages. An empty editor still defaults to automatic source detection.
+
 **macOS Direct 1.6.5 (140)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.5/Kat-translator-1.6.5-build140-mac-arm64.zip) · [Checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.5) · Apple Silicon, macOS 27+
 
 **Translate while recording.** Click the microphone in the main window or open quick input with ⌥1. Kat adds phrases to the transcript and translation as you speak. Click Stop to finish the last phrase. A short utterance may appear in one piece after Stop.
