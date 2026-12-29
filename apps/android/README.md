@@ -26,6 +26,12 @@ Voices lists the current language pair first. Search by language name or code to
 
 The keyboard preserves paragraphs and indentation in translated selections. If the editor changes the draft while finishing composition, Kat cancels the replacement. When Fluid Speech returns uncertain text, the keyboard displays the transcript for review.
 
+The keyboard can use the script of pasted text to choose the translation direction. For example, with Russian and Chinese selected, Chinese text translates into Russian even on the Russian layout. A warning appears above the translation if VoxNexus detects conflicting amounts or times. Only the selected text goes into your message.
+
+In two-way mode, Kat checks the writing system if Android cannot identify the language. When either language could match, you can choose the direction manually. Exact codes now come first in language search. Regional tags such as `en_US` and `pt-BR` work too. Clearing a result cancels its pending translation.
+
+On devices with enough free memory, the keyboard keeps TinyASR and VoxNexus loaded between phrases in one dictation. It releases them under memory pressure or when memory saving is enabled. When reading the original aloud with audio history off, Kat skips a separate copy of the complete recording.
+
 [Pixel 9 Pro results and build checks (Russian)](../../docs/benchmarks/android-quality-2026-12-29/README.ru.md)
 
 ## Translation during dictation in the next version
