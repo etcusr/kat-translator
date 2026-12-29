@@ -313,7 +313,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                                 val content=if(sheet=="original")state.input else state.output
                                 SelectionContainer { Text(content,fontSize=22.sp,lineHeight=30.sp,modifier=Modifier.testTag("reader.text")) }
                                 if(sheet=="translation" && content.isNotBlank() && !state.busy && !state.recording) PronunciationAction { open("pronunciation") }
-                                Text(tr("Символов: %@", "Characters: %@", (countCharacters(content))),color=Muted,fontSize=12.sp,modifier=Modifier.align(Alignment.End).testTag("reader.count"))
+                                Text(tr("Символов: %@", "Characters: %@", remember(content) { countCharacters(content) }),color=Muted,fontSize=12.sp,modifier=Modifier.align(Alignment.End).testTag("reader.count"))
                             }
                             "pronunciation" -> {
                                 val original = if(state.mode=="camera") {
@@ -866,7 +866,7 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
         LanguagePickerIndexCache.index(TranslationLanguages.choices(online), uiLanguage, LanguagePickerIndex.Order.DISPLAY)
     }
     val favorites = state.favorites
-    val groups = remember(index, query, favorites) { index.groups(query, favorites) }
+    val groups = remember(index, query, favorites) { index.sections(query, favorites) }
     val availableById = remember(catalog) { catalog.filter { it.unavailableReason == null }.associateBy { it.id } }
     val recognitionIDs = remember(catalog) {
         catalog.asSequence().filter { it.category == PackageCategory.RECOGNITION && it.unavailableReason == null }
@@ -881,6 +881,9 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     // results over the explanatory card when typing on a small screen.
     val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val showOverview = query.isBlank() && !keyboardVisible
+    val autoTitle = tr("Авто")
+    val showAuto = source && state.mode == "text" && (query.isBlank() ||
+        query.trim().equals("auto", ignoreCase=true) || query.trim().equals(autoTitle, ignoreCase=true))
     val listState = rememberLazyListState()
     LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
     val searchScope = rememberCoroutineScope()
@@ -890,7 +893,7 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
             if (it.isEmpty()) searchScope.launch { listState.scrollToItem(0) }
         }
         LazyColumn(Modifier.weight(1f).testTag("language.list"),state=listState,verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            if(showOverview && source && state.mode=="text")item {
+            if(showAuto)item {
                 Row(Modifier.fillMaxWidth().heightIn(min=56.dp).clickable { state.chooseLanguage("auto",true);done() }.testTag("language.row.auto"),verticalAlignment=Alignment.CenterVertically) {
                     Text("◎",fontSize=23.sp,modifier=Modifier.width(36.dp));Text(tr("Авто"),fontSize=KatType.languageRowTitle,modifier=Modifier.weight(1f));if(state.source=="auto")KatIcon("check")
                 }
@@ -910,9 +913,9 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
                     }
                 }
             }
-            if(groups.isEmpty)item { Note(tr("Язык не найден")) }
+            if(groups.isEmpty && !showAuto)item { Note(tr("Язык не найден")) }
             listOf(groups.favorites to favoriteTitle,groups.others to allTitle).forEach { (languages,title) ->
-                if(languages.isNotEmpty())item { Text(title,color=Muted,fontSize=13.sp,modifier=Modifier.padding(top=16.dp,bottom=8.dp)) }
+                if(query.isBlank() && languages.isNotEmpty())item { Text(title,color=Muted,fontSize=13.sp,modifier=Modifier.padding(top=16.dp,bottom=8.dp)) }
                 items(languages,key={it.id}) { language ->
                     val id=language.id
                     val recognition = id in recognitionIDs

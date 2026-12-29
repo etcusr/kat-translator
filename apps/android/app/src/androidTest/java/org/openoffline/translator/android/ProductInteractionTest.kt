@@ -78,6 +78,19 @@ class ProductInteractionTest {
         ui.runOnIdle { assertEquals(prior,state().selectedVoice("ru")) }
     }
 
+    @Test fun exactCodeAndAutomaticDetectionAreVisibleWhileSearching() {
+        ui.onNodeWithTag("mode.text").performClick()
+        ui.onNodeWithTag("language.source").performScrollTo().performClick()
+        val search = ui.onNodeWithTag("language.search")
+        search.performTextReplacement("de")
+        ui.onNodeWithTag("language.row.de").assertIsDisplayed()
+        search.performTextReplacement("en_US")
+        ui.onNodeWithTag("language.row.en").assertIsDisplayed()
+        search.performTextReplacement("auto")
+        ui.onNodeWithTag("language.row.auto").assertIsDisplayed()
+        ui.onNodeWithTag("sheet.close").performClick()
+    }
+
     @Test fun clearingLanguageSearchKeepsThePickerAndCurrentChoice() {
         ui.waitUntil(60_000) { ui.onAllNodesWithTag("mode.text").fetchSemanticsNodes().isNotEmpty() }
         ui.onNodeWithTag("mode.text").performClick()

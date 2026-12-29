@@ -65,6 +65,21 @@ class LanguagePickerIndexTest {
         }
     }
 
+    @Test fun explicitCodesRegionalTagsAndPrefixesBeatUnrelatedFavoriteNames() {
+        val index = LanguagePickerIndex(TranslationLanguages.online, "en", LanguagePickerIndex.Order.DISPLAY)
+        for (query in listOf("en", "ar", "he", "de", "es", "vi", "uk", "hi", "no", "ru", "tr")) {
+            val matches = index.sections(" " + query.uppercase() + " ", setOf("fr","de","ru","es"))
+            assertTrue(matches.favorites.isEmpty())
+            assertEquals(query, matches.others.first().id)
+            assertEquals(index.matches(query).toSet(), matches.others.toSet())
+        }
+        assertEquals(index.groups("", favorites),index.sections("", favorites))
+        for ((term, code) in listOf("en_US" to "en", "pt-BR" to "pt", "es-419" to "es",
+            "sr_Latn" to "sr-Latn", "uz-Cyrl-UZ" to "uz-Cyrl", "espanol" to "es"))
+            assertEquals(code, index.rankedMatches(term).first().id)
+        assertTrue(index.rankedMatches("no-such-language").isEmpty())
+    }
+
     @Test fun changingFavoritesDoesNotChangeSearchOrCatalog() {
         val index = LanguagePickerIndex(TranslationLanguages.choices(false), "en")
         val first = index.groups("Japanese", setOf("en"))

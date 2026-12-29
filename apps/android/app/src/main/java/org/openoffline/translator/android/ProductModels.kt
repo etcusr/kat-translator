@@ -480,8 +480,8 @@ internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,lan
 /** Voice coverage also includes languages outside the offline translation catalog. */
 internal fun voiceLanguageOrder(index:LanguagePickerIndex, supported:Set<String>, query:String,
                                 source:String, target:String):List<String> {
-    val result=index.matches(query).map { it.id }.filter { it in supported }
-    if(query.isNotBlank())return result.sortedByDescending { it.equals(query.trim(),ignoreCase=true) }
+    val result=index.rankedMatches(query).map { it.id }.filter { it in supported }
+    if(query.isNotBlank())return result
     return (listOf(source,target)+result+supported).distinct().filter { it in supported }
 }
 
@@ -822,7 +822,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         val index = remember(online, uiLanguage) { LanguagePickerIndexCache.index(TranslationLanguages.choices(online), uiLanguage) }
         val ownLanguages = setup.primaryIds
         val rows = remember(index, query, primary, ownLanguages) {
-            index.matches(query).filter { primary || it.id !in ownLanguages }
+            index.rankedMatches(query).filter { primary || it.id !in ownLanguages }
         }
         LaunchedEffect(query) {
             if (focused && rows.isNotEmpty()) results.scrollToItem(0)
@@ -901,13 +901,13 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
     val index = remember(pack, uiLanguage) {
         LanguagePickerIndexCache.index(IndexLanguages.all.filter { pack.supports(it.id) }, uiLanguage, LanguagePickerIndex.Order.LOCALIZED)
     }
-    val matches = remember(index, query) { index.matches(query) }
+    val matches = remember(index, query) { index.rankedMatches(query) }
     val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val results = rememberLazyListState()
+    LaunchedEffect(query) { results.scrollToItem(0) }
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal=16.dp,vertical=8.dp)) {
-            BasicTextField(query,{query=it},singleLine=true,textStyle=TextStyle(color=Color.White,fontSize=KatType.languageSearch),modifier=Modifier.fillMaxWidth().background(Grouped).padding(12.dp).testTag("model.languages.search"),decorationBox={inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
-        }
-        LazyColumn(Modifier.weight(1f).testTag("model.languages.list"),contentPadding=PaddingValues(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        LanguageSearchField(query,"model.languages.search",Modifier.padding(horizontal=16.dp)) { query=it }
+        LazyColumn(Modifier.weight(1f).testTag("model.languages.list"),state=results,contentPadding=PaddingValues(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             // Search and results must not be squeezed out by the summary or the IME.
             if (!keyboardVisible && query.isBlank()) item(key = "summary") {
                 Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
