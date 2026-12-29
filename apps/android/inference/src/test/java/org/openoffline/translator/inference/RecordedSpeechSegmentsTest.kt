@@ -25,4 +25,33 @@ class RecordedSpeechSegmentsTest {
         assertEquals("Встреча завтра в Москве",RecordedSpeechSegments.append("Встреча завтра","Завтра в Москве",true))
         assertEquals("да да",RecordedSpeechSegments.append("да","да",false))
     }
+
+    @Test fun overlapMustNotEraseDifferentNumbersOrUnits() {
+        for ((left, right) in listOf(
+            "12.50" to "1250", "12,50" to "1250", "−5" to "+5", ".5" to "5",
+            "9:30" to "930", "10%" to "10", "€20" to "$20", "2/3" to "23",
+            "A-12" to "A12"
+        )) {
+            assertEquals("$right далее", RecordedSpeechSegments.newWords("итого $left", "$right далее", true))
+        }
+        assertEquals("евро", RecordedSpeechSegments.newWords("Итого 12,50.", "12,50 евро", true))
+        assertEquals("спасибо", RecordedSpeechSegments.newWords("Он сказал «Нет!»", "нет, спасибо", true))
+    }
+
+    @Test fun aSilentSliceCannotRemoveAnotherUtteranceAfterTheGap() {
+        val text = RecordedSpeechSegments.TranscriptBuffer()
+        text.add("Скажи нет", false)
+        text.add(" ", true)
+        text.add("Нет, нельзя", true)
+        text.add("нельзя идти", true)
+        assertEquals("Скажи нет Нет, нельзя идти", text.toString())
+    }
+
+    @Test fun aShortSliceDoesNotBorrowWordsFromEarlierAudio() {
+        val text = RecordedSpeechSegments.TranscriptBuffer()
+        text.add("До свидания", false)
+        text.add("свидания", true)
+        text.add("До свидания ещё раз", true)
+        assertEquals("До свидания До свидания ещё раз", text.toString())
+    }
 }

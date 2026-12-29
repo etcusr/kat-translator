@@ -271,12 +271,13 @@ class OfflineMedia : AutoCloseable {
         ensureNemo(directory,parakeet,::guard)
         guard()
         val parts=RecordedSpeechSegments.detect(samples,vadPath,::guard)
-        var text=""
+        val transcript=RecordedSpeechSegments.TranscriptBuffer()
         for(part in parts) {
             guard()
             val raw=MediaNative.nemoRun(nemoHandle,if(parts.size==1)samples else samples.copyOfRange(part.start,part.end),f) ?: throw CancellationException()
-            guard();text=RecordedSpeechSegments.append(text,String(raw,Charsets.UTF_8),part.overlapsPrevious)
+            guard();transcript.add(String(raw,Charsets.UTF_8),part.overlapsPrevious)
         }
+        val text=transcript.toString()
         if (text.isBlank()) throw NoSpeechDetected()
         Transcript(text,language)
     }

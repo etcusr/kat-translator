@@ -130,10 +130,18 @@ internal class KatImeTranscript {
             translationFailed = true
             target.clear()
         }
-        if (raw.isBlank()) return ""
+        if (raw.isBlank()) {
+            // An empty final slice separates the next overlap from earlier words.
+            previous = ""
+            return ""
+        }
         val resuming = hasTail
-        val words = if (resuming) resume(raw.trim(), overlap)
-            else RecordedSpeechSegments.newWords(previous, raw, overlap)
+        val words = when {
+            resuming && previous.isBlank() -> "$unfinished ${raw.trim()}"
+            resuming -> resume(raw.trim(), overlap)
+            else -> RecordedSpeechSegments.newWords(previous, raw, overlap)
+        }
+        previous = raw
         unfinished = ""
         // A recognizer can finish an incomplete phrase with an ellipsis.
         // Show it now but wait one block before translating it. Never defer
@@ -176,7 +184,7 @@ internal class KatImeTranscript {
             return "$unfinished $next"
         }
         // Keep the original casing and the recognition of the complete ending.
-        val punctuation = last.takeLastWhile { it in ".,;:!?…。，；：！？" }
+        val punctuation = last.takeLastWhile { it in ".,;:!?…。，；：！？؟۔।॥" }
         val rest = right.drop(shared).joinToString(" ")
         return "$prefix$punctuation $rest".trimEnd()
     }
@@ -189,7 +197,6 @@ internal class KatImeTranscript {
         val sentence = RecordingPreview.sentence(words)
         if (source.isNotEmpty()) source.append(' ')
         source.append(sentence)
-        previous = sentence
         return sentence
     }
 

@@ -54,18 +54,46 @@ object RecordedSpeechSegments {
         if (delta.isEmpty()) return previous
         return "$previous $delta"
     }
+
+    /** A cut can only replay audio from the immediately preceding slice. A
+     * silent slice breaks the chain, even if the next cut has an overlap. */
+    internal class TranscriptBuffer {
+        private val result = StringBuilder()
+        private var previous = ""
+        fun add(raw: String, overlap: Boolean) {
+            val delta = newWords(previous, raw, overlap)
+            previous = raw
+            if (delta.isEmpty()) return
+            if (result.isNotEmpty()) result.append(' ')
+            result.append(delta)
+        }
+        override fun toString() = result.toString()
+    }
+
+    private val spaces = Regex("\\s+")
+
     /** Translate only the new source words, never the repeated context. */
     fun newWords(previous: String, next: String, overlap: Boolean): String {
         if (previous.isBlank() || next.isBlank() || !overlap) return next.trim()
-        val a=previous.trim().split(Regex("\\s+"));val b=next.trim().split(Regex("\\s+"))
+        val a=previous.trim().split(spaces);val b=next.trim().split(spaces)
         return b.drop(sharedWords(a, b)).joinToString(" ")
     }
 
     /** Number of complete words shared by the previous suffix and next prefix. */
     fun sharedWords(a: List<String>, b: List<String>): Int {
-        fun key(s:String)=s.lowercase().filter { it.isLetterOrDigit() }
-        return (minOf(12,a.size,b.size) downTo 1).firstOrNull { n ->
-            a.takeLast(n).map(::key)==b.take(n).map(::key) && b.take(n).any { key(it).isNotEmpty() }
+        // Ignore sentence punctuation, but keep signs, units and internal
+        // separators: 12.50, 1250 and -1250 are different values.
+        fun key(word: String): String {
+            val body = if (word.any(Char::isDigit)) word.trimEnd { it in ".,;:!?…。，；：！？؟۔।॥" }
+                else word.trim { it in ".,;:!?…。，；：！？؟۔।॥\"'“”‘’«»()[]{}「」『』" }
+            return body.lowercase()
+        }
+        val count = minOf(12, a.size, b.size)
+        val left = a.takeLast(count).map(::key)
+        val right = b.take(count).map(::key)
+        return (count downTo 1).firstOrNull { n ->
+            (0 until n).all { left[count - n + it] == right[it] } &&
+                (0 until n).any { right[it].any(Char::isLetterOrDigit) }
         } ?: 0
     }
 }
