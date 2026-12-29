@@ -44,9 +44,17 @@ if(args.SequenceEqual(new[]{"--setup-policy"})){
     var required=LanguageSetupPlan.Build("en",new[]{"ru"},false,false,true,false,"Whisper",true,true,true,true,true,true);
     if(required.Unsupported.Count!=0||required.Requirements.Any(x=>x.Id==OcrPackages.Russian.Id)||!required.Requirements.Any(x=>x.Id==OcrPackages.English.Id))
         throw new Exception("Current-mode OCR requested unrelated language download.");
-    Console.WriteLine("LANGUAGE_SETUP_POLICY_PASS exact unique model requirements, no v3 Auto, unsupported/runtime and import-only gates.");return;
+    SetupPlan VoicePair(bool reverse)=>LanguageSetupPlan.Build("zh",new[]{"en"},false,false,false,true,"Auto",
+        true,true,true,true,true,requiredCurrentPair:true,requiresTranslation:false,includeReverse:reverse);
+    if(VoicePair(false).Unsupported.Count!=0||!VoicePair(true).Unsupported.SequenceEqual(new[]{"TTS: zh"}))
+        throw new Exception("Two-way voice setup ignored the reverse output language.");
+    Console.WriteLine("LANGUAGE_SETUP_POLICY_PASS exact unique model requirements, two-way voice, no v3 Auto, unsupported/runtime and import-only gates.");return;
 }
 if(args.SequenceEqual(new[]{"--model-management"})){await Kat.Smoke.ModelManagementAcceptance.Run();return;}
+if(args.SequenceEqual(new[]{"--model-import"})){await ModelImportAcceptance.RunAsync();return;}
+if(args.SequenceEqual(new[]{"--model-import-timing"})){await ModelImportAcceptance.Timing();return;}
+if(args.SequenceEqual(new[]{"--audio-import"})){await AudioImportAcceptance.RunAsync();return;}
+if(args.Length==2&&args[0]=="--repeated-paragraphs"){await RepeatedParagraphAcceptance.Run(args[1]);return;}
 if(args.SequenceEqual(new[]{"--translation-model-routing"})){Kat.Smoke.TranslationModelRoutingAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--ocr-reading-order"})){OcrReadingOrderAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--voice-translation-access"})){await Kat.Smoke.VoiceTranslationAccessAcceptance.Run();return;}
@@ -87,7 +95,7 @@ if(args.Length==4&&args[0] is "--nemo" or "--nemo-mini"){await NemoAcceptance.Ru
 if(args.Length==4&&args[0] is "--tiny" or "--tiny-mini" or "--tiny-long"){await TinyAcceptance.Run(args[1],args[2],args[3],args[0]=="--tiny-mini",args[0]=="--tiny");return;}
 if(args.SequenceEqual(new[]{"--live-voice-test"})){await LiveVoiceAcceptance.Run();return;}
 if(args.Length==5&&args[0]=="--live-voice-native"){await LiveVoiceAcceptance.Native(args[1],args[2],args[3],args[4]);return;}
-if(args.SequenceEqual(new[]{"--recording-policy-test"})){await RecordingPolicyAcceptance.Run();return;}
+if(args.SequenceEqual(new[]{"--recording-policy-test"})){WhisperRepairTests.Run();await RecordingPolicyAcceptance.Run();return;}
 if(args.Length==2&&args[0]=="--recording-vad-test"){await RecordingPolicyAcceptance.ActualVad(args[1]);return;}
 if(args.SequenceEqual(new[]{"--speech-pipeline"})){await SpeechAcceptance.Pipeline();return;}
 if(args.Length==2&&args[0]=="--speech"){await SpeechAcceptance.Run(args[1]);return;}
