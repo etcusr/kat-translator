@@ -98,6 +98,16 @@ internal object CalibrationPolicy {
         val representative=chooseGroup(matched,baseline){maxOf(errorRate(it),broad.getValue(it.id))}
         return chooseGroup(safe.filter { it.id !in broad }+representative,baseline,::errorRate).id
     }
+    /** Use the same fallback while grading Fluid and while dictating. Unknown
+     * candidates must not become the last resort simply because they are installed. */
+    fun fluidFallback(installed: Set<String>, baseline: String?, scores: List<Score>,
+                      longRecording: Boolean, broad: Map<String,Double> = emptyMap()): String? {
+        val allowed = installed - FluidExperimentPackage.ID - scores.filterNot(::qualified).map { it.id }.toSet()
+        val preferred = if (longRecording) RecognitionRouting.fluidLongFallback(allowed, baseline)
+            else RecognitionRouting.fluidReviewFallback(allowed, baseline)
+        return preferred ?: choose(scores.filter { it.id in allowed }, baseline, broad)
+    }
+
     /** Reuse the measurements from verified profiles, including those saved before the
      * GigaAM pin correction. Keep the previous winner as the tie-breaker. */
     fun ranked(language:String,models:List<OfflinePackage>,result:CalibrationResult):CalibrationResult =
@@ -262,8 +272,7 @@ internal class RecognitionCalibration(private val context:Context,private val pa
         if(abort() || SystemClock.elapsedRealtime()-started>=budget ||
             !CalibrationPolicy.completedComparison(models.map { it.id },
                 outcomes.map { it.id to it.samples.count { sample->sample.completed } },clips.size))return null
-        val alternate=outcomes.firstOrNull{it.id==baseline}
-        val scores=outcomes.map { run ->
+        fun score(run: Raw, alternate: Raw? = null): CalibrationPolicy.Score {
             var errors=0;var words=0;var critical=0;var complete=0;val latencies=mutableListOf<Long>()
             clips.forEachIndexed { i,f ->
                 val r=run.samples.getOrNull(i)
@@ -278,9 +287,15 @@ internal class RecognitionCalibration(private val context:Context,private val pa
                 if(sample?.completed==true && t.isNotEmpty()) { complete++;latencies+=sample.ms }
                 if(f.critical.any{it !in t})critical++
             }
-            CalibrationPolicy.Score(run.id,errors,words,critical,complete,clips.size,
+            return CalibrationPolicy.Score(run.id,errors,words,critical,complete,clips.size,
                 latencies.sorted().let { if(it.isEmpty())Long.MAX_VALUE/2 else it[it.size/2] },run.cold)
         }
-        return CalibrationResult(key,CalibrationPolicy.choose(scores,baseline,CalibrationPolicy.broadQuality(language,models)),scores)
+        val broad = CalibrationPolicy.broadQuality(language,models)
+        val independent = outcomes.filterNot { it.id == FluidExperimentPackage.ID }.associate { it.id to score(it) }
+        val fallback = CalibrationPolicy.fluidFallback(independent.keys, baseline, independent.values.toList(),
+            longRecording = false, broad = broad)
+        val alternate = outcomes.firstOrNull { it.id == fallback }
+        val scores = outcomes.map { independent[it.id] ?: score(it, alternate) }
+        return CalibrationResult(key,CalibrationPolicy.choose(scores,baseline,broad),scores)
     }
 }

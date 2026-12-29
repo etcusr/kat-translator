@@ -103,8 +103,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
             val selected = checkNotNull(plan.recognitionPackageId(spoken, "voice"))
             val automaticFluid = choice == "automatic" && selected == FluidExperimentPackage.ID
             val id = if (automaticFluid && samples.size > FluidSpeechExperiment.maxFrames)
-                checkNotNull(RecognitionRouting.fluidLongFallback(plan.verifiedFluidFallbacks(spoken),
-                    plan.baselineRecognitionPackageId(spoken))) else selected
+                checkNotNull(plan.fluidFallback(spoken, longRecording = true)) else selected
 
             fun decode(modelId: String): String {
                 guard()
@@ -129,8 +128,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
             val text = decode(id)
             val uncertain = !partial && id == FluidExperimentPackage.ID && FluidSpeechExperiment.requiresReview(spoken, text)
             if (uncertain && automaticFluid) {
-                val alternate = RecognitionRouting.fluidReviewFallback(plan.verifiedFluidFallbacks(spoken),
-                    plan.baselineRecognitionPackageId(spoken))
+                val alternate = plan.fluidFallback(spoken, longRecording = false)
                 if (alternate != null) {
                     try {
                         val retry = decode(alternate)

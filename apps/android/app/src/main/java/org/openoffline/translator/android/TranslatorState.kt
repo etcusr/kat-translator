@@ -1720,7 +1720,6 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun automaticRecognition(from: String) = if (setupRecognizer in setOf("automatic", "classic", "tinyasr"))
         recognitionPackageId(from) else null
     val automaticRecognitionPackage get()=automaticRecognition(currentSource)?.let { id -> packages.catalog.first { it.id==id } }
-    private fun verifiedFluidFallbacks(from: String) = recognitionPlan().verifiedFluidFallbacks(from)
     private fun useSystemRecognition()=recognitionPreference=="system"
     private fun requireFluidMemory() {
         val info=ActivityManager.MemoryInfo();getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
@@ -1787,7 +1786,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val longFluidAuto=packageId==null && automaticRecognitionRequested && plannedId==FluidExperimentPackage.ID &&
             samples.size>org.openoffline.translator.inference.FluidSpeechExperiment.maxFrames
         val selectedId=if(longFluidAuto) {
-            RecognitionRouting.fluidLongFallback(verifiedFluidFallbacks(from),baselineRecognitionPackageId(from))
+            recognitionPlan().fluidFallback(from, longRecording = true)
                 ?: error(text("Авто: для записи длиннее 30 секунд скачайте Whisper в разделе «Модели» или выберите другую модель.",
                     "Auto: for recordings longer than 30 seconds, download Whisper in Models or choose a different recognition model."))
         } else plannedId
@@ -1819,7 +1818,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }
         if(pack.backend==FluidExperimentPackage.BACKEND && automaticRecognitionRequested &&
             org.openoffline.translator.inference.FluidSpeechExperiment.requiresReview(from,result.text)) {
-            val fallback=RecognitionRouting.fluidReviewFallback(verifiedFluidFallbacks(from),baselineRecognitionPackageId(from))
+            val fallback=recognitionPlan().fluidFallback(from, longRecording = false)
             if(fallback!=null) {
                 try {
                     checkCancelled()
@@ -2334,13 +2333,14 @@ internal class LocalRecognitionPlan(
         return desired
     }
 
-    fun verifiedFluidFallbacks(from:String):Set<String> {
-        val failed=savedCalibration(from)?.scores?.filterNot(CalibrationPolicy::qualified)?.map{it.id}.orEmpty().toSet()
-        return packages.catalog.filter {
-            it.id !in failed && it.category == PackageCategory.RECOGNITION && it.id != FluidExperimentPackage.ID &&
-                it.backend in setOf("tinyasr", "whisper", "gigaam", "parakeet") && it.supports(from) &&
-                it.unavailableReason == null && packages.installedPath(it.id) != null
-        }.map { it.id }.toSet()
+    fun fluidFallback(from: String, longRecording: Boolean): String? {
+        val scores = savedCalibration(from)?.scores.orEmpty()
+        val installed = packages.catalog.filter {
+            it.category == PackageCategory.RECOGNITION && it.backend in setOf("tinyasr", "whisper", "gigaam", "parakeet") &&
+                it.supports(from) && it.unavailableReason == null && packages.installedPath(it.id) != null
+        }
+        return CalibrationPolicy.fluidFallback(installed.map { it.id }.toSet(), baselineRecognitionPackageId(from),
+            scores, longRecording, CalibrationPolicy.broadQuality(from, installed))
     }
 }
 

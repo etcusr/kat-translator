@@ -9,6 +9,31 @@ import org.openoffline.translator.inference.TinySpeechPack
 class RecognitionCalibrationPolicyTest {
     private fun score(id:String,edits:Int,cost:Long,critical:Int=0,complete:Int=4)=
         CalibrationPolicy.Score(id,edits,100,critical,complete,4,cost,100)
+    @Test fun fluidCanRecoverViaAQualifiedInstalledModelWhenTheBaselineFailed() {
+        val tiny = TinySpeechPack.EAST.id
+        val giga = "gigaam-v3-int8"
+        val fluid = org.openoffline.translator.android.packages.FluidExperimentPackage.ID
+        val whisper = "whisper-large-v3-turbo-q8_0"
+        val scores = listOf(score(tiny, 0, 100, critical = 1), score(giga, 3, 300), score(fluid, 0, 200))
+        for (long in listOf(false, true)) {
+            val installed = setOf(tiny, giga, fluid, "unmeasured")
+            assertEquals(giga, CalibrationPolicy.fluidFallback(installed, tiny, scores, long))
+            assertNull(CalibrationPolicy.fluidFallback(installed - giga, tiny, scores, long))
+            assertNull(CalibrationPolicy.fluidFallback(installed, tiny, scores.filterNot { it.id == giga }, long))
+            assertEquals(if (long) whisper else giga,
+                CalibrationPolicy.fluidFallback(installed + whisper, giga, scores, long))
+            assertEquals(giga, CalibrationPolicy.fluidFallback(installed + whisper, tiny,
+                scores + score(whisper, 2, 100, complete = 3), long))
+        }
+    }
+
+    @Test fun pairedEnglishPixelScoresFavorParakeetWhileBothPassTheCriticalTokenCheck() {
+        val tiny = CalibrationPolicy.Score(TinySpeechPack.EAST.id, 9, 89, 0, 4, 4, 162, 322)
+        val parakeet = CalibrationPolicy.Score("parakeet-v2-en-int8", 4, 89, 0, 4, 4, 754, 1802)
+        assertEquals(parakeet.id, CalibrationPolicy.choose(listOf(tiny, parakeet), tiny.id))
+        assertEquals(tiny.id, CalibrationPolicy.choose(listOf(tiny, parakeet.copy(critical=1)), parakeet.id))
+    }
+
     @Test fun noSpeechIsAMeasuredMissWhileInterruptedOrFailedTrialsAbort() {
         val miss=CalibrationPolicy.measuredText { throw NoSpeechDetected() }
         assertEquals("",miss)
