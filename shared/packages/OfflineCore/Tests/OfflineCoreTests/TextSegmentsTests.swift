@@ -33,6 +33,24 @@ final class TextSegmentsTests: XCTestCase {
         XCTAssertEqual(dense.joined(), "12345678901234567890")
         XCTAssertTrue(dense.allSatisfy { $0.count <= 4 })
     }
+    func testBudgetProtectsAddressesAndNumberSeparators() throws {
+        for (text, token) in [
+            ("Visit https://example.com/latest before you buy tickets", "https://example.com/latest"),
+            ("Send a copy to first.last@example.org for confirmation", "first.last@example.org"),
+            ("Call the agency at 17:30 before the meeting", "17:30"),
+            ("See https://example.org/a?user=42 today", "https://example.org/a?user=42"),
+            ("Сумма к оплате 1 200,50 евро до пятницы", "1 200,50"),
+            ("到站时间定在17:30请准时到达", "17:30"),
+            ("התשלום ١٢٣٫٤٥ موعده اليوم", "١٢٣٫٤٥"),
+            ("合計金額は١٢٣٫٤٥円となります", "١٢٣٫٤٥"),
+            ("集合集合2026-07-14集合体", "2026-07-14"),
+            ("The total comes to 1 200 before taxes", "1 200")
+        ] {
+            let (left, right) = try TextSegments.bisect(text)
+            XCTAssertEqual(left + right, text)
+            XCTAssertTrue(left.contains(token) || right.contains(token), text)
+        }
+    }
     func testImpossibleBudgetThrowsInsteadOfLosingText() {
         XCTAssertThrowsError(try TextSegments.split("Я") { $0.utf8.count <= 1 })
     }
