@@ -16,6 +16,14 @@ Install the APK over the previous official app to keep your models, voices and h
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 
+## Changes in the next Android version
+
+In Text, choose Detect language to translate with VoxNexus when it supports both languages. For other supported offline pairs, Kat uses an installed Index 9B or offers its download. A manual Index choice stays active. Editing a draft cancels the pending translation. Clear a language search with × to get back to the full list.
+
+Automatic speech recognition can use another installed TinyASR pack for English. A missing transcript on a calibration clip counts against that model, so comparison can continue. Kat also handles Russian ordinals with nonbreaking hyphens and checks negative amounts more carefully.
+
+[Pixel 9 Pro results and build checks (Russian)](../../docs/benchmarks/android-quality-2026-12-29/README.ru.md)
+
 ## Translation during dictation in the next version
 
 Open the Kat keyboard and tap the microphone. The original and translation appear as you speak. Kat splits the recording at pauses or works in short sections when speech is continuous. Tap **Stop** to finish processing the remaining audio. Tap either result to insert the complete text. Cancel keeps the field unchanged.

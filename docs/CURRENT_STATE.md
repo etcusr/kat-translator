@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · Android development build.** Auto now chooses the offline model from the detected language. Editing a draft cancels its pending translation. Opening Voices requires less work. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
+
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
 
 **29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.
