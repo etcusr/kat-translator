@@ -10,7 +10,25 @@ using Microsoft.Win32;
 
 namespace Kat.Desktop;
 
-internal sealed record ImageTranslationResult(OcrImage Image,OcrDocument Document,string Source,string Target,string Complete,bool Accurate,string Backend,bool Remote=false,Guid? HistoryId=null,bool ReadingOrderFallback=false);
+internal sealed record ImageTranslationResult(OcrImage Image,OcrDocument Document,string Source,string Target,string Complete,bool Accurate,string Backend,bool Remote=false,Guid? HistoryId=null,bool ReadingOrderFallback=false,OcrDocument? OriginalDocument=null,bool TwoWay=false)
+{
+    // Keep only the original line order with the current image. A selected
+    // two-way direction (including a manual retry) survives layout changes.
+    internal OcrDocument? ForReordering(OcrImage image,string from,string to,bool twoWay)
+    {
+        if(Remote||!ReferenceEquals(image,Image)||twoWay!=TwoWay)return null;
+        return (Source==from&&Target==to)||(twoWay&&Source==to&&Target==from)?OriginalDocument:null;
+    }
+
+    internal bool UnchangedLayout(string from,string to,bool twoWay,OcrReadingOrder order,out bool fallback)
+    {
+        fallback=false;
+        if(ForReordering(Image,from,to,twoWay) is not {} raw)return false;
+        var layout=OcrReadingLayout.Apply(raw,Image.Width,Image.Height,order);
+        fallback=layout.Applied!=order;
+        return layout.Document.Lines.SequenceEqual(Document.Lines);
+    }
+}
 internal sealed class ImagePreview:Window
 {
     internal ImagePreview(Window owner,ImageTranslationResult result,Func<CancellationToken,Task<ImageOverlayPlan>> translate)
@@ -30,6 +48,31 @@ internal sealed class ImagePreviewSurface:UserControl
     private readonly Window owner;
     internal bool IsBusy=>active!=null;
     internal void CancelWork()=>active?.Cancel();
+    private TaskCompletionSource? idle;
+    internal Task StopAsync()
+    {
+        if(active==null)return Task.CompletedTask;
+        var completion=idle??=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        CancelWork();
+        return completion.Task;
+    }
+
+    private void BeginWork(CancellationTokenSource token,bool showCancel=false)
+    {
+        active=token;editor.IsReadOnly=true;
+        overlay.IsEnabled=original.IsEnabled=resetEdits.IsEnabled=save.IsEnabled=share.IsEnabled=false;
+        cancel.Visibility=showCancel?Visibility.Visible:Visibility.Collapsed;
+        cancel.IsEnabled=showCancel;
+    }
+
+    private void EndWork()
+    {
+        active=null;editor.IsReadOnly=false;
+        overlay.IsEnabled=original.IsEnabled=resetEdits.IsEnabled=true;
+        cancel.Visibility=Visibility.Collapsed;cancel.IsEnabled=false;
+        var completion=idle;idle=null;completion?.TrySetResult();
+        RefreshFileActions();
+    }
     private readonly ImageTranslationResult result;
     private readonly Func<CancellationToken,Task<ImageOverlayPlan>> translate;
     private readonly Image display=new(){Stretch=Stretch.Uniform};
@@ -63,6 +106,11 @@ internal sealed class ImagePreviewSurface:UserControl
     private Popup? regionPopup;
     private double scale=1;
     internal bool HasEdits=>editor.Text!=result.Complete;
+    private readonly TextBlock warning=new(){Foreground=Brushes.Orange,FontSize=13,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8,3,8,7)};
+    internal bool ReadingOrderFallback{
+        get=>warning.Visibility==Visibility.Visible;
+        set=>warning.Visibility=value?Visibility.Visible:Visibility.Collapsed;
+    }
     internal bool EditingText=>editor.IsKeyboardFocusWithin;
     internal ImagePreviewSurface(Window owner,ImageTranslationResult result,Func<CancellationToken,Task<ImageOverlayPlan>> translate,Action? dismiss=null,Action<string>? reader=null,
         Action<string>? speakText=null,bool startsOnImage=false,Action<bool>? modeChanged=null)
@@ -94,24 +142,28 @@ internal sealed class ImagePreviewSurface:UserControl
         toolbar.Children.Add(leftControls);Grid.SetColumn(rightControls,1);toolbar.Children.Add(rightControls);
         DockPanel.SetDock(toolbar,Dock.Top);dock.Children.Add(toolbar);
         DockPanel.SetDock(status,Dock.Top);dock.Children.Add(status);AutomationProperties.SetAutomationId(status,"ImageOverlayStatus");
-        if(result.ReadingOrderFallback){
-            var warning=new TextBlock{Text=UiText.T("Structure not confirmed. Ordinary reading order used."),Foreground=Brushes.Orange,FontSize=13,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8,3,8,7)};
-            AutomationProperties.SetAutomationId(warning,"ImageReadingOrderFallback");DockPanel.SetDock(warning,Dock.Top);dock.Children.Add(warning);
-        }
+        warning.Text=UiText.T("Structure not confirmed. Ordinary reading order used.");
+        AutomationProperties.SetAutomationId(warning,"ImageReadingOrderFallback");DockPanel.SetDock(warning,Dock.Top);dock.Children.Add(warning);
+        ReadingOrderFallback=result.ReadingOrderFallback;
 
         AutomationProperties.SetAutomationId(independent,"ImageOverlayIndependent");DockPanel.SetDock(independent,Dock.Top);dock.Children.Add(independent);
         var split=new Grid();
         split.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star),MinWidth=180});
         split.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(16)});
         split.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star),MinWidth=180});
-        var sourcePanel=new Border{Child=sourceDisplay,Margin=new Thickness(0,0,6,0),ClipToBounds=true};
+        // OCR composites transparent pixels over white. Match that on screen
+        // without changing the source or adding a border to exported images.
+        static Border Paper(Image view)=>new(){Child=view,Background=Brushes.White,
+            HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Center};
+        var sourcePanel=Paper(sourceDisplay);
+        sourcePanel.Margin=new Thickness(0,0,6,0);sourcePanel.ClipToBounds=true;
         split.Children.Add(sourcePanel);
         var divider=new GridSplitter{HorizontalAlignment=HorizontalAlignment.Stretch,VerticalAlignment=VerticalAlignment.Stretch,ResizeDirection=GridResizeDirection.Columns,ResizeBehavior=GridResizeBehavior.PreviousAndNext,
             Background=new SolidColorBrush(Color.FromRgb(20,25,11)),Width=16,Cursor=System.Windows.Input.Cursors.SizeWE};
         AutomationProperties.SetAutomationId(divider,"ImageDivider");AutomationProperties.SetName(divider,UiText.T("Image pane sizes"));Grid.SetColumn(divider,1);split.Children.Add(divider);
         var textDock=new DockPanel{Background=Brushes.Black};DockPanel.SetDock(speak,Dock.Bottom);textDock.Children.Add(speak);textDock.Children.Add(editor);
         AutomationProperties.SetAutomationId(speak,"ImagePronunciation");
-        scroll.Content=display;rightPane.Children.Add(scroll);rightPane.Children.Add(textDock);
+        scroll.Content=Paper(display);rightPane.Children.Add(scroll);rightPane.Children.Add(textDock);
         Grid.SetColumn(rightPane,2);split.Children.Add(rightPane);dock.Children.Add(split);Content=dock;
         rightPane.SizeChanged+=(_,_)=>Fit();
         // Mac: 100% is the geometry fit of the complete image into its current
@@ -148,13 +200,13 @@ internal sealed class ImagePreviewSurface:UserControl
         editor.TextChanged+=(_,_)=>Changed();resetEdits.Click+=(_,_)=>editor.Text=result.Complete;
         status.Text=UiText.T("Original · ")+result.Image.Width+" × "+result.Image.Height+" px · "+result.Document.Lines.Count+" text regions";
         overlay.Click+=async(_,_)=>{View(true,true);await ShowOverlay();};
-        independent.Click+=(_,_)=>ShowIndependent();
+        independent.Click+=async(_,_)=>await ShowIndependent();
         original.Click+=(_,_)=>{View(false,true);status.Text=HasEdits?UiText.T("Edited text. Image placement is checked before rendering."):UiText.T("Translation complete");};
         cancel.Click+=(_,_)=>CancelWork();close.Click+=(_,_)=>dismiss?.Invoke();read.Click+=(_,_)=>reader?.Invoke(editor.Text);speak.Click+=(_,_)=>speakText?.Invoke(editor.Text);
         copy.Click+=(_,_)=>{try{if(!string.IsNullOrWhiteSpace(editor.Text))Clipboard.SetText(editor.Text);}catch(System.Runtime.InteropServices.COMException){status.Text=UiText.T("Clipboard busy. Try again.");}};
         zoom.Click+=(_,_)=>SetZoom(1);zoomOut.Click+=(_,_)=>SetZoom(scale/1.5);zoomIn.Click+=(_,_)=>SetZoom(scale*1.5);
-        save.Click+=async(_,_)=>{if(active==null){if(rendered==null)await ShowOverlay();if(rendered!=null)Save();}};
-        share.Click+=async(_,_)=>{if(active==null){if(rendered==null)await ShowOverlay();if(rendered!=null&&!NativeShare.ShowBitmap(owner,rendered))status.Text=UiText.T("Windows image sharing is unavailable. Use Save instead.");}};
+        save.Click+=async(_,_)=>{if(active==null){if(rendered==null)await ShowOverlay();if(rendered!=null&&IsLoaded)await Save();}};
+        share.Click+=async(_,_)=>{if(active==null){if(rendered==null)await ShowOverlay();if(rendered!=null&&IsLoaded&&!NativeShare.ShowBitmap(owner,rendered))status.Text=UiText.T("Windows image sharing is unavailable. Use Save instead.");}};
         Unloaded+=(_,_)=>{CloseRegion();CancelWork();};
         View(startsOnImage,false);SetZoom(1);RefreshFileActions();
     }
@@ -185,7 +237,7 @@ internal sealed class ImagePreviewSurface:UserControl
         if(string.IsNullOrWhiteSpace(editor.Text)){status.Text=UiText.T("Translation text is empty.");return;}
         var editedLabels=EditedLabels();if(HasEdits&&editedLabels==null){status.Text=UiText.T("Edited paragraphs cannot be matched safely to image regions. Use edited text or reset edits.");return;}
         if(!HasEdits&&result.Remote&&result.Document.Lines.Count>1&&KatDialog.Show(owner,UiText.T("Send the recognized text of individual image regions again to ChatGPT to match the translated image? The image itself stays local."),UiText.T("Online translation"),MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
-        using var token=new CancellationTokenSource();active=token;overlay.IsEnabled=original.IsEnabled=save.IsEnabled=share.IsEnabled=false;editor.IsReadOnly=true;cancel.Visibility=Visibility.Visible;cancel.IsEnabled=true;
+        using var token=new CancellationTokenSource();BeginWork(token,showCancel:true);
         status.Text=UiText.T(result.Remote?"Matching recognized region text with ChatGPT…":"Translating recognized regions locally…")+" · "+result.Backend;
         try
         {
@@ -201,21 +253,24 @@ internal sealed class ImagePreviewSurface:UserControl
                 status.Text=UiText.T("Full translation could not be matched safely to individual regions. Use the complete text or explicitly choose separate region translation.");return;
             }
             rendered=Render(labels);token.Token.ThrowIfCancellationRequested();
-            ShowRendered(plan);
+            await ShowRendered(plan);
         }
         catch(OperationCanceledException){status.Text=UiText.T("Cancelled. Original retained.");}
         catch(IndexInitializationException e){status.Text=UiText.IndexReason(e.Message);}
         catch(PlanException e){status.Text=UiText.T(e.Message)+" · "+UiText.T("Original and complete text retained.");}
         catch(Exception){status.Text=UiText.T("Translated image unavailable. Original and complete text retained.");}
-        finally{active=null;overlay.IsEnabled=original.IsEnabled=true;editor.IsReadOnly=false;cancel.Visibility=Visibility.Collapsed;cancel.IsEnabled=false;RefreshFileActions();}
+        finally{EndWork();}
     }
-    private void ShowIndependent()
+    private async Task ShowIndependent()
     {
         if(active!=null||pendingIndependent is not { } plan||HasEdits)return;
-        try{rendered=Render(plan.Labels);ShowRendered(plan);RefreshFileActions();}
+        using var token=new CancellationTokenSource();
+        BeginWork(token);
+        try{rendered=Render(plan.Labels);await ShowRendered(plan);}
         catch(Exception){status.Text=UiText.T("Translated image unavailable. Original and complete text retained.");}
+        finally{EndWork();}
     }
-    private void ShowRendered(ImageOverlayPlan plan)
+    private async Task ShowRendered(ImageOverlayPlan plan)
     {
         CloseRegion();display.Source=rendered;displayedPlan=plan;independent.Visibility=Visibility.Collapsed;
         if(!HasEdits&&plan.FullAligned)verifiedAssociation=plan;
@@ -225,9 +280,15 @@ internal sealed class ImagePreviewSurface:UserControl
         if(LocalHistory.Options.Diagnostics)renderedStatus+=" · "+plan.Labels.Count+" "+UiText.T("text regions")+" · "+plan.Backend;
         // Never attach an edited view to the earlier unedited history entry,
         // nor run inference or make an extra network request for history.
-        if(!HasEdits&&result.HistoryId is Guid id&&rendered!=null&&!LocalHistory.AttachTranslatedImage(id,()=>HistoryMedia.Image(rendered)))
-            renderedStatus+=UiText.T(" · History unavailable");
         status.Text=renderedStatus;
+        if(!HasEdits&&result.HistoryId is Guid id&&rendered is {} snapshot){
+            cancel.IsEnabled=false;
+            bool saved=await Task.Run(()=>LocalHistory.AttachTranslatedImage(id,()=>HistoryMedia.Image(snapshot)));
+            if(!saved&&ReferenceEquals(snapshot,rendered)){
+                renderedStatus+=UiText.T(" · History unavailable");
+                status.Text=renderedStatus;
+            }
+        }
     }
     private void CloseRegion(){if(regionPopup!=null){regionPopup.IsOpen=false;regionPopup=null;}}
     private void ShowRegionAt(Point position)
@@ -235,7 +296,7 @@ internal sealed class ImagePreviewSurface:UserControl
         if(displayedPlan is not { } plan||display.ActualWidth<=0||display.ActualHeight<=0)return;
         double x=position.X/display.ActualWidth*bitmap.PixelWidth,y=position.Y/display.ActualHeight*bitmap.PixelHeight;
         var regions=result.Document.PaintRegions(bitmap.PixelWidth,bitmap.PixelHeight);
-        int selected=Enumerable.Range(0,regions.Count).Where(i=>x>=regions[i].Left&&x<=regions[i].Right&&y>=regions[i].Top&&y<=regions[i].Bottom)
+        int selected=Enumerable.Range(0,regions.Count).Where(i=>x>=regions[i].Left&&x<regions[i].Right&&y>=regions[i].Top&&y<regions[i].Bottom)
             .OrderBy(i=>(long)(regions[i].Right-regions[i].Left)*(regions[i].Bottom-regions[i].Top)).DefaultIfEmpty(-1).First();
         if(selected<0||selected>=plan.Labels.Count)return;
         CloseRegion();
@@ -258,7 +319,7 @@ internal sealed class ImagePreviewSurface:UserControl
         var visual=new DrawingVisual();
         using(var dc=visual.RenderOpen())
         {
-            dc.DrawImage(bitmap,new Rect(0,0,bitmap.PixelWidth,bitmap.PixelHeight));
+            // Masks are fully opaque. Only their rectangles will be copied.
             var placements=new List<(Rect Bounds,FormattedText Text,Brush Fill)>();
             for(int i=0;i<labels.Count;i++)
             {
@@ -294,27 +355,49 @@ internal sealed class ImagePreviewSurface:UserControl
         }
         var output=new RenderTargetBitmap(bitmap.PixelWidth,bitmap.PixelHeight,96,96,PixelFormats.Pbgra32);
         output.Render(visual);output.Freeze();
-        // WPF's Pbgra render may round color/alpha on untouched pixels.
-        // Explicitly composite only the verified OCR rectangles back into an
-        // exact clone of source pixels, preserving every outside byte.
-        var converted=new FormatConvertedBitmap(output,PixelFormats.Bgra32,null,0);
-        byte[] replacement=new byte[result.Image.Bgra.Length];converted.CopyPixels(replacement,bitmap.PixelWidth*4,0);
-        byte[] pixels=(byte[])result.Image.Bgra.Clone();
-        foreach(var line in regions)
-            for(int y=line.Top;y<line.Bottom;y++)
-            {
-                int offset=(y*bitmap.PixelWidth+line.Left)*4;
-                Buffer.BlockCopy(replacement,offset,pixels,offset,(line.Right-line.Left)*4);
-            }
-        var exact=BitmapSource.Create(bitmap.PixelWidth,bitmap.PixelHeight,96,96,PixelFormats.Bgra32,null,pixels,bitmap.PixelWidth*4);exact.Freeze();return exact;
+        return Composite(output,result.Image,regions);
     }
-    private void Save()
+
+    internal static BitmapSource Composite(BitmapSource output,OcrImage source,IReadOnlyList<OcrLine> regions)
     {
-        if(rendered==null)return;
+        // Copy only the translated rectangles to their actual offsets. This
+        // also preserves invisible RGB and alpha outside the painted regions.
+        var converted=new FormatConvertedBitmap(output,PixelFormats.Bgra32,null,0);
+        int stride=source.Width*4;
+        byte[] pixels=(byte[])source.Bgra.Clone();
+        foreach(var line in regions){
+            var rect=new Int32Rect(line.Left,line.Top,line.Right-line.Left,line.Bottom-line.Top);
+            converted.CopyPixels(rect,pixels,stride,line.Top*stride+line.Left*4);
+        }
+        var exact=BitmapSource.Create(source.Width,source.Height,96,96,PixelFormats.Bgra32,null,pixels,stride);
+        exact.Freeze();return exact;
+    }
+    internal static void ExportPng(string destination,BitmapSource image,CancellationToken token)
+    {
+        HistoryFileStore.Atomic(destination,file=>{
+            var encoder=new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(image));
+            encoder.Save(file);
+            return true;
+        },token);
+    }
+
+    private async Task Save()
+    {
+        if(rendered is not {} snapshot)return;
         var path=new SaveFileDialog{Filter="PNG image (*.png)|*.png",DefaultExt=".png",AddExtension=true,OverwritePrompt=true,FileName="kat-translation.png"};
         if(path.ShowDialog(owner)!=true)return;
+        string destination=path.FileName;
+        using var token=new CancellationTokenSource();
+        BeginWork(token,showCancel:true);
         try{
-            var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(rendered));using var file=new FileStream(path.FileName,FileMode.Create,FileAccess.Write,FileShare.None);encoder.Save(file);status.Text=UiText.T("Translated image saved.");
-        }catch(IOException){status.Text=UiText.T("Image could not be saved.");}catch(UnauthorizedAccessException){status.Text=UiText.T("Image destination unavailable.");}
+            await Task.Run(()=>ExportPng(destination,snapshot,token.Token),token.Token);
+            status.Text=UiText.T("Translated image saved.");
+        }catch(OperationCanceledException){status.Text=UiText.T("Cancelled. Original retained.");}
+        catch(UnauthorizedAccessException){status.Text=UiText.T("Image destination unavailable.");}
+        catch(Exception e) when(e is IOException or InvalidOperationException or ArgumentException or NotSupportedException or System.Runtime.InteropServices.COMException){
+            status.Text=UiText.T("Image could not be saved.");
+        }
+        finally{EndWork();}
     }
 }

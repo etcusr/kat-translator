@@ -1198,13 +1198,27 @@ public partial class MainWindow : Window
             finally{updatingImageOrder=false;}
         }
         if(active!=null||closing||imageAccess!=TranslationAccess.Offline||inlineImage?.IsBusy==true){Restore();return;}
+        // A fallback or an already correctly ordered table needs no new
+        // translation. Keep edits, the rendered image and the existing entry.
+        if(imageMode&&imageDirectionRetry==null&&inlineImage!=null&&imageResult is {} current&&
+           SourceLanguage.SelectedItem is Language from&&TargetLanguage.SelectedItem is Language to&&
+           current.UnchangedLayout(from.Code,to.Code,TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled,requested,out bool fallback)){
+            imageReadingOrder=requested;
+            inlineImage.ReadingOrderFallback=fallback;
+            return;
+        }
         if(inlineImage?.HasEdits==true&&KatDialog.Show(this,UiText.T("Change reading order and replace the edited translation?"),UiText.T("Reading order"),MessageBoxButton.YesNo)!=MessageBoxResult.Yes){Restore();return;}
+        var previousOrder=imageReadingOrder;
         imageReadingOrder=requested;
         // A newly acquired ambiguous image owns the pending choice; changing
         // order must not reprocess the previous completed image behind it.
         if(!imageMode||imageDirectionRetry!=null||imageResult is not {} snapshot)return;
-        if(!ImageReady(out var source,out var target))return;
-        await RunImage(source,target,_=>Task.FromResult(snapshot.Image));
+        if(ImageReady(out var source,out var target))
+            await RunImage(source,target,_=>Task.FromResult(snapshot.Image),reorder:snapshot);
+        if(ReferenceEquals(imageResult,snapshot)&&!closing){
+            imageReadingOrder=previousOrder;
+            Restore();
+        }
     }
 
     private async void ImportImage(object sender,RoutedEventArgs e)
@@ -1212,7 +1226,8 @@ public partial class MainWindow : Window
         if(!imageMode||!ImageReady(out var source,out var target))return;
         var picker=new OpenFileDialog{Filter="Local image (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp",Multiselect=false,CheckFileExists=true};
         if(picker.ShowDialog(this)!=true)return;
-        await RunImage(source,target,t=>Task.Run(()=>ImageInput.ReadLocal(picker.FileName),t));
+        string path=picker.FileName;
+        await RunImage(source,target,t=>Task.Run(()=>ImageInput.ReadLocal(path,t),t));
     }
     private void RegionClicked(object sender,RoutedEventArgs e)=>CaptureRegion();
     private async void CaptureRegion()
@@ -1236,26 +1251,38 @@ public partial class MainWindow : Window
         Activate();
         await RunImage(source,target,_=>Task.FromResult(capture));
     }
-    private async Task RunImage(Language source,Language target,Func<CancellationToken,Task<OcrImage>> acquire,bool forceDirection=false)
+    private async Task RunImage(Language source,Language target,Func<CancellationToken,Task<OcrImage>> acquire,bool forceDirection=false,ImageTranslationResult? reorder=null)
     {
         string original=SourceText.Text;string? previous=finalText;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
-        ImagePreviewSurface? completedSurface=null;var access=imageAccess==TranslationAccess.Automatic&&!RemotePair(source.Code,target.Code)?TranslationAccess.Offline:imageAccess;var trace=new PipelineTrace();bool accurate=UseAccurate;bool twoWay=!forceDirection&&TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled;ClearDirectionRetry();
+        ImagePreviewSurface? completedSurface=null;var access=imageAccess==TranslationAccess.Automatic&&!RemotePair(source.Code,target.Code)?TranslationAccess.Offline:imageAccess;var trace=new PipelineTrace();bool accurate=UseAccurate;bool twoWay=TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled;ClearDirectionRetry();
         int ticket=++generation;var token=new CancellationTokenSource();active=token;Busy(true);
         ResultText.Text="";ResultLabel.Text=UiText.T("Draft translation");StatusText.Text=UiText.T("Reading image…");
         try{
             token.Token.ThrowIfCancellationRequested();
             OcrImage image;using(trace.Measure("Read image"))image=await acquire(token.Token);
             token.Token.ThrowIfCancellationRequested();
-            StatusText.Text=UiText.T("Recognizing text locally…");
-            OcrDocument? document;using(trace.Measure("Local OCR"))document=await OcrEngine.RecognizeDocumentAsync(image,source.Code,token.Token);
-            token.Token.ThrowIfCancellationRequested();
-            if(twoWay){
+            var document=access==TranslationAccess.Offline?reorder?.ForReordering(image,source.Code,target.Code,twoWay):null;
+            bool reused=document!=null;
+            if(reused){
+                if(reorder!.Source!=source.Code)(source,target)=(target,source);
+            }else{
+                StatusText.Text=UiText.T("Recognizing text locally…");
+                using(trace.Measure("Local OCR"))document=await OcrEngine.RecognizeDocumentAsync(image,source.Code,token.Token);
+                token.Token.ThrowIfCancellationRequested();
+            }
+            if(twoWay&&!forceDirection&&!reused){
                 var detected=document==null?null:await TextLanguageDetector.DetectAsync(document.Text,token.Token,HasIndexRuntime);
                 if(detected?.Code!=source.Code){
                     var alternate=OcrPackages.ForLanguage(target.Code);
                     if(alternate!=null&&File.Exists(alternate.Path)){
-                        OcrDocument? other;using(trace.Measure("Local OCR direction retry"))other=await OcrEngine.RecognizeDocumentAsync(image,target.Code,token.Token);
-                        var otherLanguage=other==null?null:await TextLanguageDetector.DetectAsync(other.Text,token.Token,HasIndexRuntime);
+                        // Latin languages (and zh/ja) share model and dictionary.
+                        // Identical pixels would produce exactly the same document.
+                        var other=document;
+                        var otherLanguage=detected;
+                        if(alternate!=OcrPackages.ForLanguage(source.Code)){
+                            using(trace.Measure("Local OCR direction retry"))other=await OcrEngine.RecognizeDocumentAsync(image,target.Code,token.Token);
+                            otherLanguage=other==null?null:await TextLanguageDetector.DetectAsync(other.Text,token.Token,HasIndexRuntime);
+                        }
                         if(other!=null&&otherLanguage?.Code==target.Code){document=other;(source,target)=(target,source);}
                         else if(document==null&&other==null){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T("No text recognized. Nothing was translated.");return;}
                         else{RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;OfferImageDirection(image,source,target);return;}
@@ -1264,6 +1291,7 @@ public partial class MainWindow : Window
             }
             if(document is null){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T("No text recognized. Nothing was translated.");return;}
             var order=access==TranslationAccess.Offline?imageReadingOrder:OcrReadingOrder.Standard;
+            var originalDocument=document;
             var ordered=OcrReadingLayout.Apply(document,image.Width,image.Height,order);document=ordered.Document;
             bool readingOrderFallback=order!=ordered.Applied;
             string text=document.Text;SourceText.Text=text;StatusText.Text=UiText.T("Translating recognized text locally…");
@@ -1294,11 +1322,16 @@ public partial class MainWindow : Window
                 backend="ChatGPT · "+answer.Model;return answer.Translation;
             }
             var route=await ImageTextRoute.TranslateAsync(access,imageApproved,text,source,target,Remote,Local,()=>{++version;trace.ResetFirst();fallback=true;ResultText.Clear();StatusText.Text=UiText.T("ChatGPT unavailable · verified offline fallback…");},token.Token);
-            token.Token.ThrowIfCancellationRequested();string result=route.result;finalText=result;finalLanguage=target.Code;finalSpeechHistoryId=null;imageResult=new(image,document,source.Code,target.Code,result,accurate&&!route.online,backend,route.online,ReadingOrderFallback:readingOrderFallback);ResultText.Text=result;ResultLabel.Text=UiText.T("Translation");
+            token.Token.ThrowIfCancellationRequested();
+            ++version;CancelButton.IsEnabled=false;
+            string result=route.result;finalText=result;finalLanguage=target.Code;finalSpeechHistoryId=null;
+            imageResult=new(image,document,source.Code,target.Code,result,accurate&&!route.online,backend,route.online,ReadingOrderFallback:readingOrderFallback,OriginalDocument:originalDocument,TwoWay:twoWay);
+            ResultText.Text=result;ResultLabel.Text=UiText.T("Translation");
             StatusText.Text=(route.online?UiText.T("Image translation complete · Online"):UiText.T("Image translation complete · Offline"))+" · "+backend+(fallback?UiText.T(" · Auto fallback"):"");
             RememberPipeline(trace.Complete("Image",backend,fallback,text,result));
-            if(!LocalHistory.RecordImage(source.Code,target.Code,text,result,()=>HistoryMedia.Image(image),out var historyId))StatusText.Text+=UiText.T(" · History unavailable");
-            if(historyId.HasValue)imageResult=imageResult with{HistoryId=historyId};
+            var history=await LocalHistory.Store.RecordImageAsync(source.Code,target.Code,text,result,image);
+            if(!history.saved)StatusText.Text+=UiText.T(" · History unavailable");
+            if(history.id.HasValue)imageResult=imageResult with{HistoryId=history.id};
             ApplyInlineImage(imageResult);completedSurface=inlineImage;
             finalSource=new(source.Code,CurrentSourceCode,CurrentTargetCode);
         }catch(OperationCanceledException){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T("Image translation cancelled.");}
@@ -1371,7 +1404,7 @@ public partial class MainWindow : Window
     private void PreviewImage(object sender,RoutedEventArgs e)
     {
         if(!imageMode||imageResult==null||active!=null||quickWindow!=null||preview!=null)return;
-        var snapshot=imageResult;
+        var snapshot=imageResult with{ReadingOrderFallback=inlineImage?.ReadingOrderFallback??imageResult.ReadingOrderFallback};
         preview=new ImagePreview(this,snapshot,t=>BuildImageOverlay(snapshot,t));
         try{preview.ShowDialog();}finally{preview=null;}
     }
@@ -1841,6 +1874,14 @@ public partial class MainWindow : Window
             RefreshVoiceOutput();UpdateAccuracy();
         }
     }
+    private bool waitingForImage;
+    private async Task CloseAfterImage(ImagePreviewSurface surface)
+    {
+        waitingForImage=true;
+        await surface.StopAsync();
+        // Stop may complete inline during the first close request.
+        await Dispatcher.InvokeAsync(()=>{waitingForImage=false;Close();});
+    }
     protected override void OnClosing(CancelEventArgs e)
     {
         if(voiceOutput.Playing){closing=true;e.Cancel=true;voiceOutput.Stop();return;}
@@ -1849,6 +1890,11 @@ public partial class MainWindow : Window
             closing = true; e.Cancel = true; quickWindow.Close(); return;
         }
         if (active != null) { closing = true; active.Cancel(); e.Cancel = true; return; }
+        if(inlineImage is {IsBusy:true} surface){
+            closing=true;e.Cancel=true;
+            if(!waitingForImage)_=CloseAfterImage(surface);
+            return;
+        }
         if(IsVoxWarming){closing=true;CancelVoxWarmup();e.Cancel=true;return;}
         closing = true;
         idleTimer.Stop();updateTimer.Stop();Updates.Cancel();

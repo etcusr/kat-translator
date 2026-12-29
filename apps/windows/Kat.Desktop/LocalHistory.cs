@@ -308,8 +308,6 @@ internal static class LocalHistory
     internal static bool AttachSpeech(Guid id,string text,string language,Func<byte[]> media,CancellationToken cancel)
     {try{return Store.AttachSpeech(id,text,language,media,cancel);}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}}
     internal static byte[] ReadSpeechPayload(Guid id)=>Store.ReadSpeechPayload(id);
-    internal static bool RecordImage(string source,string target,string original,string result,Func<byte[]> media,out Guid? id)
-    {id=null;try{return Store.Record("Image",source,target,original,result,media,out id);}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}}
     internal static bool AttachTranslatedImage(Guid id,Func<byte[]> media)
     {try{return Store.AttachTranslatedImage(id,media);}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}}
     internal static byte[] ReadPayload(Guid id,bool translated=false)=>Store.ReadPayload(id,translated);
