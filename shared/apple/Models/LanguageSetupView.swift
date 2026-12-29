@@ -87,7 +87,7 @@ struct LanguageSetupView: View {
     @State private var started = false
     @State private var applying = false
     @State private var onlineSpaceError: String?
-    @State private var draftChanged = false
+    @State private var onlinePrimaryExpanded = false
     @State private var automaticWiFiDraft: Bool
     @State private var probe: DeviceProbeResult? = DeviceProbe.saved
     @State private var probing = false
@@ -260,19 +260,13 @@ struct LanguageSetupView: View {
         .task {
             if probe?.projectionGFLOPS == nil && !probing { await runProbe() }
         }
-        .onChange(of: chatRouter.access.onlineMicrophone) { _, online in
+        .onChange(of: chatRouter.access.onlineMicrophone) { _, _ in
             model.cancelAdaptiveRecognitionCalibration()
-            if online && (draftChanged || twoWay != model.languages.twoWay), let target = setup.languages.first(where: { $0.rawValue != setup.primaryID }) {
-                model.languages = LanguageSelection(sourceID: setup.primaryID, targetID: target.rawValue, twoWay: twoWay)
-            }
         }
         .onChange(of: model.languages) { _, pair in
             guard chatRouter.access.onlineMicrophone else { return }
             onlineSpaceError = nil
-            let other = setup.targetIDs.filter { $0 != pair.sourceID && $0 != pair.targetID && $0 != setup.targetIDs.first }
             twoWay = pair.twoWay
-            setup.primaryID = pair.sourceID
-            setup.targetIDs = [pair.targetID] + other
         }
         .katSheetClose(enabled: !applying && !account.busy, identifier: "setup.close") { dismiss() }
         .interactiveDismissDisabled(packages.downloadingAll || account.busy)
@@ -302,6 +296,7 @@ struct LanguageSetupView: View {
     }
 
     private func continueToTranslator() {
+        savePrimaryIfNeeded()
         UserDefaults.standard.set(true, forKey: "languageSetupCompleted")
         dismiss()
     }
@@ -330,8 +325,53 @@ struct LanguageSetupView: View {
         guard let item = model.reverseRecognitionShortcut, item != missingMicrophone else { return nil }
         return item
     }
+    private func savePrimaryIfNeeded() {
+        guard packages.savedLanguageSetup?.primaryID != setup.primaryID else { return }
+        packages.savePrimaryLanguage(setup.primaryID)
+        model.objectWillChange.send()
+    }
+
+    private var savePrimaryButton: some View {
+        let saved = packages.savedLanguageSetup?.primaryID == setup.primaryID
+        return Button {
+            focusedColumn = nil
+            savePrimaryIfNeeded()
+        } label: {
+            Label(saved ? L10n.text("Основной язык сохранён") : L10n.text("Сохранить основной язык"),
+                  systemImage: saved ? "checkmark.circle" : "checkmark")
+                .font(AppPlatform.settingsRowFont)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .disabled(saved || started || applying || packages.downloadingAll || model.adaptiveCalibrationActive)
+        .accessibilityIdentifier("setup.savePrimary")
+    }
+
     private var onlineSetup: some View {
         VStack(alignment: .leading, spacing: 16) {
+            Button {
+                focusedColumn = nil
+                onlinePrimaryExpanded.toggle()
+            } label: {
+                HStack {
+                    Text(L10n.text("Основной язык") + " · " + TranslationLanguage.name(setup.primaryID))
+                        .font(AppPlatform.panelBody.weight(.semibold))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer()
+                    Image(systemName: onlinePrimaryExpanded ? "chevron.down" : "chevron.right")
+                        .accessibilityHidden(true)
+                }
+                .foregroundStyle(KatTheme.accent)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("setup.online.primary")
+            .accessibilityAddTraits(onlinePrimaryExpanded ? .isSelected : [])
+            if onlinePrimaryExpanded {
+                languageColumn(primary: true, showTitle: false)
+            }
+            savePrimaryButton
             Text(L10n.text("Для разговора скачайте распознавание речи. Для текста и снимков достаточно войти в ChatGPT."))
                 .font(AppPlatform.panelBody).foregroundStyle(.secondary)
             LanguagePairPicker(selection: $model.languages, mode: .voice, model: packages.selectedTranslation,
@@ -427,6 +467,7 @@ struct LanguageSetupView: View {
                 languageColumn(primary: true)
                 languageColumn(primary: false)
             }.disabled(started || applying)
+            savePrimaryButton
             // Leading alignment: centered toggles of different widths looked misaligned on Mac.
             VStack(alignment: .leading, spacing: 12) {
                 Toggle(L10n.text("Перевод в обе стороны"), isOn: $twoWay).font(AppPlatform.settingsRowFont)
@@ -799,8 +840,7 @@ struct LanguageSetupView: View {
         return setupLanguageIndex.matchingRows(query: query).filter { primary || $0.id != setup.primaryID }
     }
     private func selectLanguage(_ id: String, primary: Bool) {
-        draftChanged = true
-        if primary { setup.primaryID = id; setup.targetIDs.removeAll { $0 == id } }
+        if primary { setup.selectPrimary(id) }
         else if setup.targetIDs.contains(id) { setup.targetIDs.removeAll { $0 == id } }
         else { setup.targetIDs.append(id) }
     }
@@ -814,13 +854,23 @@ struct LanguageSetupView: View {
         guard candidates.count == 1, let id = candidates.first?.id else { return }
         // Return confirms a target that is already checked. Only a row click toggles it off.
         if primary || !setup.targetIDs.contains(id) { selectLanguage(id, primary: primary) }
-        focusedColumn = primary ? .targets : .translation
+        focusedColumn = chatRouter.access.onlineMicrophone ? nil : (primary ? .targets : .translation)
     }
     #endif
-    private func languageColumn(primary: Bool) -> some View {
+    private func languageColumn(primary: Bool, showTitle: Bool = true) -> some View {
         let compact = setup.recognition && plan.compactRecognition == true
         return VStack(alignment: .leading, spacing: 8) {
-            Text(primary ? L10n.text("Основной язык") : L10n.text("Языки перевода")).font(AppPlatform.panelBody.weight(.semibold))
+            if showTitle {
+                Text(primary ? L10n.text("Основной язык") : L10n.text("Языки перевода")).font(AppPlatform.panelBody.weight(.semibold))
+                if primary {
+                    Text(TranslationLanguage.name(setup.primaryID))
+                        .font(AppPlatform.panelCaption).foregroundStyle(KatTheme.accent)
+                        .accessibilityIdentifier("setup.selectedPrimary")
+                } else {
+                    Text(names(setup.languages.filter { $0.rawValue != setup.primaryID }))
+                        .font(AppPlatform.panelCaption).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
             TextField(L10n.text("Поиск языка"), text: primary ? $primarySearch : $targetSearch)
                 .textFieldStyle(.roundedBorder).autocorrectionDisabled().font(AppPlatform.panelBody)
                 .focused($focusedColumn, equals: primary ? .primary : .targets)

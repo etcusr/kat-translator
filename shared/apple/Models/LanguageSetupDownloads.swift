@@ -56,13 +56,20 @@ extension PackageDownloadCoordinator {
         return result
     }
 
-    var languageSetup: LanguageSetup {
+    var savedLanguageSetup: LanguageSetup? {
         guard let data = UserDefaults.standard.data(forKey: "languageSetup"),
-              let value = try? JSONDecoder().decode(LanguageSetup.self, from: data), value.isValid else {
-            return LanguageSetup(primaryID: UserDefaults.standard.string(forKey: "translationSource") ?? "ru",
-                                 targetIDs: [UserDefaults.standard.string(forKey: "translationTarget") ?? "en"])
-        }
+              let value = try? JSONDecoder().decode(LanguageSetup.self, from: data), value.isValid else { return nil }
         return value
+    }
+    var languageSetup: LanguageSetup {
+        savedLanguageSetup ?? .initial(preferredLanguages: Locale.preferredLanguages)
+    }
+    /// A language-only change never applies a pending package plan or changes the live pair.
+    func savePrimaryLanguage(_ id: String) {
+        var value = languageSetup
+        value.selectPrimary(id)
+        guard value.primaryID == id else { return }
+        saveLanguageSetup(value)
     }
     func saveLanguageSetup(_ value: LanguageSetup) {
         guard value.isValid, let data = try? JSONEncoder().encode(value) else { return }

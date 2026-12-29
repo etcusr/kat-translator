@@ -28,6 +28,34 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
     public init(primaryID: String = "ru", targetIDs: [String] = ["en"], recognition: Bool = true, speech: Bool = true) {
         self.primaryID = primaryID; self.targetIDs = targetIDs; self.recognition = recognition; self.speech = speech
     }
+    /// Before the first explicit choice, use a supported device language.
+    /// The last translation, the detector and Kat's UI language are separate preferences.
+    public static func initial(preferredLanguages: [String]) -> LanguageSetup {
+        for identifier in preferredLanguages {
+            let locale = Locale.Language(identifier: identifier)
+            guard let code = locale.languageCode?.identifier else { continue }
+            let base = ["nb": "no", "fil": "tl"][code] ?? code
+            let variant = locale.script.map { base + "-" + $0.identifier }
+            for id in [variant, base].compactMap({ $0 }) {
+                guard let language = SpeechLanguage(rawValue: id), language.isEnabled else { continue }
+                let setup = LanguageSetup(primaryID: id, targetIDs: [id == "en" ? "ru" : "en"])
+                if setup.isValid { return setup }
+            }
+        }
+        return LanguageSetup(primaryID: "en", targetIDs: ["ru"])
+    }
+
+    /// Promoting a target swaps it with the old primary in place. In particular,
+    /// changing the only target into the primary still leaves a usable setup.
+    public mutating func selectPrimary(_ id: String) {
+        guard id != primaryID, let language = SpeechLanguage(rawValue: id), language.isEnabled,
+              TranslationModel.selectable.contains(where: { TranslationLanguage.details(language).connected(to: $0) })
+        else { return }
+        var seen = Set([id])
+        targetIDs = targetIDs.map { $0 == id ? primaryID : $0 }.filter { seen.insert($0).inserted }
+        primaryID = id
+    }
+
     public var languages: [SpeechLanguage] {
         var seen = Set<String>()
         return ([primaryID] + targetIDs).filter { seen.insert($0).inserted }.compactMap(SpeechLanguage.init(rawValue:))
