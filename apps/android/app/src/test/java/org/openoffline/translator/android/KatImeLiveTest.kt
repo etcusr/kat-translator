@@ -129,6 +129,31 @@ class KatImeLiveTest {
         assertNull(t.translation)
     }
 
+    @Test fun uncertainSpeechKeepsTheOriginalAndWithdrawsTheWholeSuggestion() {
+        val t = KatImeTranscript()
+        t.accept("Сначала.", false)
+        t.translated("First.")
+        t.accept("Нет <unk>…", false, uncertain = true)
+        assertTrue(t.reviewRequired)
+        assertTrue(t.translationFailed)
+        assertNull(t.translation)
+        t.accept("Продолжение.", false)
+        t.translated("A later translation.")
+        assertEquals("Сначала. Нет <unk>… Продолжение.", t.original)
+        assertNull(t.translation)
+    }
+
+    @Test fun trailingDraftNeverSplitsAPriceVersionOrUrlAtAPeriod() {
+        for (ending in listOf("Цена 12.50…", "Версия 4.2...", "Сайт kat.example…")) {
+            val t = KatImeTranscript()
+            val complete = "Он ответил «Хорошо!»"
+            assertEquals(complete, t.accept("$complete $ending", false))
+            assertEquals("$complete $ending", t.original)
+            assertEquals(ending, t.flush())
+            assertEquals("", t.flush())
+        }
+    }
+
     @Test fun delayedVadLeavesTheBeginningOfTheNextWordInTheNextBlock() {
         // At 291.744 s VAD had just reported 768 ms of silence, but two
         // frames of the next word were already in the microphone buffer.

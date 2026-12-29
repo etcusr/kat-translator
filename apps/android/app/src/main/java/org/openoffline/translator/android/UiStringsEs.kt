@@ -965,6 +965,7 @@ internal object UiStringsEs {
         "Проверка целостности не пройдена. Скачайте модель заново." to "La verificación de integridad ha fallado. Descargue el modelo de nuevo.",
         "Проверка целостности…" to "Verificando integridad…",
         "Проверьте адрес или номер в переводе." to "Comprueba la dirección o el número de la traducción.",
+        "Проверьте распознанный текст. Перевод приостановлен." to "Revisa la transcripción. Traducción en pausa.",
         "Проверьте числа, время, валюту и единицы измерения." to "Comprueba las cifras, la hora, la moneda y las unidades.",
         "Проверьте, сохранилось ли отрицание." to "Comprueba si se conserva la negación.",
         "Проверяем обновления…" to "Buscando actualizaciones…",
@@ -1035,9 +1036,9 @@ internal object UiStringsEs {
         "Распознавание речи поддерживается" to "Reconocimiento de voz compatible",
         "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "El reconocimiento de voz, la reproducción y la traducción de imágenes pueden admitir menos idiomas.",
         "Распознавание речи: скачайте пакет Meta" to "Reconocimiento de voz: descargue el paquete Meta",
-        "Распознавание текста" to "Reconocimiento de texto",
     )
     private fun part10() = mapOf(
+        "Распознавание текста" to "Reconocimiento de texto",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "El reconocimiento de texto con cámara aún no está disponible para este idioma. Elija otro idioma de origen o use el modo de texto o voz.",
         "Распознавание этого языка камерой пока не подключено. Используйте текстовый режим." to "El reconocimiento de texto con cámara aún no está disponible para este idioma. Use el modo de texto.",
         "Распознавание: %@ · Перевод: %@ · Всего: %@" to "Reconocimiento: %@ · Traducción: %@ · Total: %@",
@@ -1137,9 +1138,9 @@ internal object UiStringsEs {
         "Скрыть клавиатуру" to "Ocultar teclado",
         "Скрыть пояснения" to "Ocultar detalles",
         "Слишком большой объём данных для онлайн-перевода." to "El contenido es demasiado grande para traducirlo en línea.",
-        "Слишком много перенаправлений" to "Demasiadas redirecciones",
     )
     private fun part11() = mapOf(
+        "Слишком много перенаправлений" to "Demasiadas redirecciones",
         "Слишком много файлов в архиве" to "Demasiados archivos en el archivo comprimido",
         "Слова без словарного произношения и числа оставлены в оригинале." to "Las palabras sin pronunciación en el diccionario y los números se mantienen sin cambios.",
         "Слушаю…" to "Escuchando…",
@@ -1239,9 +1240,9 @@ internal object UiStringsEs {
         "Уменьшить изображение" to "Alejar",
         "Уместить изображение" to "Ajustar la imagen",
         "Управление записью" to "Controles de grabación",
-        "Условия VoxNexus и Gemma" to "Condiciones de VoxNexus y Gemma",
     )
     private fun part12() = mapOf(
+        "Условия VoxNexus и Gemma" to "Condiciones de VoxNexus y Gemma",
         "Условия использования модели" to "Condiciones de uso del modelo",
         "Установите %@ в разделе «Модели»." to "Instale %@ desde Modelos.",
         "Установите Index в разделе «Модели»." to "Instale Index desde Modelos.",

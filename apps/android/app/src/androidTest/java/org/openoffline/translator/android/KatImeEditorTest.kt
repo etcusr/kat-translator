@@ -126,6 +126,34 @@ class KatImeEditorTest {
     }
 
     @Test
+    fun aGeneratedPeriodDoesNotCollideWithAnExistingCommaOrQuestion() = onMain {
+        for (next in listOf(",", "?", "。", "؟")) {
+            val chat = field("Привет$next мир", 0, 6)
+            val link = chat.link()
+            val editor = requireNotNull(KatImeEditor.capture(link, Mode.SELECTION))
+            assertEquals("Hello...", editor.forPreview("Hello..."))
+            val preview = editor.forPreview("Hello.")
+            assertEquals("Hello", preview)
+            assertTrue(editor.commit(link, preview))
+            assertEquals("Hello$next мир", chat.text.toString())
+        }
+    }
+
+    @Test
+    fun refusesDraftThatGrewWhileTheEditorWasPreparingTheSelection() = onMain {
+        val chat = field("draft", 2)
+        val editor = object : InputConnectionWrapper(chat.link(), false) {
+            override fun setSelection(start: Int, end: Int): Boolean {
+                chat.append(" changed")
+                return super.setSelection(start, end)
+            }
+        }
+        val all = requireNotNull(KatImeEditor.capture(editor, Mode.ALL))
+        assertFalse(all.commit(editor, "X"))
+        assertEquals("draft changed", chat.text.toString())
+    }
+
+    @Test
     fun rejectsMissingOversizeAndMalformedTargets() = onMain {
         assertNull(KatImeEditor.capture(null, Mode.VOICE))
         assertNull(KatImeEditor.capture(field("draft").link(), Mode.SELECTION))

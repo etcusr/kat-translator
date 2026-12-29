@@ -32,7 +32,10 @@ internal class KatImeEditor private constructor(
     fun forPreview(value: String): String {
         if (mode != Mode.SELECTION) return value
         val next = initial.content.getOrNull(initial.right) ?: return value
-        return if (next in ".?!,;:…。！？" && value.endsWith(next) && !text.endsWith(next) &&
+        val marks = ".?!,;:…。！？、，؛،؟۔।"
+        val last = value.lastOrNull() ?: return value
+        val redundant = next == last || last in ".。" && text.last() !in marks
+        return if (next in marks && redundant && !text.endsWith(last) && !value.endsWith("...") &&
             value.dropLast(1).isNotBlank()) value.dropLast(1) else value
     }
 
@@ -57,7 +60,13 @@ internal class KatImeEditor private constructor(
                     // Even the default replaceText can ignore a failed setSelection.
                     // Verify the exact selection before replacing the entire draft.
                     if (!source.setSelection(start, end)) return false
-                    if (source.getSelectedText(0)?.toString() != text) return false
+                    // A field may have grown while composition was finishing. Looking at
+                    // the selected substring alone would miss a newly appended suffix.
+                    val selected = read(source, mode) ?: return false
+                    if (selected.left != start || selected.right != end || selected.content != text) return false
+                } else if (read(source, mode) != initial) {
+                    // Older editors commit at the *current* cursor after composing ends.
+                    return false
                 }
                 source.commitText(replacement, 1)
             }

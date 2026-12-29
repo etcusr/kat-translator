@@ -241,8 +241,9 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
         updateLive(preview, text)
         if (translatedPreview?.text == "…") updateLive(translatedPreview, tr("Перевожу…"))
     }
-    fun liveTranslation(text: String?) =
-        updateLive(translatedPreview, text ?: tr("Не удалось перевести. Проверьте модель в Kat."))
+    fun liveTranslation(text: String?, reviewRequired: Boolean = false) =
+        updateLive(translatedPreview, text ?: tr(if (reviewRequired) "Проверьте распознанный текст. Перевод приостановлен."
+            else "Не удалось перевести. Проверьте модель в Kat."))
 
     fun recognizing() {
         bar.removeAllViews()

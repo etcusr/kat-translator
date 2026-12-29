@@ -965,6 +965,7 @@ internal object UiStringsTr {
         "Проверка целостности не пройдена. Скачайте модель заново." to "Bütünlük doğrulaması başarısız. Modeli yeniden indirin.",
         "Проверка целостности…" to "Bütünlük doğrulanıyor…",
         "Проверьте адрес или номер в переводе." to "Çevirideki adresi veya numarayı kontrol edin.",
+        "Проверьте распознанный текст. Перевод приостановлен." to "Tanınan metni kontrol edin. Çeviri duraklatıldı.",
         "Проверьте числа, время, валюту и единицы измерения." to "Sayıları, saati, para birimini ve ölçü birimlerini kontrol edin.",
         "Проверьте, сохранилось ли отрицание." to "Olumsuzluğun korunup korunmadığını kontrol edin.",
         "Проверяем обновления…" to "Güncellemeler denetleniyor…",
@@ -1035,9 +1036,9 @@ internal object UiStringsTr {
         "Распознавание речи поддерживается" to "Konuşma tanıma destekleniyor",
         "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Konuşma tanıma, seslendirme ve görüntü çevirisi daha az dili destekleyebilir.",
         "Распознавание речи: скачайте пакет Meta" to "Konuşma tanıma: Meta paketini indirin",
-        "Распознавание текста" to "Metin tanıma",
     )
     private fun part10() = mapOf(
+        "Распознавание текста" to "Metin tanıma",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "Bu dil için kamerayla metin tanıma henüz kullanılamıyor. Başka bir kaynak dil seçin veya metin ya da ses modunu kullanın.",
         "Распознавание этого языка камерой пока не подключено. Используйте текстовый режим." to "Bu dil için kamerayla metin tanıma henüz kullanılamıyor. Metin modunu kullanın.",
         "Распознавание: %@ · Перевод: %@ · Всего: %@" to "Tanıma: %@ · Çeviri: %@ · Toplam: %@",
@@ -1137,9 +1138,9 @@ internal object UiStringsTr {
         "Скрыть клавиатуру" to "Klavyeyi gizle",
         "Скрыть пояснения" to "Ayrıntıları gizle",
         "Слишком большой объём данных для онлайн-перевода." to "İçerik çevrimiçi çeviri için çok büyük.",
-        "Слишком много перенаправлений" to "Çok fazla yönlendirme",
     )
     private fun part11() = mapOf(
+        "Слишком много перенаправлений" to "Çok fazla yönlendirme",
         "Слишком много файлов в архиве" to "Arşivde çok fazla dosya",
         "Слова без словарного произношения и числа оставлены в оригинале." to "Sözlükte telaffuzu bulunmayan sözcükler ve sayılar olduğu gibi bırakılır.",
         "Слушаю…" to "Dinleniyor…",
@@ -1239,9 +1240,9 @@ internal object UiStringsTr {
         "Уменьшить изображение" to "Uzaklaştır",
         "Уместить изображение" to "Görseli sığdır",
         "Управление записью" to "Kayıt kontrolleri",
-        "Условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşulları",
     )
     private fun part12() = mapOf(
+        "Условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşulları",
         "Условия использования модели" to "Model kullanım koşulları",
         "Установите %@ в разделе «Модели»." to "Modeller'den %@ yükleyin.",
         "Установите Index в разделе «Модели»." to "Modeller'den Index'i yükleyin.",

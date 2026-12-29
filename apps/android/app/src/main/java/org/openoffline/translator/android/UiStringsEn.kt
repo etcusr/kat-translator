@@ -965,6 +965,7 @@ internal object UiStringsEn {
         "Проверка целостности не пройдена. Скачайте модель заново." to "Integrity verification failed. Download the model again.",
         "Проверка целостности…" to "Verifying integrity…",
         "Проверьте адрес или номер в переводе." to "Check the address or number in the translation.",
+        "Проверьте распознанный текст. Перевод приостановлен." to "Check the transcript. Translation paused.",
         "Проверьте числа, время, валюту и единицы измерения." to "Check numbers, times, currencies and units.",
         "Проверьте, сохранилось ли отрицание." to "Check that the translation preserves the negation.",
         "Проверяем обновления…" to "Checking for updates…",
@@ -1035,9 +1036,9 @@ internal object UiStringsEn {
         "Распознавание речи поддерживается" to "Speech recognition supported",
         "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Speech recognition, speech playback, and image translation may support fewer languages.",
         "Распознавание речи: скачайте пакет Meta" to "Speech recognition: download the Meta package",
-        "Распознавание текста" to "Text recognition",
     )
     private fun part10() = mapOf(
+        "Распознавание текста" to "Text recognition",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "Camera text recognition is not available for this language yet. Choose another source language or use text or voice mode.",
         "Распознавание этого языка камерой пока не подключено. Используйте текстовый режим." to "Camera text recognition is not available for this language yet. Use text mode.",
         "Распознавание: %@ · Перевод: %@ · Всего: %@" to "Recognition: %@ · Translation: %@ · Total: %@",
@@ -1137,9 +1138,9 @@ internal object UiStringsEn {
         "Скрыть клавиатуру" to "Hide keyboard",
         "Скрыть пояснения" to "Hide details",
         "Слишком большой объём данных для онлайн-перевода." to "The content is too large for online translation.",
-        "Слишком много перенаправлений" to "Too many redirects",
     )
     private fun part11() = mapOf(
+        "Слишком много перенаправлений" to "Too many redirects",
         "Слишком много файлов в архиве" to "Too many archive entries",
         "Слова без словарного произношения и числа оставлены в оригинале." to "Words without dictionary pronunciations and numbers are left unchanged.",
         "Слушаю…" to "Listening…",
@@ -1239,9 +1240,9 @@ internal object UiStringsEn {
         "Уменьшить изображение" to "Zoom out",
         "Уместить изображение" to "Fit image",
         "Управление записью" to "Recording controls",
-        "Условия VoxNexus и Gemma" to "VoxNexus and Gemma terms",
     )
     private fun part12() = mapOf(
+        "Условия VoxNexus и Gemma" to "VoxNexus and Gemma terms",
         "Условия использования модели" to "Model terms of use",
         "Установите %@ в разделе «Модели»." to "Install %@ in Models.",
         "Установите Index в разделе «Модели»." to "Install Index in Models.",

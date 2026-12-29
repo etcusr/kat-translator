@@ -117,11 +117,19 @@ internal class KatImeTranscript {
     private var unfinished = ""
     var translationFailed = false
         private set
+    var reviewRequired = false
+        private set
     val hasTail get() = unfinished.isNotEmpty()
     val original get() = if (hasTail) "$source $unfinished".trimStart() else source.toString()
     val translation get() = target.toString().takeIf { !translationFailed && it.isNotBlank() }
 
-    fun accept(raw: String, overlap: Boolean): String {
+    fun accept(raw: String, overlap: Boolean, uncertain: Boolean = false): String {
+        if (uncertain) {
+            // A single unverified block invalidates the whole suggested reply.
+            reviewRequired = true
+            translationFailed = true
+            target.clear()
+        }
         if (raw.isBlank()) return ""
         val resuming = hasTail
         val words = if (resuming) resume(raw.trim(), overlap)
@@ -131,13 +139,28 @@ internal class KatImeTranscript {
         // Show it now but wait one block before translating it. Never defer
         // a whole string of unfinished blocks or change completed sentences.
         if (words.endsWith("...") || words.endsWith("…")) {
-            val split = words.trimEnd('.', '…').indexOfLast { it in ".!?。！？" } + 1
+            val split = completedPrefix(words.trimEnd('.', '…'))
             if (split > 0 || !resuming) {
                 unfinished = words.substring(split).trim()
                 return commit(words.take(split))
             }
         }
         return commit(words)
+    }
+
+    /** A dot inside a price, version or address cannot end the translated prefix.
+     * Keep any closing quote with the sentence that preceded the unfinished tail. */
+    private fun completedPrefix(text: String): Int {
+        for (i in text.indices.reversed()) {
+            val mark = text[i]
+            if (mark !in ".!?。！？؟۔।॥") continue
+            var end = i + 1
+            while (end < text.length && text[end] in ")]}»\"'”’」』）】") end++
+            if (mark == '.' && (text.getOrNull(i - 1) == '.' ||
+                    end < text.length && !text[end].isWhitespace())) continue
+            return end
+        }
+        return 0
     }
 
     private fun resume(next: String, overlap: Boolean): String {

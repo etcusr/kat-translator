@@ -1568,5 +1568,10 @@
     "en": "Clear search",
     "es": "Borrar búsqueda",
     "tr": "Aramayı temizle"
+  },
+  "Проверьте распознанный текст. Перевод приостановлен.": {
+    "en": "Check the transcript. Translation paused.",
+    "es": "Revisa la transcripción. Traducción en pausa.",
+    "tr": "Tanınan metni kontrol edin. Çeviri duraklatıldı."
   }
 }

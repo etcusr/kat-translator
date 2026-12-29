@@ -37,6 +37,8 @@ internal class KatImeEngine(private val app: Application) : Closeable {
         private set
     var targetCode = voiceTarget
         private set
+    var reviewRequired = false
+        private set
 
     private fun memory() = ActivityManager.MemoryInfo().also {
         app.getSystemService(ActivityManager::class.java).getMemoryInfo(it)
@@ -125,7 +127,8 @@ internal class KatImeEngine(private val app: Application) : Closeable {
             }
 
             val text = decode(id)
-            if (!partial && automaticFluid && id == selected && FluidSpeechExperiment.requiresReview(spoken, text)) {
+            val uncertain = !partial && id == FluidExperimentPackage.ID && FluidSpeechExperiment.requiresReview(spoken, text)
+            if (uncertain && automaticFluid) {
                 val alternate = RecognitionRouting.fluidReviewFallback(plan.verifiedFluidFallbacks(spoken),
                     plan.baselineRecognitionPackageId(spoken))
                 if (alternate != null) {
@@ -137,7 +140,15 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                     catch (_: Exception) { guard() }
                 }
             }
+            // Match the main Voice workspace. A successful alternate already returned.
+            // Keep the original visible even when the automatic retry was inconclusive.
+            if (uncertain) reviewRequired = true
             return if (partial) text else RecordingPreview.sentence(text)
+        } catch (failure: Exception) {
+            // An empty draft can still reuse a healthy recognizer. An interrupted or
+            // broken load must not keep the model lease until the next dictation cut.
+            if (partial && failure !is NoSpeechDetected) releaseRecognition()
+            throw failure
         } finally {
             if (!partial) releaseRecognition()
         }
@@ -145,6 +156,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
 
     fun translate(text: String, fromVoice: Boolean = false): String {
         guard()
+        check(!fromVoice || !reviewRequired)
         require(text.isNotBlank() && '\u0000' !in text)
         releaseRecognition()
         val (from, to) = if (fromVoice) spoken to voiceTarget
@@ -163,7 +175,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                 VoxEngine(path).use { runtime ->
                     vox = runtime
                     try {
-                        translatePieces(text) { part, whole ->
+                        translateImeDraft(text, from, to, ::guard) { part, whole ->
                             val clock = VoxSpokenClock.prepare(part, from, to, allowUnpunctuatedEnd = whole)
                             val prepared = VoxDecimalInput.prepare(clock, from, to, completeInput = whole)
                             guard()
@@ -180,7 +192,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                 IndexEngine.open(path, mtp = prefs.getBoolean("mtpEnabled", true)).use { runtime ->
                     index = runtime
                     try {
-                        translatePieces(text) { part, whole ->
+                        translateImeDraft(text, from, to, ::guard) { part, whole ->
                             val quality = whole && prefs.getBoolean("indexConditionalQuality", true)
                             val request = IndexRequest.qualityCandidate(part, from, to, quality)?.takeIf {
                                 IndexRequest.fits(runtime.tokens(it).size, runtime.sourceTokenCount(it.text))
@@ -197,30 +209,6 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                 }
             }
         }.also { guard() }
-    }
-
-    /** An over-limit chunk is discarded completely and both halves retried. */
-    private fun translatePieces(text: String, translate: (String, Boolean) -> String?): String {
-        val output = StringBuilder()
-        fun appendPiece(raw: String, whole: Boolean) {
-            guard()
-            val part = raw.trim()
-            if (part.isEmpty()) return
-            val answer = translate(part, whole)
-            guard()
-            if (answer == null) {
-                val (left, right) = TextSegments.bisect(raw)
-                appendPiece(left, false)
-                appendPiece(right, false)
-            } else {
-                check(answer.isNotBlank())
-                if (output.isNotEmpty()) output.append(if ('\n' in raw.takeWhile { it.isWhitespace() }) '\n' else ' ')
-                output.append(answer.trim())
-            }
-        }
-        appendPiece(text.trim(), true)
-        // The selected range can include a space separating it from the next word.
-        return text.takeWhile { it.isWhitespace() } + output + text.takeLastWhile { it.isWhitespace() }
     }
 
     fun cancel() {
