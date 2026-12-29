@@ -37,4 +37,8 @@ Each README includes 13 interface screenshots and nine short silent demos. Open 
 
 The [home page](https://etcusr.github.io/kat-translator/?language=en#demo) and [gallery](https://etcusr.github.io/kat-translator/screenshots/index.html?language=en&platform=windows) share a [media list](../../site/media.js). Changing the language keeps the selected platform. The iPhone, iPhone Duo and iPad videos come in all four languages. For Mac, Windows and Android the Spanish and Turkish pages label English videos with EN. The [guide](https://etcusr.github.io/kat-translator/guide/index.html) retains the 44-second walkthrough.
 
-The README keeps videos and screenshots in separate collapsed sections. All 24 MP4 files were decoded, including localized variants. On the site videos load only on request. Run `python3 scripts/validation/check_site_media.py` with Playwright and Chromium to check both READMEs, device switching, image dimensions and playback.
+The README keeps videos and screenshots in separate collapsed sections. Expand Videos and press play beneath a title. Each MP4 is a GitHub attachment whose permanent URL sits in its own paragraph inside `<details>`. When replacing a clip, update both the site file and the attachment in the corresponding README.
+
+On the home page, the player takes the place of the examples. Close it to bring the screenshots back. In the gallery it opens above the screenshots. Choosing another device stops playback. In the guide, press the cover to watch the walkthrough in place.
+
+All 24 MP4 files were decoded, including localized variants. On the site videos load only on request. Run `python3 scripts/validation/check_site_media.py` with Playwright and Chromium to check both READMEs, device switching, image dimensions and playback.

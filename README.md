@@ -9,13 +9,41 @@ Kat translates speech, text and words in photos. Download your languages and voi
 <details>
 <summary><strong>Videos</strong> · 9 short demos</summary>
 
-- **Mac Direct** · [▶ ⌥1, ⌥2 and dictation · 18s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-en.mp4?v=2) · [▶ Dictate a chat reply · 11s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-chat-en.mp4)
-- **Windows** · [▶ Select text and press Alt+1 · 8s](https://etcusr.github.io/kat-translator/assets/demos/kat-windows-en.mp4)
-- **Android** · [▶ Dictate a chat reply · 9s](https://etcusr.github.io/kat-translator/assets/readme/kat-android-dictation-en.mp4) · [▶ Translate a draft · 8s](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4)
-- **iPhone** · [▶ Ask a question out loud · 8s](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-en.mp4)
-- **iPhone Duo** · [▶ Voice translation on the inner screen · 8s](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-duo-en.mp4)
-- **iPad** · [▶ Translate a message · 8s](https://etcusr.github.io/kat-translator/assets/demos/kat-ipad-en.mp4)
-- **On a trip** · [▶ Catching a train · 16s](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-en.mp4)
+**Mac Direct** · ⌥1, ⌥2 and dictation · 18s
+
+https://github.com/user-attachments/assets/66156b15-737a-4b6e-8cb3-5a75444a9d56
+
+**Mac Direct** · Dictate a chat reply · 11s
+
+https://github.com/user-attachments/assets/485ad106-44cc-4f30-b597-914fa86e0d00
+
+**Windows** · Select text and press Alt+1 · 8s
+
+https://github.com/user-attachments/assets/6915ce3f-3462-42ce-8d17-2fb4ae676a7c
+
+**Android** · Dictate a chat reply · 9s
+
+https://github.com/user-attachments/assets/a3cec3f1-69c7-4a75-8fb4-1c628a702ffc
+
+**Android** · Translate a draft · 8s
+
+https://github.com/user-attachments/assets/acc08940-1c6a-46d3-853e-48891f5321f7
+
+**iPhone** · Ask a question out loud · 8s
+
+https://github.com/user-attachments/assets/de7c0c53-403e-4bf2-ba1a-a0287778c8e3
+
+**iPhone Duo** · Voice translation on the inner screen · 8s
+
+https://github.com/user-attachments/assets/31b35677-909e-4d44-bd2e-16a2328480e3
+
+**iPad** · Translate a message · 8s
+
+https://github.com/user-attachments/assets/4e2abae7-6958-47d4-a11e-645ffa52ce21
+
+**On a trip** · Catching a train · 16s
+
+https://github.com/user-attachments/assets/bfd2ebed-49ee-4485-a960-a9e7a64b3163
 
 Shortcuts and dictation are animated using examples translated by Kat. [How we made the demos](docs/publication/readme-media-2026-12-29.md)
 

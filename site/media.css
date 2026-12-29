@@ -20,10 +20,22 @@
 }
 .clip time { margin-left: auto; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--muted) }
 .clip:first-child .play { color: var(--bg); background: var(--signal); border-color: var(--signal) }
-.demo-player video:not(:fullscreen) {
-  width: min(98vw, 1560px, calc((100dvh - 82px) * var(--ratio)));
-  max-height: calc(100dvh - 82px); aspect-ratio: var(--ratio);
+.spotlight .clip { width: 100% }
+.clip[aria-current] { color: var(--signal) }
+.inline-player {
+  width: min(100%, 1120px, calc((100svh - 110px) * var(--ratio)));
+  min-width: 0; justify-self: center; margin-inline: auto;
 }
+.inline-player:not([hidden]) + .examples { display: none }
+.inline-player > div {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 10px; font-size: clamp(15px, 1.3vw, 19px);
+}
+.inline-player strong { font-weight: 560 }
+.inline-player video:not(:fullscreen) {
+  width: 100%; aspect-ratio: var(--ratio); border-radius: 12px; background: #000;
+}
+.album .inline-player { margin-bottom: var(--gutter) }
 .album #status { margin-block: 22px 10px }
 .album .clips { display: flex; flex-wrap: wrap; gap: 0 36px; margin-bottom: clamp(26px, 3vw, 50px) }
 .album .clip { border-bottom: 0 }

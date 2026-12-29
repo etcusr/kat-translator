@@ -50,17 +50,11 @@ small, .caption { color: var(--muted); line-height: 1.5; font-size: 14px }
 .play { color: var(--signal) }
 .play svg { width: 17px; margin-left: 2px }
 .phone { border-radius: 15% / 7%; box-shadow: 0 0 0 5px #101114, 0 0 0 6px #88898d, 0 0 0 8px #2c2d31, 4px 13px 10px #0005, 14px 30px 60px #000b }
-.showreel { display: block; width: 100%; position: relative; isolation: isolate; overflow: hidden; border: 1px solid #34383c; border-radius: calc(var(--radius) * 1.25) }
-.showreel img { width: 100%; aspect-ratio: 16/9; transition: transform .4s ease }
-.showreel .play { position: absolute; bottom: 8%; right: 5%; width: clamp(46px, 5vw, 80px); height: auto; aspect-ratio: 1; color: var(--bg); background: var(--signal); border: none }
-.showreel svg { width: 42%; height: 42% }
-.showreel time { position: absolute; bottom: 9%; left: 6%; color: var(--ink); padding: 4px 8px; font-feature-settings: "tnum"; font-weight: 570; font-size: 14px; background: #0b0c0ecc; border-radius: 5px }
 dialog { width: 100%; max-width: none; height: 100%; max-height: none; color: var(--ink); background: transparent; padding: 0; border: 0; margin: 0; overflow: hidden }
 dialog[open] { display: flex; justify-content: center; align-items: center; flex-direction: column }
 dialog::backdrop { background: #050608f5 }
 .round { background: var(--panel); width: 46px; height: 46px; border: 1px solid #ffffff32; color: var(--ink) }
 .exit { position: absolute; z-index: 2; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)) }
-dialog video { width: min(96vw, 1500px, calc((100dvh - 140px) * 16/9)); max-height: calc(100dvh - 140px); aspect-ratio: 16/9; border-radius: 10px; background: #000 }
 .viewport { display: flex; margin-top: 18px; max-width: 96vw; max-height: calc(100dvh - 112px); overflow: auto; overscroll-behavior: contain }
 .viewport img { cursor: zoom-in; display: block; margin: auto; max-height: calc(100dvh - 112px); max-width: min(90vw, 1600px); object-fit: contain; flex: none }
 .magnified img { cursor: zoom-out; max-width: none; max-height: none; width: auto }
@@ -73,7 +67,6 @@ dialog video { width: min(96vw, 1500px, calc((100dvh - 140px) * 16/9)); max-heig
   .btn:hover { background: #ddff88 }
   .locale a:hover { background: var(--panel) }
   .locale summary:hover { border-color: var(--copy) }
-  .showreel:hover img { transform: scale(1.035) }
 }
 @media (max-width: 1080px) {
   .site-head nav { gap: 17px; font-size: 14px; margin-right: 22px }
@@ -101,14 +94,11 @@ dialog video { width: min(96vw, 1500px, calc((100dvh - 140px) * 16/9)); max-heig
   .btn { font-size: 15px; min-height: 52px; padding: 13px 19px; gap: 8px; border-radius: 12px }
 }
 @media (max-height: 510px) and (orientation: landscape) {
-  dialog video { width: 100%; max-height: 100dvh }
   .exit { right: 8px; top: 8px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important }
 }
-dialog.portrait video { width: min(100vw, calc((100dvh - 56px) * 9 / 16)); max-height: calc(100dvh - 56px); aspect-ratio: 9/16 }
-dialog video:fullscreen { width: 100%; max-height: 100%; height: 100%; border-radius: 0 }
 @media (max-width: 349px) {
   .site-head .brand { font-size: 19px }
   .site-head .brand img { width: 32px }

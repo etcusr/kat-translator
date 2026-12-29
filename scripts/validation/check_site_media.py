@@ -4,7 +4,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
 from threading import Thread
-from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -28,13 +27,11 @@ def check_readme(path):
     text = path.read_text(encoding="utf-8")
     videos, shots = re.findall(r"<details>(.*?)</details>", text, re.S)
     assert "#download" in text.split("<details>")[0]
-    assert text.count(".mp4") == videos.count(".mp4") > 0
+    assets = re.findall(r"^https://github\.com/user-attachments/assets/([0-9a-f-]{36})$", videos, re.M)
+    assert len(set(assets)) == len(assets) == 9
+    assert text.count("/user-attachments/assets/") == len(assets)
     assert text.count("<img ") == shots.count("<img ") > 0
-    assert "<img " not in videos and ".mp4" not in shots
-    for url in re.findall(r"\]\((https://[^)]+\.mp4[^)]*)\)", videos):
-        p = urlsplit(url).path
-        assert p.startswith("/kat-translator/assets/"), p
-        assert (SITE / p.removeprefix("/kat-translator/")).is_file(), p
+    assert ".mp4" not in text
     for p in re.findall(r'(?:src|href)="(site/assets/[^"]+)"', shots):
         assert (ROOT / p).is_file(), p
 
@@ -66,19 +63,19 @@ def check_route(page, base, lang, route):
         clips = page.locator(".clip").all()
         assert clips, device
         for clip in clips:
+            before = page.url
             clip.click()
-            movie = page.locator("dialog[open] video")
-            assert movie.get_attribute("src") == clip.get_attribute("href")
-            movie.evaluate("""async v => {
-              if (v.readyState < 1) await new Promise((ok, fail) => {
-                v.onloadedmetadata = ok;
-                v.onerror = () => fail(v.src);
-                setTimeout(() => fail(v.src), 5000);
-              });
-            }""")
-            assert movie.evaluate("v => Math.abs(v.videoWidth / v.videoHeight - parseFloat(getComputedStyle(v).aspectRatio)) < .001")
+            assert page.url == before and not page.locator("dialog[open]").count()
+            movie = page.locator("#inline-player video")
+            assert movie.get_attribute("src") == clip.get_attribute("data-src")
+            page.wait_for_function("""() => {
+              const v = document.querySelector('#inline-player video');
+              return v && v.controls && v.playsInline && !v.paused && v.currentTime > 0;
+            }""", timeout=6000)
+            assert movie.evaluate("v => Math.abs(v.videoWidth / v.videoHeight - v.clientWidth / v.clientHeight) < .02")
             assert movie.evaluate("v => Math.round(v.duration)") == int(clip.locator("time").inner_text().split(":")[1])
-            page.keyboard.press("Escape")
+            page.locator("#inline-player button").click()
+            assert not page.locator("video").count()
 
 
 def main():
@@ -95,6 +92,15 @@ def main():
                 for lang in ("en", "ru", "es", "tr"):
                     for width in (390, 1366):
                         page.set_viewport_size({"width": width, "height": 844})
+                        guide = "index" if lang == "en" else lang
+                        page.goto(f"http://127.0.0.1:{server.server_port}/guide/{guide}.html")
+                        video = page.locator("video.showreel")
+                        assert video.evaluate("v => v.playsInline && v.preload === 'none'")
+                        page.locator(".guide-film button").click()
+                        page.wait_for_function("""() => {
+                            const v = document.querySelector('.showreel');
+                            return v.controls && !v.paused && v.currentTime > 0;
+                        }""", timeout=6000)
                         for route in ("index.html", "screenshots/index.html"):
                             check_route(page, f"http://127.0.0.1:{server.server_port}", lang, route)
                             assert not errors, errors

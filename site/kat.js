@@ -24,8 +24,7 @@ const Kat = (() => {
     guide: root + 'guide/' + (lang === 'en' ? 'index' : lang) + '.html',
     gallery: root + 'screenshots/index.html?language=' + lang,
     privacy: root + 'privacy/index.html?language=' + lang + (lang === 'ru' ? '#ru' : '#en'),
-    repo: 'https://github.com/etcusr/kat-translator',
-    film: root + 'assets/film/kat-' + lang + '.mp4'
+    repo: 'https://github.com/etcusr/kat-translator'
   };
   url.download = (page === 'home' ? '' : url.home) + '#download';
   const art = {
@@ -102,7 +101,6 @@ const Kat = (() => {
   document.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon));
   document.querySelectorAll('[data-to]').forEach(node => node.href = url[node.dataset.to] + (node.dataset.suffix || ''));
   const asset = id => root + 'assets/tour/' + id.replace('@',lang) + '.webp';
-  const poster = url.film.replace('.mp4','.webp');
   const dialog = document.createElement('dialog');
   document.body.append(dialog);
   const exit = `<button class="round exit" aria-label="${close}" autofocus>${icon('close')}</button>`;
@@ -116,38 +114,11 @@ const Kat = (() => {
   dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
   dialog.onclose = () => {
     if (dialog.open) return;
-    const player = dialog.querySelector('video');
-    if (player) {
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-    }
     dialog.replaceChildren();
     dialog.onkeydown = null;
   };
-  function play(start = 0, clip = null) {
-    const portrait = !clip && matchMedia('(orientation: portrait) and (max-width: 860px)').matches;
-    const src = clip ? clip.src : portrait ? root + 'assets/film/portrait-' + lang + '.mp4' : url.film;
-    const label = clip ? clip.title : video;
-    show('<video id="kat-demo" controls playsinline preload="metadata"></video>', label,
-      clip ? 'player demo-player' : portrait ? 'player portrait' : 'player');
-    const movie = dialog.querySelector('video');
-    movie.setAttribute('aria-label', label);
-    if (clip) movie.style.setProperty('--ratio', clip.width / clip.height);
-    else movie.poster = src.replace('.mp4', '.webp');
-    movie.src = src;
-    if (start) movie.currentTime = start;
-    movie.play().catch(() => { /* Keep the native play button available. */ });
-  }
-  document.querySelectorAll('[data-play]').forEach(el => {
-    el.href = url.film + (el.dataset.play ? '#t=' + el.dataset.play : '');
-    el.onclick = e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      play(Number(el.dataset.play));
-    };
-  });
   function lightbox(items, index) {
+    document.querySelector('main video')?.pause();
     show(`<div class="viewport"><img alt=""></div>
       <div class="photo-tools"><button class="round prev" aria-label="${prev}">${icon('arrow')}</button>
       <span aria-live="polite"></span><button class="round next" aria-label="${next}">${icon('arrow')}</button>
@@ -184,5 +155,5 @@ const Kat = (() => {
     };
     step(0);
   }
-  return { root, lang, url, asset, icon, poster, play, lightbox, zoom, download, gallery, guide, video };
+  return { root, lang, url, asset, icon, close, lightbox, zoom, download, gallery, guide, video };
 })();

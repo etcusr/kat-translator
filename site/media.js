@@ -101,19 +101,68 @@ const KatMedia = (() => {
       'demos/kat-windows-' + ui + '.mp4', 8, 1280,1080)]
   };
 
+  // One player per page. Release the old source on close or device change.
+  const slot = document.getElementById('inline-player');
+  let active;
+  function dismiss(restore = false) {
+    if (!active) return;
+    const { player, control } = active;
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    control.removeAttribute('aria-current');
+    slot.hidden = true;
+    slot.replaceChildren();
+    active = null;
+    if (restore) control.focus({ preventScroll: true });
+  }
+  function play(movie) {
+    if (active?.movie !== movie) {
+      dismiss();
+      const control = document.querySelector('.clip[data-src="' + movie.src + '"]');
+      const player = document.createElement('video');
+      player.controls = true;
+      player.playsInline = true;
+      player.setAttribute('aria-label', movie.title);
+      player.width = movie.width;
+      player.height = movie.height;
+      player.src = movie.src;
+
+      const title = document.createElement('strong');
+      title.textContent = movie.title;
+      const close = document.createElement('button');
+      close.className = 'round';
+      close.setAttribute('aria-label', Kat.close);
+      close.innerHTML = icon('close');
+      close.onclick = () => dismiss(true);
+      const bar = document.createElement('div');
+      bar.append(title, close);
+      slot.style.setProperty('--ratio', movie.width / movie.height);
+      slot.replaceChildren(bar, player);
+      slot.hidden = false;
+      control.setAttribute('aria-current','true');
+      active = { movie, player, control };
+    }
+    const { player } = active;
+    if (player.ended) player.currentTime = 0;
+    player.play().catch(() => { /* The built-in controls still work. */ });
+    player.focus({ preventScroll: true });
+    const bounds = slot.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > innerHeight) slot.scrollIntoView({ block: 'center' });
+  }
+  slot.onkeydown = event => {
+    if (event.key === 'Escape' && !document.fullscreenElement) dismiss(true);
+  };
+
   function watch(movie, title = movie.title, className = 'clip') {
-    const link = document.createElement('a');
-    link.className = className;
-    link.href = movie.src;
-    link.setAttribute('aria-haspopup','dialog');
-    link.innerHTML = '<span class="play">' + icon('play') + '</span><span>' + title + '</span>' +
+    const button = document.createElement('button');
+    button.className = className;
+    button.dataset.src = movie.src;
+    button.setAttribute('aria-controls',slot.id);
+    button.innerHTML = '<span class="play">' + icon('play') + '</span><span>' + title + '</span>' +
       '<time datetime="PT' + movie.seconds + 'S">0:' + String(movie.seconds).padStart(2,'0') + '</time>';
-    link.onclick = event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      Kat.play(0, movie);
-    };
-    return link;
+    button.onclick = () => play(movie);
+    return button;
   }
 
   function screenshot(items, index, lazy = false) {
@@ -162,6 +211,7 @@ const KatMedia = (() => {
     });
     group.replaceChildren(...tabs);
     function update() {
+      dismiss();
       const requested = new URLSearchParams(location.search).get('platform');
       const key = requested === 'macos-preview' ? 'mac' : requested;
       const device = Object.hasOwn(names,key) ? key : preferred();

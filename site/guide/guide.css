@@ -1,5 +1,26 @@
 /* Hallmark · macrostructure: Narrative Workflow · tone: direct · anchor hue: lime (#caff38) */
 .overview, .instructions section { display: grid; grid-template-columns: 1.15fr 1fr; gap: 7%; align-items: center; padding-block: calc(var(--space) * .74) }
+.guide-film { position: relative; display: grid; justify-items: center }
+.guide-film button {
+  position: absolute; inset: 0; justify-content: center; border-radius: var(--radius);
+  background: linear-gradient(transparent 65%, #0006);
+}
+.guide-film .play {
+  width: 62px; height: 62px; color: var(--bg); background: var(--signal);
+  border: none; box-shadow: 0 4px 18px #0007;
+}
+.guide-film .play svg { width: 26px; height: 26px }
+.guide-film time {
+  position: absolute; left: 16px; bottom: 14px; padding: 3px 8px; border-radius: 6px;
+  color: var(--ink); background: #0b0c0ecc; font-variant-numeric: tabular-nums;
+}
+.showreel:not(:fullscreen) {
+  width: min(100%, calc((100svh - 60px) * 16 / 9)); justify-self: center;
+  border-radius: var(--radius); background: #000;
+}
+.guide-film:has([height="1440"]), .showreel[height="1440"]:not(:fullscreen) {
+  width: min(100%, calc((100svh - 60px) * 9 / 16)); justify-self: center;
+}
 .overview h1 { font-size: clamp(46px, 5.5vw, 86px) }
 .overview p { margin: 24px 0 15px; max-width: 24em; font-size: clamp(18px, 1.6vw, 25px) }
 .topics { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(24px, 3.5vw, 50px); position: sticky; top: 0; z-index: 1; background: var(--bg); border-block: 1px solid var(--stroke); font-size: clamp(16px, 1.4vw, 20px); font-weight: 580 }

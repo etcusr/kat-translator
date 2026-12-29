@@ -9,13 +9,41 @@ Kat переводит речь, текст и надписи на фото. З�
 <details>
 <summary><strong>Видео</strong> · 9 коротких демо</summary>
 
-- **Mac Direct** · [▶ ⌥1, ⌥2 и диктовка · 18 с](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-ru.mp4?v=2) · [▶ Диктовка в чате · 11 с](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-chat-ru.mp4)
-- **Windows** · [▶ Выделение текста и Alt+1 · 8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-windows-ru.mp4)
-- **Android** · [▶ Диктовка в чате · 9 с](https://etcusr.github.io/kat-translator/assets/readme/kat-android-dictation-ru.mp4) · [▶ Перевод черновика · 8 с](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard-ru.mp4)
-- **iPhone** · [▶ Вопрос голосом · 8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-ru.mp4)
-- **iPhone Duo** · [▶ Голосовой перевод на внутреннем экране · 8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-duo-ru.mp4)
-- **iPad** · [▶ Перевод сообщения · 8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-ipad-ru.mp4)
-- **В поездке** · [▶ На вокзале · 16 с](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-ru.mp4)
+**Mac Direct** · ⌥1, ⌥2 и диктовка · 18 с
+
+https://github.com/user-attachments/assets/bd805830-3283-4429-adf6-77b38f0c5aca
+
+**Mac Direct** · Диктовка в чате · 11 с
+
+https://github.com/user-attachments/assets/cf12adee-6df0-4d9b-b5e2-22de7304b576
+
+**Windows** · Выделение текста и Alt+1 · 8 с
+
+https://github.com/user-attachments/assets/f222c832-d796-4d66-9cdf-f9c189032017
+
+**Android** · Диктовка в чате · 9 с
+
+https://github.com/user-attachments/assets/d782ee9e-3b97-444a-9236-60a3563c708d
+
+**Android** · Перевод черновика · 8 с
+
+https://github.com/user-attachments/assets/1943a06f-ab64-4d87-a997-ae7a5bf2f4ec
+
+**iPhone** · Вопрос голосом · 8 с
+
+https://github.com/user-attachments/assets/f44d983b-b95c-4c04-ba87-81894914dfb9
+
+**iPhone Duo** · Голосовой перевод на внутреннем экране · 8 с
+
+https://github.com/user-attachments/assets/d976fc81-7851-4e5b-9b21-439aae1c2239
+
+**iPad** · Перевод сообщения · 8 с
+
+https://github.com/user-attachments/assets/d4ce9649-37b7-43f2-a350-f8658fd7222b
+
+**В поездке** · На вокзале · 16 с
+
+https://github.com/user-attachments/assets/0d426a62-6d9f-461d-b128-2c8b6b40f6e9
 
 Шорткаты и диктовка показаны в анимации на примерах перевода Kat. [Как сделаны демо](docs/publication/readme-media-2026-12-29.ru.md)
 
