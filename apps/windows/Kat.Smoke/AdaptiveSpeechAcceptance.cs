@@ -18,6 +18,15 @@ internal static class AdaptiveSpeechAcceptance
         Need(AdaptiveRecognition.Choose(new[]{Score(a,0,100),Score(b,0,10)},a,new Dictionary<string,double>{{a,.03},{b,.07}})==a,"Broad floor ignored.");
         Need(AdaptiveRecognition.Choose(new[]{Score(a,0,1) with{Completed=4}},a,empty)==null,"Incomplete promoted.");
         Need(AdaptiveRecognition.Edits(AdaptiveRecognition.Tokens("Don't. НЕ"),AdaptiveRecognition.Tokens("DON’T не"))==0,"Common normalization.");
+        Need(AdaptiveRecognition.Edits([],["слово"])==1&&AdaptiveRecognition.Edits(["a","b","c"],["a","d"])==2&&
+            AdaptiveRecognition.Edits(["a","d"],["a","b","c"])==2,"Asymmetric edit distance.");
+        var shortText=Enumerable.Repeat("x",1000).ToArray();
+        var longText=Enumerable.Repeat("x",5000).ToArray();
+        long start=GC.GetAllocatedBytesForCurrentThread();
+        int edits=AdaptiveRecognition.Edits(shortText,longText);
+        long allocated=GC.GetAllocatedBytesForCurrentThread()-start;
+        Need(edits==4000&&allocated<16384&&AdaptiveRecognition.Edits(longText,shortText)==5000,"Calibration size limits or scratch buffers.");
+        Console.WriteLine($"EDIT_DISTANCE_PASS allocated_bytes={allocated}");
         var device=new AutoSpeechPolicy.Device(16UL<<30,8UL<<30,8UL<<30,true);
         AutoSpeechPolicy.Candidate[] models=[new(a,true,false),new(b,true,false),new("Whisper",true,false)];
         Need(AutoSpeechPolicy.Resolve("en",device,models,b) is {Backend:"TinyASR",Calibrated:true,Fallback:false},"Measured route not honored.");

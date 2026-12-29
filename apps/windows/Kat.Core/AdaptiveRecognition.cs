@@ -31,11 +31,14 @@ public static class AdaptiveRecognition
     public static int Edits(string[] a,string[] b)
     {
         if(a.Length>1000||b.Length>5000)return Math.Max(a.Length,b.Length);
-        int[] row=Enumerable.Range(0,b.Length+1).ToArray();
+        if(a.Length==0||b.Length==0)return Math.Max(a.Length,b.Length);
+        if(b.Length>a.Length)(a,b)=(b,a);
+        int[] row=new int[b.Length+1],next=new int[b.Length+1];
+        for(int j=0;j<row.Length;j++)row[j]=j;
         for(int i=0;i<a.Length;i++){
-            int[] next=new int[b.Length+1];next[0]=i+1;
+            next[0]=i+1;
             for(int j=0;j<b.Length;j++)next[j+1]=Math.Min(Math.Min(next[j]+1,row[j+1]+1),row[j]+(a[i]==b[j]?0:1));
-            row=next;
+            (row,next)=(next,row);
         }return row[^1];
     }
     static double Error(Score s)=>(double)s.Errors/s.Words;
