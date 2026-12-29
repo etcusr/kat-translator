@@ -92,6 +92,8 @@ For on-demand loading, open Settings → Memory and diagnostics and turn on Memo
 
 ## Quick setup in the development build
 
+In a short window or with large text, scroll to the end of the form for download information and actions. With enough space, they stay at the bottom of the screen.
+
 Tap Settings → Quick setup to review languages, recommended packages and the download size. Back or Later returns to Settings. Opening this screen starts no download. The same wizard is available under Models. For language search, the download panel makes room for the keyboard. Select a language or dismiss the keyboard to see the updated size.
 
 If a speed check is incomplete, tap Check again. Both language searches, your selections and the recognition switch stay in place. Later keeps your saved plan. If the current pair already has an offline model, choose Text to translate without a speech download.
@@ -113,6 +115,10 @@ Select text in another app and look for Kat translator under More in the selecti
 When you switch apps, your draft stays available while Android keeps Kat running. If Android ends the process, return through Recents. Text shows the completed result again if it is still in history and Save translation text is enabled. Editing the original prevents an old result from returning. You can share an unsaved sample again from the source app. Tap Translate to start a new translation.
 
 ## History limits in the development build
+
+Use the search field in History to find words in the original and translation together. For example, “метро subway” finds a saved Russian sentence containing “метро” whose English translation contains “subway”. Long entries show the matching passage. Tap Show full text to expand both sides. The copy buttons always use the complete text.
+
+In Camera, repeated text is translated once per offline photo, with each label kept in place. A steady viewfinder rechecks even a visually similar frame after a short pause. With two-way translation enabled, an empty image prompts you to adjust the shot.
 
 In Settings → Translation history, enter a limit and tap Done on the numeric keyboard. The keyboard closes and the history settings stay open. Text and image limits are independent. Keeping two texts and one picture leaves the older entry with text only. New limits take effect when you exit Settings.
 
