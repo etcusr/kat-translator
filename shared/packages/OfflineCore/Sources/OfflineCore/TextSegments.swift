@@ -29,17 +29,22 @@ public enum TextSegments {
         }
         // Keep decimal, price, date and time separators between their digits.
         func numericInterior(_ i: Int) -> Bool {
-            let separators = ".,:/-‑٫٬\u{a0}\u{202f}"
-            return (digit(i - 1) && digit(i))
-                || (separators.contains(characters[i - 1]) && digit(i - 2) && digit(i))
-                || (separators.contains(characters[i]) && digit(i - 1) && digit(i + 1))
+            let separators = ".,:/-‑–٫٬'’\u{2009}\u{a0}\u{202f}"
+            let left = characters[i - 1], right = characters[i]
+            if digit(i - 1) {
+                return digit(i) || (separators.contains(right) && digit(i + 1))
+            }
+            guard digit(i) else { return false }
+            return "+-−＋－".contains(left)
+                || left.unicodeScalars.first?.properties.generalCategory == .currencySymbol
+                || (separators.contains(left) && digit(i - 2))
         }
         // Search outwards, keeping the original left tie-break without
         // allocating an array of candidates for each kind of boundary.
-        func nearest(_ predicate: (Int) -> Bool) -> Int? {
-            for delta in 0...radius {
-                if middle - delta >= lower, predicate(middle - delta) { return middle - delta }
-                if delta > 0, middle + delta <= upper, predicate(middle + delta) { return middle + delta }
+        func nearest(_ predicate: (Int) -> Bool, includingEdges: Bool = false) -> Int? {
+            for delta in 0...(includingEdges ? middle : radius) {
+                if middle - delta > 0, predicate(middle - delta) { return middle - delta }
+                if delta > 0, middle + delta < characters.count, predicate(middle + delta) { return middle + delta }
             }
             return nil
         }
@@ -70,7 +75,9 @@ public enum TextSegments {
                     return cut
                 }
             }
-            return nearest { !numericInterior($0) } ?? middle
+            // Even a short token can fill the middle window (X123.45Y).
+            // Leave a number intact if either outer edge is reachable.
+            return nearest({ !numericInterior($0) }, includingEdges: true) ?? middle
         }
         let cut = boundary()
         let index = text.index(text.startIndex, offsetBy: cut)

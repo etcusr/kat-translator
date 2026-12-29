@@ -51,6 +51,16 @@ final class TextSegmentsTests: XCTestCase {
             XCTAssertTrue(left.contains(token) || right.contains(token), text)
         }
     }
+    func testRetryCanUseOuterEdgesForCompactAmounts() throws {
+        for token in ["123.45", "−12.5", "€123.45", "+23", "12 345", "12’345", "2026‑07‑14", "١٢٣٫٤٥"] {
+            for input in ["X" + token + "Y", "价" + token + "元", token + "点", "到" + token] {
+                let parts = try TextSegments.split(input) { $0.count <= token.count }
+                XCTAssertEqual(parts.joined(), input)
+                XCTAssertTrue(parts.contains(token), "\(input) → \(parts)")
+            }
+        }
+    }
+
     func testImpossibleBudgetThrowsInsteadOfLosingText() {
         XCTAssertThrowsError(try TextSegments.split("Я") { $0.utf8.count <= 1 })
     }
