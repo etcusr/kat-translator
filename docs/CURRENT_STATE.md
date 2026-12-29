@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**In development · Windows.** Automatic source detection precedes local model selection. Index setup checks usable physical RAM. Alt+1 can show the original selection and cancel a request while keeping the draft. Recording and WAV storage run in the background. [Cases and checks](benchmarks/windows-routing-2026-12-29/README.md).
+
 **In development · Windows translation and speech.** [The second round of checks](benchmarks/windows-quality-2026-12-29/README.md) covers automatic detection after links and timestamps, preservation of numbers during speech recognition and indentation in translations. Editing the source now clears obsolete copy and share actions.
 
 **In development · Windows after 0.1.2 (49).** Fixed the [compact language picker](benchmarks/windows-interaction-2026-12-29/README.md), online draft line breaks and handling of long pauses. When available memory drops, Auto considers calibration results for the remaining recognizers. Local speech prepares the next phrase during playback.

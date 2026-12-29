@@ -14,6 +14,8 @@
 
 **In development after 0.1.2 (49).** In the Alt+1 window, open the language picker and type a code such as `ru` or a language name. Enter selects an exact code or the only match. The footer shows your configured translate shortcut. If a voice is unavailable, hover over the speaker icon for details. [Windows tests](../../docs/benchmarks/windows-interaction-2026-12-29/README.md).
 
+**Alt+1 and models in development builds.** Use the expand button in the compact window to edit the selected text. Esc during translation cancels the request and keeps the draft. Press Esc again after cancellation to close the window. With automatic source detection, Kat checks the actual pair before offering local setup. Index requires at least 11.5 GiB of usable RAM and a passing benchmark. [Details](../../docs/benchmarks/windows-routing-2026-12-29/README.md).
+
 **Text and speech in development builds.** After a failed translation of selected text, Alt+1 shows the editor and lets you retry. Changing the input or language pair clears the old text result. When a two-way translation reverses direction, the speaker uses the actual source language. [Windows quality checks](../../docs/benchmarks/windows-quality-2026-12-29/README.md).
 
 ## Updates and data

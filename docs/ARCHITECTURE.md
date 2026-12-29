@@ -206,6 +206,10 @@ Overall component map. Current versions and limitations: [CURRENT_STATE](CURRENT
 
 ## Windows text and voice
 
+`TranslationModelRouting.ProbeTextAsync` gives both windows one detection result for local routing and setup. Explicit Online keeps server-side detection. `IndexCapability` separates hardware eligibility, benchmark qualification and headroom at load time. Each backend profile is read once per check.
+
+`RecordingPackets` passes only the filled buffer range to Silero and clears buffers on return to the pool. `RecognitionPcm` writes at most 64 KiB at a time to TinyASR and NeMo. With input recording retention enabled, `HistoryFileStore.RecordVoiceAsync` writes a WAV header and PCM16 to a temporary file while computing the digest, then renames it. [Checks](benchmarks/windows-routing-2026-12-29/README.md).
+
 The main and Alt+1 windows in `apps/windows/Kat.Desktop` keep the selected pair and the direction of a completed translation separate. `Kat.Core/TextLanguageDetector.cs` samples the original for fastText. VoxNexus and Index share paragraph, literal data and split rules in `VoxTranslator.cs`. Online translation uses `PlanWire.Paragraphs` for line layout and validates the final block count before accepting a result.
 
 `LiveVoice`, `LongRecordingRecognition` and `NemoRecognizer` share `RecordingTranscript`. A forced audio cut allows deduplication against the immediately preceding clip only. Pauses and empty recognitions end that overlap. [Windows checks and limitations](benchmarks/windows-quality-2026-12-29/README.md).
