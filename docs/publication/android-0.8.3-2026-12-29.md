@@ -23,3 +23,9 @@ Source [3211c2e2](https://github.com/etcusr/kat-translator/tree/3211c2e2b14ef3b7
 Android 12+ · ARM64 · 550,474,955 bytes
 
 SHA-256 `b0a6c8525ad30bd34025becad8561a99d995b9d03293170c4f6f3ede133d8b6b`
+
+## Published files
+
+[Integration e47de0d1](https://github.com/etcusr/kat-translator/commit/e47de0d1638b9c76860dc6ecbc368876671449ca) · [Site and feed ba1e7d26](https://github.com/etcusr/kat-translator/commit/ba1e7d26ce9fb25023cb58781d40afaf9f6d6de8) · [GitHub Pages check](https://github.com/etcusr/kat-translator/actions/runs/52514547311)
+
+After deployment on 29 December 2026, the [site](https://etcusr.github.io/kat-translator/) and [update feed](https://etcusr.github.io/kat-translator/updates/android.json) returned HTTP 200. Both Android links pointed to 0.8.3 in all four languages. The Kat client fetched build 43 metadata without redirects. The signed APK, source supplement and SHA256SUMS downloaded from GitHub matched the local files byte for byte. The other platform feeds were unchanged.

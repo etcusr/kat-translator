@@ -23,3 +23,9 @@
 Android 12+ · ARM64 · 550 474 955 байт
 
 SHA-256 `b0a6c8525ad30bd34025becad8561a99d995b9d03293170c4f6f3ede133d8b6b`
+
+## Опубликованные файлы
+
+[Интеграция e47de0d1](https://github.com/etcusr/kat-translator/commit/e47de0d1638b9c76860dc6ecbc368876671449ca) · [Сайт и каталог ba1e7d26](https://github.com/etcusr/kat-translator/commit/ba1e7d26ce9fb25023cb58781d40afaf9f6d6de8) · [Проверка GitHub Pages](https://github.com/etcusr/kat-translator/actions/runs/52514547311)
+
+После публикации 29 декабря 2026 года [сайт](https://etcusr.github.io/kat-translator/) и [каталог обновлений](https://etcusr.github.io/kat-translator/updates/android.json) ответили HTTP 200. Обе ссылки Android ведут на 0.8.3 для всех четырёх языков. Клиент Kat получил каталог 43 напрямую без перенаправлений. Подписанный APK, архив исходников и файл SHA256SUMS скачаны с GitHub и побайтно сверены. Другие каталоги платформ остались без изменений.
