@@ -16,7 +16,14 @@ import OfflineCore
     @Published private(set) var readingOrderFallback = false
     @Published private(set) var takingPhoto = false
     @Published var forceOpenOCR = false
-    @Published private(set) var frozen: UIImage?
+    @Published private(set) var frozen: UIImage? {
+        didSet {
+            stillID = frozen == nil ? nil : UUID()
+            ocr.discardStill()
+        }
+    }
+    private var stillID: UUID?
+    private var emptyFrames = 0
     @Published private(set) var overlay: UIImage?
     @Published private(set) var cameraDenied = false
     @Published private(set) var error: String?
@@ -58,7 +65,8 @@ import OfflineCore
         frame = nil; overlay = nil; anchor = []; lastOCR = 0
     }
     func clearTextResult() {
-        scene += 1; ocrTask?.cancel(); translation.clearScene(); overlay = nil; message = nil
+        scene += 1; ocrTask?.cancel(); ocr.discardStill()
+        translation.clearScene(); overlay = nil; message = nil
     }
     init(packages: PackageDownloadCoordinator, history: HistoryModel? = nil) {
         self.packages = packages; self.history = history
@@ -71,9 +79,9 @@ import OfflineCore
     /// A frame-sized raster with text fitting for every block took the main actor on each block update.
     /// Render off it, one at a time; only the newest blocks of the current scene are shown (audit 22.10, iOS C2).
     private func scheduleOverlay(_ blocks: [TranslatedImageBlock]) {
-        guard let frame else { return }
         overlayRevision += 1
-        guard !blocks.isEmpty else { overlay = nil; return }
+        pendingOverlay = nil
+        guard let frame, !blocks.isEmpty else { overlay = nil; return }
         pendingOverlay = (blocks, CGSize(width: frame.width, height: frame.height), overlayRevision, scene)
         guard overlayTask == nil else { return }
         overlayTask = Task {
@@ -206,7 +214,8 @@ import OfflineCore
         let language = forceSource ?? pair?.first ?? source
         let initialTarget = pair?.other(than: language) ?? target
         let force = !automatic && forceOpenOCR && packages.ocr(language) != nil, modelURL = automatic ? nil : packages.ocr(language)?.installedURL
-        let order: ImageReadingOrder = frozen == nil ? .standard : readingOrder
+        let stillID = self.stillID
+        let order: ImageReadingOrder = stillID == nil ? .standard : readingOrder
         recognizing = true; error = nil; readingOrderFallback = false; lastOCR = ProcessInfo.processInfo.systemUptime
         ocrTask = Task {
             var destination = initialTarget
@@ -238,7 +247,8 @@ import OfflineCore
                 }
                 guard pair != nil || ((automatic || localModel.supports(source: language, target: destination)) &&
                       TranslationLanguage.details(destination).connected(to: localModel)) else { throw PipelineError.modelLanguageUnavailable }
-                let result = try await ocr.recognize(image, source: automatic ? nil : language, forceOpen: force, modelURL: modelURL, readingOrder: order)
+                let result = try await ocr.recognize(image, source: automatic ? nil : language, forceOpen: force,
+                    modelURL: modelURL, mergeParagraphs: stillID != nil, readingOrder: order, stillID: stillID)
                 try Task.checkCancellation()
                 guard id == generation, sceneID == scene, active, pair == self.pair,
                       pair != nil || (automatic == automaticSource && (automatic || language == source) && destination == target) else { return }
@@ -246,6 +256,7 @@ import OfflineCore
                 anchor = signature; engine = result.engine
                 readingOrderFallback = !result.blocks.isEmpty && result.appliedReadingOrder != order
                 if !result.blocks.isEmpty {
+                    emptyFrames = 0
                     let resolved: SpeechLanguage
                     if automatic {
                         let text = result.blocks.map(\.text).joined(separator: "\n")
@@ -271,9 +282,21 @@ import OfflineCore
                                   translation.ready, translation.model == choice else { return }
                         }
                     }
-                    translation.submit(result.blocks, source: resolved, target: destination)
+                    if stillID == nil {
+                        translation.submitLiveFrame(result.blocks, source: resolved, target: destination,
+                                                    recognitionSeconds: result.processingSeconds)
+                    } else {
+                        translation.submit(result.blocks, source: resolved, target: destination,
+                                           recognitionSeconds: result.processingSeconds)
+                    }
+                } else if stillID != nil {
+                    error = CameraError.noText.localizedDescription
+                } else {
+                    // A small sign can disappear without changing the 16x16
+                    // signature. Tolerate a single missed frame before clearing.
+                    emptyFrames += 1
+                    if emptyFrames == 2 { translation.clearScene() }
                 }
-                if frozen != nil && result.blocks.isEmpty { error = CameraError.noText.localizedDescription }
             } catch PipelineError.textNeedsLanguage where pair != nil {
                 if id == generation, sceneID == scene, frozen != nil { needsDirection = true }
             } catch is CancellationError {} catch { if id == generation && sceneID == scene { self.error = error.localizedDescription } }
@@ -281,29 +304,37 @@ import OfflineCore
     }
     func takePicture() async {
         guard canCapture else { return }
-        takingPhoto = true; let id = generation
+        takingPhoto = true; let id = generation, request = router.generation
         defer { takingPhoto = false }
         do {
             let image = try await capture.takePhoto()
-            guard active, id == generation, !Task.isCancelled else { return }
+            guard active, id == generation, request == router.generation, !Task.isCancelled else { return }
             await usePicture(image)
-        } catch { if id == generation { self.error = error.localizedDescription } }
+        } catch { if id == generation && request == router.generation && !Task.isCancelled { self.error = error.localizedDescription } }
     }
     func importData(_ data: Data) async {
+        let id = generation, request = router.generation
         do {
             let image = try await Task.detached(priority: .userInitiated) { try CameraOverlay.decode(data) }.value
-            guard active, !Task.isCancelled else { return }
+            guard active, id == generation, request == router.generation, !Task.isCancelled else { return }
             await usePicture(image)
-        } catch { self.error = error.localizedDescription }
+        } catch {
+            guard active, id == generation, request == router.generation, !Task.isCancelled else { return }
+            self.error = error.localizedDescription
+        }
     }
     /// Imports a picked photo from its temporary file and removes the file (audit 22.10, iOS C5).
     func importFile(_ file: URL) async {
         defer { try? FileManager.default.removeItem(at: file) }
+        let id = generation, request = router.generation
         do {
             let image = try await Task.detached(priority: .userInitiated) { try CameraOverlay.decode(file: file) }.value
-            guard active, !Task.isCancelled else { return }
+            guard active, id == generation, request == router.generation, !Task.isCancelled else { return }
             await usePicture(image)
-        } catch { self.error = error.localizedDescription }
+        } catch {
+            guard active, id == generation, request == router.generation, !Task.isCancelled else { return }
+            self.error = error.localizedDescription
+        }
     }
     private func usePicture(_ image: CGImage) async {
         guard active else { return }
@@ -315,10 +346,8 @@ import OfflineCore
         ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
         await capture.stop()
-        let signature = await Task.detached(priority: .userInitiated) { CameraOverlay.signature(image) }.value
-        guard active, sceneID == scene else { return }
-        frameSignature = signature
-        recognize(image,signature:signature)
+        guard active, sceneID == scene, !Task.isCancelled else { return }
+        recognize(image, signature: [])
     }
     func changedOptions() async {
         needsDirection = false
@@ -330,9 +359,7 @@ import OfflineCore
             return
         }
         guard let frozen = frozen?.cgImage else { return }
-        let signature = await Task.detached(priority: .userInitiated) { CameraOverlay.signature(frozen) }.value
-        guard active, sceneID == scene else { return }
-        recognize(frozen,signature:signature)
+        recognize(frozen, signature: [])
     }
     func resume() async {
         needsDirection = false

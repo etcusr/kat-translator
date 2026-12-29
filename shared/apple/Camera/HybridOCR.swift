@@ -31,6 +31,19 @@ final class HybridOCR: @unchecked Sendable {
     private let queue = DispatchQueue(label: "org.openoffline.ocr", qos: .userInitiated)
     private var native: UnsafeMutableRawPointer?
     private var modelPath: String?
+    // Access only on queue. A frozen image has its own identity, unrelated
+    // to the small, lossy signatures used to detect live camera movement.
+    private struct StillKey: Equatable {
+        let id: UUID
+        let source: SpeechLanguage?
+        let forceOpen: Bool
+        let modelURL: URL?
+        let cpuOnly: Bool
+    }
+    private var still: (key: StillKey, lines: [ImageTextBlock])?
+    private var dictionary: (url: URL, labels: [String])?
+    func discardStill() { queue.async { self.still = nil } }
+
     private static let recognitionLanguages: [String] = {
         let request = VNRecognizeTextRequest(); request.recognitionLevel = .accurate
         return (try? request.supportedRecognitionLanguages()) ?? []
@@ -38,7 +51,7 @@ final class HybridOCR: @unchecked Sendable {
     static func supports(_ language: SpeechLanguage) -> Bool {
         recognitionLanguages.contains { $0 == language.rawValue || $0.hasPrefix(language.rawValue + "-") }
     }
-    func recognize(_ image: CGImage, source: SpeechLanguage?, forceOpen: Bool, modelURL: URL?, mergeParagraphs: Bool = false, readingOrder: ImageReadingOrder = .standard, cpuOnly: Bool = false) async throws -> OCRObservation {
+    func recognize(_ image: CGImage, source: SpeechLanguage?, forceOpen: Bool, modelURL: URL?, mergeParagraphs: Bool = false, readingOrder: ImageReadingOrder = .standard, cpuOnly: Bool = false, stillID: UUID? = nil) async throws -> OCRObservation {
         try Task.checkCancellation()
         let cancellation = OCRCancellation()
         return try await withTaskCancellationHandler {
@@ -48,7 +61,16 @@ final class HybridOCR: @unchecked Sendable {
                 var blocks: [ImageTextBlock] = []
                 var recognitionStarted = ProcessInfo.processInfo.systemUptime
                 let useVision = !forceOpen && (source.map(Self.supports) ?? true)
-                if useVision {
+                let key = stillID.map { StillKey(id: $0, source: source, forceOpen: forceOpen, modelURL: modelURL, cpuOnly: cpuOnly) }
+                let reused: Bool
+                if let key, let previous = self.still, previous.key == key {
+                    blocks = previous.lines
+                    reused = true
+                } else {
+                    self.still = nil
+                    reused = false
+                }
+                if !reused && useVision {
                     let request = VNRecognizeTextRequest(); request.recognitionLevel = .accurate
                     if cpuOnly {
                         request.preferBackgroundProcessing = true
@@ -71,7 +93,7 @@ final class HybridOCR: @unchecked Sendable {
                         guard let text = result.topCandidates(1).first?.string, !text.isEmpty else { return nil }
                         return ImageTextBlock(text: text, box: Self.box(result.boundingBox))
                     }
-                } else {
+                } else if !reused {
                     guard source == .russian || source == .english, let modelURL else { throw CameraError.modelNeeded }
                     if self.modelPath != modelURL.path {
                         if let old = self.native { ot_ocr_free(old) }; self.native = nil; self.modelPath = nil
@@ -79,7 +101,13 @@ final class HybridOCR: @unchecked Sendable {
                         self.native = native; self.modelPath = modelURL.path
                     }
                     guard let native = self.native, let dictURL = Bundle.main.url(forResource: source == .russian ? "ocr-eslav-characters" : "ocr-english-characters", withExtension: "json") else { throw CameraError.recognition }
-                    let dictionary = try JSONDecoder().decode([String].self, from: Data(contentsOf: dictURL))
+                    let dictionary: [String]
+                    if let cached = self.dictionary, cached.url == dictURL {
+                        dictionary = cached.labels
+                    } else {
+                        dictionary = try JSONDecoder().decode([String].self, from: Data(contentsOf: dictURL))
+                        self.dictionary = (dictURL, dictionary)
+                    }
                     let request = VNDetectTextRectanglesRequest(); request.reportCharacterBoxes = false
                     recognitionStarted = ProcessInfo.processInfo.systemUptime
                     try VNImageRequestHandler(cgImage: image).perform([request])
@@ -115,6 +143,10 @@ final class HybridOCR: @unchecked Sendable {
                     }
                 }
                 try cancellation.check()
+                if let key, !reused, !blocks.isEmpty { self.still = (key, blocks) }
+                #if targetEnvironment(simulator) && KAT_CAMERA_FIXTURE
+                if key != nil { print("KAT_STILL_OCR reused=\(reused) lines=\(blocks.count)") }
+                #endif
                 let structured = ImageTextLayout.structuredBlocks(blocks, order: readingOrder)
                 let ordered = structured ?? ImageTextLayout.shortGridRows(blocks) ??
                     (mergeParagraphs ? ImageTextLayout.paragraphs(blocks) : Self.group(blocks))
@@ -140,6 +172,7 @@ final class HybridOCR: @unchecked Sendable {
         }
         return output
     }
-    func unload() async { await withCheckedContinuation { c in queue.async { if let p = self.native { ot_ocr_free(p) }; self.native = nil; self.modelPath = nil; c.resume() } } }
+    func unload() async { await withCheckedContinuation { c in queue.async { if let p = self.native { ot_ocr_free(p) }; self.native = nil; self.modelPath = nil
+        self.still = nil; self.dictionary = nil; c.resume() } } }
     deinit { if let native { ot_ocr_free(native) } }
 }

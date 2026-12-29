@@ -4005,6 +4005,22 @@ final class TranslatorUITests: XCTestCase {
         let app = cameraFixture("screen")
         XCTAssertTrue(app.buttons["camera.close"].waitForExistence(timeout: 60))
         XCTAssertFalse(app.buttons["camera.permissionSettings"].exists)
+        let copy = app.buttons["camera.copyResult"]
+        XCTAssertTrue(copy.waitForExistence(timeout: 60))
+        let ready = expectation(for: NSPredicate(format: "enabled == true AND hittable == true"), evaluatedWith: copy)
+        wait(for: [ready], timeout: 10)
+        copy.tap()
+        XCTAssertEqual(copy.value as? String, "Скопировано")
+        previewEvidence("camera-direct-copy")
+        let layout = app.buttons["camera.readingOrder"]
+        XCTAssertTrue(layout.isEnabled)
+        layout.tap()
+        let table = app.buttons["Таблица по строкам"]
+        XCTAssertTrue(table.waitForExistence(timeout: 10))
+        table.tap()
+        // A single line is not a table. Keep the text and show fallback.
+        XCTAssertTrue(app.staticTexts["Структура не подтверждена. Используется обычный порядок чтения."].waitForExistence(timeout: 15))
+        XCTAssertTrue(copy.waitForExistence(timeout: 10))
         verifyMorning(app)
     }
 
@@ -4074,7 +4090,7 @@ final class TranslatorUITests: XCTestCase {
     }
 
     @MainActor func testCameraGalleryWithVox() {
-        let app = cameraFixture("denied")
+        let app = cameraFixture("denied", imageHistory: false)
         let camera = app.segmentedControls.buttons["Камера"]
         XCTAssertTrue(camera.waitForExistence(timeout: 30))
         // On a fresh install the segmented control can already be in the

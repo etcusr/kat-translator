@@ -113,6 +113,7 @@ struct CameraView: View, Equatable {
             importer.cancel(); importError = nil
         }
         .onChange(of: access.access) { _, _ in
+            importer.cancel()
             // Re-prepare local OCR on returning offline. Never submit the previous capture.
             Task { await model.close(); if app.usingCamera { await app.openCamera() } }
         }
@@ -180,11 +181,24 @@ struct CameraView: View, Equatable {
             if url != nil, language == model.source { Task { await model.changedOptions() } }
         }
         .onChange(of:selectedPhoto) { _,item in
+            guard let item else { return }
             importError = nil
-            guard let item else { importer.cancel(); return }
+            let request = access.generation
             importer.start(load: { try await item.loadTransferable(type: PickedImageFile.self) },
                 cleanup: { try? FileManager.default.removeItem(at: $0.url) },
-                consume: { await model.importFile($0.url) })
+                consume: { file in
+                    guard request == access.generation else { return }
+                    await model.importFile(file.url)
+                })
+        }
+        .onChange(of: importer.busy) { _, busy in
+            // Clear the selection after success or failure so picking the
+            // same item again produces a new change.
+            if !busy { selectedPhoto = nil }
+        }
+        .onChange(of: model.frozen) { _, _ in
+            frozenZoom = 1
+            photoOffset = .zero
         }
         .onChange(of:scenePhase) { _,phase in
             if phase == .background {
@@ -294,6 +308,7 @@ struct CameraView: View, Equatable {
             if model.frozen != nil {
                 Button { showText = true } label: { largeActionLabel(L10n.text("Текст перевода"),"text.alignleft") }
                     .disabled(translation.translated.isEmpty)
+                copyResult
                 Button { Task { await model.savePicture() } } label: { largeActionLabel(L10n.text("Сохранить"),"square.and.arrow.down") }
                     .disabled(!model.canSave)
                 Button {
@@ -429,7 +444,7 @@ struct CameraView: View, Equatable {
                     if !importer.busy, let shortcut = model.statusShortcut { packageHint(model.status, shortcut) }
                     else { Text(importer.busy ? L10n.text("Открываю изображение…") : model.status).font(.caption).lineLimit(2) }
                     Spacer(minLength: 0)
-                } else { pictureActions }
+                } else { pictureActions; copyResult }
             }
             if model.needsDirection, let pair = model.pair {
                 DirectionChoice(pair: pair, choose: model.chooseDirection)
@@ -464,6 +479,15 @@ struct CameraView: View, Equatable {
                         .disabled(translation.translated.isEmpty).accessibilityLabel(L10n.text("Текст перевода"))
                 }
     }
+    @ViewBuilder private var copyResult: some View {
+        if translation.complete, model.frozen != nil {
+            CopyTextButton(text: translation.translated.map(\.translation).joined(separator: "\n\n"),
+                           title: L10n.text("Скопировать перевод"), showsTitle: typeSize.isAccessibilitySize)
+                .accessibilityIdentifier("camera.copyResult")
+                .disabled(importer.busy || model.opening || model.takingPhoto)
+        }
+    }
+
     private var galleryButton: some View {
         PhotosPicker(selection: $selectedPhoto, matching: .images, photoLibrary: .shared()) {
                     if typeSize.isAccessibilitySize { largeActionLabel(L10n.text("Галерея"),"photo") }
@@ -501,17 +525,17 @@ struct CameraView: View, Equatable {
                     }
                 } label: {
                     if typeSize.isAccessibilitySize {
-                        largeActionLabel(model.frozen != nil ? L10n.text("Ещё фото") : !model.active ? L10n.text("Запустить") : L10n.text("Снять"), "camera.fill")
+                        largeActionLabel(!model.active ? L10n.text("Запустить") : model.frozen != nil ? L10n.text("Ещё фото") : L10n.text("Снять"), "camera.fill")
                     } else { VStack(spacing: 4) {
                         ZStack {
                             Circle().stroke(.white, lineWidth: 3).frame(width: 60, height: 60)
                             if model.frozen == nil && model.active { Circle().fill(.white).frame(width: 48, height: 48) }
                             else { Image(systemName: "camera.fill").font(.title2).foregroundStyle(.white) }
                         }
-                        Text(model.frozen != nil ? L10n.text("Ещё фото") : !model.active ? L10n.text("Запустить") : L10n.text("Снять")).font(.caption.weight(.semibold))
+                        Text(!model.active ? L10n.text("Запустить") : model.frozen != nil ? L10n.text("Ещё фото") : L10n.text("Снять")).font(.caption.weight(.semibold))
                     } }
                 }.disabled(model.opening || model.takingPhoto || importer.busy || (model.active && model.frozen == nil && (!model.canCapture || account.onlineBlocked)))
-                    .accessibilityLabel(model.frozen != nil ? L10n.text("Вернуться к камере") : !model.active ? L10n.text("Запустить камеру") : L10n.text("Снять и перевести"))
+                    .accessibilityLabel(!model.active ? L10n.text("Запустить камеру") : model.frozen != nil ? L10n.text("Вернуться к камере") : L10n.text("Снять и перевести"))
                     .accessibilityIdentifier("camera.capture")
     }
     private var captureControls: some View {
@@ -522,7 +546,7 @@ struct CameraView: View, Equatable {
                 Spacer()
                 shutterButton
                 Spacer()
-                Color.clear.frame(width: 80, height: 72).accessibilityHidden(true)
+                ZStack { copyResult }.frame(width: 80, height: 72)
             }
         }.fixedSize(horizontal: false, vertical: true)
     }

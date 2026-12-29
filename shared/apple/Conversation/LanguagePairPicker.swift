@@ -35,7 +35,7 @@ struct LanguagePairPicker: View {
         Button {
             var value = selection
             #if os(iOS)
-            if mode == .text {
+            if mode == .text || mode == .camera {
                 value.reverseTextDirection(detectedSource: detectedSource)
             } else {
                 value.reverse()
