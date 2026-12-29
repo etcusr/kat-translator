@@ -10,7 +10,19 @@ struct HistoryView: View {
     @State private var openedImage: (id: UUID, url: URL)?
     @State private var deleting: HistoryEntry?
     @State private var expanded = Set<UUID>()
+    #if os(macOS)
+    @State private var query = ""
+    @State private var results: HistorySearch.Results?
+    #endif
+
     var body: some View {
+        #if os(macOS)
+        let search = HistorySearch(query: query, entries: history.entries)
+        let current = results?.request == search ? results : nil
+        let visible = search.query.isEmpty ? history.entries : (current?.visible ?? [])
+        #else
+        let visible = history.entries
+        #endif
         NavigationStack {
             List {
                 if let error = history.error { Text(error).foregroundStyle(.orange) }
@@ -19,9 +31,9 @@ struct HistoryView: View {
                 #else
                 if history.entries.isEmpty { emptyHistory }
                 #endif
-                ForEach(history.entries) { entry in
+                ForEach(visible) { entry in
                     #if os(macOS)
-                    Section { desktopEntry(entry) }
+                    Section { desktopEntry(entry, match: current?.matches[entry.id]) }
                     #else
                     Section {
                         ViewThatFits(in: .horizontal) {
@@ -57,11 +69,27 @@ struct HistoryView: View {
                 }
             }
                 #if os(macOS)
+                .task(id: search) {
+                    guard !search.query.isEmpty else { results = nil; return }
+                    do {
+                        try await Task.sleep(for: .milliseconds(130))
+                        let hits = try await search.find()
+                        try Task.checkCancellation()
+                        results = hits
+                    } catch is CancellationError { }
+                    catch { history.error = error.localizedDescription }
+                }
                 .overlay {
                     if history.entries.isEmpty && history.error == nil {
                         emptyHistory
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                    } else if current?.visible.isEmpty == true && history.error == nil && !search.query.isEmpty {
+                        ContentUnavailableView.search
+                            .accessibilityIdentifier("history.noMatches")
                     }
+                }
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    if !history.entries.isEmpty { searchBar(filtering: !search.query.isEmpty, current: current) }
                 }
                 #endif
                 .katScreenSurface().katPanelTypography().navigationTitle(L10n.text("История переводов"))
@@ -137,7 +165,39 @@ struct HistoryView: View {
     }
     #endif
     #if os(macOS)
-    private func desktopEntry(_ entry: HistoryEntry) -> some View {
+    private func searchBar(filtering: Bool, current: HistorySearch.Results?) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField(L10n.text("Оригинал") + " / " + L10n.text("Перевод"), text: $query)
+                .textFieldStyle(.plain)
+                .accessibilityIdentifier("history.search")
+            if !query.isEmpty {
+                if let current {
+                    Text(verbatim: "\(current.visible.count) / \(history.entries.count)")
+                        .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                } else if filtering {
+                    ProgressView().controlSize(.small)
+                }
+                Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
+                    .buttonStyle(.plain).foregroundStyle(.secondary)
+                    .accessibilityLabel(L10n.text("Отмена"))
+                    .accessibilityIdentifier("history.clearSearch")
+            }
+            if filtering, let id = history.playingID, current?.matches[id] == nil {
+                // Keep pause and stop reachable when a filter hides the playing row.
+                PlaybackControls(active: true, paused: history.isPaused, disabled: false,
+                    speed: history.playbackSpeed, startLabel: L10n.text("Послушать"),
+                    identifier: "history.playback." + id.uuidString,
+                    start: {}, stop: history.stopPlayback, pauseResume: history.togglePause,
+                    selectSpeed: history.setPlaybackSpeed)
+                    .buttonStyle(.borderless)
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+        .padding(.leading, 16).padding(.trailing, 54).padding(.vertical, 8)
+    }
+    private func desktopEntry(_ entry: HistoryEntry, match: HistorySearch.Match?) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
                 Text(entryTitle(entry))
@@ -158,15 +218,15 @@ struct HistoryView: View {
                         .accessibilityIdentifier("history.expand." + entry.id.uuidString)
                         .accessibilityValue(full ? "expanded" : "collapsed")
                 }
-                Text(full ? text.original : HistoryPreview.text(text.original))
+                Text(verbatim: full ? text.original : (match?.original ?? HistoryPreview.text(text.original)))
                     .font(.system(size: 16)).lineSpacing(3)
                     .foregroundStyle(entry.isOriginalAudio ? .primary : .secondary).textSelection(.enabled)
                     .accessibilityIdentifier("history.original." + entry.id.uuidString)
                 if !entry.isOriginalAudio {
-                Text(full ? text.translation : HistoryPreview.text(text.translation))
-                    .font(.system(size: 16)).lineSpacing(3)
-                    .textSelection(.enabled)
-                    .accessibilityIdentifier("history.translation." + entry.id.uuidString)
+                    Text(verbatim: full ? text.translation : (match?.translation ?? HistoryPreview.text(text.translation)))
+                        .font(.system(size: 16)).lineSpacing(3)
+                        .textSelection(.enabled)
+                        .accessibilityIdentifier("history.translation." + entry.id.uuidString)
                 }
             } else {
                 Text(L10n.text("Текст не сохранён или удалён по настройкам хранения"))
@@ -206,6 +266,7 @@ struct HistoryView: View {
         Button(role: .destructive) { deleting = entry } label: { Image(systemName: "trash") }
             .buttonStyle(.borderless).help(L10n.text("Удалить запись"))
             .accessibilityLabel(L10n.text("Удалить запись"))
+            .accessibilityIdentifier("history.delete." + entry.id.uuidString)
     }
     @ViewBuilder private func copyButtons(_ text: HistoryText, translation: Bool) -> some View {
         if translation { CopyTextButton(text: text.translation, title: L10n.text("Скопировать перевод"), showsTitle: true) }
@@ -250,11 +311,84 @@ struct HistoryView: View {
 enum HistoryPreview {
     static let limit = 240
     static func isLong(_ value: String) -> Bool {
-        value.count > limit || value.filter { $0.isNewline }.count > 2
+        var lines = 1
+        for (index, character) in value.enumerated() {
+            if index >= limit { return true }
+            if character.isNewline {
+                lines += 1
+                if lines > 3 { return true }
+            }
+        }
+        return false
     }
     static func text(_ value: String) -> String {
         guard isLong(value) else { return value }
-        let singleLine = value.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
-        return singleLine.count > limit ? String(singleLine.prefix(limit)) + "…" : singleLine
+        // A pasted document may contain thousands of lines. Stop at the
+        // first omitted character, preserving grapheme clusters and full copy.
+        var preview = "", count = 0, pendingSpace = false
+        for character in value {
+            if character.isWhitespace {
+                pendingSpace = count > 0
+                continue
+            }
+            if count == limit { return preview + "…" }
+            if pendingSpace {
+                preview.append(" ")
+                count += 1
+                pendingSpace = false
+                if count == limit { return preview + "…" }
+            }
+            preview.append(character)
+            count += 1
+        }
+        return preview
     }
 }
+
+#if os(macOS)
+/// Search the full text off the main actor. A result refers to its source
+/// snapshot so removals and retention changes invalidate old snippets.
+struct HistorySearch: Equatable, Sendable {
+    struct Match: Sendable {
+        let original: String?
+        let translation: String?
+    }
+    struct Results: Sendable {
+        let request: HistorySearch
+        var visible: [HistoryEntry] = []
+        var matches: [UUID: Match] = [:]
+    }
+    let query: String
+    let entries: [HistoryEntry]
+
+    init(query: String, entries: [HistoryEntry]) {
+        self.query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.entries = self.query.isEmpty ? [] : entries
+    }
+
+    nonisolated func find() async throws -> Results {
+        var result = Results(request: self)
+        for entry in entries {
+            try Task.checkCancellation()
+            guard let text = entry.text else { continue }
+            let original = snippet(text.original)
+            let translation = entry.isOriginalAudio ? nil : snippet(text.translation)
+            if original != nil || translation != nil {
+                result.visible.append(entry)
+                result.matches[entry.id] = Match(original: original, translation: translation)
+            }
+        }
+        return result
+    }
+
+    private func snippet(_ text: String) -> String? {
+        guard let range = text.localizedStandardRange(of: query) else { return nil }
+        let firstEnd = text.index(text.startIndex, offsetBy: HistoryPreview.limit, limitedBy: text.endIndex) ?? text.endIndex
+        if range.upperBound <= firstEnd { return HistoryPreview.text(text) }
+        let start = text.index(range.lowerBound, offsetBy: -48, limitedBy: text.startIndex) ?? text.startIndex
+        let end = text.index(start, offsetBy: HistoryPreview.limit, limitedBy: text.endIndex) ?? text.endIndex
+        let fragment = text[start..<end].split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+        return (start == text.startIndex ? "" : "…") + fragment + (end == text.endIndex ? "" : "…")
+    }
+}
+#endif

@@ -12,8 +12,13 @@ struct HistoryImageThumbnail: View {
             else { Image(systemName: "photo").font(.largeTitle).foregroundStyle(.secondary) }
         }.frame(maxWidth: 360, minHeight: 100, maxHeight: 180)
             .task(id: id) {
-                guard let data = try? await store.imageData(id), !Task.isCancelled else { return }
-                image = await Task.detached(priority: .utility) { downsampleHistoryImage(data, size: 720) }.value
+                image = nil
+                guard !Task.isCancelled, let data = try? await store.imageData(id), !Task.isCancelled else { return }
+                let thumbnail = await Task.detached(priority: .utility) {
+                    downsampleHistoryImage(CGImageSourceCreateWithData(data as CFData, nil), size: 720)
+                }.value
+                guard !Task.isCancelled else { return }
+                image = thumbnail
             }
     }
 }
@@ -24,6 +29,7 @@ struct HistoryImageReader: View {
     @State private var error: String?
     let close: () -> Void
     @State private var image: CGImage?
+    @State private var unreadable = false
     @State private var zoom: CGFloat = 1
     var body: some View {
         VStack(spacing: 0) {
@@ -51,6 +57,10 @@ struct HistoryImageReader: View {
                         Image(decorative: image, scale: 1).resizable().scaledToFit()
                             .frame(width: area.size.width * zoom, height: area.size.height * zoom)
                             .accessibilityIdentifier("history.image.fullscreen")
+                    } else if unreadable {
+                        ContentUnavailableView(L10n.text("Не удалось прочитать изображение. Выберите другое фото."), systemImage: "photo")
+                            .frame(width: area.size.width, height: area.size.height)
+                            .accessibilityIdentifier("history.image.unreadable")
                     } else { ProgressView().frame(width: area.size.width, height: area.size.height) }
                 }
             }
@@ -59,10 +69,15 @@ struct HistoryImageReader: View {
                 AudioShareSheet(item: item, done: clearShare)
             }
             .task(id: url) {
-                image = await Task.detached(priority: .userInitiated) {
-                    guard let data = try? Data(contentsOf: url) else { return nil as CGImage? }
-                    return downsampleHistoryImage(data, size: 3072)
+                image = nil
+                unreadable = false
+                zoom = 1
+                let decoded = await Task.detached(priority: .userInitiated) {
+                    historyImagePreview(at: url, maxPixelSize: 3072)
                 }.value
+                guard !Task.isCancelled else { return }
+                image = decoded
+                unreadable = decoded == nil
             }
     }
     private func clearShare() {
@@ -71,8 +86,12 @@ struct HistoryImageReader: View {
     }
 }
 
-private func downsampleHistoryImage(_ data: Data, size: Int) -> CGImage? {
-    guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+func historyImagePreview(at url: URL, maxPixelSize: Int) -> CGImage? {
+    downsampleHistoryImage(CGImageSourceCreateWithURL(url as CFURL, nil), size: maxPixelSize)
+}
+
+private func downsampleHistoryImage(_ source: CGImageSource?, size: Int) -> CGImage? {
+    guard let source else { return nil }
     return CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true,
-        kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: size] as CFDictionary)
+        kCGImageSourceShouldCacheImmediately: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: size] as CFDictionary)
 }

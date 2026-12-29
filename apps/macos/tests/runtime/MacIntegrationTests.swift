@@ -2212,6 +2212,64 @@ import SwiftUI
         XCTAssertNotNil(UserDefaults.standard.object(forKey: "automaticModelLoad"))
         XCTAssertFalse(UserDefaults.standard.bool(forKey: "automaticModelLoad"))
     }
+
+    func testHistorySearchMatchesFullTextAndKeepsOriginals() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("HistorySearch-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = TranslationHistory(root: root)
+        let short = String(repeating: "猫", count: 70) + " Café"
+        let long = String(repeating: "👩🏾‍💻 ", count: 500) + "Café Москва" + String(repeating: "猫", count: 300)
+        _ = try await store.save(original: short, translation: "Строка", source: .english, target: .russian)
+        _ = try await store.save(original: "Document", translation: long, source: .english, target: .russian)
+        let entries = try await store.list()
+        let first = try XCTUnwrap(entries.first { $0.text?.original == short })
+        let second = try XCTUnwrap(entries.first { $0.text?.translation == long })
+        let audio = HistoryEntry(id: UUID(), createdAt: Date(), source: .english, text: second.text,
+                                 hasAudio: true, kind: .originalRecording)
+        let noText = HistoryEntry(id: UUID(), createdAt: Date(), source: .english, text: nil, hasAudio: true)
+        let rows = [second, audio, first, noText]
+        let result = try await HistorySearch(query: "  cAFE\n", entries: rows).find()
+        XCTAssertEqual(result.request, HistorySearch(query: "cAFE", entries: rows))
+        XCTAssertNotEqual(result.request, HistorySearch(query: "new", entries: rows))
+        XCTAssertNotEqual(result.request, HistorySearch(query: "cAFE", entries: [first]))
+        XCTAssertEqual(result.visible.map(\.id), [second.id, first.id])
+        XCTAssertEqual(result.matches[first.id]?.original, short)
+        XCTAssertNil(result.matches[first.id]?.translation)
+        let snippet = try XCTUnwrap(result.matches[second.id]?.translation)
+        XCTAssertTrue(snippet.contains("Café Москва"))
+        XCTAssertTrue(snippet.hasPrefix("…") && snippet.hasSuffix("…"))
+        XCTAssertLessThanOrEqual(snippet.count, HistoryPreview.limit + 2)
+        XCTAssertEqual(result.visible.first?.text?.translation, long)
+        let hidden = try await HistorySearch(query: "МОСКВА", entries: [audio, noText]).find()
+        XCTAssertTrue(hidden.visible.isEmpty)
+        let original = try await HistorySearch(query: "doc", entries: [audio, noText]).find()
+        XCTAssertEqual(original.visible.map(\.id), [audio.id])
+        XCTAssertTrue(HistorySearch(query: "  \n", entries: rows).entries.isEmpty)
+    }
+
+    func testHistoryPreviewCollapsesWhitespaceAtUnicodeBoundary() {
+        let prefix = String(repeating: "👩🏾‍💻", count: HistoryPreview.limit - 1)
+        XCTAssertEqual(HistoryPreview.text(prefix + " \r\n\t末尾"), prefix + " …")
+        XCTAssertEqual(HistoryPreview.text(prefix + "猫\n\n\n"), prefix + "猫")
+        XCTAssertEqual(HistoryPreview.text(" A\r\n\r\n\tB\n C "), "A B C")
+        XCTAssertFalse(HistoryPreview.isLong("A\r\nB\r\nC"))
+    }
+
+    func testHistoryImagePreviewReadsSizedFileAndRejectsInvalidData() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let bitmap = try XCTUnwrap(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 80, pixelsHigh: 40,
+            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+            bytesPerRow: 0, bitsPerPixel: 0))
+        let data = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+        try data.write(to: url)
+        let image = try XCTUnwrap(historyImagePreview(at: url, maxPixelSize: 20))
+        XCTAssertEqual(image.width, 20)
+        XCTAssertEqual(image.height, 10)
+        try Data("invalid".utf8).write(to: url, options: .atomic)
+        XCTAssertNil(historyImagePreview(at: url, maxPixelSize: 20))
+    }
+
     // Audit 22.10 (iOS M1): a scene activation while the retention slider passes "1 day" must not prune;
     // only limits confirmed by closing the settings apply.
     @MainActor func testHistoryRetentionAppliesOnlyConfirmedLimits() async throws {
