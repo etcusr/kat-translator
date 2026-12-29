@@ -20,13 +20,13 @@
 
 **Quick Input.** After editing the source, press Enter again to translate it. Editing hides the previous result and checkmark and leaves the clipboard unchanged. Holding Enter submits only once. The window grows to show a longer result unless you saved a size by resizing it yourself. When translating selected text, Kat uses the main window’s two-way pair unless you saved separate quick-window languages. An empty editor still defaults to automatic source detection.
 
-**macOS Direct 1.6.6 (141)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.6/Kat-translator-1.6.6-build141-mac-arm64.zip) · [Checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.6) · Apple Silicon, macOS 27+
+**macOS Direct 1.6.7 (142)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.7/Kat-translator-1.6.7-build142-mac-arm64.zip) · [Checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.7) · Apple Silicon, macOS 27+
 
 **Translate while recording.** Click the microphone in the main window or open quick input with ⌥1. Kat adds phrases to the transcript and translation as you speak. Click Stop to finish the last phrase. A short utterance may appear in one piece after Stop.
 
 For local translation, enable “Translate during recording” and turn off memory saving in Settings. Optional verification runs recognition over the entire recording again. [How it works](../benchmarks/desktop-live-dictation-2026-12-28/README.md)
 
-To update manually, replace only Kat translator.app in Applications. Your models and settings stay in place. The app is signed with Developer ID and notarized by Apple. [Release checks](../publication/macos-direct-1.6.6-2026-12-29.md)
+To update manually, replace only Kat translator.app in Applications. Your models and settings stay in place. The app is signed with Developer ID and notarized by Apple. [Release checks](../publication/macos-direct-1.6.7-2026-12-29.md)
 
 **Current 1.6.0 features:** [new features and scope](../publication/kat-1.6.0-2026-12-23.md). Option-1 selected text in Direct or via system Services in Store, or quick entry/dictation where selection is unavailable. Option-2 opens the screen region image workflow. Final quick translations are copied automatically; the panel can be moved/resized and remembers position, size, languages and playback preference. Escape, close or clicking outside dismisses it. Older shortcut guidance below is historical; Option-3 is removed.
 

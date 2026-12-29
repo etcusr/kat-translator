@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-29 December 2026. Development checks following Apple 1.6.6, Android 0.8.3 and Windows build 50. These changes have not been released.
+29 December 2026. Development checks following Apple 1.6.6, Android 0.8.3 and Windows build 50. The main language settings shipped in Mac Direct 1.6.7 (142) and Windows 0.1.4 (51). The iOS and Android results here refer to development builds.
 
 ## Reproduction
 

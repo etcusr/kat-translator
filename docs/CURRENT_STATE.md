@@ -8,7 +8,7 @@
 
 On Mac and iOS, offline image translation can now identify a predominantly uppercase caption among smaller labels. For a Spanish image, choose Auto → Russian or Spanish ↔ Russian. Close lines of a centred caption can be translated together. The detected language and the quality of the translation are separate checks.
 
-**29 December 2026 · Mac 1.6.6 (141).** [Direct](publication/macos-direct-1.6.6-2026-12-29.md) is available through Sparkle and the website. [Mac App Store](publication/macos-1.6.6-2026-12-29.md) · WAITING_FOR_REVIEW · 2026-12-29 12:30 UTC.
+**29 December 2026 · Mac Direct 1.6.7 (142).** [Direct](publication/macos-direct-1.6.7-2026-12-29.md) is available through Sparkle and the website. [Mac App Store 1.6.6 (141)](publication/macos-1.6.6-2026-12-29.md) · WAITING_FOR_REVIEW · 2026-12-29 12:30 UTC.
 
 **29 December 2026 · [iOS 1.6.6 (155)](publication/ios-1.6.6-2026-12-29.md).** Submitted to Apple at 11:53 UTC. App Store Connect confirmed Waiting for Review with automatic release after approval. The previous public version was 1.6.5 (154). The development package updated 1.6.4 (150) on an iPhone 17 Pro in place. Launch, preferences, the empty history index and all 49 model and package verification records were checked.
 
@@ -498,7 +498,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 |---|---|---|---|
 | Android | **0.8.3 / code43**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3). |
 | iPhone | **1.6.5 / build154**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), Ready for Distribution on 29 December. |
-| Mac Direct | **1.6.6 / build141** | macOS 27+, Apple Silicon | [Notarized ZIP and verified Sparkle feed](publication/macos-direct-1.6.6-2026-12-29.md). |
+| Mac Direct | **1.6.7 / build142** | macOS 27+, Apple Silicon | [Notarized ZIP and verified Sparkle feed](publication/macos-direct-1.6.7-2026-12-29.md). |
 | Mac App Store | **1.6.6 / build141** | macOS 27+, Apple Silicon, sandbox | [WAITING_FOR_REVIEW](publication/macos-1.6.6-2026-12-29.md) · 2026-12-29 12:30 UTC. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, verified 23 December. [Submission history](publication/kat-apple-1.5.0-90-97-2026-12-20.md). |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |
