@@ -701,6 +701,53 @@ final class MacRuntimeTests: XCTestCase {
         }
         await pipeline.unload()
     }
+    /// Two known synthetic speech fixtures. No physical input or playback.
+    @MainActor func testWhisperSegmentedRussianNumbersAndFinalPhrase() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["KAT_SEGMENTED_ASR"] == "1", let path = env["KAT_ASR_FIXTURES"] else {
+            throw XCTSkip("Opt-in numbers-ru.aiff and short.aiff fixtures")
+        }
+        let packages = PackageDownloadCoordinator.shared
+        await packages.restore()
+        let asr = RoutedASRBackend()
+        try await asr.load(modelURL: try XCTUnwrap(packages.whisper.installedURL))
+        func read(_ name: String) throws -> [Float] {
+            let file = try AVAudioFile(forReading: URL(fileURLWithPath: path).appendingPathComponent(name))
+            let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)))
+            try file.read(into: buffer)
+            let normalizer = AudioNormalizer()
+            return try normalizer.convert(buffer) + normalizer.finish()
+        }
+        let numbers = try read("numbers-ru.aiff")
+        let tail = try read("short.aiff")
+        let rate = 16_000
+        XCTAssertTrue((23 * rate...24 * rate).contains(numbers.count))
+        guard numbers.count <= 24 * rate else { await asr.unload(); return }
+        let padded = numbers + Array(repeating: Float(0), count: 24 * rate - numbers.count)
+        for audio in [padded, padded + tail] {
+            var sizes: [Int] = []
+            let worker = RecordingPreviewCoordinator(source: .russian, target: .english, snapshot: { range in
+                XCTAssertLessThanOrEqual(range.count, DictationSegmenter.lookaheadSamples)
+                return CapturedAudio(samples: Array(audio[range]))
+            }, recognize: { pcm, _ in
+                sizes.append(pcm.samples.count)
+                return try await asr.transcribe(pcm, language: .russian)
+            }, translate: { text, _, _ in
+                TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)
+            }, prepareSpeech: nil, publish: { _ in }, segmentMinimum: 12)
+            let result = await worker.finish(end: audio.count)
+            XCTAssertEqual(result.committedSamples, audio.count)
+            XCTAssertEqual(sizes.reduce(0,+), audio.count)
+            let text = result.sourceText.lowercased()
+            print("SEGMENTED_WHISPER", sizes, text)
+            for term in ["отел", "октябр", "завтрак", "сдач"] {
+                XCTAssertTrue(text.contains(term), text)
+            }
+            if audio.count > padded.count { XCTAssertTrue(text.contains("сахар"), text) }
+        }
+        await asr.unload()
+    }
+
     @MainActor func testNativeBackendsWithExistingModels() async throws {
         var report: [String: Any] = [:]
         let packages = PackageDownloadCoordinator.shared

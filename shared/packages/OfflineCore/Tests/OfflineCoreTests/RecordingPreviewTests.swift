@@ -33,6 +33,37 @@ import XCTest
         XCTAssertEqual(result.translatedText, (1...calls).map { "word\($0)" }.joined(separator: " "))
     }
 
+    func testDesktopStopReservesTailEvenWithABoundedSnapshot() async {
+        let rate = 16_000
+        for (minimum, seconds) in [(6, 21), (12, 24), (12, 25)] {
+            var sizes: [Int] = []
+            let worker = RecordingPreviewCoordinator(source: .chinese, target: .japanese, snapshot: { range in
+                XCTAssertLessThanOrEqual(range.count, DictationSegmenter.lookaheadSamples)
+                XCTAssertEqual(range.lowerBound, sizes.reduce(0, +))
+                var samples = Array(repeating: Float(0.1), count: range.count)
+                if range.lowerBound == 0 {
+                    // This quiet cut would leave only 4–8 s for the final recognition.
+                    let dip = (17 * rate)..<(17 * rate + rate / 8)
+                    samples.replaceSubrange(dip, with: repeatElement(0.001, count: dip.count))
+                }
+                return CapturedAudio(samples: samples)
+            }, recognize: { audio, _ in
+                sizes.append(audio.samples.count)
+                return ASRResult(text: sizes.count == 1 ? "下午三" : "点见。", language: .chinese, processingSeconds: 0)
+            }, translate: { text, _, _ in
+                TranslationResult(text: text == "下午三" ? "午後三" : "時。", firstTokenSeconds: nil,
+                                  processingSeconds: 0, fragments: 1)
+            }, prepareSpeech: nil, publish: { _ in }, segmentMinimum: minimum)
+            let result = await worker.finish(end: seconds * rate)
+            XCTAssertEqual(sizes.count, 2)
+            XCTAssertTrue(sizes.allSatisfy { $0 >= minimum * rate && $0 <= 20 * rate }, "\(sizes)")
+            XCTAssertEqual(sizes.reduce(0, +), seconds * rate)
+            XCTAssertEqual(result.committedSamples, seconds * rate)
+            XCTAssertEqual(result.sourceText, "下午三点见。")
+            XCTAssertEqual(result.translatedText, "午後三時。")
+        }
+    }
+
     func testDesktopStopWhileTranslatingIncludesNewSpeechAndSkipsTrailingSilence() async {
         for hasTail in [true, false] {
             var sizes: [Int] = []

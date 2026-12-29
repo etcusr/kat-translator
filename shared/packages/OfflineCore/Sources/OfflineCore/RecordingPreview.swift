@@ -297,11 +297,11 @@ public struct RecordingPreviewResult: Sendable {
                 try check()
                 guard window.samples.count == upper - start else { throw PipelineError.inference }
                 let last = finalSpeechEnd != nil && upper == end
-                guard let cut = DictationSegmenter.boundary(in: window.samples[...], final: last,
-                        pause: pause.map { $0 - start }, minimumSeconds: minimum) else { return }
+                guard let cut = DictationSegmenter.boundary(in: window.samples[...], final: finalSpeechEnd != nil,
+                        pause: pause.map { $0 - start }, minimumSeconds: minimum, remainingSamples: end - start) else { return }
                 let slice = window.samples.prefix(cut.length)
                 if slice.contains(where: { $0 != 0 }) {
-                    let audio = CapturedAudio(samples: Array(slice))
+                    let audio = cut.length == window.samples.count ? window : CapturedAudio(samples: Array(slice))
                     await process(end: start + cut.length, quiet: cut.isPause, final: last, segment: audio)
                 } else {
                     result.committedSamples += cut.length
