@@ -83,7 +83,7 @@ public enum ImageTextLayout {
     // OCR often drops the space after a bullet or a closing parenthesis.
     // A minus sign or decimal point inside an amount is not a list marker.
     private static let listMarker = try? NSRegularExpression(
-        pattern: #"^(?:[•●▪◦‣]|[*–—-]\s|(?:\d+|[A-Za-zА-Яа-яЁё])(?:\.\s|\)(?=\s|\p{L})))"#)
+        pattern: #"^(?:[•●▪◦‣]|[*–—-]\s|(?:\d+|[A-Za-z\u0410-\u044F\u0401\u0451])(?:\.\s|\)(?=\s|\p{L})))"#)
     private static func startsListItem(_ text: String) -> Bool {
         listMarker?.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
     }
