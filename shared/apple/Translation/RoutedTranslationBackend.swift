@@ -10,6 +10,7 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
     private var model: TranslationModel = .index9B
     #if os(macOS)
     private var residencyObserver: NSObjectProtocol?
+    private var pressureMonitor: DispatchSourceMemoryPressure?
     private static var idleSeconds: Double {
         let saved = UserDefaults.standard.object(forKey: "macTranslationIdleMinutes") as? Double ?? 5
         return (saved.isFinite ? min(60, max(1, saved)) : 5) * 60
@@ -24,6 +25,13 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
         #if os(macOS)
         self.llama = RetainedTranslationBackend(base: llama ?? Self.indexBackend(), idleSeconds: Self.idleSeconds)
         vox = RetainedTranslationBackend(base: VoxTranslationBackend(), idleSeconds: Self.idleSeconds)
+        let monitor = DispatchSource.makeMemoryPressureSource(eventMask: [.warning, .critical], queue: .global(qos: .utility))
+        monitor.setEventHandler { [weak self] in
+            guard let self else { return }
+            Task { await self.releaseIdleMemory() }
+        }
+        pressureMonitor = monitor
+        monitor.activate()
         residencyObserver = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: nil) { [weak self] _ in
             guard let self else { return }
             let seconds = Self.idleSeconds
@@ -43,9 +51,18 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
     }
     deinit {
         #if os(macOS)
+        pressureMonitor?.cancel()
         if let residencyObserver { NotificationCenter.default.removeObserver(residencyObserver) }
         #endif
     }
+
+    #if os(macOS)
+    func releaseIdleMemory() async {
+        for backend in [llama, vox] {
+            await (backend as? RetainedTranslationBackend)?.releaseIdleMemory()
+        }
+    }
+    #endif
 
     private var active: any TranslationBackend {
         lock.lock(); defer { lock.unlock() }

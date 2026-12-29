@@ -45,6 +45,49 @@ private actor ResidencySpy: TranslationBackend {
 
 final class RetainedTranslationTests: XCTestCase {
     private let url = URL(fileURLWithPath: "/synthetic/model")
+    func testPressureReleasesIdleWeightsOnceAndPreservesTheRoute() async throws {
+        let spy = ResidencySpy()
+        let backend = RetainedTranslationBackend(base: spy, idleSeconds: 300)
+        try await backend.load(modelURL: url, model: .voxNexus)
+        await backend.releaseIdleMemory()
+        await backend.releaseIdleMemory()
+        let idle = await spy.counts()
+        XCTAssertEqual(idle, [1, 1, 0])
+        let first = try await backend.translate(text: "first", source: .english, target: .russian)
+        XCTAssertEqual(first.text, "first")
+        let second = try await backend.translate(text: "second", source: .english, target: .russian)
+        XCTAssertEqual(second.text, "second")
+        let reloaded = await spy.counts()
+        XCTAssertEqual(reloaded, [2, 1, 2])
+        await backend.unload()
+    }
+
+    func testPressureDuringTranslationWaitsForIdleWithoutCancellingWork() async throws {
+        let spy = ResidencySpy()
+        let backend = RetainedTranslationBackend(base: spy, idleSeconds: 300)
+        try await backend.load(modelURL: url)
+        let started = expectation(description: "Translating")
+        await spy.holdNextTranslation(started)
+        let task = Task { try await backend.translate(text: "active", source: .english, target: .russian) }
+        await fulfillment(of: [started], timeout: 2)
+        await backend.releaseIdleMemory()
+        let active = await spy.counts()
+        XCTAssertEqual(active, [1, 0, 1])
+        await spy.resumeEngine()
+        let result = try await task.value
+        XCTAssertEqual(result.text, "active")
+        _ = try await backend.translate(text: "adjacent", source: .english, target: .russian)
+        let second = await spy.counts()
+        XCTAssertEqual(second, [1, 0, 2])
+        for _ in 0..<90 {
+            if await spy.counts()[1] == 1 { break }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        let expired = await spy.counts()
+        XCTAssertEqual(expired, [1, 1, 2])
+        await backend.unload()
+    }
+
     func testReuseExpiryReloadAndExplicitUnload() async throws {
         let spy = ResidencySpy()
         let cache = RetainedTranslationBackend(base: spy, idleSeconds: 0.03)

@@ -202,6 +202,9 @@ final class MacMLXIntegrationTests: XCTestCase {
         let afterCancel = try await backend.translate(text: request.text, source: .russian, target: .english)
         XCTAssertEqual(afterCancel.text, clean.1)
         XCTAssertEqual(cancelledPartials.values.count, 1, "Reused engine must not call an old request")
+        await backend.releaseIdleMemory()
+        let afterPressure = try await backend.translate(text: request.text, source: .russian, target: .english)
+        XCTAssertEqual(afterPressure.text, clean.1, "An idle release must preserve the selected model and translation")
         await backend.unload()
         // MLX and the existing Thai speech frontend share the packaged interpreter.
         XCTAssertEqual(ot_wayu_frontend_init(resources.path), 1)

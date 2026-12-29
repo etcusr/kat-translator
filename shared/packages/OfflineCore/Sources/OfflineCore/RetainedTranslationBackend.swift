@@ -10,6 +10,8 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
         self.base = base; state = State(base: base, idleSeconds: idleSeconds)
     }
     public func setIdleTimeout(_ seconds: Double) async { await state.configure(seconds) }
+    /// Drop only unused native weights. Keep the route for the next request.
+    public func releaseIdleMemory() async { await state.releaseIdleMemory() }
     public func load(modelURL: URL) async throws { try await load(modelURL: modelURL, model: .index9B) }
     public func load(modelURL: URL, model: TranslationModel) async throws { try await state.load(modelURL, model) }
     public func translate(text: String, source: SpeechLanguage, target: SpeechLanguage) async throws -> TranslationResult {
@@ -51,6 +53,7 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
         var waiters: [Waiter] = []
         var timer: Task<Void, Never>?
         var epoch = 0
+        var trimWhenIdle = false
         var seconds: Double
         init(base: any TranslationBackend, idleSeconds: Double) {
             self.base = base; seconds = Self.valid(idleSeconds)
@@ -59,8 +62,11 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
         func stopTimer() { epoch += 1; timer?.cancel(); timer = nil }
         func schedule() {
             stopTimer()
-            guard loaded, !busy else { return }
-            let ticket = epoch, delay = seconds
+            guard !busy else { return }
+            guard loaded else { trimWhenIdle = false; return }
+            // Let adjacent paragraphs or queued requests use the same weights.
+            // A pressure event during inference shortens only this residency.
+            let ticket = epoch, delay = trimWhenIdle ? min(2, seconds) : seconds
             timer = Task { [weak self] in
                 do { try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000)) } catch { return }
                 await self?.expire(ticket)
@@ -103,10 +109,14 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
             if !waiters.isEmpty { waiters.removeFirst().continuation.resume(returning: true) }
             else { busy = false; schedule() }
         }
+        func releaseIdleMemory() async {
+            if busy { trimWhenIdle = true; return }
+            await expire(epoch)
+        }
         func expire(_ ticket: Int) async {
             // No await between checking and taking the lease.
             guard ticket == epoch, !busy, loaded else { return }
-            busy = true; stopTimer()
+            busy = true; stopTimer(); trimWhenIdle = false
             await base.unload(); loaded = false
             release()
         }
@@ -169,7 +179,7 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
         func unload() async {
             _ = await acquire(cancellable: false)
             defer { release() }
-            await base.unload(); loaded = false; selected = nil
+            await base.unload(); loaded = false; selected = nil; trimWhenIdle = false
         }
         deinit { timer?.cancel() }
     }
