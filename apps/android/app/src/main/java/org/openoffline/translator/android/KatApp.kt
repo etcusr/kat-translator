@@ -839,6 +839,19 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
         Note(label)
     }
 }
+@Composable internal fun LanguageSearchField(
+    query:String, tag:String, modifier:Modifier=Modifier, onChange:(String)->Unit
+) {
+    Row(modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp))
+        .heightIn(min=48.dp).padding(start=12.dp,end=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        KatIcon("search",Muted,Modifier.size(18.dp))
+        BasicTextField(query,onChange,modifier=Modifier.weight(1f).padding(vertical=10.dp).testTag(tag),textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
+        if(query.isNotEmpty()) GlyphButton("close", tr("Очистить поиск"), "$tag.clear", size=48) {
+            onChange("")
+        }
+    }
+}
+
 @Composable private fun LanguageSheet(state:TranslatorState,source:Boolean,openVoice:(String)->Unit,done:()->Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var legend by rememberSaveable { mutableStateOf(false) }
@@ -872,14 +885,9 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
     val searchScope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().padding(horizontal=20.dp)) {
-        Row(Modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp))
-            .heightIn(min=48.dp).padding(start=12.dp,end=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            KatIcon("search",Muted,Modifier.size(18.dp))
-            BasicTextField(query,{query=it},modifier=Modifier.weight(1f).padding(vertical=10.dp).testTag("language.search"),textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
-            if(query.isNotEmpty()) GlyphButton("close", tr("Очистить поиск"), "language.search.clear", size=48) {
-                query=""
-                searchScope.launch { listState.scrollToItem(0) }
-            }
+        LanguageSearchField(query,"language.search") {
+            query=it
+            if (it.isEmpty()) searchScope.launch { listState.scrollToItem(0) }
         }
         LazyColumn(Modifier.weight(1f).testTag("language.list"),state=listState,verticalArrangement=Arrangement.spacedBy(4.dp)) {
             if(showOverview && source && state.mode=="text")item {

@@ -332,7 +332,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }.toMap() else emptyMap(),
             translationPlanId, installedIDs = packages.catalog.filter { packages.installedPath(it.id) != null }.map { it.id }.toSet(),
             recognitionChoice = policy(choice), onlineOnly = onlineVoice, automaticRecognition = choice=="automatic")
-    fun voiceDownloadPlan()=PackageVoiceDownloads.plan(packages.catalog,IndexLanguages.all.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap())
+    fun voiceSelection()=voicesByLanguage.keys.mapNotNull { id ->
+        selectedVoice(id)?.let { id to it }
+    }.toMap()
     private val recorder by lazy { PcmRecorder(speechDetector(app).path) }
     private val player=SpeechPlayer(app)
     internal val playbackGain get()=player.appliedGain
@@ -1202,10 +1204,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun selectedVoice(language:String):String? {
         audioRevision
-        prefs.getString("voice.$language",null)?.let { return it }
-        val voices=voicesByLanguage[language].orEmpty().filter { it.unavailableReason==null }
         val installed=packages.states.value
-        return PackageVoiceDefaults.preferred(voices, language) { installed[it.id]?.phase == PackagePhase.INSTALLED }?.id
+        return PackageVoiceDefaults.resolve(voicesByLanguage[language].orEmpty(), language,
+            prefs.getString("voice.$language",null)) { installed[it.id]?.phase == PackagePhase.INSTALLED }?.id
     }
     fun selectVoice(language:String,id:String) { if(selectedVoice(language)!=id)worker.execute { media.releaseSpeech() };missingVoice=null;stopPlayback();translatedAudio.clear();prefs.edit().putString("voice.$language",id).apply();audioRevision++ }
     fun selectedRecognition():String? { audioRevision;return prefs.getString("recognitionModel",null) }

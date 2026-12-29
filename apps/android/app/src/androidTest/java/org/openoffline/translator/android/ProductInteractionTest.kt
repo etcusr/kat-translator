@@ -64,6 +64,20 @@ class ProductInteractionTest {
         ui.onNodeWithTag("reader.text").assertTextEquals(draft)
     }
 
+    @Test fun voiceSearchDoesNotChangeSelectionOrOfferABulkDownloadWhileFiltered() {
+        val prior=ui.runOnIdle { state().selectedVoice("ru") }
+        ui.onNodeWithTag("toolbar.settings").performClick()
+        ui.onNodeWithTag("settings.open.voices").performScrollTo().performClick()
+        ui.onNodeWithTag("voices.search").performTextReplacement("русский")
+        ui.onNodeWithTag("voices.language.ru").assertIsDisplayed()
+        ui.onNodeWithTag("voices.downloadAll").assertDoesNotExist()
+        ui.onNodeWithTag("voices.search").performTextReplacement("no-such-language")
+        ui.onNodeWithTag("voices.language.ru").assertDoesNotExist()
+        ui.onNodeWithTag("voices.search.clear").performClick()
+        ui.onNodeWithTag("voices.coverage").assertIsDisplayed()
+        ui.runOnIdle { assertEquals(prior,state().selectedVoice("ru")) }
+    }
+
     @Test fun clearingLanguageSearchKeepsThePickerAndCurrentChoice() {
         ui.waitUntil(60_000) { ui.onAllNodesWithTag("mode.text").fetchSemanticsNodes().isNotEmpty() }
         ui.onNodeWithTag("mode.text").performClick()

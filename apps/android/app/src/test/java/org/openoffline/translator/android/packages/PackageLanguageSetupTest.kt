@@ -6,7 +6,7 @@ import java.io.File
 
 class PackageLanguageSetupTest {
     private fun catalog(): List<OfflinePackage> {
-        var root = File(System.getProperty("user.dir"))
+        var root = File(requireNotNull(System.getProperty("user.dir")))
         while (!File(root, "assets/catalogs/models.json").exists()) root = root.parentFile ?: error("Repository root not found")
         return PackageCatalog.load { File(root, "assets/catalogs/$it").readText() }
     }
@@ -95,6 +95,18 @@ class PackageLanguageSetupTest {
         assertEquals(listOf(PackageCatalog.INDEX_ID), plan.ids)
         assertFalse(PackageLanguageSetup("ru", listOf("ru")).plan(catalog).isValid)
         assertFalse(PackageLanguageSetup("invalid", listOf("en")).plan(catalog).isValid)
+    }
+
+    @Test fun movingLastTargetIntoOwnLanguagesLeavesNoDirectionEvenOnlineOrWithIndex() {
+        val catalog = catalog() + PackageCatalog.voxPackage
+        val ownOnly = PackageLanguageSetup("ru", emptyList(), extraPrimaryIds = listOf("en"))
+        for (setup in listOf(ownOnly, ownOnly.copy(targetIds = listOf("ru", "en")))) {
+            assertFalse(setup.plan(catalog, onlineOnly = true).isValid)
+            assertFalse(setup.plan(catalog, translationId = PackageCatalog.INDEX_ID).isValid)
+        }
+        val repaired = ownOnly.forSelectedPair("ru", "en")
+        assertTrue(repaired.plan(catalog, onlineOnly = true).isValid)
+        assertTrue(repaired.plan(catalog, translationId = PackageCatalog.INDEX_ID).isValid)
     }
 
     @Test fun availableVoicesFallbackAndMissingCapabilitiesAreReported() {
@@ -191,6 +203,48 @@ class PackageLanguageSetupTest {
         assertTrue(lessac.id in plan.ids)
         assertEquals(plan.ids.distinct(), plan.ids)
         assertTrue(plan.packages.all { it.category == PackageCategory.VOICE && it.unavailableReason == null })
+    }
+
+    @Test fun staleVoiceChoicesUseTheSameInstalledFallbackForSpeechAndBothDownloadPlans() {
+        val catalog = catalog()
+        val irina = catalog.single { it.id == PackageVoiceDefaults.RUSSIAN }
+        val denis = catalog.single { "denis" in it.id }
+        val lessac = catalog.single { it.id == PackageVoiceDefaults.ENGLISH }
+        val vox = PackageCatalog.voxPackage
+        val setup = PackageLanguageSetup("ru", listOf("en"), recognition = false)
+        val installed = setOf(denis.id, lessac.id, vox.id)
+        val choices = listOf(irina, denis, lessac, vox)
+        for (stale in listOf("retired", lessac.id, vox.id)) {
+            val saved = mapOf("ru" to stale)
+            assertEquals(denis, PackageVoiceDefaults.resolve(choices, "ru", stale) { it.id in installed })
+            assertEquals(listOf(denis.id, lessac.id), PackageVoiceDownloads.plan(choices, saved, installed).ids)
+            assertEquals(listOf(vox.id, denis.id, lessac.id), setup.plan(choices, saved, installedIDs = installed).ids)
+        }
+        // A valid explicit choice must still be offered for re-download.
+        val saved = mapOf("ru" to irina.id)
+        assertEquals(irina, PackageVoiceDefaults.resolve(choices, "ru", irina.id) { it.id in installed })
+        assertEquals(listOf(irina.id, lessac.id), PackageVoiceDownloads.plan(choices, saved, installed).ids)
+    }
+
+    @Test fun installedButUnavailableVoiceCannotMakeTheLanguageReady() {
+        val catalog = catalog()
+        val irina = catalog.single { it.id == PackageVoiceDefaults.RUSSIAN }
+        val blocked = irina.copy(unavailableReason = "Unsupported backend")
+        val denis = catalog.single { "denis" in it.id }
+        val lessac = catalog.single { it.id == PackageVoiceDefaults.ENGLISH }
+        val vox = PackageCatalog.voxPackage
+        val installed = setOf(irina.id, lessac.id, vox.id)
+        val saved = mapOf("ru" to irina.id)
+        val setup = PackageLanguageSetup("ru", listOf("en"), recognition = false)
+        val choices = listOf(blocked, lessac, vox)
+        assertNull(PackageVoiceDefaults.resolve(choices, "ru", irina.id) { it.id in installed })
+        assertEquals(listOf("ru"), setup.plan(choices, saved, installedIDs = installed).missingSpeech)
+        assertEquals(listOf("ru"), PackageVoiceDownloads.plan(choices, saved, installed).missingSpeech)
+        val plan = setup.plan(choices + denis, saved, installedIDs = installed)
+        assertEquals(listOf(vox.id, denis.id, lessac.id), plan.ids)
+        assertFalse(plan.summary(installed.associateWith { PackageStatus(PackagePhase.INSTALLED) }).ready)
+        assertEquals(denis, PackageVoiceDefaults.resolve(choices + denis, "ru", irina.id) { it.id in installed })
+        assertEquals(irina, PackageVoiceDefaults.resolve(listOf(irina, denis), "ru", saved["ru"]) { true })
     }
 
     @Test fun packageMessagesFollowInterfaceLanguageAndKeepTechnicalDetails() {

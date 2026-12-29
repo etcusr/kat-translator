@@ -23,6 +23,20 @@ class LanguagePickerIndexTest {
         return listOf(l.id, l.russian, l.english, native(l), title(l,ui)).any { normalize(it).contains(term) }
     }
 
+    @Test fun voiceSearchPrioritizesTheActivePairAndExactCodesWithoutHidingBalinese() {
+        val supported=setOf("de","fr","en","ru","ban","es","vi")
+        val index=LanguagePickerIndex(TranslationLanguages.online,"en",LanguagePickerIndex.Order.DISPLAY)
+        fun find(query:String) = voiceLanguageOrder(index,supported,query,"ru","en")
+        assertEquals(listOf("ru","en"),find("").take(2))
+        assertEquals(supported,find("").toSet())
+        assertEquals(supported.size,find(" ").size)
+        assertEquals("en",find(" EN ").first())
+        assertEquals(listOf("ban"),find("Balinese"))
+        assertEquals(listOf("es"),find("espanol"))
+        assertEquals(listOf("ru"),find("русский"))
+        assertTrue(find("Japanese").isEmpty())
+    }
+
     @Test fun preservesCatalogAndLocalizedOrderingAndSearchesNativeNames() {
         for (ui in listOf("ru", "en", "es", "tr")) for (online in listOf(false, true)) {
             val languages = TranslationLanguages.choices(online)
