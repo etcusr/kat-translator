@@ -53,7 +53,7 @@ private struct MacShareAnchor: NSViewRepresentable {
     }
 }
 
-@MainActor final class MacSharePresenter: NSObject, ObservableObject, NSSharingServicePickerDelegate {
+@MainActor final class MacSharePresenter: NSObject, ObservableObject, @preconcurrency NSSharingServicePickerDelegate {
     let anchor = NSView()
     private var picker: NSSharingServicePicker?
     private var text: String?

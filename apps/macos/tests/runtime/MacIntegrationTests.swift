@@ -1565,6 +1565,66 @@ import SwiftUI
         await pipeline.unload()
     }
 
+    func testQuickReopeningKeepsUnsubmittedDraftUntilDismissal() throws {
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(),
+            speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        let integration = model.integration
+        defer { integration.cancel() }
+        integration.quickCopy = { _ in XCTFail("No translation was requested"); return false }
+        integration.openQuickInput()
+        let input = try XCTUnwrap(integration.quickResult)
+        input.draft = "Unfinished paragraph"
+        integration.openQuickInput()
+        XCTAssertTrue(integration.quickResult === input)
+        XCTAssertEqual(integration.quickResult?.draft, "Unfinished paragraph")
+        XCTAssertFalse(integration.quickWorking)
+
+        input.source = input.draft
+        input.readyForFields = true
+        input.draft += " with edits"
+        integration.openQuickInput()
+        XCTAssertTrue(integration.quickResult === input)
+        XCTAssertEqual(integration.quickResult?.draft, "Unfinished paragraph with edits")
+        integration.dismissQuickResult()
+        integration.openQuickInput()
+        XCTAssertFalse(integration.quickResult === input)
+        XCTAssertEqual(integration.quickResult?.draft, "")
+    }
+
+    func testQuickSwapUsesDetectedLanguageOnlyForCurrentManualDraft() {
+        let input = MacQuickTranslationState(source: "", manual: true, selection: .init(automaticRequested: true))
+        input.draft = "Guten Morgen"
+        let fallback = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: true)
+        XCTAssertEqual(input.reversedSelection(detected: .german), fallback)
+        input.readyForFields = true
+        XCTAssertEqual(input.reversedSelection(detected: .german),
+                       LanguageSelection(sourceID: "en", targetID: "de", automaticRequested: true))
+        XCTAssertEqual(input.reversedSelection(detected: .english), fallback)
+        input.draft = "Доброе утро"
+        XCTAssertEqual(input.reversedSelection(detected: .german), fallback)
+        input.selection = LanguageSelection()
+        input.readyForFields = true
+        XCTAssertEqual(input.reversedSelection(detected: .german), LanguageSelection(sourceID: "en", targetID: "ru"))
+    }
+
+    func testQuickLanguageReturnRequiresUnambiguousMatch() {
+        let index = LanguageSearchIndex(languages: TranslationLanguage.online, interfaceLanguage: "en")
+        let input = MacQuickTranslationState(source: "", manual: true, languageIndex: index)
+        XCTAssertGreaterThan(index.matchingRows(query: "en").count, 1)
+        XCTAssertEqual(input.languageForReturn(query: " EN  "), "en")
+        XCTAssertEqual(input.languageForReturn(query: "Русский"), "ru")
+        XCTAssertEqual(input.languageForReturn(query: "German"), "de")
+        XCTAssertNil(input.languageForReturn(query: "germ"))
+        XCTAssertEqual(input.languageForReturn(query: "japan"), "ja")
+        XCTAssertNil(input.languageForReturn(query: " "))
+        XCTAssertNil(input.languageForReturn(query: "e"))
+        XCTAssertNil(input.languageForReturn(query: "abcxyz"))
+        let restricted = LanguageSearchIndex(languages: [.details(.english)], interfaceLanguage: "en")
+        let limited = MacQuickTranslationState(source: "", languageIndex: restricted)
+        XCTAssertNil(limited.languageForReturn(query: "ru"))
+        XCTAssertNil(limited.languageForReturn(query: ""))
+    }
+
     func testQuickKeysRespectCompositionAndHeldEscape() {
         let state = MacQuickTranslationState(source: "", manual: true)
         func key(_ code: UInt16, _ flags: NSEvent.ModifierFlags = [], repeated: Bool = false,

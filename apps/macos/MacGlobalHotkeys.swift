@@ -10,7 +10,8 @@ import OfflineCore
     private var pressed = Set<UInt32>()
     private var observation: AnyCancellable?
     var invoke: ((MacShortcutAction) -> Void)?
-    init(settings: MacShortcutSettings = .shared) { self.settings = settings }
+    convenience init() { self.init(settings: .shared) }
+    init(settings: MacShortcutSettings) { self.settings = settings }
     func start() {
         guard handler == nil else { return }
         var events = [EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed)), EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyReleased))]

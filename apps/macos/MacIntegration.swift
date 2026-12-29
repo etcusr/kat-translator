@@ -305,8 +305,15 @@ extension AudioRecorder: MacQuickAudioCapture {
     func openQuickInput() {
         stopWaitingForSelection()
         guard !unavailable, let model else { NSSound.beep(); return }
-        dismissQuickResult()
         clearPermissionNotice()
+        // A second empty request can come from the shortcut or a delayed
+        // fallback. Do not lose edits or the editor's undo stack.
+        if let result = quickResult, result.manual, !result.draft.isEmpty,
+           !result.readyForFields || result.error != nil {
+            quickPanel?.bringForward()
+            return
+        }
+        dismissQuickResult()
         let result = makeQuickState(source: "", manual: true, model: model)
         presentQuickResult(result, pipeline: model.session)
     }
@@ -337,10 +344,9 @@ extension AudioRecorder: MacQuickAudioCapture {
 
     func swapQuickLanguages() {
         guard let result = quickResult, !result.loading, result.microphonePhase == .idle, !unavailable else { return }
-        var selection = result.selection
-        selection.twoWay = false
-        selection.reverse()
-        applyQuickSelection(selection, to: result)
+        let fields = model?.session.quickFields
+        let detected = fields?.isCompletedTranslation == true ? fields?.resolvedSource : nil
+        applyQuickSelection(result.reversedSelection(detected: detected), to: result)
     }
 
     private func applyQuickSelection(_ selection: LanguageSelection, to result: MacQuickTranslationState) {
@@ -1276,6 +1282,33 @@ extension AudioRecorder: MacQuickAudioCapture {
         self.languageIndex = languageIndex ?? LanguagePickerCatalogCache.index(model: .voxNexus,
             automatic: true, online: false, interfaceLanguage: L10n.language)
     }
+
+    func reversedSelection(detected: SpeechLanguage?) -> LanguageSelection {
+        // Auto displays the language of the completed input. Its stored
+        // fallback can belong to a different conversation in the main window.
+        if manual, readyForFields, error == nil, selection.automaticRequested,
+           let detected, detected.rawValue != selection.targetID, detected.isEnabled {
+            return LanguageSelection(sourceID: selection.targetID, targetID: detected.rawValue, automaticRequested: true)
+        }
+        var reversed = selection
+        reversed.twoWay = false
+        reversed.reverse()
+        return reversed
+    }
+
+    func languageForReturn(query: String) -> String? {
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !term.isEmpty else { return nil }
+        // A code such as "en" also matches other language names. Never
+        // choose an arbitrary favorite for ambiguous partial input.
+        if let code = languageIndex.rows.first(where: { $0.id.caseInsensitiveCompare(term) == .orderedSame }) {
+            return code.id
+        }
+        let matches = languageIndex.matchingRows(query: term)
+        if matches.count == 1 { return matches[0].id }
+        let exact = matches.filter { languageIndex.exactMatch($0, query: term) }
+        return exact.count == 1 ? exact[0].id : nil
+    }
 }
 
 /// Separate compact-window settings. Missing preferences inherit the main
@@ -1739,6 +1772,10 @@ struct MacQuickDragArea: NSViewRepresentable {
         }
     }
 
+    func bringForward() {
+        panel?.makeKeyAndOrderFront(nil)
+    }
+
     func present() {
         savedSize = preferences.initialSize(manual: state.manual)
         anchor = NSEvent.mouseLocation
@@ -1809,13 +1846,13 @@ struct MacQuickDragArea: NSViewRepresentable {
         else { window.orderFrontRegardless() }
         let clicks: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
         localMonitor = NSEvent.addLocalMonitorForEvents(matching: clicks.union(.keyDown)) { [weak self, weak window] event in
-            MainActor.assumeIsolated {
-                guard let self, let window, self.panel === window else { return event }
+            let handled = MainActor.assumeIsolated {
+                guard let self, let window, self.panel === window else { return false }
                 if event.type == .keyDown {
                     guard event.window === window, [36, 53, 76].contains(event.keyCode),
                           let action = Self.keyAction(event.keyCode, modifiers: event.modifierFlags,
                               repeated: event.isARepeat, markedText: (window.firstResponder as? NSTextView)?.hasMarkedText() == true,
-                              state: self.state) else { return event }
+                              state: self.state) else { return false }
                     switch action {
                     case .close: self.close()
                     case .back: self.state.languageSide = nil
@@ -1823,12 +1860,13 @@ struct MacQuickDragArea: NSViewRepresentable {
                     case .stopRecording: self.microphone()
                     case .consume: break
                     }
-                    return nil
+                    return true
                 } else if event.window !== window && !self.state.requestingMicrophonePermission {
                     self.close()
                 }
-                return event
+                return false
             }
+            return handled ? nil : event
         }
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: clicks) { [weak self, weak window] _ in
             let click = NSEvent.mouseLocation
@@ -1886,7 +1924,8 @@ struct MacQuickTranslationView: View {
         }
     }
     private var canSubmit: Bool {
-        !state.loading && state.microphonePhase == .idle && !state.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !state.loading && state.microphonePhase == .idle &&
+            state.draft.unicodeScalars.contains { !CharacterSet.whitespacesAndNewlines.contains($0) }
     }
     private var canChooseLanguage: Bool { !state.loading && state.microphonePhase == .idle }
 
@@ -1959,6 +1998,11 @@ struct MacQuickTranslationView: View {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                 TextField(L10n.text("Название или код языка"), text: $languageQuery)
                     .textFieldStyle(.plain).focused($languageFocused)
+                    .onSubmit {
+                        guard state.languageSide == side,
+                              let id = state.languageForReturn(query: languageQuery) else { return }
+                        selectLanguage(side, id)
+                    }
                     .accessibilityIdentifier("kat.quick.language.search")
             }.padding(9).background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
             ScrollView {
