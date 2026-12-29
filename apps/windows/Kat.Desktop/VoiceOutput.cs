@@ -86,8 +86,28 @@ internal sealed class VoiceOutput:IDisposable
         cancel.ThrowIfCancellationRequested();
         using var wav=new MemoryStream(wave,writable:false);
         using var player=new SoundPlayer(wav);
-        await Task.Run(()=>{cancel.ThrowIfCancellationRequested();player.Load();cancel.ThrowIfCancellationRequested();
-            using var registration=cancel.Register(()=>player.Stop());player.PlaySync();},CancellationToken.None);
+        await Task.Run(player.Load,cancel).ConfigureAwait(false);
+        await PlaySynchronous(player.PlaySync,player.Stop,cancel).ConfigureAwait(false);
+    }
+
+    // PlaySync has no "started" callback. A single Stop can land after
+    // registration but before the native call starts. Keep ownership of
+    // this player until that call actually returns, without adding a timer
+    // between successfully played speech fragments.
+    internal static async Task PlaySynchronous(Action play,Action stop,CancellationToken cancel)
+    {
+        cancel.ThrowIfCancellationRequested();
+        var playback=Task.Run(()=>{cancel.ThrowIfCancellationRequested();play();},cancel);
+        try{await playback.WaitAsync(cancel).ConfigureAwait(false);}
+        catch(OperationCanceledException) when(cancel.IsCancellationRequested){
+            while(!playback.IsCompleted){
+                try{stop();}
+                catch(Exception e) when(e is InvalidOperationException or System.ComponentModel.Win32Exception or PlatformNotSupportedException){}
+                if(!playback.IsCompleted)await Task.WhenAny(playback,Task.Delay(25)).ConfigureAwait(false);
+            }
+            await playback.ConfigureAwait(false);
+            throw;
+        }
         cancel.ThrowIfCancellationRequested();
     }
     internal void Stop()=>active?.Cancel();
