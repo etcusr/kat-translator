@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**iOS in development · 29 December 2026, second pass.** Fast typing keeps the second character. Editing a translated draft clears the previous result. Language detection ignores links and email addresses. Auto can reuse an installed Index 9B without requesting VoxNexus. Long dictations reuse the translator after Stop. Read-aloud starts preparing the first fragment before splitting the rest of a long paragraph.
+
 **iOS in development · 29 December 2026.** Auto checks installed speech packages for the current language pair. Quick setup follows the selected recognizer. Text identifies a draft after a short typing pause. With automatic playback off, optional voice downloads are under Additional options. Stop in Kat-chat skips the idle wait and preserves translations in progress. Installing another package preserves downloaded Piper voices. [iPhone test report in Russian](benchmarks/ios-audit-2026-12-29/README.ru.md).
 
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.

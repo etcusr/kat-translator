@@ -2,6 +2,10 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**iOS text and model selection.** A native `UITextView` owns the draft during typing. Its delegate forwards text and focus changes. SwiftUI only replaces the buffer for an external edit, such as Clear or an incoming text request. Editing a completed source clears its translation and speech cache in the Text tab. Single-language and two-way detection use the same sample without URLs or email addresses. The translator receives the original input.
+
+In Auto, setup reuses an installed Index 9B when VoxNexus is missing and Index supports all selected languages. `setupDownloadEstimate` counts missing files once and reports network and bundled bytes separately. Kat-chat keeps live updates per phrase. After Stop, it finishes recognition, releases the recognizer and translates the backlog in a single VoxNexus context. `SpeechPreparation` finds bounded 90- and 180-character slices as the synthesizer asks for them. Supertonic retains its initial sentence grouping.
+
 **Package storage.** On installation, `PackageStore` limits cleanup to `staging-<UUID>` and `piper-<UUID>` work directories older than a day with no `receipt.json`. Installed `piper-` voices survive subsequent installations.
 
 **Apple speech and text routing.** `RecognitionCatalog.installedPreference` checks the current input and both sides of a two-way pair before the saved profile breaks ties. Automatic language recognition uses Whisper. `LanguageSetup.recognitionRoute` carries a manual selection through planning and downloads. `TinyASRPack` indexes every matching pack by language, including overlapping English packs.
