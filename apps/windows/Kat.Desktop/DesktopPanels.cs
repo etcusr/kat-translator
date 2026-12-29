@@ -1,5 +1,6 @@
 using Kat.Core;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
@@ -579,9 +580,9 @@ internal sealed class DesktopPanels : Window
         string caption=setupForCurrentPair?UiText.T("Source language"):UiText.T("Your main language");
         var primary=new LanguageSelect{ItemsSource=languages,PickerTitle=caption,Caption=caption};
         var target=new LanguageSelect{ItemsSource=languages,PickerTitle=UiText.T("Target language"),Caption=UiText.T("Target language")};
-        string deviceLanguage=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         string sourceCode=saved?.Primary??quickSetup?.Source??
-            (!setupForCurrentPair&&IndexLanguages.Supports(deviceLanguage)?deviceLanguage:main.CurrentSourceCode);
+            (setupForCurrentPair?main.CurrentSourceCode:
+                SetupSelection.InitialPrimary(CultureInfo.CurrentUICulture.Name,CultureInfo.CurrentCulture.Name));
         var first=quickSetup!=null&&sourceCode=="auto"?TextLanguageDetector.Automatic:
             languages.FirstOrDefault(l=>l.Code==sourceCode)??languages.Single(l=>l.Code=="en");
         var second=languages.FirstOrDefault(l=>l.Code==(saved?.Targets.FirstOrDefault()??quickSetup?.Target??main.CurrentTargetCode)&&l.Code!=first.Code)??languages.First(l=>l.Code==(first.Code=="ru"?"en":"ru"));
@@ -699,6 +700,7 @@ internal sealed class DesktopPanels : Window
         {
             bool unchanged=saved!=null&&saved.Primary==source.Code&&saved.Targets.SequenceEqual(targets.Select(l=>l.Code));
             saveLanguages.Content=unchanged?UiText.T("Languages saved"):UiText.T("Save languages");
+            WrapLabel(saveLanguages);
             saveLanguages.IsEnabled=!unchanged&&targets.Count>0;
         }
         // Saving the languages requires no downloads, runtime changes or verified models.

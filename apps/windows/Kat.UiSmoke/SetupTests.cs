@@ -11,6 +11,9 @@ internal static partial class Program
 {
     static void SetupInteractions(MainWindow main)
     {
+        foreach(var (locale,expected) in new[]{("es-MX","es"),("sr-Latn-RS","sr-Latn"),
+            ("uz-Cyrl-UZ","uz-Cyrl"),("zh-Hant-TW","zh"),("nb-NO","no"),("fil-PH","tl"),("und","ru")})
+            Check(SetupSelection.InitialPrimary(locale,"ru-RU")==expected,"Wrong setup language for "+locale);
         // Enter from Settings. This path is editable and never auto-starts a
         // package check or download. No changes are applied to the workspace.
         var directory=Directory.CreateTempSubdirectory("kat-setup-");
@@ -52,6 +55,12 @@ internal static partial class Program
             Pair("es","ru");
             var saveLanguages=Find<Button>("SetupSaveLanguages");
             Check(!saveLanguages.IsEnabled&&source.Caption==UiText.T("Your main language"),"Saved primary language was not restored.");
+            Choose(source,"ru");Pair("ru","es");
+            Check(saveLanguages.IsEnabled,"Choosing the only target must allow saving the exchanged pair.");
+            Click(saveLanguages);Flush();
+            Check(profile.Load() is {Primary:"ru",Targets:["es"]},"Lost the previous primary while saving a single-target swap.");
+            Choose(source,"es");Pair("es","ru");
+            Click(saveLanguages);Flush();
             source.SelectedItem=Lang("en");target.SelectedItem=Lang("ru");Flush();
             apply.IsEnabled=true;
             Choose(target,"fr");Pair("en","fr");

@@ -36,7 +36,26 @@ internal sealed record RuntimePreferences(bool AutoSpeak=false,double SpeechSpee
 }
 
 // A saved setup is independent of the current translation and its package checks.
-internal sealed record SetupSelection(string Primary,string[] Targets,bool Index,bool Speech,bool Images,bool Voices);
+internal sealed record SetupSelection(string Primary,string[] Targets,bool Index,bool Speech,bool Images,bool Voices)
+{
+    // Only seed an unsaved profile. A temporary translation source (including
+    // Auto) is never an indication of the user's own language.
+    internal static string InitialPrimary(string uiLocale,string regionalLocale)
+    {
+        foreach(string locale in new[]{uiLocale,regionalLocale}){
+            // Keep a supported script before trying the bare language code.
+            string tag=locale;
+            while(tag.Length>0){
+                string code=tag switch{"nb"=>"no","fil"=>"tl",_=>tag};
+                if(IndexLanguages.Supports(code))return code;
+                int split=tag.LastIndexOf('-');
+                if(split<0)break;
+                tag=tag[..split];
+            }
+        }
+        return "en";
+    }
+}
 
 internal sealed class SetupSelectionStore(string directory)
 {
