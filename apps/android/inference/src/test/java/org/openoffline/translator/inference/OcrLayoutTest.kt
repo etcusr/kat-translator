@@ -14,4 +14,27 @@ class OcrLayoutTest {
     @Test fun paragraphSizeIsBoundedLikeApple(){
         assertEquals(2,OcrLayout.group(listOf(OcrBlock("A".repeat(250),.1f,.1f,.8f,.15f),OcrBlock("B".repeat(200),.1f,.17f,.8f,.22f))).size)
     }
+    @Test fun baselineJitterDoesNotMergePricesOrNamesAcrossTableRows() {
+        val cells=listOf(
+            OcrBlock("Tea",.10f,.100f,.32f,.150f),
+            OcrBlock("12.50",.70f,.105f,.90f,.155f),
+            OcrBlock("18.00",.70f,.165f,.90f,.215f),
+            OcrBlock("Coffee",.10f,.170f,.32f,.220f),
+            OcrBlock("Water",.10f,.230f,.32f,.280f),
+            OcrBlock("2.00",.70f,.235f,.90f,.285f)
+        )
+        val below=listOf(OcrBlock("First",.1f,.30f,.6f,.35f),OcrBlock("Second",.1f,.36f,.62f,.41f))
+        val grouped=OcrLayout.group((cells+below).reversed())
+        assertEquals(cells,grouped.take(cells.size))
+        assertEquals("First\nSecond",grouped.last().text)
+        assertEquals(cells.size+1,grouped.size)
+    }
+
+    @Test fun closeLeftEdgesCannotJoinDisjointLabelsOrShrinkABox() {
+        val a=OcrBlock("A",.10f,.10f,.11f,.15f)
+        val b=OcrBlock("B",.12f,.16f,.14f,.21f)
+        val speck=OcrBlock(".",.10f,.149f,.11f,.1495f)
+        assertEquals(listOf(a,b),OcrLayout.group(listOf(a,b)))
+        assertEquals(listOf(a,speck),OcrLayout.group(listOf(a,speck)))
+    }
 }

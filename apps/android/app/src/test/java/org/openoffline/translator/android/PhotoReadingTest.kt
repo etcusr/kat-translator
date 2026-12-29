@@ -3,6 +3,7 @@ package org.openoffline.translator.android
 import org.junit.Assert.*
 import org.junit.Test
 import org.openoffline.translator.inference.OcrBlock
+import org.openoffline.translator.inference.OcrLayout
 
 class PhotoReadingTest {
     private data class Page(val input: Map<String, OcrBlock>, val expected: List<String>)
@@ -39,6 +40,22 @@ class PhotoReadingTest {
     @Test fun rightToLeftRowsStartAtTheRightEvenWithNumbers() = checkPage("rtl")
     @Test fun steepTiltKeepsProviderOrder() = checkPage("steep-tilt")
     @Test fun alreadyColumnMajorTextStaysInThatOrder() = checkPage("column-major")
+
+    @Test fun closeMenuRowsKeepEachPriceBesideItsOwnItemAfterGrouping() {
+        val blocks = OcrLayout.group(listOf(
+            OcrBlock("Tea", .10f, .100f, .32f, .150f),
+            OcrBlock("12.50", .70f, .105f, .90f, .155f),
+            OcrBlock("18.00", .70f, .165f, .90f, .215f),
+            OcrBlock("Coffee", .10f, .170f, .32f, .220f),
+            OcrBlock("Water", .10f, .230f, .32f, .280f),
+            OcrBlock("2.00", .70f, .235f, .90f, .285f)
+        ))
+        val labels = blocks.map { it.text }
+        val raw = labels.joinToString("\n")
+        assertEquals("Tea\n12.50\nCoffee\n18.00\nWater\n2.00", photoSheetText(blocks, labels, raw))
+        val invalid = listOf(blocks.first().copy(top = Float.NaN)) + blocks.drop(1)
+        assertEquals(raw, photoSheetText(invalid, labels, raw))
+    }
 
     @Test fun ambiguousOrIncompletePagesKeepTheirExactText() {
         val grid = pages.getValue("grid").input.values.toList()
