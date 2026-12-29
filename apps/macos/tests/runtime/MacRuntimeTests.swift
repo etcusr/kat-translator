@@ -39,7 +39,7 @@ final class MacRuntimeTests: XCTestCase {
         let synthetic = "https://example.invalid/private-fixture"
         let error = NSError(domain: NSURLErrorDomain, code: URLError.networkConnectionLost.rawValue,
                             userInfo: [NSLocalizedDescriptionKey: "Raw system error " + synthetic,
-                                       NSURLErrorFailingURLStringErrorKey: synthetic])
+                                       NSURLErrorFailingURLErrorKey: URL(string: synthetic)!])
         let restart = DownloadInterruption.message(error, canResume: false)
         let resume = DownloadInterruption.message(error, canResume: true)
         XCTAssertEqual(restart, L10n.text("Файл скачан не полностью. Попробуйте скачать модель заново."))
@@ -662,6 +662,56 @@ final class MacRuntimeTests: XCTestCase {
         XCTAssertEqual(try resolver(.english, .russian).model, .voxNexus)
         XCTAssertEqual(try resolver(.russian, .english).model, .voxNexus)
         XCTAssertEqual(updates, [.voxNexus])
+    }
+
+    @MainActor func testDraftLanguageSkipsManualInputAndCancelsSupersededWork() async throws {
+        let automatic = LanguageSelection(automaticRequested: true)
+        XCTAssertNil(MacDraftLanguageRequest("", languages: automatic))
+        XCTAssertNil(MacDraftLanguageRequest("Hello", languages: LanguageSelection()))
+        let stale = try XCTUnwrap(MacDraftLanguageRequest("Hello", languages: automatic))
+        let task = Task { try await stale.detect() }
+        task.cancel()
+        do {
+            _ = try await task.value
+            XCTFail("Cancelled detection must not assign a language")
+        } catch is CancellationError {}
+        let draft = "[20:14, 29.12.2026] Привет! https://example.com/next"
+        let request = try XCTUnwrap(MacDraftLanguageRequest(draft, languages: automatic))
+        let language = try await request.detect()
+        XCTAssertEqual(language, .russian)
+        XCTAssertEqual(request.text, draft)
+        let pair = try XCTUnwrap(MacDraftLanguageRequest("Bonjour", languages: LanguageSelection(twoWay: true)))
+        let outsidePair = try await pair.detect()
+        XCTAssertNil(outsidePair)
+        XCTAssertNotEqual(request, MacDraftLanguageRequest(draft, languages: LanguageSelection(twoWay: true)))
+    }
+
+    @MainActor func testEditedDraftDropsStaleTranslationAndKeepsVoiceResult() async throws {
+        let pipeline = ConversationPipeline(asr: VoiceCardTestASR(), translator: VoiceCardTestMT(),
+            speech: VoiceCardTestSpeech(), player: VoiceCardTestPlayer())
+        let url = FileManager.default.temporaryDirectory
+        await pipeline.prepare(PipelineFiles(asr: url, translation: url, voices: [:], translationModel: .index9B),
+            memorySaving: false)
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: .english,
+            speakResult: false, inputMode: "fixture", thermal: "nominal")
+        let voice = pipeline.voiceFields.translatedText
+        XCTAssertFalse(voice.isEmpty)
+        await pipeline.run(audio: nil, text: "Ваш номер готов", source: .russian, target: .english,
+            speakResult: false, inputMode: "fixture", thermal: "nominal")
+        XCTAssertTrue(pipeline.textFields.isCompletedTranslation)
+        pipeline.invalidateEditedMacText(" Ваш номер готов ")
+        XCTAssertFalse(pipeline.textFields.displayedTranslation.isEmpty)
+        pipeline.invalidateEditedMacText("Ваш номер ещё не готов")
+        XCTAssertTrue(pipeline.textFields.displayedTranslation.isEmpty)
+        XCTAssertNil(pipeline.textFields.resolvedTarget)
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .voice)
+        await pipeline.run(audio: nil, text: "12345", source: nil, target: .english,
+            speakResult: false, inputMode: "fixture", thermal: "nominal")
+        XCTAssertNotNil(pipeline.textFields.error)
+        pipeline.invalidateEditedMacText("Доброе утро!")
+        XCTAssertNil(pipeline.textFields.error)
+        XCTAssertEqual(pipeline.voiceFields.translatedText, voice)
+        await pipeline.unload()
     }
 
     @MainActor func testAutomaticDetectedTextSwitchesRealVoxAndIndexModels() async throws {
