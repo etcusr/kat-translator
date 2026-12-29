@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Buffers;
 using System.Security.Cryptography;
 
 namespace Kat.Core;
@@ -42,40 +43,85 @@ public static class VoxPackage
 
     public static Task VerifyAsync(string path, CancellationToken token) => VerifyFileAsync(path, Bytes, Sha256, token);
 
-    internal static async Task VerifyFileAsync(string path, long bytes, string sha256, CancellationToken token)
+    internal static Task VerifyFileAsync(string path,long bytes,string sha256,CancellationToken token)
+        =>Task.Run(()=>VerifyFile(path,bytes,sha256,token),token);
+
+    private static FileStream OpenModel(string path,long bytes)
     {
-        if (!File.Exists(path) || new FileInfo(path).Length != bytes)
-            throw new InvalidDataException("Model is missing or has an unexpected size.");
-        await using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.Asynchronous | FileOptions.SequentialScan);
-        var hash = Convert.ToHexString(await SHA256.HashDataAsync(file, token)).ToLowerInvariant();
-        if (!StringComparer.Ordinal.Equals(hash, sha256))
-            throw new InvalidDataException("Model integrity check failed.");
+        if(!File.Exists(path))throw new InvalidDataException("Model is missing or has an unexpected size.");
+        var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,1,FileOptions.SequentialScan);
+        try{
+            if(file.Length!=bytes)throw new InvalidDataException("Model is missing or has an unexpected size.");
+            return file;
+        }catch{file.Dispose();throw;}
+    }
+
+    private static void VerifyFile(string path,long bytes,string sha256,CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        using var file=OpenModel(path,bytes);
+        CheckContents(file,null,bytes,sha256,token);
+    }
+
+    // Run on a worker even for cached files. Hash the bytes passing through
+    // the copy buffer, then independently verify the staged file on disk.
+    internal static void CheckContents(Stream input,Stream? output,long remaining,string sha256,CancellationToken token)
+    {
+        using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        const int block=256*1024;
+        byte[] buffer=ArrayPool<byte>.Shared.Rent(block);
+        try{
+            while(remaining>0){
+                token.ThrowIfCancellationRequested();
+                int count=input.Read(buffer,0,(int)Math.Min(block,remaining));
+                if(count==0)throw new InvalidDataException("Model is missing or has an unexpected size.");
+                hash.AppendData(buffer,0,count);
+                output?.Write(buffer,0,count);
+                remaining-=count;
+            }
+            token.ThrowIfCancellationRequested();
+            if(input.ReadByte()!=-1)throw new InvalidDataException("Model is missing or has an unexpected size.");
+            if(!StringComparer.OrdinalIgnoreCase.Equals(Convert.ToHexString(hash.GetHashAndReset()),sha256))
+                throw new InvalidDataException("Model integrity check failed.");
+        }finally{ArrayPool<byte>.Shared.Return(buffer);}
+    }
+
+    // The caller owns a fresh stage. For a multi-file package the final
+    // independent check is made by VerifyDirectory over the complete set.
+    internal static void CopyToStage(string source,string stage,long bytes,string sha256,CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        using var input=OpenModel(source,bytes);
+        var output=new FileStream(stage,FileMode.CreateNew,FileAccess.Write,FileShare.None,1,FileOptions.SequentialScan);
+        try{using(output)CheckContents(input,output,bytes,sha256,token);}
+        catch{File.Delete(stage);throw;}
     }
 
     // Stage as a sibling and commit only after hash/size validation. Existing
     // models remain usable on failure. Never delete or overwrite the user's input.
     public static Task ImportAsync(string source, string destination, CancellationToken token) => ImportFileAsync(source, destination, Bytes, Sha256, token);
 
-    internal static async Task ImportFileAsync(string source, string destination, long bytes, string sha256, CancellationToken token)
+    internal static Task ImportFileAsync(string source, string destination, long bytes, string sha256, CancellationToken token)
+        =>Task.Run(()=>ImportFile(source,destination,bytes,sha256,token),token);
+
+    private static void ImportFile(string source,string destination,long bytes,string sha256,CancellationToken token)
     {
         if (StringComparer.OrdinalIgnoreCase.Equals(Path.GetFullPath(source), Path.GetFullPath(destination)))
         {
-            await VerifyFileAsync(destination, bytes, sha256, token);
+            VerifyFile(destination, bytes, sha256, token);
             return;
         }
-        await VerifyFileAsync(source, bytes, sha256, token);
-        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+        token.ThrowIfCancellationRequested();
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(destination))!);
         string temporary = destination + "." + Guid.NewGuid().ToString("N") + ".part";
+        CopyToStage(source,temporary,bytes,sha256,token);
         try
         {
-            await using (var input = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, true))
-            await using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1 << 20, true))
-                await input.CopyToAsync(output, token);
-            await VerifyFileAsync(temporary, bytes, sha256, token);
+            VerifyFile(temporary,bytes,sha256,token);
             token.ThrowIfCancellationRequested();
             File.Move(temporary, destination, overwrite: true);
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        catch{File.Delete(temporary);throw;}
     }
 }
 

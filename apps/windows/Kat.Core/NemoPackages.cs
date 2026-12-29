@@ -24,29 +24,47 @@ public sealed record NemoModelPack(string Id,string Title,string Family,string L
     // Exact catalog directories are imported atomically: verify the staged
     // regular files, never publish an incomplete package or remove prior bytes
     // before every file passes. No generic archive extraction.
-    public async Task ImportAsync(string directory,CancellationToken token)
+    public Task ImportAsync(string directory,CancellationToken token)
+        =>ImportToAsync(directory,Path,token);
+    internal Task ImportToAsync(string directory,string destination,CancellationToken token)
+        =>Task.Run(()=>ImportDirectory(directory,destination,token),token);
+    private async Task ImportDirectory(string directory,string destination,CancellationToken token)
     {
-        await VerifyDirectory(directory,token);
-        if(System.IO.Path.GetFullPath(directory).Equals(System.IO.Path.GetFullPath(Path),StringComparison.OrdinalIgnoreCase))return;
-        if(Present){try{await VerifyAsync(token);return;}catch(InvalidDataException){}}
-        string parent=System.IO.Path.GetDirectoryName(Path)!;Directory.CreateDirectory(parent);
+        if(!Basic(directory))throw new InvalidDataException("Missing or unexpected speech model package files.");
+        if(System.IO.Path.GetFullPath(directory).Equals(System.IO.Path.GetFullPath(destination),StringComparison.OrdinalIgnoreCase)){
+            await VerifyDirectory(directory,token);return;
+        }
+        if(Basic(destination)){
+            bool intact=true;
+            try{await VerifyDirectory(destination,token);}catch(InvalidDataException){intact=false;}
+            if(intact){await VerifyDirectory(directory,token);return;}
+        }
+        string parent=System.IO.Path.GetDirectoryName(destination)!;Directory.CreateDirectory(parent);
         if(new DriveInfo(System.IO.Path.GetPathRoot(parent)!).AvailableFreeSpace<Bytes+16*1024*1024)throw new IOException("Not enough storage.");
         string stage=System.IO.Path.Combine(parent,".nemo-stage-"+Guid.NewGuid().ToString("N"));
         string retired=System.IO.Path.Combine(parent,".nemo-retired-"+Guid.NewGuid().ToString("N"));bool moved=false;
         Directory.CreateDirectory(stage);
         try{
-            foreach(var f in Files)await VoxPackage.ImportFileAsync(System.IO.Path.Combine(directory,f.Name),System.IO.Path.Combine(stage,f.Name),f.Bytes,f.Sha256,token);
+            foreach(var f in Files)VoxPackage.CopyToStage(System.IO.Path.Combine(directory,f.Name),System.IO.Path.Combine(stage,f.Name),f.Bytes,f.Sha256,token);
             await VerifyDirectory(stage,token);token.ThrowIfCancellationRequested();
-            if(Directory.Exists(Path)){
-                var old=new DirectoryInfo(Path);
-                if(old.Attributes.HasFlag(FileAttributes.ReparsePoint)||old.GetFileSystemInfos().Any(e=>e is not FileInfo||e.Attributes.HasFlag(FileAttributes.ReparsePoint)||!Files.Any(f=>f.Name==e.Name)))
+            if(Directory.Exists(destination)){
+                var old=new DirectoryInfo(destination);
+                if(old.Attributes.HasFlag(FileAttributes.ReparsePoint)||old.GetFileSystemInfos().Any(e=>e is not FileInfo||
+                    (e.Attributes&(FileAttributes.ReadOnly|FileAttributes.ReparsePoint))!=0||!Files.Any(f=>f.Name==e.Name)))
                     throw new InvalidDataException("Unexpected existing speech package.");
-                Directory.Move(Path,retired);moved=true;
+                token.ThrowIfCancellationRequested();
+                Directory.Move(destination,retired);moved=true;
             }
-            try{Directory.Move(stage,Path);}
-            catch{if(moved&&!Directory.Exists(Path)){Directory.Move(retired,Path);moved=false;}throw;}
+            try{Directory.Move(stage,destination);}
+            catch{if(moved&&!Directory.Exists(destination)){Directory.Move(retired,destination);moved=false;}throw;}
             if(moved){Directory.Delete(retired,true);moved=false;}
         }finally{if(Directory.Exists(stage))Directory.Delete(stage,true);}
+    }
+    // Forward synchronously into the caller's progress sink. Capturing the
+    // dispatcher twice could deliver an older file's bytes after completion.
+    private sealed class OffsetProgress(IProgress<long> progress,long offset):IProgress<long>
+    {
+        public void Report(long bytes)=>progress.Report(offset+bytes);
     }
     public async Task DownloadAsync(IProgress<long>? progress,CancellationToken token,DownloadPauseControl? pause=null)
     {
@@ -56,7 +74,9 @@ public sealed record NemoModelPack(string Id,string Title,string Family,string L
         long total=0;
         foreach(var f in Downloads){
             if(pause!=null)await pause.WaitAsync(token);
-            try{await ModelDownload.VerifyAsync(f,token);}catch(Exception ex) when(ex is IOException or InvalidDataException){long offset=total;await ModelDownload.InstallAsync(f,new Progress<long>(n=>progress?.Report(offset+n)),token,pause);}
+            try{await ModelDownload.VerifyAsync(f,token);}catch(Exception ex) when(ex is IOException or InvalidDataException){
+                await ModelDownload.InstallAsync(f,progress==null?null:new OffsetProgress(progress,total),token,pause);
+            }
             total+=f.Bytes;progress?.Report(total);
         }
         await VerifyAsync(token);
