@@ -84,6 +84,77 @@ internal static class Program
         Check(visible>=3&&realized<50,"Compact window hides language choices or builds the entire catalog.");
     }
 
+    static void CompletedText(MainWindow main)
+    {
+        // Seed the last completed result as if a two-way request were reversed.
+        // No real text, weights, playback, credentials or clipboard needed.
+        const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+        void Seed()
+        {
+            var window=typeof(MainWindow);
+            window.GetField("finalText",flags)!.SetValue(main,"Hello");
+            window.GetField("finalLanguage",flags)!.SetValue(main,"en");
+            if(window.GetField("finalSource",flags) is {} source)
+                source.SetValue(main,Activator.CreateInstance(source.FieldType,"ru","en","ru"));
+            main.ResultText.Text="Hello";main.CopyButton.IsEnabled=true;
+        }
+        main.SourceLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="en");
+        main.TargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="ru");
+        main.SourceText.Text="Привет";
+        Seed();
+        main.SourceText.AppendText("!");
+        Check(!main.CopyButton.IsEnabled&&!main.ResultShareButton.IsEnabled&&main.ResultText.Text=="",
+            "A changed main draft could still copy the old translation.");
+        Seed();
+        main.TargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="ru");
+        Check(main.CopyButton.IsEnabled&&main.SourceLabel.Text=="rus"&&main.ResultLabel.Text=="eng",
+            "Reselecting the same pair lost the actual translation direction.");
+        if(main.VoiceModeButton.IsEnabled){
+            Click(main.VoiceModeButton);Flush();
+            main.TargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="de");
+            Click(main.TextModeButton);Flush();
+            Check(main.CopyButton.IsEnabled&&main.ResultText.Text=="Hello"&&main.CurrentTargetCode=="ru"&&
+                main.SourceLabel.Text=="rus"&&main.ResultLabel.Text=="eng","Switching modes dropped the saved text or direction.");
+            Console.WriteLine("MODE_RESTORE_PASS");
+        }
+        main.TargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="de");
+        Check(!main.CopyButton.IsEnabled&&main.ResultText.Text==""&&main.SourceLabel.Text=="eng",
+            "The main result survived a language change.");
+        main.SourceText.Clear();
+    }
+
+    static void QuickRetry(VoxTranslator engine,WhisperRecognizer recognizer)
+    {
+        bool fail=false;
+        var popup=new QuickWindow(engine,recognizer,false,"Hello",null,null,externalLaunch:true,
+            access:TranslationAccess.Online,approved:true,remoteConnected:()=>true,
+            remoteTranslate:(text,from,to,draft,cancel)=>fail
+                ?Task.FromException<PlanTextResult>(new PlanException(PlanProblem.Network))
+                :Task.FromResult(new PlanTextResult(from.Code,"Привет","fixture",false,0,0)));
+        popup.Show();Flush();
+        popup.QuickAutoCopy.IsChecked=false;
+        popup.QuickSourceLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="en");
+        popup.QuickTargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="ru");
+        void Run(){Click(popup.QuickTranslate);Flush();}
+        Run();
+        Check(popup.QuickCopy.IsEnabled&&popup.QuickResultText.Text=="Привет","No quick fixture result.");
+        fail=true;Run();
+        Check(popup.QuickCopy.IsEnabled&&popup.QuickResultText.Text=="Привет","Retry lost the unchanged result.");
+        popup.QuickSourceText.AppendText("!");
+        Check(!popup.QuickCopy.IsEnabled&&popup.QuickResultText.Text=="","Quick edit retained a stale translation.");
+        popup.QuickSourcePanel.IsExpanded=false;
+        Run();
+        Check(popup.QuickSourcePanel.IsExpanded&&popup.QuickTranslate.IsVisible&&popup.QuickTranslate.IsEnabled&&
+            popup.QuickSourceText.Text=="Hello!"&&!popup.QuickCopy.IsEnabled,"Quick selection failed without a usable retry.");
+        fail=false;Run();
+        popup.QuickSourcePanel.IsExpanded=false;
+        Click(popup.QuickSwap);Flush();
+        Check(popup.QuickSourcePanel.IsExpanded&&!popup.QuickCopy.IsEnabled&&popup.QuickResultText.Text==""&&
+            popup.QuickSourceLanguage.SelectedItem is Language{Code:"ru"},"Quick swap kept the old result.");
+        popup.Close();Flush();
+        Console.WriteLine("RESULTS_PASS edit, changed pair, reversed direction, retry, swap.");
+    }
+
     static void Editors()
     {
         // Only a dedicated fixture build may create both windows. It cannot
@@ -99,6 +170,7 @@ internal static class Program
         Check(main.SourceCount.Text.EndsWith(" 7"),"Character count stopped updating.");
         main.SourceText.Clear();
         Check(!main.TranslateButton.IsEnabled,"Empty input accepted.");
+        CompletedText(main);
         using var engine=new VoxTranslator();
         using var recognizer=new WhisperRecognizer();
         using var voice=new VoiceOutput();
@@ -113,6 +185,7 @@ internal static class Program
         popup.QuickSourceText.Clear();
         Check(!popup.QuickTranslate.IsEnabled,"Quick text accepted empty input.");
         popup.Close();
+        QuickRetry(engine,recognizer);
         // Inspect before showing the sheet. No automatic verification or
         // authorized transfers are started in this test.
         var setup=new DesktopPanels(main,"Quick setup",quickSetup:new("auto","en",false,false,true));
