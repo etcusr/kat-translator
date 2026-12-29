@@ -121,8 +121,13 @@ internal object CalibrationPolicy {
             (executionAttested || scores.all { it.completed==it.expected })
     fun digest(text:String):String=MessageDigest.getInstance("SHA-256")
         .digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
+    // Only the EAST English decoder changed. Apply the same suffix to legacy keys so an
+    // old profile cannot bypass invalidation, and retain every unrelated measurement.
+    fun decoderContract(runtime:String,language:String,models:List<OfflinePackage>):String =
+        if(language=="en" && models.any { it.id==TinySpeechPack.EAST.id })
+            "$runtime-east-en-onset-v1" else runtime
     fun signature(language:String, memory:Long, device:String, runtime:String, models:List<OfflinePackage>,
-                  repair:Boolean):String=digest(listOf(revision,language,memory,device,runtime,repair,
+                  repair:Boolean):String=digest(listOf(revision,language,memory,device,decoderContract(runtime,language,models),repair,
         models.sortedBy { it.id }.joinToString("|"){ p->p.id+":"+p.parts.joinToString(","){it.sha256} }).joinToString("/"))
 }
 

@@ -25,6 +25,19 @@ class RecognitionCalibrationPolicyTest {
         }
     }
 
+    @Test fun onlyEnglishEastNeedsFreshCalibrationAfterTheEndpointChange() {
+        var root=File(System.getProperty("user.dir")!!)
+        while(!File(root,"assets/catalogs/models.json").exists()) root=root.parentFile ?: error("No catalog")
+        val catalog=PackageCatalog.load { File(root,"assets/catalogs/$it").readText() }
+        val east=catalog.single { it.id==TinySpeechPack.EAST.id }
+        val latin=catalog.single { it.id==TinySpeechPack.LATIN.id }
+        for (version in listOf("35","36","current")) {
+            for (lang in listOf("ru","uk")) assertEquals(version,CalibrationPolicy.decoderContract(version,lang,listOf(east)))
+            assertEquals(version,CalibrationPolicy.decoderContract(version,"en",listOf(latin)))
+            assertEquals("$version-east-en-onset-v1",CalibrationPolicy.decoderContract(version,"en",listOf(east)))
+        }
+    }
+
     @Test fun realGigaPackageAndSavedMeasurementsUseTheRussianQualityFloor() {
         var root=File(System.getProperty("user.dir")!!)
         while(!File(root,"assets/catalogs/models.json").exists()) root=root.parentFile ?: error("No catalog")

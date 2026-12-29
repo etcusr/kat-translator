@@ -18,8 +18,29 @@ class TinySpeechTest {
         val english = tinySpeechInput(audio, true)
         assertEquals(9602, english.size)
         assertEquals(-0.5f, english[4801], 0f)
+        val recovery=tinySpeechInput(audio,true,recoverOnset=true)
+        assertEquals(11202,recovery.size)
+        assertTrue(recovery.take(6400).all { it == 0f })
+        assertArrayEquals(audio,recovery.copyOfRange(6400,6402),0f)
+        assertEquals(480000 + 6400 + 4800, tinySpeechInput(FloatArray(480000), true, true).size)
         assertTrue(english.takeLast(4800).all { it == 0f })
         assertEquals(480001 + 4800, tinySpeechInput(FloatArray(480001), true).size)
+    }
+
+    @Test fun onlySustainedEarlyAudioCanTriggerRecoveryOfALateEnglishOnset() {
+        val original=TinyDraft("The train arrives.",1.76)
+        val audio=FloatArray(32000) { .1f }
+        assertTrue(original.missedOnset(audio))
+        assertFalse(original.copy(firstWordSeconds=.8).missedOnset(audio))
+        assertFalse(original.copy(firstWordSeconds=Double.NaN).missedOnset(audio))
+        assertFalse(original.missedOnset(FloatArray(480001){.1f}))
+        assertFalse(original.missedOnset(FloatArray(32000)))
+        assertFalse(original.missedOnset(FloatArray(32000).apply { this[0]=1f }))
+        val full=TinyDraft("Wait until the train arrives!",.36)
+        assertEquals(full,original.withRecoveredStart(full))
+        assertEquals(original,original.withRecoveredStart(full.copy(firstWordSeconds=1.6)))
+        assertEquals(original,original.withRecoveredStart(full.copy(text="Wait until the train leaves")))
+        assertEquals(original,original.withRecoveredStart(full.copy(text="train arrives")))
     }
 
     @Test fun rejectsWrongLanguageAndMissingModelBeforeNativeCall() {
