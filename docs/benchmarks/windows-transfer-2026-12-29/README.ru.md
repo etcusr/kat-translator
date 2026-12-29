@@ -1,5 +1,7 @@
 # Windows · Загрузка моделей, распознавание и быстрая настройка · 29.12.2026
 
+[English](README.md) | **Русский**
+
 Windows Direct Preview 0.1.3 (50). Сравнение исходников `429de820` с `d51c8bcb` в одной виртуальной машине Windows 11 ARM64. Обе версии собраны в конфигурации Release.
 
 ## Изменения
@@ -47,3 +49,14 @@ Windows Direct Preview 0.1.3 (50). Сравнение исходников `429d
 .\Kat.Smoke.exe $vox $whisper $voiceWav
 .\Kat.UiSmoke.exe
 ```
+
+## Публикация 29 декабря 2026 года
+
+[Выпуск GitHub](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.3-50) соответствует [исходникам и документации](https://github.com/etcusr/kat-translator/commit/152079c9b9505dc6c75921ece858333f198f0b1c). [Каталоги обновлений](https://github.com/etcusr/kat-translator/commit/20554dab921697147dd207598d46d44ebfae24d8) опубликованы через [GitHub Pages](https://github.com/etcusr/kat-translator/actions/runs/52510202876). На [сайте Kat](https://etcusr.github.io/kat-translator/?language=ru#download) проверены обе ссылки на версию 0.1.3 (50).
+
+Все шесть файлов выпуска скачаны по публичным ссылкам и сверены по SHA-256. В Windows проверены обе подписи и применимость обновления с 49 до 50. Сборке 50 обновление не предлагается. После публикации оба JSON совпали с проверенными файлами побайтно. Их подписи дополнительно проверены по открытому ключу выпуска 49. Автоматическую загрузку через меню приложения после публикации не запускали.
+
+| Установщик | Байт | SHA-256 установщика | Каталог обновлений |
+| --- | ---: | --- | --- |
+| [ARM64](https://github.com/etcusr/kat-translator/releases/download/windows-preview-v0.1.3-50/kat-translator-0.1.3-50-arm64-setup.exe) | 74988720 | `38c9f81c8adaea880065c9fd65e7b7020ebdcd951ead54896be931fcd2132764` | [windows-preview-arm64.json](https://etcusr.github.io/kat-translator/updates/windows-preview-arm64.json) |
+| [x64](https://github.com/etcusr/kat-translator/releases/download/windows-preview-v0.1.3-50/kat-translator-0.1.3-50-x64-setup.exe) | 79212885 | `62620101036608e481dd2baba85e81d97aefa1481bf8c5a19c07ec51d1b652ca` | [windows-preview-x64.json](https://etcusr.github.io/kat-translator/updates/windows-preview-x64.json) |
