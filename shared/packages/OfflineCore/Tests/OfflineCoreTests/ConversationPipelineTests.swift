@@ -1709,6 +1709,74 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertTrue(items.contains("ASR:auto"))
         XCTAssertEqual(pipeline.samples.last?.languageMode, "auto")
     }
+    func testCompactRefreshKeepsEnglishPackUntilItsRouteOrFileChanges() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        func install(_ pack: TinyASRPack) throws -> URL {
+            let folder = root.appendingPathComponent(pack.id, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try Data([1]).write(to: folder.appendingPathComponent("model.tzf.gz"))
+            return folder
+        }
+        let east = try install(.east), latin = try install(.latin), west = try install(.west)
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        var installed = [TinyASRPack.latin.id: latin]
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: nil, voices: [:],
+            recognitionPreference: .tinyASR, compactASR: installed), memorySaving: true,
+            recognitionLanguage: .english, resultMode: .voice)
+        installed[TinyASRPack.west.id] = west
+        await pipeline.updateRecognitionFiles(asr: nil, ultra: nil, omnilingual: nil, compactASR: installed)
+        XCTAssertTrue(pipeline.recognitionIsReady(for: .english))
+        await pipeline.setRecognitionNeeded(true, source: .english)
+        let stillWarm = await asr.loadedURLs
+        XCTAssertEqual(stillWarm, [latin])
+        installed[TinyASRPack.east.id] = east
+        await pipeline.updateRecognitionFiles(asr: nil, ultra: nil, omnilingual: nil, compactASR: installed)
+        XCTAssertFalse(pipeline.recognitionIsReady(for: .english))
+        await pipeline.setRecognitionNeeded(true, source: .english)
+        try Data([2]).write(to: east.appendingPathComponent("model.tzf.gz"), options: .atomic)
+        await pipeline.updateRecognitionFiles(asr: nil, ultra: nil, omnilingual: nil, compactASR: installed)
+        XCTAssertFalse(pipeline.recognitionIsReady(for: .english))
+        await pipeline.setRecognitionNeeded(true, source: .english)
+        installed[TinyASRPack.east.id] = nil
+        await pipeline.updateRecognitionFiles(asr: nil, ultra: nil, omnilingual: nil, compactASR: installed)
+        await pipeline.setRecognitionNeeded(true, source: .english)
+        await pipeline.setRecognitionNeeded(true, source: .german)
+        let loads = await asr.loadedURLs
+        XCTAssertEqual(loads, [latin, east, east, latin, west])
+        await pipeline.unload()
+    }
+
+    func testWhisperRefreshHonorsPreferenceAndMemoryPressure() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let whisper = root.appendingPathComponent(ModelDescriptor.turbo.id + ".bin")
+        try Data([1]).write(to: whisper)
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        await pipeline.prepare(PipelineFiles(asr: whisper, translation: files.translation, voices: [:],
+            translationModel: .index9B, recognitionPreference: .whisper), memorySaving: false,
+            recognitionLanguage: .russian, resultMode: .voice)
+        await pipeline.updateRecognitionPackage(root.appendingPathComponent("meta"))
+        XCTAssertTrue(pipeline.recognitionIsReady(for: .russian, preference: .whisper))
+        await pipeline.updateRecognitionFiles(asr: whisper, ultra: nil, omnilingual: nil, preference: .automatic)
+        XCTAssertFalse(pipeline.isRecognitionReady)
+        await pipeline.setRecognitionNeeded(true, source: .russian)
+        try Data([2]).write(to: whisper, options: .atomic)
+        await pipeline.updateRecognitionPackage(root.appendingPathComponent("meta"))
+        XCTAssertFalse(pipeline.isRecognitionReady)
+        await pipeline.setRecognitionNeeded(true, source: .russian)
+        let released = await pipeline.relieveMemoryPressure()
+        XCTAssertTrue(released)
+        await pipeline.updateRecognitionPackage(nil)
+        XCTAssertFalse(pipeline.isRecognitionReady)
+        let loads = await asr.loadedURLs
+        XCTAssertEqual(loads, [whisper, whisper, whisper])
+        await pipeline.unload()
+    }
+
     func testAutomaticClassicRoutingSurvivesVoiceRefresh() async {
         let calls = Calls(); let asr = TestASR(calls)
         let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))

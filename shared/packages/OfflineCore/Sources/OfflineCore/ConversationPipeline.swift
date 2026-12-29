@@ -278,7 +278,21 @@ public struct ConversationFields: Sendable {
     private var recognitionSelection = 0
     private var asrLoaded = false { didSet { refreshRecognitionReadiness() } }
     private var mtLoaded = false
-    private var loadedASRURL: URL? { didSet { refreshRecognitionReadiness() } }
+    // Keep an identity only for the two recognizers backed by a single file.
+    // Package refreshes can replace a file without changing its URL.
+    private var loadedASRStamp: VerifiedFileStamp?
+    private var loadedASRFile: URL? {
+        guard let url = loadedASRURL else { return nil }
+        if url.lastPathComponent == ModelDescriptor.turbo.id + ".bin" { return url }
+        guard files?.compactASR[url.lastPathComponent] == url else { return nil }
+        return url.appendingPathComponent("model.tzf.gz", isDirectory: false)
+    }
+    private var loadedASRURL: URL? {
+        didSet {
+            loadedASRStamp = loadedASRFile.flatMap { try? VerifiedFileStamp($0) }
+            refreshRecognitionReadiness()
+        }
+    }
     private var voiceLoaded: SpeechLanguage?
     private var voicePreparation: Task<Void, Never>?
 
@@ -499,16 +513,30 @@ public struct ConversationFields: Sendable {
         await updateRecognitionFiles(asr: old.asr, ultra: old.ultra, omnilingual: url, preference: old.recognitionPreference)
     }
     public func updateRecognitionFiles(asr primary: URL?, ultra: URL?, omnilingual: URL?, preference: RecognitionPreference? = nil, compactASR: [String: URL]? = nil) async {
-        guard !isBusy, unloading == nil, let old = files,
-              old.asr != primary || (compactASR != nil && compactASR != old.compactASR) || old.ultra != ultra || old.omnilingual != omnilingual || (preference != nil && preference != old.recognitionPreference) else { return }
+        guard !isBusy, unloading == nil, !Task.isCancelled, let old = files else { return }
+        let changed = old.asr != primary || (compactASR != nil && compactASR != old.compactASR) ||
+            old.ultra != ultra || old.omnilingual != omnilingual || (preference != nil && preference != old.recognitionPreference)
+        let replaced = asrLoaded && loadedASRStamp != nil &&
+            loadedASRFile.flatMap { try? VerifiedFileStamp($0) } != loadedASRStamp
+        guard changed || replaced else { return }
+        let updated = PipelineFiles(asr: primary, translation: old.translation, voices: old.voices,
+            voiceModelIDs: old.voiceModelIDs, translationModel: old.translationModel, omnilingual: omnilingual,
+            ultra: ultra, recognitionPreference: preference ?? old.recognitionPreference,
+            compactASR: compactASR ?? old.compactASR, translationResolver: old.translationResolver)
+        // Updating an unrelated language must not evict a ready microphone.
+        if isReady, isRecognitionReady, !recognitionReleasePending, !replaced, loadedASRStamp != nil,
+           updated.recognitionPreference == old.recognitionPreference,
+           let next = try? updated.recognitionURL(for: recognitionSource), next == loadedASRURL {
+            files = updated
+            return
+        }
         generation += 1; let id = generation
         isBusy = true
         let job = Task {
             defer { isBusy = false; active = nil }
             if asrLoaded { await asr.unload(); asrLoaded = false; loadedASRURL = nil }
             guard id == generation, !Task.isCancelled else { return }
-            files = PipelineFiles(asr: primary, translation: old.translation, voices: old.voices,
-                voiceModelIDs: old.voiceModelIDs, translationModel: old.translationModel, omnilingual: omnilingual, ultra: ultra, recognitionPreference: preference ?? old.recognitionPreference, compactASR: compactASR ?? old.compactASR, translationResolver: old.translationResolver)
+            files = updated
         }
         active = job; await job.value
     }
