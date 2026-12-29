@@ -40,22 +40,23 @@ internal fun pronunciationPages(original:String, language:String):List<String> {
     if(original.isBlank()) return emptyList()
     val characters=BreakIterator.getCharacterInstance(Locale.ROOT).also { it.setText(original) }
     val words=BreakIterator.getWordInstance(Locale.forLanguageTag(language)).also { it.setText(original) }
+    val maximum=if(language=="th")120 else 420
     var start=0
     val result=ArrayList<String>()
     while (start < original.length) {
         var end=start
         var near=start
-        val maximum=if(language=="th")120 else 420
+        // Seek once after a word-boundary rewind, then scan sequentially.
         for(index in 0 until maximum) {
             if(end==original.length) break
-            val next=characters.following(end)
+            val next=if(index==0)characters.following(start) else characters.next()
             if(next==BreakIterator.DONE) break
             end=next
             if(index==maximum*4/7-1) near=end
         }
         if(end < original.length) {
             val boundary=if(words.isBoundary(end))end else words.preceding(end)
-            if(boundary > near) end=boundary
+            if(boundary > near && characters.isBoundary(boundary)) end=boundary
         }
         check(end > start)
         val part=original.substring(start,end)
@@ -71,7 +72,15 @@ internal fun pronunciationWords(text:String,language:String):List<IntRange> {
     var start=iterator.first()
     var end=iterator.next()
     while(end!=BreakIterator.DONE) {
-        if(text.substring(start,end).codePoints().anyMatch { Character.isLetterOrDigit(it) }) result.add(start until end)
+        var offset=start
+        while(offset<end) {
+            val point=text.codePointAt(offset)
+            if(Character.isLetterOrDigit(point)) {
+                result.add(start until end)
+                break
+            }
+            offset+=Character.charCount(point)
+        }
         start=end
         end=iterator.next()
     }
@@ -119,7 +128,7 @@ internal object PracticeGuide {
      * alongside the Cyrillic hint because the latter omits lexical tones. */
     private fun approximate(input:String,language:String):String? {
         val normalized=Normalizer.normalize(input.lowercase(Locale.ROOT),Normalizer.Form.NFD)
-        val plain=if(language=="vi") normalized.filterNot { it in setOf('\u0300','\u0301','\u0303','\u0309','\u0323') }
+        val plain=if(language=="vi") normalized.filterNot { it in "\u0300\u0301\u0303\u0309\u0323" }
             else normalized.filterNot { Character.getType(it)==Character.NON_SPACING_MARK.toInt() }
         var letters=Normalizer.normalize(plain,Normalizer.Form.NFC)
         val groups=when(language) {
@@ -132,7 +141,12 @@ internal object PracticeGuide {
         }
         for((from,to) in groups) letters=letters.replace(from,to)
         val table=mapOf('a' to "а",'b' to "б",'c' to "к",'d' to "д",'e' to "е",'f' to "ф",'g' to "г",'h' to "х",'i' to "и",'j' to "дж",'k' to "к",'l' to "л",'m' to "м",'n' to "н",'o' to "о",'p' to "п",'q' to "к",'r' to "р",'s' to "с",'t' to "т",'u' to "у",'v' to "в",'w' to "у",'x' to "кс",'y' to "й",'z' to "з",'æ' to "э",'œ' to "ё",'ø' to "о",'ŋ' to "нг",'ə' to "э",'ß' to "с",'ł' to "л")
-        return letters.map { table[it] ?: it.toString() }.joinToString("").takeIf { it.isNotBlank() && it!=input }
+        return buildString(letters.length) {
+            for(letter in letters) {
+                val mapped=table[letter]
+                if(mapped==null)append(letter) else append(mapped)
+            }
+        }.takeIf { it.isNotBlank() && it!=input }
 
     }
 }
@@ -141,11 +155,22 @@ internal object PracticeGuide {
  * or not-yet-downloaded voices. Never invoke a fallback language or network voice. */
 internal fun practiceVoice(voices:Set<Voice>,language:String,preferred:Voice?):Voice? {
     val requested=Locale.forLanguageTag(if(language=="zh")"zh-CN" else language)
+    // The catalog distinguishes these default writing systems from explicit alternatives
+    // such as sr-Latn and uz-Cyrl. A system default for the other script is not suitable.
+    val defaultScript=when(language) {
+        "sr" -> "Cyrl"
+        "uz" -> "Latn"
+        "hi" -> "Deva"
+        "ur" -> "Arab"
+        "zh" -> "Hans"
+        else -> null
+    }
     val candidates=voices.filter { v ->
         !v.isNetworkConnectionRequired &&
             TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in v.features.orEmpty() &&
             v.locale.language==requested.language &&
             (requested.script.isEmpty() || v.locale.script==requested.script) &&
+            (defaultScript==null || v.locale.script.isEmpty() || v.locale.script==defaultScript) &&
             (language!="zh" || v.locale.country in setOf("","CN","SG"))
     }
     return candidates.firstOrNull { it==preferred }
@@ -222,7 +247,7 @@ private class PracticeSpeaker(private val context:Context,private val language:S
 @Composable internal fun PronunciationContent(text:String,language:String,beforeRead:()->Unit) {
     val context=LocalContext.current.applicationContext
     val lifecycle=LocalLifecycleOwner.current.lifecycle
-    val speaker=remember(language){PracticeSpeaker(context,language)}
+    val speaker=remember(context,language,lifecycle){PracticeSpeaker(context,language)}
     DisposableEffect(speaker,lifecycle) {
         val observer=LifecycleEventObserver { _,event -> if(event==Lifecycle.Event.ON_PAUSE || event==Lifecycle.Event.ON_STOP)speaker.stop() }
         lifecycle.addObserver(observer)
@@ -260,9 +285,10 @@ private class PracticeSpeaker(private val context:Context,private val language:S
             GlyphButton("next",tr("Далее"),"pronunciation.next",page+1<list.size){speaker.stop();page++}
         }
         if(speaker.available) {
+            val spans=remember(passage,language) { pronunciationWords(passage,language) }
             val linked=buildAnnotatedString {
                 append(passage)
-                for(span in pronunciationWords(passage,language)) addLink(
+                for(span in spans) addLink(
                     LinkAnnotation.Clickable("word-${span.first}",TextLinkStyles(SpanStyle(color=KatAccent))) { read(passage.substring(span)) },
                     span.first,span.last+1)
             }
