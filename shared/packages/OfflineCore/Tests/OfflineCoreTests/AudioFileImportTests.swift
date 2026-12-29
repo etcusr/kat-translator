@@ -3,14 +3,15 @@ import AVFoundation
 @testable import OfflineCore
 
 final class AudioFileImportTests: XCTestCase {
-    private func fixture(seconds: Double, rate: Double = 48000, channels: AVAudioChannelCount = 2, compressed: Bool = false) throws -> URL {
+    private func fixture(seconds: Double, rate: Double = 48000, channels: AVAudioChannelCount = 2,
+                         compressed: Bool = false, lastSample: Float? = nil) throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension(compressed ? "m4a" : "wav")
         let format = try XCTUnwrap(AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate, channels: channels, interleaved: false))
         let settings: [String: Any] = compressed
             ? [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: rate, AVNumberOfChannelsKey: channels, AVEncoderBitRateKey: 128000]
             : format.settings
         let file = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
-        let count = AVAudioFrameCount(seconds * rate)
+        let count = AVAudioFrameCount((seconds * rate).rounded())
         let pcm = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: max(1, count)))
         pcm.frameLength = count
         for channel in 0..<Int(channels) {
@@ -18,8 +19,36 @@ final class AudioFileImportTests: XCTestCase {
                 pcm.floatChannelData![channel][frame] = 0.25 * sin(Float(frame) * 2 * .pi * 440 / Float(rate))
             }
         }
+        if let lastSample, count > 0 { pcm.floatChannelData![0][Int(count) - 1] = lastSample }
         if count > 0 { try file.write(from: pcm) }
         return url
+    }
+
+    func testNativeMonoPreservesEverySampleIncludingSingleFrameTailAtLimit() throws {
+        for count in [4000, 4004, 4096, 8193] {
+            let duration = Double(count) / 16000
+            let url = try fixture(seconds: duration, rate: 16000, channels: 1, lastSample: -0.75)
+            defer { try? FileManager.default.removeItem(at: url) }
+            let audio = try AudioFileImport.read(url, maximumSeconds: duration)
+            XCTAssertEqual(audio.samples.count, count)
+            XCTAssertTrue(audio.samples.dropLast().enumerated().allSatisfy { frame, value in
+                value == 0.25 * sin(Float(frame) * 2 * .pi * 440 / 16000)
+            })
+            XCTAssertEqual(audio.samples.last, -0.75)
+            XCTAssertThrowsError(try AudioFileImport.read(url, maximumSeconds: duration.nextDown)) {
+                guard case AudioFileImportError.tooLong = $0 else { return XCTFail("Expected duration rejection, got \($0)") }
+            }
+        }
+    }
+
+    func testNonFiniteFloatAudioFailsBeforeRecognitionEvenInLastBlock() throws {
+        for invalid in [Float.nan, .infinity, -.infinity] {
+            let url = try fixture(seconds: 0.5, rate: 16000, channels: 1, lastSample: invalid)
+            defer { try? FileManager.default.removeItem(at: url) }
+            XCTAssertThrowsError(try AudioFileImport.read(url)) {
+                guard case AudioFileImportError.unreadable = $0 else { return XCTFail("Expected damaged recording rejection, got \($0)") }
+            }
+        }
     }
 
     func testStereoFilePreservesWholeRecordingAndConvertsTo16kMono() throws {

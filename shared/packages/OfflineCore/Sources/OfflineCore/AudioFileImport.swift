@@ -42,25 +42,43 @@ public enum AudioFileImport {
             let file = try AVAudioFile(forReading: url, commonFormat: .pcmFormatFloat32, interleaved: false)
             let format = file.processingFormat
             guard format.sampleRate.isFinite, format.sampleRate > 0, format.channelCount > 0 else { throw AudioFileImportError.unreadable }
-            let duration = Double(file.length) / format.sampleRate
+            let frames = file.length
+            let duration = Double(frames) / format.sampleRate
             guard duration.isFinite, duration >= 0.25 else { throw AudioFileImportError.tooShort }
             let tooLong = AudioFileImportError.tooLong(minutes: Int(ceil(maximumSeconds / 60)))
             guard duration <= maximumSeconds else { throw tooLong }
             guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4096) else { throw AudioFileImportError.unreadable }
-            let normalizer = AudioNormalizer()
-            let maximumSamples = Int(maximumSeconds * 16000)
+            let normalizer = format.sampleRate == 16000 && format.channelCount == 1 ? nil : AudioNormalizer()
+            // The division used to express a sample-aligned limit in seconds can
+            // round down on multiplication (e.g. 4004 / 16000). Allow one ULP.
+            let maximumSamples = Int((maximumSeconds * 16000).nextUp)
             var samples: [Float] = []
-            samples.reserveCapacity(min(maximumSamples, Int(ceil(duration * 16000))))
-            while file.framePosition < file.length {
+            // Leave room for the resampler tail without growing a long array
+            // just to accommodate a few rounding frames.
+            let tailRoom = normalizer == nil ? 0 : 64
+            samples.reserveCapacity(min(maximumSamples, Int(ceil(duration * 16000)) + tailRoom))
+            func append(_ block: UnsafeBufferPointer<Float>) throws {
+                // Check the decoded length before a final block can force a
+                // second allocation of the entire recording at the limit.
+                guard block.count <= maximumSamples - samples.count else { throw tooLong }
+                guard block.allSatisfy({ $0.isFinite }) else { throw AudioFileImportError.unreadable }
+                samples.append(contentsOf: block)
+            }
+            while file.framePosition < frames {
                 try Task.checkCancellation()
                 try file.read(into: buffer, frameCount: buffer.frameCapacity)
                 guard buffer.frameLength > 0 else { throw AudioFileImportError.unreadable }
-                samples.append(contentsOf: try normalizer.convert(buffer))
-                guard samples.count <= maximumSamples else { throw tooLong }
+                if let normalizer {
+                    try normalizer.convert(buffer).withUnsafeBufferPointer(append)
+                } else {
+                    // The file reader already supplies planar Float32. Copy
+                    // mono 16 kHz directly before the buffer is reused.
+                    guard let mono = buffer.floatChannelData?[0] else { throw AudioFileImportError.unreadable }
+                    try append(UnsafeBufferPointer(start: mono, count: Int(buffer.frameLength)))
+                }
             }
-            samples.append(contentsOf: try normalizer.finish())
+            if let normalizer { try normalizer.finish().withUnsafeBufferPointer(append) }
             try Task.checkCancellation()
-            guard samples.count <= maximumSamples else { throw tooLong }
             guard samples.count >= 4000 else { throw AudioFileImportError.tooShort }
             return CapturedAudio(samples: samples)
         } catch is CancellationError { throw CancellationError() }
