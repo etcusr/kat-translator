@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-
+- [iOS 1.6.6 (155) · Quick Setup, dictation and upgrade checks](publication/ios-1.6.6-2026-12-29.md) · 29 December 2026
 - [Adaptive Auto model selection — shared product decision](AUTO_MODEL_SELECTION.md) · 25 December 2026
 **Current release preparation:** [1.6.0 Apple / 0.7.0 Android](publication/kat-1.6.0-2026-12-23.md).
 
