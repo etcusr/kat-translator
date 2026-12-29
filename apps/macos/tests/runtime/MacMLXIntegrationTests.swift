@@ -12,6 +12,23 @@ private final class MLXPartialProbe: @unchecked Sendable {
 }
 
 final class MacMLXIntegrationTests: XCTestCase {
+    func testUkrainianSourceHintIsCountedBeforeGeneration() throws {
+        let text = "Дякую за допомогу!"
+        let request = MLXTranslationPlan.request(text, source: .lang_uk, target: .russian)
+        XCTAssertTrue(request.prefix.contains("Ukrainian into Russian"))
+        XCTAssertEqual(request.text, text)
+        XCTAssertEqual(request.suffix, TranslationModel.index9B.suffix)
+        var prompts: [String] = []
+        _ = try MLXTranslationPlan.prepare(text, source: .lang_uk, target: .russian,
+            candidate: nil, smallChunks: true, cancelled: { false }) { prefix, _, _ in
+                if !prefix.isEmpty { prompts.append(prefix) }
+                return 16
+            }
+        XCTAssertEqual(prompts, [request.prefix])
+        let reverse = MLXTranslationPlan.request("Спасибо!", source: .russian, target: .lang_uk)
+        XCTAssertEqual(reverse.prefix, TranslationModel.index9B.prefix(source: .russian, target: .lang_uk))
+    }
+
     func testFinnishSourceHintIsCountedBeforeGeneration() throws {
         let text = "Lumi on viisivuotias tyttö."
         let request = MLXTranslationPlan.request(text, source: .lang_fi, target: .english)
