@@ -21,6 +21,27 @@ sealed class TranslationResult {
     data object Cancelled: TranslationResult()
     data class Failure(val code: Int): TranslationResult()
 }
+/** Request-scoped context checks. Never store user input on a warm engine.
+ * A retry with different text, target or quality constraints needs its own reserve. */
+class IndexPreflight internal constructor(
+    private val promptTokens: (IndexRequest) -> Int,
+    private val sourceTokens: (String) -> Int,
+    private val generate: (IndexRequest) -> TranslationResult
+) {
+    private val accepted = HashSet<IndexRequest>()
+
+    fun fits(request: IndexRequest): Boolean {
+        if (request in accepted) return true
+        val count = promptTokens(request)
+        if (!IndexRequest.fits(count, 0) || !IndexRequest.fits(count, sourceTokens(request.text))) return false
+        accepted.add(request)
+        return true
+    }
+
+    fun translate(request: IndexRequest): TranslationResult =
+        if (fits(request)) generate(request) else TranslationResult.Limit
+}
+
 /** One worker owns inference. close waits; cancellation can run concurrently. */
 class IndexEngine private constructor(private var handle: Long, val mtpEnabled: Boolean): AutoCloseable {
     private val flagLock=Any()
@@ -33,6 +54,10 @@ class IndexEngine private constructor(private var handle: Long, val mtpEnabled: 
         check(handle!=0L) { "Engine closed" }
         return NativeBridge.tokens(handle,IndexRequest.utf8(request.prefix),IndexRequest.utf8(request.text),IndexRequest.utf8(request.suffix))
     }
+    /** Used by a single split/translate operation and discarded when that operation returns. */
+    fun preflight() = IndexPreflight({ tokens(it).size }, ::sourceTokenCount) {
+        translate(it, enforceReserve = false)
+    }
     @Synchronized fun translate(request: IndexRequest, enforceReserve: Boolean=true, outputBytes: Int=65536): TranslationResult =
         run(request.prefix,request.text,request.suffix,enforceReserve,outputBytes)
     /** Same greedy runtime with a caller-supplied chat template; used to measure other GGUF translators. */
@@ -42,9 +67,12 @@ class IndexEngine private constructor(private var handle: Long, val mtpEnabled: 
         check(handle!=0L) { "Engine closed" }
         require(outputBytes in 1..65536)
         val prefix=IndexRequest.utf8(prefixText);val text=IndexRequest.utf8(sourceText);val suffix=IndexRequest.utf8(suffixText)
-        val count=NativeBridge.tokens(handle,prefix,text,suffix).size
-        val source=NativeBridge.tokens(handle,byteArrayOf(),text,byteArrayOf()).size
-        if (enforceReserve && !IndexRequest.fits(count,source)) return TranslationResult.Limit
+        if (enforceReserve) {
+            val count=NativeBridge.tokens(handle,prefix,text,suffix).size
+            if (!IndexRequest.fits(count,0)) return TranslationResult.Limit
+            val source=NativeBridge.tokens(handle,byteArrayOf(),text,byteArrayOf()).size
+            if (!IndexRequest.fits(count,source)) return TranslationResult.Limit
+        }
         val flag=synchronized(flagLock) { NativeBridge.flagCreate().also { check(it!=0L);activeFlag=it } }
         try {
             val stats=DoubleArray(4)

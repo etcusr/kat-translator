@@ -950,11 +950,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val runtime=ensureEngine(model);checkCancelled();ui { status=this.text("Подготовка текста…","Preparing text…") }
         // The narrow quality profile applies only to the whole logical input.
         // Count the actual prepared content (including constraints) for the reserve.
+        val preflight=runtime.preflight()
         var whole=IndexRequest.qualityCandidate(text,from,language,prefs.getBoolean("indexConditionalQuality",true))?.takeIf {
-            checkCancelled();IndexRequest.fits(runtime.tokens(it).size,runtime.sourceTokenCount(it.text))
+            checkCancelled();preflight.fits(it)
         }
         val parts=(if(whole!=null)listOf(text) else TextSegments.splitForTranslation(text) { part ->
-            checkCancelled();IndexRequest.fits(runtime.tokens(IndexRequest(part,language)).size,runtime.sourceTokenCount(part))
+            checkCancelled();preflight.fits(IndexRequest(part,language))
         }).toMutableList()
         val initialCount=parts.size
         ui { segmentCount=initialCount;segmentIndex=0 }
@@ -975,7 +976,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             val separator=if(result.isEmpty())"" else if(pendingNewlines>=2)"\n\n" else if(pendingNewlines==1 || part.startsWith("\n"))"\n" else " "
             val committed=result.toString()
             val poller=progress?.let { publish -> PartialPoller(main,{ runtime.partial() }) { if(it.isNotBlank())publish(committed+separator+it) } }
-            val translated=try { runtime.translate(whole ?: IndexRequest(part,language)) } finally { poller?.stop() }
+            val translated=try { preflight.translate(whole ?: IndexRequest(part,language)) } finally { poller?.stop() }
             when(translated) {
                 is TranslationResult.Success -> {
                     if(result.isEmpty() && reportFirstToken)publishFirstToken(translated.firstTokenSeconds)

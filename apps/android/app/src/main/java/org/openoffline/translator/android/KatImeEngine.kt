@@ -222,14 +222,15 @@ internal class KatImeEngine(private val app: Application) : Closeable {
             guard()
             IndexEngine.open(path, mtp = prefs.getBoolean("mtpEnabled", true)).use { runtime ->
                 index = runtime
+                val preflight = runtime.preflight()
                 try {
                     translateImeDraft(text, from, to, ::guard) { part, whole ->
                         val quality = whole && prefs.getBoolean("indexConditionalQuality", true)
                         val request = IndexRequest.qualityCandidate(part, from, to, quality)?.takeIf {
-                            IndexRequest.fits(runtime.tokens(it).size, runtime.sourceTokenCount(it.text))
+                            preflight.fits(it)
                         } ?: IndexRequest(part, to)
                         guard()
-                        when (val answer = runtime.translate(request)) {
+                        when (val answer = preflight.translate(request)) {
                             is TranslationResult.Success -> answer.text
                             TranslationResult.Cancelled -> throw CancellationException()
                             TranslationResult.Limit -> null
