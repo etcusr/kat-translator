@@ -88,14 +88,19 @@ public sealed class VoxTranslator : IDisposable
         var complete = new StringBuilder();
         // Preserve exact structural whitespace between paragraphs. Native status
         // 5 means either input or output cap; retry smaller natural units, never truncate.
+        bool pending=false;
         foreach (var piece in Paragraphs(input))
         {
             token.ThrowIfCancellationRequested();
-            if (string.IsNullOrWhiteSpace(piece)) { complete.Append(piece); continue; }
+            pending=Verbatim(piece);
+            if (pending) { complete.Append(piece); continue; }
             TranslatePiece(piece, from, to, complete, draft, token);
         }
         token.ThrowIfCancellationRequested();
-        return complete.ToString();
+        string result = complete.ToString();
+        if (pending) draft(result);
+        token.ThrowIfCancellationRequested();
+        return result;
     }
 
     private void TranslatePiece(string text, string from, string to, StringBuilder complete, Action<string> draft, CancellationToken token)
@@ -133,25 +138,77 @@ public sealed class VoxTranslator : IDisposable
             string? answer = buffer == 0 ? null : ReadUtf8(buffer);
             if (status != 0 || string.IsNullOrWhiteSpace(answer))
                 throw new InvalidOperationException($"Local translation failed ({status}). No partial text saved.");
-            complete.Append(answer);
+            complete.Append(answer.Trim());
             draft(complete.ToString());
         } finally { if (buffer != 0) kat_vox_release_buffer(buffer); }
+    }
+
+    // Only whole paragraphs. Leave inline expressions in their original
+    // context, including CJK text immediately following a link.
+    private static readonly Regex Address=new(
+        @"\A[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\z",RegexOptions.NonBacktracking);
+    internal static bool Verbatim(string piece)
+    {
+        if(!piece.EnumerateRunes().Any(Rune.IsLetter))return true;
+        if(piece.Contains('@')&&Address.IsMatch(piece))return true;
+        return (piece.StartsWith("https://",StringComparison.OrdinalIgnoreCase)||
+                piece.StartsWith("http://",StringComparison.OrdinalIgnoreCase))&&
+               piece.All(c=>c is >' ' and <'\x7f')&&Uri.IsWellFormedUriString(piece,UriKind.Absolute);
     }
 
     // Both engines keep paragraph whitespace out of the model. A lone CRLF
     // counts as one line break, even if the regex has to backtrack.
     private const string LineBreak = @"(?:\r\n|\r(?!\n)|[\n\u0085\u2028\u2029])";
-    internal static string[] Paragraphs(string input) =>
-        Regex.Split(input, "(" + LineBreak + @"(?:[\t\p{Zs}]*" + LineBreak + @")+|\u2029)");
+    private static readonly Regex ParagraphBreak = new(
+        LineBreak + @"(?:[\t\p{Zs}]*" + LineBreak + @")+|\u2029");
+
+    internal static string[] Paragraphs(string input)
+    {
+        var parts = new List<string>();
+        int start = 0, pending = 0;
+        foreach (var gap in ParagraphBreak.EnumerateMatches(input))
+        {
+            AddText(start, gap.Index);
+            start = gap.Index + gap.Length;
+        }
+        AddText(start, input.Length);
+        if (pending < input.Length) parts.Add(input[pending..]);
+        return parts.ToArray();
+
+        // Keep indentation and trailing whitespace with the separator. A
+        // model may trim them. Single line breaks inside a paragraph stay
+        // in context rather than forcing an inference for each short line.
+        void AddText(int begin, int end)
+        {
+            while (begin < end && char.IsWhiteSpace(input[begin])) begin++;
+            while (end > begin && char.IsWhiteSpace(input[end - 1])) end--;
+            if (begin == end) return;
+            if (pending < begin) parts.Add(input[pending..begin]);
+            parts.Add(input[begin..end]);
+            pending = end;
+        }
+    }
 
     // CJK source sentences may have no intervening whitespace. Keep the
     // source cut lossless, but don't run translated English/Russian together.
     internal static string OutputSeparator(string separator, string target) =>
         separator.Length == 0 && target is not ("zh" or "yue" or "ja") ? " " : separator;
 
-    private const string Closing = @"[""'”’»)\]」』】）]*";
+    private const string Closing = @"[""'\p{Pe}\p{Pf}]*";
     private static readonly Regex Boundary = new(
-        @"[.!?;…؟؛]" + Closing + @"\s+|[。！？；｡।॥။]" + Closing + @"\s*|\s+");
+        @"[.!?;…؟؛]" + Closing + @"\s+|[。！？；｡।॥။][。！？；｡।॥။!?…]*" + Closing + @"\s*|[，、]" + Closing + @"\s*|\s+");
+
+    private static bool BeforeName(string text, int dot, int next)
+    {
+        if (!char.IsUpper(text[next])) return false;
+        int begin = dot;
+        while (begin > 0 && char.IsLetter(text[begin - 1])) begin--;
+        var word = text.AsSpan(begin, dot - begin);
+        // Initials and dotted acronyms (А. С. Петров, U.S. Embassy),
+        // plus short titles that introduce a name.
+        return word.Length == 1 && char.IsUpper(word[0]) ||
+            word is "Dr" or "Mr" or "Mrs" or "Ms" or "Prof";
+    }
 
     private static bool GroupsThousands(string text, int cut, int end)
     {
@@ -180,7 +237,13 @@ public sealed class VoxTranslator : IDisposable
             int cut = match.Index + punctuation;
             bool line = marker.ContainsAny("\r\n\u0085\u2028\u2029");
             if (punctuation == 0 && GroupsThousands(text, cut, end)) continue;
-            int score = Math.Abs(cut - text.Length / 2) + (punctuation != 0 || line ? 0 : text.Length / 4);
+            if (!line && punctuation == 1 && marker[0] == '.' && BeforeName(text, match.Index, end)) continue;
+            bool clause = marker[0] is '，' or '、';
+            if (clause && punctuation == 1 && cut == end &&
+                char.IsDigit(text[match.Index - 1]) && char.IsDigit(text[end])) continue;
+            // A full-width comma is a last resort for continuous CJK text.
+            int penalty = line ? 0 : clause ? text.Length : punctuation != 0 ? 0 : text.Length / 4;
+            int score = Math.Abs(cut - text.Length / 2) + penalty;
             if (score >= best) continue;
             best = score;
             left = cut;

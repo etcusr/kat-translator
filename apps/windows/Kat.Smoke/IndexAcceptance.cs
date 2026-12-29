@@ -27,6 +27,22 @@ internal static class IndexAcceptance
            Split("「一つ目です。」次の文章です。").left!="「一つ目です。」"||
            VoxTranslator.Split("😁12.50😀")!=null)
             throw new Exception("Natural sentence boundary mismatch");
+        foreach(var (input,expected) in new[]{
+            ("本当？！次の話","本当？！"),("「どうしたの！？」大丈夫？","「どうしたの！？」"),
+            ("《你好！》请进","《你好！》"),("朝に出発し、夕方に着く","朝に出発し、"),
+            ("请在六月前完成，之后通知我们","请在六月前完成，"),
+            ("买了１２，３４５件，明天送到","买了１２，３４５件，")})
+            if(Split(input).left!=expected)throw new Exception("Misplaced CJK punctuation: "+input);
+        foreach(var (input,protectedName) in new[]{
+            ("Please visit Dr. Smith today.","Dr. Smith"),("Call Mrs. Robinson tomorrow.","Mrs. Robinson"),
+            ("Доклад читает А. С. Петров в среду.","А. С. Петров"),("See the U.S. Embassy today.","U.S. Embassy")})
+        {
+            var pair=Split(input);
+            if(!pair.left.Contains(protectedName)&&!pair.right.Contains(protectedName))
+                throw new Exception("Split abbreviation from name: "+input);
+        }
+        if(VoxTranslator.Split("１２，３４５")!=null||VoxTranslator.Split("AB12345678901234567")!=null)
+            throw new Exception("Split an indivisible identifier or number");
         var cjk=Split("第一句。第二句。");
         if(cjk.separator!=""||VoxTranslator.OutputSeparator(cjk.separator,"ru")!=" "||
            VoxTranslator.OutputSeparator(cjk.separator,"en")!=" "||VoxTranslator.OutputSeparator(cjk.separator,"zh")!=""||
@@ -38,6 +54,15 @@ internal static class IndexAcceptance
                 throw new Exception("Lost structural paragraph separator");
         if(!VoxTranslator.Paragraphs("one\r\ntwo").SequenceEqual(new[]{"one\r\ntwo"}))
             throw new Exception("A single CRLF must not split a paragraph");
+        foreach(string value in new[]{"09:15","−12.50%","  \n","https://example.org/x?a=1","name+1@example.org","✅"})
+            if(!VoxTranslator.Verbatim(value))throw new Exception("Standalone data entered inference.");
+        foreach(string value in new[]{"https://example.org。请继续","name@example.org is my address","𠀀","$5 today","12 кг","1.2.3-beta"})
+            if(VoxTranslator.Verbatim(value))throw new Exception("Prose bypassed translation.");
+        string[] indented={"\t ","one","  \r\n\r\n\t","two","\n"};
+        if(!VoxTranslator.Paragraphs(string.Concat(indented)).SequenceEqual(indented))
+            throw new Exception("Paragraph indentation or final line break sent to the model");
+        foreach(string value in new[]{"one\n  two","\n\t \r\n","a\u2029\tb\u2029\u2029c","\t👨‍👧‍👦\n\n  か\u3099  "})
+            if(string.Concat(VoxTranslator.Paragraphs(value))!=value)throw new Exception("Paragraph plan changed source text");
         if(!IndexTranslator.Fits(814,780)||IndexTranslator.Fits(815,781)||IndexTranslator.Fits(42,43))
             throw new Exception("Index token budget mismatch");
         Console.WriteLine("PASS: shared Vox/Index paragraph, number, multilingual split, target spacing and token budget checks.");
@@ -144,6 +169,10 @@ internal static class IndexAcceptance
             }
         }
         var previous=await engine.TranslateAsync("Good morning.","en","ru",_=>{},CancellationToken.None);
+        string finalDraft="";
+        string spaced=await engine.TranslateAsync("  Good morning.\r\n\r\n−12.50%\n\n\tGood morning.\n","en","ru",value=>finalDraft=value,CancellationToken.None);
+        if(finalDraft!=spaced||spaced!="  "+previous+"\r\n\r\n−12.50%\n\n\t"+previous+"\n")
+            throw new Exception("Index changed indentation or paragraph text during buffer reuse.");
         using var cancel=new CancellationTokenSource();
         try
         {

@@ -54,6 +54,8 @@ if(args.SequenceEqual(new[]{"--overlay-palette"})){Kat.Smoke.OverlayPaletteAccep
 if(args.SequenceEqual(new[]{"--image-overlay-policy"})){ImageQualityAcceptance.Policy();return;}
 if(args.SequenceEqual(new[]{"--image-quality-compare"})){await ImageQualityAcceptance.Compare();return;}
 if(args.SequenceEqual(new[]{"--speech-overlap"})){Kat.Smoke.BoundaryAcceptance.Overlap();return;}
+if(args.Length==2&&args[0]=="--literal-text"){await Kat.Smoke.BoundaryAcceptance.LiteralText(args[1]);return;}
+if(args.SequenceEqual(new[]{"--lid-quality"})){await Kat.Smoke.BoundaryAcceptance.Detect();return;}
 if(args.SequenceEqual(new[]{"--auto-asr-policy"})){AutoSpeechAcceptance.Policy();return;}
 if(args.SequenceEqual(new[]{"--adaptive-asr-policy"})){AdaptiveSpeechAcceptance.Policy();return;}
 if(args.Length==2&&args[0]=="--adaptive-asr-fast"){await AdaptiveSpeechAcceptance.Actual(args[1]);return;}
@@ -118,6 +120,10 @@ try {
 } catch (OperationCanceledException) { }
 var recovered = await engine.TranslateAsync("Good morning.", "en", "ru", _ => {}, CancellationToken.None);
 if (!recovered.Any(c => c >= 'А' && c <= 'я')) throw new Exception("Reuse failed");
+string finalDraft="";
+var spaced=await engine.TranslateAsync("  Good morning.\r\n\r\n\tGood morning.\n","en","ru",x=>finalDraft=x,CancellationToken.None);
+if(finalDraft!=spaced||spaced!="  "+recovered+"\r\n\r\n\t"+recovered+"\n")
+    throw new Exception("Vox draft or output lost structural whitespace.");
 Console.WriteLine("PASS: verified weights, actual offline EN-RU stream, paragraphs, cancel, reuse.");
 
 if (args.Length == 3 && args[1] == "--ocr")

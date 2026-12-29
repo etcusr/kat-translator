@@ -34,7 +34,8 @@ public static class VoxPackage
     public static string StorageRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), StorageFolder);
     public static string InstalledPath => Path.Combine(StorageRoot, "models", Filename);
 
-    public static bool Supports(string code) => Codes.Split(' ').Contains(code, StringComparer.Ordinal);
+    private static readonly HashSet<string> SupportedCodes=new(Codes.Split(' '),StringComparer.Ordinal);
+    public static bool Supports(string code) => SupportedCodes.Contains(code);
     public static IReadOnlyList<Language> Languages { get; } = Codes.Split(' ').Select(c =>
         new Language(c, CultureInfo.GetCultureInfo(c).EnglishName, CultureInfo.GetCultureInfo(c).NativeName))
         .OrderBy(x => x.Name, StringComparer.Ordinal).ToArray();

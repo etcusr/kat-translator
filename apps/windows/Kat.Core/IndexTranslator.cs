@@ -126,9 +126,17 @@ public sealed class IndexTranslator:IDisposable
             return await Task.Run(()=>Translate(input,to,draft,token),token);
         }finally{operation.Release();}
     }
+    // Pieces run sequentially. Native output is NUL-terminated on success,
+    // partial output always has an explicit length. Keep both buffers local
+    // to the request so a long document allocates them only once.
+    private sealed class DecodeBuffers
+    {
+        internal readonly byte[] Output=new byte[65536],Partial=new byte[65536];
+    }
     private async Task<string> Translate(string input,string to,Action<string> draft,CancellationToken token)
     {
         var done=new StringBuilder();string prefix=Prefix(to);
+        DecodeBuffers? buffers=null;
         // TranslationRuntime::prompt tokenizes these three fields separately.
         // Count the fixed wrapper once and the source only once per preflight.
         int wrapper=ot_mt_count(context,prefix,"",Suffix);
@@ -136,10 +144,16 @@ public sealed class IndexTranslator:IDisposable
         foreach(string piece in VoxTranslator.Paragraphs(input))
         {
             token.ThrowIfCancellationRequested();
-            if(string.IsNullOrWhiteSpace(piece)){done.Append(piece);continue;}
+            if(VoxTranslator.Verbatim(piece)){done.Append(piece);continue;}
             await Piece(piece);
         }
-        token.ThrowIfCancellationRequested();return done.ToString();
+        token.ThrowIfCancellationRequested();
+        string result=done.ToString();
+        // Short completions can finish between two polls. Also restore the
+        // last separator, which was deliberately kept out of the model.
+        draft(result);
+        token.ThrowIfCancellationRequested();
+        return result;
 
         async Task Piece(string text)
         {
@@ -149,7 +163,7 @@ public sealed class IndexTranslator:IDisposable
             if(Fits(wrapper+source,source))
             {
                 string before=done.ToString();
-                var value=await Generate(text,prefix,partial=>draft(before+partial),token);
+                var value=await Generate(text,prefix,partial=>draft(before+partial),token,buffers??=new DecodeBuffers());
                 if(value.code==0){done.Append(value.text);return;}
                 if(value.code!=1)throw new InvalidOperationException("Index decoding failed.");
             }
@@ -160,13 +174,13 @@ public sealed class IndexTranslator:IDisposable
             await Piece(parts.right);
         }
     }
-    private async Task<(int code,string text,int tokens,double elapsed)> Generate(string text,string prefix,Action<string> draft,CancellationToken token,bool benchmark=false)
+    private async Task<(int code,string text,int tokens,double elapsed)> Generate(string text,string prefix,Action<string> draft,CancellationToken token,DecodeBuffers buffers,bool benchmark=false)
     {
         nint flag=ot_mt_flag_create();if(flag==0)throw new InvalidOperationException("Index could not allocate cancellation flag.");
         try
         {
             using var cancel=token.Register(()=>ot_mt_flag_cancel(flag));
-            byte[] output=new byte[65536],partial=new byte[65536];
+            byte[] output=buffers.Output,partial=buffers.Partial;
             string? SafePartial()
             {
                 int count=ot_mt_partial(context,partial,(nuint)partial.Length);
@@ -208,9 +222,10 @@ public sealed class IndexTranslator:IDisposable
         {
             if(context==0)throw new InvalidOperationException("Index not loaded.");
             const string probe="The library opens at nine every morning. Visitors may read books in a quiet room. A guided tour starts at eleven. Please bring the reservation number AB-407 and do not change the date. Tickets cost 12.50 euros.";
-            var first=await Generate("Good morning.",Prefix("ru"),_=>{},token);
+            var buffers=new DecodeBuffers();
+            var first=await Generate("Good morning.",Prefix("ru"),_=>{},token,buffers);
             if(first.code!=0)throw new InvalidOperationException("Index warmup failed.");
-            var result=await Generate(probe,Prefix("ru"),_=>{},token,benchmark:true);
+            var result=await Generate(probe,Prefix("ru"),_=>{},token,buffers,benchmark:true);
             if(result.code!=0||result.tokens<=0||result.elapsed<=0||!result.text.Any(c=>c is >= '\u0400' and <= '\u04ff'))
                 throw new InvalidOperationException("Index benchmark failed.");
             return result.tokens/result.elapsed;
