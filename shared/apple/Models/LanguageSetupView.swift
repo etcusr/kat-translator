@@ -55,10 +55,12 @@ struct LanguageSetupView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     #if os(iOS)
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.verticalSizeClass) private var heightClass
     #endif
     private var inlineActions: Bool {
         #if os(iOS)
-        dynamicTypeSize.isAccessibilitySize
+        dynamicTypeSize.isAccessibilitySize || heightClass == .compact ||
+            focusedColumn == .primary || focusedColumn == .targets
         #else
         false
         #endif
@@ -171,8 +173,8 @@ struct LanguageSetupView: View {
                 #if os(iOS)
                 automaticDownloads
                 #endif
-                // At accessibility text sizes a fixed footer can obscure most
-                // of the form. Keep every action and notice in reading order.
+                // Keep the actions reachable when the keyboard, large text or
+                // a short window leaves too little room for the language lists.
                 if inlineActions { setupActions }
             }.frame(maxWidth: .infinity, alignment: .leading).padding(20)
                 .padding(.bottom, 24)
@@ -184,7 +186,18 @@ struct LanguageSetupView: View {
         // Give the scroll view its own viewport. Neither the rows nor the scroll
         // indicator should pass underneath the actions or the home indicator.
         VStack(spacing: 0) {
-            setupForm.clipped()
+            ScrollViewReader { reader in
+                setupForm
+                    .clipped()
+                    .scrollDismissesKeyboard(.interactively)
+                    .onChange(of: focusedColumn) { _, field in
+                        // Keyboard avoidance reveals only the field. Reserve
+                        // space for the first match before the user types.
+                        if let field, field == .primary || field == .targets {
+                            reader.scrollTo(field, anchor: .top)
+                        }
+                    }
+            }
             if !inlineActions {
                 setupActions
                     .background { AppPlatform.badgeBackground.ignoresSafeArea(.container, edges: .bottom) }
@@ -361,12 +374,21 @@ struct LanguageSetupView: View {
             .background(AppPlatform.badgeBackground).overlay(alignment: .top) { Divider() }
     }
 
+    private var languageLayout: AnyLayout {
+        #if os(iOS)
+        if dynamicTypeSize.isAccessibilitySize {
+            return AnyLayout(VStackLayout(alignment: .leading, spacing: 20))
+        }
+        #endif
+        return AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+    }
+
     @ViewBuilder private var localSetup: some View {
         deviceCheck
         if probe != nil && !probing {
             Text(L10n.text("Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже."))
                 .font(AppPlatform.panelBody).foregroundStyle(.secondary)
-            HStack(alignment: .top, spacing: 12) {
+            languageLayout {
                 languageColumn(primary: true)
                 languageColumn(primary: false)
             }.disabled(started || applying)
@@ -768,9 +790,11 @@ struct LanguageSetupView: View {
                 .textFieldStyle(.roundedBorder).autocorrectionDisabled().font(AppPlatform.panelBody)
                 .focused($focusedColumn, equals: primary ? .primary : .targets)
                 .accessibilityIdentifier(primary ? "setup.search.primary" : "setup.search.targets")
-                #if os(macOS)
                 .id(primary ? SetupField.primary : SetupField.targets)
+                #if os(macOS)
                 .onSubmit { submitLanguage(primary: primary) }
+                #else
+                .onSubmit { focusedColumn = nil }
                 #endif
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {

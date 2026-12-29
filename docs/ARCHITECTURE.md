@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**iOS Quick Setup.** LanguageSetupView uses ScrollViewReader to align the focused language search field with the top of the form. Focus, compact vertical size class or accessibility text size moves the action panel into the scroll content. Otherwise the panel sits below the clipped viewport. AnyLayout preserves the language pickers when switching between two columns and a vertical stack.
+
 **iOS camera, history and audio import.** Each frozen image gets a unique ID. HybridOCR retains the raw lines for one image on its serial queue. The key includes the source language, engine override, model URL and CPU setting. The reading order and target language can change without running recognition again. Live frames bypass this cache. Identical live blocks in the same direction preserve translation progress. A new position updates the overlay. The active page keeps its translations even above the normal 256-entry cache limit.
 
 History orders records on load and insertion, protects pending speech, and writes the index only for a change or repair. The preview stops at the first omitted character after collapsing whitespace. Copy uses the complete field. AudioFileImport reads mono 16 kHz Float32 directly, checks the decoded length before appending each block, and rejects nonfinite samples.

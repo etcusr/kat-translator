@@ -1434,6 +1434,110 @@ final class TranslatorUITests: XCTestCase {
         #endif
     }
 
+    #if targetEnvironment(simulator)
+    /// A fixed download panel used to hide the first match as the keyboard appeared.
+    @MainActor func testQuickSetupScrollBounds() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        XCUIDevice.shared.orientation = .portrait
+        defer {
+            app.terminate()
+            XCUIDevice.shared.orientation = .portrait
+        }
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "ru",
+            "-AppleLanguages", "(ru)", "-automaticModelLoad", "NO", "-chatGPTTranslationMode", "offline",
+            "-automaticRequiredWiFiDownloads", "NO", "-translationSource", "ru", "-translationTarget", "en"]
+        app.launch()
+        let settings = app.buttons["settings.open"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 45))
+        let ready = expectation(for: NSPredicate(format: "enabled == true AND hittable == true"), evaluatedWith: settings)
+        wait(for: [ready], timeout: 45)
+        settings.tap()
+        let setup = app.buttons["settings.setup"]
+        XCTAssertTrue(setup.waitForExistence(timeout: 10))
+        setup.tap()
+        let search = app.textFields["setup.search.targets"]
+        let form = app.scrollViews.containing(.textField, identifier: "setup.search.targets").firstMatch
+        let bar = app.otherElements["setup.bar"].firstMatch
+        let wifi = form.switches["setup.automaticRequiredWiFi"].firstMatch
+        let nav = app.navigationBars["Ваши языки"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 90))
+        XCTAssertTrue(nav.waitForExistence(timeout: 10))
+        XCTAssertTrue(bar.waitForExistence(timeout: 10))
+
+        func inline() -> Bool { form.otherElements["setup.bar"].firstMatch.exists }
+        func viewport() -> CGRect {
+            var frame = form.frame.intersection(app.frame)
+            let top = max(frame.minY, nav.frame.maxY)
+            let bottom = inline() ? frame.maxY : min(frame.maxY, bar.frame.minY)
+            frame.origin.y = top
+            frame.size.height = max(0, bottom - top)
+            return frame
+        }
+        func reveal(_ element: XCUIElement) {
+            for _ in 0..<18 {
+                let frame = viewport()
+                if element.exists && element.isHittable && frame.contains(
+                    CGPoint(x: element.frame.midX, y: element.frame.midY)) { return }
+                // The outside margin scrolls the form even next to the language pickers.
+                let origin = app.coordinate(withNormalizedOffset: .zero)
+                let delta = element.frame.midY - frame.midY
+                let up = delta > 0
+                let startY = up ? frame.maxY - 30 : frame.minY + 30
+                let distance = min(abs(delta), frame.height - 60)
+                let endY = startY + (up ? -distance : distance)
+                let start = origin.withOffset(CGVector(dx: frame.minX + 15, dy: startY))
+                let end = origin.withOffset(CGVector(dx: frame.minX + 15, dy: endY))
+                let speed: XCUIGestureVelocity = abs(delta) > frame.height * 1.5 ? .fast : .slow
+                start.press(forDuration: 0.1, thenDragTo: end, withVelocity: speed, thenHoldForDuration: 0.25)
+            }
+            XCTFail("Unreachable control: \(element.identifier)")
+        }
+        reveal(search)
+        if inline() {
+            let primary = app.textFields["setup.search.primary"]
+            XCTAssertLessThanOrEqual(primary.frame.maxY, search.frame.minY)
+        } else {
+            XCTAssertLessThanOrEqual(form.frame.maxY, bar.frame.minY + 1)
+        }
+        search.tap()
+        search.typeText("th")
+        let result = app.buttons["setup.target.th"]
+        XCTAssertTrue(result.waitForExistence(timeout: 8))
+        previewEvidence("quick-search")
+        // Calling tap() first lets XCTest auto-scroll a covered row into view.
+        // Check the whole match while the keyboard is still up.
+        let visible = viewport()
+        XCTAssertTrue(inline())
+        XCTAssertGreaterThanOrEqual(search.frame.minY, visible.minY - 1)
+        XCTAssertLessThanOrEqual(result.frame.maxY, visible.maxY + 1)
+        XCTAssertTrue(result.isHittable)
+        if app.keyboards.firstMatch.exists {
+            XCTAssertLessThanOrEqual(result.frame.maxY, app.keyboards.firstMatch.frame.minY)
+        }
+        result.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 8))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let horizontal = expectation(for: NSPredicate { _, _ in
+            MainActor.assumeIsolated { app.frame.width > app.frame.height }
+        }, evaluatedWith: app)
+        wait(for: [horizontal], timeout: 10)
+        previewEvidence("quick-landscape")
+        if app.frame.height < 500 { XCTAssertTrue(inline()) }
+        XCUIDevice.shared.orientation = .portrait
+        let vertical = expectation(for: NSPredicate { _, _ in
+            MainActor.assumeIsolated { app.frame.width < app.frame.height }
+        }, evaluatedWith: app)
+        wait(for: [vertical], timeout: 10)
+        reveal(wifi)
+        previewEvidence("quick-bottom")
+        XCTAssertTrue(wifi.isHittable)
+        XCTAssertLessThanOrEqual(wifi.frame.maxY, bar.frame.minY + 1)
+        if !inline() { XCTAssertLessThanOrEqual(wifi.frame.maxY, viewport().maxY + 1) }
+        XCTAssertTrue(nav.buttons["sheet.done"].isHittable)
+    }
+    #endif
+
     @MainActor func testSetupRemainingSizeTracksModelAndSpeechDraft() throws {
         #if targetEnvironment(simulator)
         guard ProcessInfo.processInfo.environment["KAT_SETUP_SIZE_CHECK"] == "1" else {
