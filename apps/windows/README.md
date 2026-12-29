@@ -18,6 +18,8 @@ Offline translation reuses completed identical paragraphs within one request and
 
 **Quick setup.** The target selector changes the first pair immediately. Use **Add target language** for extra languages. Returning from model management keeps the draft. An interrupted model download can resume twice during the same session. Local imports still check the staged files before replacing the installed copy. [Windows checks](../../docs/benchmarks/windows-transfer-2026-12-29/README.md).
 
+**Translate a screen region.** Press Alt+2 and drag to select an area. Kat opens the translated image. Choose Compare to show the original beside it, or Text to edit the translation. Copy or Ctrl+C copies the full-size translated image in either image view and the edited translation in Text. When text is selected, Ctrl+C copies the selection. If labels cannot be placed reliably, Kat shows the text.
+
 **Images and history.** Kat reads the camera orientation of local JPEGs. In offline image mode, try Table or Columns to change the reading order. An unconfirmed structure falls back to the ordinary order. If the lines stay in the same order, your edits are preserved. In History, search the full original or translation, including text beyond the preview. The arrows move through ten results at a time.
 
 In the main window and Alt+1, an exact language code or an unambiguous full name works with Enter. Offline and Auto preserve standalone numbers, web links and email addresses without invoking translation. [Test cases](../../docs/benchmarks/windows-images-2026-12-29/README.md).

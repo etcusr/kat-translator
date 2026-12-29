@@ -107,11 +107,48 @@ internal static class ImageInputTests
         Check(!surface.IsBusy&&!surface.HasEdits&&surface.StopAsync().IsCompletedSuccessfully,"Image preview did not release its work.");
     }
 
+    private static void CheckImageLanguage()
+    {
+        const string heading="UNA HISTORIA EN DOS PARTES";
+        Check(ImageLanguage.DetectorSample(heading)==heading.ToLowerInvariant()&&
+            ImageLanguage.DetectorSample("NASA")=="NASA"&&
+            ImageLanguage.DetectorSample("The QUICK brown fox")=="The QUICK brown fox","Unexpected image detector input.");
+        var doc=new OcrDocument([new(100,50,900,100,"UNA HISTORIA"),new(180,108,820,156,"EN DOS PARTES")]);
+        var joined=ImageLanguage.Captions(doc,1000);
+        Check(joined.Lines.Count==1&&joined.Text==heading&&joined.Lines[0].Bottom==156&&doc.Lines.Count==2,
+            "Wrapped heading lost a line or modified the original.");
+        foreach(var different in new[]{doc.Lines[1] with{Left=10},doc.Lines[1] with{Text="en dos partes"},
+            doc.Lines[1] with{Top=380,Bottom=430}}){
+            var other=new OcrDocument([doc.Lines[0],different]);
+            Check(ReferenceEquals(other,ImageLanguage.Captions(other,1000)),"Merged unrelated image captions.");
+        }
+        var available=ImageLanguage.Candidates("fr","es",m=>m==OcrPackages.Latin||m==OcrPackages.Russian);
+        Check(available.SequenceEqual(["fr","ru"]),"Duplicated a multilingual OCR pack or requested a download.");
+        var recognized=new List<string>();
+        var es=VoxPackage.Languages.Single(l=>l.Code=="es");
+        var ru=VoxPackage.Languages.Single(l=>l.Code=="ru");
+        Task<OcrDocument?> Read(string code){recognized.Add(code);return Task.FromResult<OcrDocument?>(doc);}
+        var auto=ImageLanguage.RecognizeAsync(["en","ru","es"],default,Read,_=>Task.FromResult<Language?>(es)).GetAwaiter().GetResult();
+        Check(auto.Source==es&&auto.Document==doc&&recognized.SequenceEqual(["en","es"]),"Auto missed a matching installed pack.");
+        recognized.Clear();
+        var unknown=ImageLanguage.RecognizeAsync(["es"],default,Read,_=>Task.FromResult<Language?>(ru)).GetAwaiter().GetResult();
+        Check(unknown.Source==null&&recognized.Count==1,"Accepted another script with no matching OCR.");
+        try{
+            _=ImageLanguage.RecognizeAsync(["es"],new CancellationToken(true),Read,_=>Task.FromResult<Language?>(es)).GetAwaiter().GetResult();
+            throw new Exception("Ignored cancelled automatic OCR.");
+        }catch(OperationCanceledException){}
+        byte[] riff="RIFF0000WEBPVP8X0000\0"u8.ToArray();
+        Check(ImageInput.IsStillWebP(riff),"Static WebP rejected.");
+        riff[20]=2;
+        Check(!ImageInput.IsStillWebP(riff)&&!ImageInput.IsStillWebP(riff.AsSpan(0,12)),"Animated or truncated WebP accepted.");
+        Console.WriteLine("IMAGE_LANGUAGE_PASS automatic, recognition reuse, captions, uncertainty, cancellation, static WebP");
+    }
+
     internal static void Run(MainWindow owner)
     {
         var root=Directory.CreateTempSubdirectory("kat-images-");
         try{
-            CheckOverlay();
+            CheckOverlay();CheckImageLanguage();
             var image=CheckJpeg(root.FullName);
             var original=new OcrDocument([new(1,1,40,12,"one"),new(66,1,100,12,"two")]);
             var sorted=new OcrDocument(original.Lines.Reverse().ToArray());

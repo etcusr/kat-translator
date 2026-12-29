@@ -81,7 +81,7 @@ public partial class QuickWindow : Window
             ()=>RecordClicked(QuickMic,new RoutedEventArgs()),()=>RecordClicked(QuickMic,new RoutedEventArgs()),()=>CancelClicked(QuickMic,new RoutedEventArgs()));
         automaticSpeech=preferences.AutomaticSpeech??true;initialAutomaticSpeech=automaticSpeech;
         if(voiceOutput!=null){voiceOutput.Changed+=RefreshSpeak;Closed+=(_,_)=>{voiceOutput.Changed-=RefreshSpeak;if(speakingResult)voiceOutput.Stop();};}
-        var languages=broadLanguages?IndexLanguages.All:VoxPackage.Languages;
+        var languages=broadLanguages?IndexLanguages.All:PlanLanguages.All;
         QuickSourceLanguage.ItemsSource=TextLanguageDetector.Available?new[]{TextLanguageDetector.Automatic}.Concat(languages):languages;
         QuickTargetLanguage.ItemsSource=languages;
         QuickSourceLanguage.SelectedItem = TextLanguageDetector.Available&&(preferences.Source=="auto"||(preferences.Source is null&&defaultSource?.Code=="auto"))?TextLanguageDetector.Automatic:Pick(languages,preferences.Source, defaultSource?.Code=="auto"?null:defaultSource, "en");
@@ -267,7 +267,7 @@ public partial class QuickWindow : Window
         QuickResultText.IsHitTestVisible = QuickResultText.Focusable = !busy;
     }
 
-    private static bool RemotePair(string from,string to)=>(from=="auto"||VoxPackage.Supports(from))&&VoxPackage.Supports(to);
+    private static bool RemotePair(string from,string to)=>(from=="auto"||PlanLanguages.Supports(from))&&PlanLanguages.Supports(to);
     private TranslationModelDecision? Resolve(string from,string to,bool requestedIndex)
     {
         if(translationResolver!=null)return translationResolver(from,to);
@@ -392,12 +392,12 @@ public partial class QuickWindow : Window
                         transcript=completed.Speech.Text;
                         if(automaticSpeechLanguage){
                             actualSpeech=UiText.T("Whisper · automatic speech language");
-                            source=VoxPackage.Languages.Single(l=>l.Code==completed.Speech.Language);
+                            source=PlanLanguages.All.Single(l=>l.Code==completed.Speech.Language);
                         }
                     }else if(automaticSpeechLanguage){
                         actualSpeech=UiText.T("Whisper · automatic speech language");QuickStatus.Text=UiText.T("Recognizing locally…")+" · "+actualSpeech;
                         var detected=await RecognitionRoute.RunAutomaticLanguage(recognition,recognizer,tiny,nemo,speech,token.Token);
-                        if(detected!=null)source=VoxPackage.Languages.Single(l=>l.Code==detected.Language);
+                        if(detected!=null)source=PlanLanguages.All.Single(l=>l.Code==detected.Language);
                         transcript=detected?.Text;
                     }else transcript=await LongRecordingRecognition.Run(speech,(samples,cancel)=>RecognitionRoute.Run(recognition,recognizer,tiny,samples,source.Code,cancel,nemo,decision=>{actualSpeech=UiText.SpeechDecision(decision,recognition=="Auto");QuickStatus.Text=UiText.T("Recognizing locally…")+" · "+actualSpeech;}),token.Token);
                 }
@@ -458,7 +458,7 @@ public partial class QuickWindow : Window
                 QuickStatus.Text=UiText.T("Draft translation · ChatGPT");
                 int version=++previewVersion;
                 using var network=trace.Measure("Online request");var translation=await remoteTranslate(input,selectedSource,target,d=>Draft(d,version),cancel);backend="ChatGPT · "+translation.Model;
-                source=VoxPackage.Languages.Single(l=>l.Code==translation.Language);
+                source=PlanLanguages.All.Single(l=>l.Code==translation.Language);
                 return translation.Translation;
             }
             async Task<string> SpeechNetwork(string recognized,Language from,Language to,CancellationToken cancel)

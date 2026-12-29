@@ -10,8 +10,23 @@ using Microsoft.Win32;
 
 namespace Kat.Desktop;
 
-internal sealed record ImageTranslationResult(OcrImage Image,OcrDocument Document,string Source,string Target,string Complete,bool Accurate,string Backend,bool Remote=false,Guid? HistoryId=null,bool ReadingOrderFallback=false,OcrDocument? OriginalDocument=null,bool TwoWay=false)
+internal sealed record ImageTranslationResult(OcrImage Image,OcrDocument Document,string Source,string Target,string Complete,bool Accurate,string Backend,bool Remote=false,Guid? HistoryId=null,bool ReadingOrderFallback=false,OcrDocument? OriginalDocument=null,bool TwoWay=false,bool ScreenRegion=false)
 {
+    // Both local engines split on a blank line *before* inference and keep
+    // the separators. This gives a region capture a text result and labels
+    // in the same pass, including repeated labels and literal numbers.
+    internal static string RegionInput(OcrDocument document)=>
+        string.Join("\n\n",document.Lines.Select(line=>line.Text));
+
+    internal ImageOverlayPlan? CapturedOverlay()
+    {
+        if(!ScreenRegion||Remote||Document.Lines.Count<2||
+            Document.Lines.Any(line=>line.Text.Contains('\n')||line.Text.Contains('\r')))return null;
+        var blocks=Complete.ReplaceLineEndings("\n").Split("\n\n",StringSplitOptions.None);
+        if(blocks.Length!=Document.Lines.Count||blocks.Any(string.IsNullOrWhiteSpace))return null;
+        return new(blocks,true,Backend,"region");
+    }
+
     // Keep only the original line order with the current image. A selected
     // two-way direction (including a manual retry) survives layout changes.
     internal OcrDocument? ForReordering(OcrImage image,string from,string to,bool twoWay)
@@ -60,7 +75,7 @@ internal sealed class ImagePreviewSurface:UserControl
     private void BeginWork(CancellationTokenSource token,bool showCancel=false)
     {
         active=token;editor.IsReadOnly=true;
-        overlay.IsEnabled=original.IsEnabled=resetEdits.IsEnabled=save.IsEnabled=share.IsEnabled=false;
+        overlay.IsEnabled=original.IsEnabled=resetEdits.IsEnabled=save.IsEnabled=copy.IsEnabled=false;
         cancel.Visibility=showCancel?Visibility.Visible:Visibility.Collapsed;
         cancel.IsEnabled=showCancel;
     }
@@ -84,7 +99,7 @@ internal sealed class ImagePreviewSurface:UserControl
     private readonly Button original=new(){Content=UiText.T("Text")};
     private readonly Button independent=new(){Content=UiText.T("Translate each region separately…"),Visibility=Visibility.Collapsed};
     private readonly Button save=new(){IsEnabled=false};
-    private readonly Button share=new(){IsEnabled=false,Visibility=NativeShare.BitmapAvailable?Visibility.Visible:Visibility.Collapsed};
+    private readonly Button compare=new();
     private readonly Button cancel=new(){Content=UiText.T("Cancel"),Visibility=Visibility.Collapsed};
     private readonly Button close=new(){Content=UiText.T("Done")};
     private readonly Button read=new();
@@ -96,6 +111,8 @@ internal sealed class ImagePreviewSurface:UserControl
     private readonly BitmapSource bitmap;
     private readonly Grid rightPane=new();
     private readonly Action<bool>? onViewChanged;
+    private readonly Action<bool,bool> view;
+    private readonly Action<IDataObject> publish;
     private BitmapSource? rendered;
     private CancellationTokenSource? active;
     private bool overlaySelected;
@@ -113,9 +130,14 @@ internal sealed class ImagePreviewSurface:UserControl
     }
     internal bool EditingText=>editor.IsKeyboardFocusWithin;
     internal ImagePreviewSurface(Window owner,ImageTranslationResult result,Func<CancellationToken,Task<ImageOverlayPlan>> translate,Action? dismiss=null,Action<string>? reader=null,
-        Action<string>? speakText=null,bool startsOnImage=false,Action<bool>? modeChanged=null)
+        Action<string>? speakText=null,bool startsOnImage=false,Action<bool>? modeChanged=null,Action<IDataObject>? publishClipboard=null)
     {
-        this.owner=owner;this.result=result;this.translate=translate;onViewChanged=modeChanged;overlaySelected=startsOnImage;Background=Brushes.Black;Foreground=Brushes.White;
+        this.owner=owner;this.result=result;this.translate=translate;
+        // The global capture has a per-result presentation. It never writes
+        // over the ordinary open/paste preference, even after editing text.
+        onViewChanged=result.ScreenRegion?null:modeChanged;
+        publish=publishClipboard??(data=>Clipboard.SetDataObject(data,true));
+        Background=Brushes.Black;Foreground=Brushes.White;
         if(dismiss==null)close.Visibility=Visibility.Collapsed;
         if(reader==null)read.Visibility=Visibility.Collapsed;
         speak.Visibility=speakText==null?Visibility.Collapsed:Visibility.Visible;
@@ -128,14 +150,14 @@ internal sealed class ImagePreviewSurface:UserControl
         AutomationProperties.SetAutomationId(editor,"ImageTranslationEditor");AutomationProperties.SetName(editor,UiText.T("Translated text"));
         editor.Text=result.Complete;
         void Icon(Button b,string kind,string text,double size=25){b.Style=(Style)FindResource("IconAction");b.Content=KatIcon.Create(kind,size);b.ToolTip=UiText.T(text);AutomationProperties.SetName(b,UiText.T(text));}
-        Icon(save,"Download","Save image…");Icon(share,"Share","Share image…");Icon(read,"Expand","Read translation");Icon(copy,"Copy","Copy translation");Icon(speak,"Speaker","Pronunciation");
+        Icon(save,"Download","Save image…");Icon(read,"Expand","Read translation");Icon(copy,"Copy","Copy translation");Icon(speak,"Speaker","Pronunciation");
         var pronounce=new StackPanel{Orientation=Orientation.Horizontal};pronounce.Children.Add(pronunciationIcon);pronounce.Children.Add(pronunciationLabel);speak.Content=pronounce;
         Icon(zoomOut,"ZoomOut","Zoom out",21);Icon(zoomIn,"ZoomIn","Zoom in",21);AutomationProperties.SetName(zoom,UiText.T("Fit image"));
         var dock=new DockPanel{Margin=new Thickness(0,0,0,4)};
         var toolbar=new Grid{Margin=new Thickness(0,0,0,4)};
         toolbar.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});toolbar.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
         var leftControls=new WrapPanel{VerticalAlignment=VerticalAlignment.Center};var rightControls=new WrapPanel{VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Right};
-        foreach(var (button,id) in new[]{(read,"ImageOverlayReadText"),(copy,"ImageOverlayCopyText"),(share,"ImageOverlayShare"),(save,"ImageOverlaySave"),(cancel,"ImageOverlayCancel"),(resetEdits,"ImageResetEdits"),(close,"ImageOverlayDone")})
+        foreach(var (button,id) in new[]{(read,"ImageOverlayReadText"),(copy,"ImageOverlayCopyText"),(save,"ImageOverlaySave"),(compare,"ImageOverlayCompare"),(cancel,"ImageOverlayCancel"),(resetEdits,"ImageResetEdits"),(close,"ImageOverlayDone")})
         {AutomationProperties.SetAutomationId(button,id);leftControls.Children.Add(button);}
         foreach(var (button,id) in new[]{(zoomOut,"ImageZoomOut"),(zoom,"ImageOverlayZoom"),(zoomIn,"ImageZoomIn"),(original,"ImageOverlayOriginal"),(overlay,"ImageOverlayTranslate")})
         {AutomationProperties.SetAutomationId(button,id);rightControls.Children.Add(button);}
@@ -177,11 +199,32 @@ internal sealed class ImagePreviewSurface:UserControl
             display.Width=bitmap.PixelWidth*fit*scale;display.Height=bitmap.PixelHeight*fit*scale;
         }
         display.MouseLeftButtonUp+=(_,e)=>{if(rendered!=null&&displayedPlan!=null)ShowRegionAt(e.GetPosition(display));};
+        bool showOriginal=!result.ScreenRegion;
+        void ArrangePanes(){
+            CloseRegion();
+            bool splitView=!overlaySelected||showOriginal;
+            sourcePanel.Visibility=divider.Visibility=splitView?Visibility.Visible:Visibility.Collapsed;
+            Grid.SetColumn(rightPane,splitView?2:0);
+            Grid.SetColumnSpan(rightPane,splitView?1:3);
+            // Preserve a user-resized divider while the original is hidden.
+            scroll.HorizontalContentAlignment=splitView?HorizontalAlignment.Left:HorizontalAlignment.Center;
+            compare.Visibility=overlaySelected?Visibility.Visible:Visibility.Collapsed;
+            compare.Content=showOriginal?UiText.T("Translation only"):UiText.T("Compare");
+            AutomationProperties.SetName(compare,(string)compare.Content);
+            compare.ToolTip=showOriginal?UiText.T("Translation only"):UiText.T("Compare with original");
+        }
+        compare.Click+=(_,_)=>{showOriginal=!showOriginal;ArrangePanes();};
         void View(bool image,bool remember){
             CloseRegion();overlaySelected=image;scroll.Visibility=image?Visibility.Visible:Visibility.Collapsed;textDock.Visibility=image?Visibility.Collapsed:Visibility.Visible;
             foreach(var b in new[]{zoomOut,zoom,zoomIn})b.Visibility=image?Visibility.Visible:Visibility.Collapsed;
             var accent=(Brush)FindResource("Accent");var dark=new SolidColorBrush(Color.FromRgb(20,23,13));var surface=new SolidColorBrush(Color.FromRgb(32,32,32));
             overlay.Background=image?accent:surface;overlay.Foreground=image?dark:Brushes.White;original.Background=!image?accent:surface;original.Foreground=!image?dark:Brushes.White;
+            ArrangePanes();
+            AutomationProperties.SetAutomationId(copy,image?"ImageOverlayCopyImage":"ImageOverlayCopyText");
+            string label=image?UiText.T("Copy translated image"):UiText.T("Copy translation");
+            copy.ToolTip=label+" (Ctrl+C)";
+            AutomationProperties.SetName(copy,label);
+            RefreshFileActions();
             if(remember)onViewChanged?.Invoke(image);
             if(image)Fit();
         }
@@ -203,12 +246,11 @@ internal sealed class ImagePreviewSurface:UserControl
         independent.Click+=async(_,_)=>await ShowIndependent();
         original.Click+=(_,_)=>{View(false,true);status.Text=HasEdits?UiText.T("Edited text. Image placement is checked before rendering."):UiText.T("Translation complete");};
         cancel.Click+=(_,_)=>CancelWork();close.Click+=(_,_)=>dismiss?.Invoke();read.Click+=(_,_)=>reader?.Invoke(editor.Text);speak.Click+=(_,_)=>speakText?.Invoke(editor.Text);
-        copy.Click+=(_,_)=>{try{if(!string.IsNullOrWhiteSpace(editor.Text))Clipboard.SetText(editor.Text);}catch(System.Runtime.InteropServices.COMException){status.Text=UiText.T("Clipboard busy. Try again.");}};
+        copy.Click+=async(_,_)=>await CopyCurrentAsync();
         zoom.Click+=(_,_)=>SetZoom(1);zoomOut.Click+=(_,_)=>SetZoom(scale/1.5);zoomIn.Click+=(_,_)=>SetZoom(scale*1.5);
         save.Click+=async(_,_)=>{if(active==null){if(rendered==null)await ShowOverlay();if(rendered!=null&&IsLoaded)await Save();}};
-        share.Click+=async(_,_)=>{if(active==null){if(rendered==null)await ShowOverlay();if(rendered!=null&&IsLoaded&&!NativeShare.ShowBitmap(owner,rendered))status.Text=UiText.T("Windows image sharing is unavailable. Use Save instead.");}};
         Unloaded+=(_,_)=>{CloseRegion();CancelWork();};
-        View(startsOnImage,false);SetZoom(1);RefreshFileActions();
+        view=View;View(result.ScreenRegion||startsOnImage,false);SetZoom(1);
     }
     internal void UpdateSpeechState(bool playing,bool available){
         pronunciationIcon.Kind=playing?"SpeakerOff":"Speaker";pronunciationLabel.Text=UiText.T(playing?"Stop pronunciation":"Pronunciation");speak.IsEnabled=available;
@@ -226,9 +268,55 @@ internal sealed class ImagePreviewSurface:UserControl
     }
     private void RefreshFileActions(){
         bool ready=active==null&&!string.IsNullOrWhiteSpace(editor.Text)&&(!HasEdits||EditedLabels()!=null);
-        save.IsEnabled=ready;share.IsEnabled=ready&&NativeShare.BitmapAvailable;
+        save.IsEnabled=ready;
+        copy.IsEnabled=active==null&&(overlaySelected?rendered!=null:!string.IsNullOrWhiteSpace(editor.Text));
     }
-    internal Task PrepareInitialOverlay()=>overlaySelected||result.Document.Lines.Count==1?ShowOverlay():Task.CompletedTask;
+    internal bool CanCopy=>copy.IsEnabled&&active==null;
+
+    internal async Task CopyCurrentAsync()
+    {
+        if(!CanCopy||!IsVisible)return;
+        try{
+            var payload=new DataObject();
+            if(!overlaySelected){
+                payload.SetText(editor.Text);
+                publish(payload);
+                status.Text=UiText.T("Translation copied.");
+                return;
+            }
+            // Copy the same frozen original-resolution pixels as Save. Never
+            // capture a scaled view, the comparison pane or a pending original.
+            if(rendered is not {} snapshot)return;
+            using var token=new CancellationTokenSource();
+            BeginWork(token);
+            try{
+                using var png=new MemoryStream();
+                await Task.Run(()=>{
+                    var encoder=new PngBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(snapshot));
+                    encoder.Save(png);
+                },token.Token);
+                if(token.IsCancellationRequested||!IsVisible||!ReferenceEquals(snapshot,rendered))return;
+                png.Position=0;
+                payload.SetData("PNG",png,false);
+                payload.SetImage(snapshot);
+                publish(payload);
+                status.Text=UiText.T("Translated image copied.");
+            }finally{EndWork();}
+        }catch(OperationCanceledException){}
+        catch(System.Runtime.InteropServices.COMException){status.Text=UiText.T("Clipboard busy. Try again.");}
+        catch(Exception ex) when(ex is IOException or InvalidOperationException or NotSupportedException or ArgumentException){
+            status.Text=UiText.T("Could not copy to the clipboard.");
+        }
+    }
+
+    internal async Task PrepareInitialOverlay()
+    {
+        if(overlaySelected||result.Document.Lines.Count==1)await ShowOverlay();
+        // Keep the readable translation available after cancellation, an
+        // unsafe layout or a declined online region-matching request.
+        if(result.ScreenRegion&&rendered==null)view(false,false);
+    }
     private async Task ShowOverlay()
     {
         if(active!=null)return;
@@ -244,7 +332,7 @@ internal sealed class ImagePreviewSurface:UserControl
             // Edits with proven region association need no model or network call. They are
             // rendered from this explicit user text; old history is not changed.
             var plan=editedLabels!=null?new ImageOverlayPlan(editedLabels,true,result.Backend,"edited"):
-                result.Document.Lines.Count==1?ImageOverlayPolicy.Plan(result.Complete,new[]{result.Complete},result.Backend):await translate(token.Token);
+                result.Document.Lines.Count==1?ImageOverlayPolicy.Plan(result.Complete,new[]{result.Complete},result.Backend):result.CapturedOverlay()??await translate(token.Token);
             token.Token.ThrowIfCancellationRequested();var labels=plan.Labels;
             if(labels.Count!=result.Document.Lines.Count||labels.Any(string.IsNullOrWhiteSpace))
                 throw new InvalidDataException("Translation regions do not align.");
@@ -266,7 +354,7 @@ internal sealed class ImagePreviewSurface:UserControl
         if(active!=null||pendingIndependent is not { } plan||HasEdits)return;
         using var token=new CancellationTokenSource();
         BeginWork(token);
-        try{rendered=Render(plan.Labels);await ShowRendered(plan);}
+        try{rendered=Render(plan.Labels);view(true,false);await ShowRendered(plan);}
         catch(Exception){status.Text=UiText.T("Translated image unavailable. Original and complete text retained.");}
         finally{EndWork();}
     }

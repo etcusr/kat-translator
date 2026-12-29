@@ -67,13 +67,18 @@ public static class TextLanguageDetector
         return sample.ToString();
     }
 
-    public static async Task<Language?> DetectAsync(string input,CancellationToken token,bool includeIndex=false)
+    public static Task<Language?> DetectAsync(string input,CancellationToken token,bool includeIndex=false)=>
+        PredictAsync(input,token,includeIndex,false);
+    internal static Task<Language?> DetectImageAsync(string input,CancellationToken token,bool includeIndex)=>
+        PredictAsync(input,token,includeIndex,true);
+    private static async Task<Language?> PredictAsync(string input,CancellationToken token,bool includeIndex,bool image)
     {
         token.ThrowIfCancellationRequested();
         if(!Available||input.Contains('\0'))return null;
         return await Task.Run(()=>{
             token.ThrowIfCancellationRequested();
             string sample=Sample(input,token);
+            if(image)sample=ImageLanguage.DetectorSample(sample);
             if(sample.EnumerateRunes().Where(Rune.IsLetter).Take(2).Count()<2)return null;
             byte[] data=model.Value;
             if(kat_language_detect_bytes(data,(nuint)data.Length,sample,out var prediction)==0||
@@ -85,7 +90,7 @@ public static class TextLanguageDetector
             // must ask for manual source rather than lower-confidence guessing.
             token.ThrowIfCancellationRequested();
             if(code=="nb")code="no";
-            return (includeIndex?IndexLanguages.All:VoxPackage.Languages).FirstOrDefault(l=>l.Code==code);
+            return (includeIndex?IndexLanguages.All:PlanLanguages.All).FirstOrDefault(l=>l.Code==code);
         },token);
     }
 }
