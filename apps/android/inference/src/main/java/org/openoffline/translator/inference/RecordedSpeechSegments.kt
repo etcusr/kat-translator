@@ -11,10 +11,14 @@ object RecordedSpeechSegments {
         check(detector!=0L) { "Speech boundary detector unavailable" }
         try {
             val activity=BooleanArray((samples.size+WINDOW-1)/WINDOW)
+            val frame = FloatArray(WINDOW)
             for(i in activity.indices) {
                 guard()
                 val start=i*WINDOW
-                activity[i]=MediaNative.vadAccept(detector,samples.copyOfRange(start,minOf(start+WINDOW,samples.size)))
+                val input = if (samples.size - start >= WINDOW)
+                    samples.copyInto(frame, 0, start, start + WINDOW)
+                else samples.copyOfRange(start, samples.size)
+                activity[i]=MediaNative.vadAccept(detector,input)
             }
             return plan(samples.size,activity)
         } finally { MediaNative.vadFree(detector) }

@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
-import java.io.ByteArrayOutputStream
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
@@ -26,13 +25,7 @@ class PcmRecorder(
     @Volatile var failure: String? = null; private set
     private var recorder: AudioRecord? = null
     private var worker: Thread? = null
-    private class PcmBuffer : ByteArrayOutputStream() {
-        fun samples(start:Int,end:Int):FloatArray {
-            require(start>=0 && end>=start && end<=count/2){"Invalid recorded sample range"}
-            return FloatArray(end-start){i->val offset=2*(start+i);(((buf[offset].toInt() and 255) or (buf[offset+1].toInt() shl 8)).toShort().toInt()/32768f)}
-        }
-    }
-    private var output = PcmBuffer()
+    private var output = RecordingBuffer()
     private var lastSamples = FloatArray(0)
     private val running = AtomicBoolean(false)
     private val sampleLock = Any()
@@ -40,36 +33,43 @@ class PcmRecorder(
     @Synchronized fun start() {
         check(!isRecording) { "Already recording" }
         // A limit/read-error may have ended the worker before the UI collected it.
-        if(recorder!=null)stop()
+        if(recorder!=null)discard()
         val minimum = AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         check(minimum > 0) { "16 kHz mono recording is unavailable" }
         val record = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION,16000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,maxOf(minimum*2,4096))
         if(record.state != AudioRecord.STATE_INITIALIZED) { record.release(); error("Microphone initialization failed") }
         speechDetected=false;lastSpeechMillis=0
-        synchronized(sampleLock){output = PcmBuffer()};lastSamples=FloatArray(0);failure=null;elapsedMillis=0;isPaused=false;rms=0f;rmsMeasuredAtMillis=0L
+        synchronized(sampleLock){output = RecordingBuffer()};lastSamples=FloatArray(0);failure=null;elapsedMillis=0;isPaused=false;rms=0f;rmsMeasuredAtMillis=0L
         try { record.startRecording() } catch(e:Exception) { record.release();throw e }
         recorder=record;running.set(true);isRecording=true
         worker=Thread({
-            val buffer=ShortArray(512)
+            val buffer=ShortArray(RecordedSpeechSegments.WINDOW)
+            val normalized=FloatArray(buffer.size)
             var vad=0L
             try {
                 if(vadModelPath!=null){vad=MediaNative.vadCreate(vadModelPath.toByteArray(Charsets.UTF_8));check(vad!=0L){"Silero VAD could not be loaded"}}
                 while(running.get()) {
                     // Enforce the sample cap on the audio thread even if the UI is busy.
-                    val remaining = maxSamples - output.size() / 2
+                    val remaining = maxSamples - output.size
                     val n=record.read(buffer,0,minOf(buffer.size, remaining),AudioRecord.READ_BLOCKING)
                     if(n<0) { if(running.get()) error("Microphone read failed ($n)");break }
                     if(n==0||isPaused)continue
                     synchronized(sampleLock) {
                         if(isPaused)return@synchronized
-                        var energy=0.0
-                        for(i in 0 until n){val v=buffer[i].toInt();output.write(v and 255);output.write((v shr 8) and 255);energy += (v/32768.0)*(v/32768.0)}
-                        rms=sqrt(energy/n).toFloat();elapsedMillis=output.size()/32L
-                        val speech = vad != 0L && MediaNative.vadAccept(vad, FloatArray(n){buffer[it]/32768f})
+                        val frame = if (n == normalized.size) normalized else FloatArray(n)
+                        var energy = 0.0
+                        for (i in 0 until n) {
+                            val value = buffer[i] / 32768f
+                            frame[i] = value
+                            energy += value.toDouble() * value
+                        }
+                        output.append(buffer, n)
+                        rms=sqrt(energy/n).toFloat();elapsedMillis=output.size/16L
+                        val speech = vad != 0L && MediaNative.vadAccept(vad, frame)
                         if(speech){speechDetected=true;lastSpeechMillis=elapsedMillis}
-                        onFrame?.invoke(output.size()/2, speech, rms)
+                        onFrame?.invoke(output.size, speech, rms)
                         rmsMeasuredAtMillis=android.os.SystemClock.elapsedRealtime()
-                        if(output.size()/2 >= maxSamples)running.set(false)
+                        if(output.size >= maxSamples)running.set(false)
                     }
                 }
             } catch(e:Exception){failure=e.message ?: "Recording failed";running.set(false)}
@@ -79,8 +79,8 @@ class PcmRecorder(
     fun pause(){synchronized(sampleLock){isPaused=true;rms=0f;rmsMeasuredAtMillis=0L}}
     fun resume(){synchronized(sampleLock){isPaused=false}}
     /** Captured audio so far; pauses were never added to the buffer. */
-    val sampleCount:Int get()=synchronized(sampleLock){output.size()/2}
-    fun snapshot():FloatArray=synchronized(sampleLock){output.samples(0,output.size()/2)}
+    val sampleCount:Int get()=synchronized(sampleLock){output.size}
+    fun snapshot():FloatArray=synchronized(sampleLock){output.samples(0,output.size)}
     /** Copies only the selected <=30-second segment, never the full recording. */
     fun snapshot(startSample:Int,endSample:Int):FloatArray=synchronized(sampleLock){
         require(endSample.toLong()-startSample<=16000L*30){"Preview segment exceeds 30 seconds"}
@@ -96,7 +96,7 @@ class PcmRecorder(
     }
     @Synchronized fun discard() {
         finishCapture()
-        synchronized(sampleLock) { output = PcmBuffer() }
+        synchronized(sampleLock) { output = RecordingBuffer() }
         lastSamples = FloatArray(0)
     }
     @Synchronized fun stop(): FloatArray {
@@ -104,9 +104,9 @@ class PcmRecorder(
         finishCapture()
         // Decode directly from the captured PCM and release its backing array.
         // A ten-minute recording otherwise needs another 19 MB temporary copy.
-        val captured = synchronized(sampleLock) { output.also { output = PcmBuffer() } }
-        lastSamples = captured.samples(0, captured.size() / 2)
+        val captured = synchronized(sampleLock) { output.also { output = RecordingBuffer() } }
+        lastSamples = captured.samples(0, captured.size)
         return lastSamples
     }
-    override fun close(){stop()}
+    override fun close(){discard()}
 }
