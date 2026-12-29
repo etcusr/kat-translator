@@ -1,5 +1,8 @@
 package org.openoffline.translator.android
 
+import java.lang.Character.UnicodeScript
+import org.openoffline.translator.inference.IndexLanguages
+
 private val directionWhitespace = Regex("\\s+")
 
 /** A URL or an address is not evidence that the author is writing in Latin script. */
@@ -18,15 +21,19 @@ internal data class DialogPair(val first: String, val second: String) {
     fun from(source: String) = source to (other(source) ?: throw ChooseDirection())
     fun detect(text: String, classifier: (String) -> String?): String? {
         val sample = directionSample(text)
-        val letters = sample.filter(Char::isLetter)
-        if (letters.length < 2 || letters.length < 4 && sample.any(Char::isDigit)) return null
-        val russian = letters.count { it in 'А'..'я' || it == 'ё' || it == 'Ё' }
-        val latin = letters.count { it.code < 0x250 || it.code in 0x1e00..0x1eff }
-        if (russian > 0 && latin > 0 && maxOf(russian, latin) * 10 < letters.length * 7) return null
+        val (letters, a, b) = scriptCounts(this, sample)
+        if (letters < 2 || letters < 4 && sample.any(Char::isDigit)) return null
+        if (a > 0 && b > 0 && maxOf(a, b) * 10 < letters * 7) return null
         classifier(sample)?.let { return it.takeIf { code -> other(code) != null } }
-        if (other("ru") !in setOf("en", "vi")) return null
-        if (russian == letters.length) return "ru"
-        if (latin == letters.length && other("ru") == "en" && letters.all { it.code < 128 }) return "en"
+        // A missing classification may fall back to one unambiguous script in
+        // this pair. Do not equate any Latin text with English or Vietnamese.
+        val candidate = when {
+            a == letters && b < letters -> first
+            b == letters && a < letters -> second
+            else -> return null
+        }
+        if (inputScript(candidate) != UnicodeScript.LATIN) return candidate
+        if (candidate == "en" && sample.none { it.isLetter() && it.code >= 128 }) return candidate
         return null
     }
 }
@@ -67,4 +74,62 @@ internal data class SpeechPolicy(val memory: Long, val projectionGflops: Float, 
 internal data class PlanConsent(val content: Boolean, val transcript: Boolean) {
     fun requires(mode: PlanMode) = mode != PlanMode.OFFLINE && (!content || mode == PlanMode.ONLINE && !transcript)
     fun approve(mode: PlanMode) = PlanConsent(content || mode != PlanMode.OFFLINE, transcript || mode == PlanMode.ONLINE)
+}
+
+internal data class ScriptCounts(val letters: Int, val first: Int, val second: Int)
+
+internal fun scriptCounts(pair: DialogPair, sample: String): ScriptCounts {
+    val first = inputScript(pair.first)
+    val second = inputScript(pair.second)
+    var letters = 0
+    var firstMatches = 0
+    var secondMatches = 0
+    var offset = 0
+    // Include supplementary Han characters. Script counts are only evidence
+    // inside the configured pair, never a guess at a third language.
+    while (offset < sample.length) {
+        val cp = sample.codePointAt(offset)
+        offset += Character.charCount(cp)
+        if (!Character.isLetter(cp)) continue
+        val script = UnicodeScript.of(cp)
+        if (script == UnicodeScript.COMMON || script == UnicodeScript.INHERITED) continue
+        letters++
+        if (script == first || pair.first == "ja" && script.isKana()) firstMatches++
+        if (script == second || pair.second == "ja" && script.isKana()) secondMatches++
+    }
+    return ScriptCounts(letters, firstMatches, secondMatches)
+}
+
+private fun UnicodeScript.isKana() = this == UnicodeScript.HIRAGANA || this == UnicodeScript.KATAKANA
+
+// Use the writing system of the catalog entry, including explicit script variants.
+// Han without kana alone cannot distinguish Japanese from Chinese.
+private fun inputScript(language: String): UnicodeScript? = when (language) {
+    "ru", "uk", "be", "bg", "mk", "kk", "ky", "mn", "tg", "os", "tt", "uz-Cyrl", "sr",
+    "ba", "cv", "sah" -> UnicodeScript.CYRILLIC
+    "ar", "fa", "ur", "ary", "arz", "ps", "ckb", "ars", "sd", "ug", "sdh", "azb", "apc" -> UnicodeScript.ARABIC
+    "zh", "yue", "ja" -> UnicodeScript.HAN
+    "ko" -> UnicodeScript.HANGUL
+    "th" -> UnicodeScript.THAI
+    "he", "yi" -> UnicodeScript.HEBREW
+    "el" -> UnicodeScript.GREEK
+    "hi", "ne", "mr", "anp" -> UnicodeScript.DEVANAGARI
+    "bn", "as" -> UnicodeScript.BENGALI
+    "ka" -> UnicodeScript.GEORGIAN
+    "hy", "hyw" -> UnicodeScript.ARMENIAN
+    "ta" -> UnicodeScript.TAMIL
+    "ml" -> UnicodeScript.MALAYALAM
+    "te" -> UnicodeScript.TELUGU
+    "kn" -> UnicodeScript.KANNADA
+    "gu" -> UnicodeScript.GUJARATI
+    "km" -> UnicodeScript.KHMER
+    "my" -> UnicodeScript.MYANMAR
+    "or" -> UnicodeScript.ORIYA
+    "si" -> UnicodeScript.SINHALA
+    "pa" -> UnicodeScript.GURMUKHI
+    "am", "ti" -> UnicodeScript.ETHIOPIC
+    "lo" -> UnicodeScript.LAO
+    "dv" -> UnicodeScript.THAANA
+    "bo" -> UnicodeScript.TIBETAN
+    else -> UnicodeScript.LATIN.takeIf { language in IndexLanguages.byId }
 }

@@ -39,6 +39,25 @@ class DialogPairTest {
         assertNull(pair.detect("https://example.com") { "en" })
         assertNull(DialogPair("en","vi").detect("Hotel") { null })
     }
+    @Test fun onlyAnUnambiguousScriptCanReplaceMissingClassification() {
+        for ((language, message) in listOf("zh" to "你好", "ja" to "こんにちは",
+            "th" to "สวัสดี", "he" to "שלום", "ar" to "مرحبا")) {
+            for (p in listOf(DialogPair("ru", language), DialogPair(language, "ru"))) {
+                assertEquals(language, p.detect("$message WWW.EXAMPLE.COM") { null })
+                assertEquals("ru", p.detect("Добрый день") { null })
+                assertNull(p.detect(message) { "de" })
+            }
+        }
+        val asian = DialogPair("ja", "zh")
+        assertNull(asian.detect("明日") { null })
+        assertEquals("ja", asian.detect("明日の天気") { null })
+        assertNull(DialogPair("ru","zh").detect("да 对的") { "ru" })
+        assertNull(DialogPair("ru","uk").detect("так") { null })
+        assertNull(DialogPair("ru","vi").detect("Hello") { null })
+        assertNull(DialogPair("ru","en").detect("français") { null })
+        assertNull(DialogPair("ru","en").detect("да oui") { "ru" })
+    }
+
     @Test fun priorContentApprovalDoesNotCoverNewMicrophoneTranscripts() {
         val fresh=PlanConsent(false,false)
         assertTrue(fresh.requires(PlanMode.AUTOMATIC))
