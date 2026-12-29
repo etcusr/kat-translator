@@ -155,6 +155,19 @@ class VoxNumericReviewTest {
         assertNull(VoxNumericReview.expected("order 1915","en","ru"))
         assertNull(VoxNumericReview.expected("Wait five hours.","en","ru"))
     }
+    @Test fun explicitMinutesRespectDaypartsOnTheSameLine() {
+        compare("В 7:15 вечера.", "At 7:15 PM.", "ru", "en", false)
+        compare("В 7:15 вечера.", "At 7:15 AM.", "ru", "en", true)
+        compare("At 7:15 in the evening.", "В 19:15.", "en", "ru", false)
+        compare("At 7:15 in the evening.", "В 7:15 утра.", "en", "ru", true)
+        compare("At 12:05 a.m.", "В 12:05 ночи.", "en", "ru", false)
+        compare("At 12:05 p.m.", "В 12:05 ночи.", "en", "ru", true)
+        compare("At 1:15 in the afternoon.", "В 1:15 дня.", "en", "ru", false)
+        compare("At 7:15\nPM meeting", "В 7:15", "en", "ru", false)
+        compare("В 7:15\nвечера", "At 7:15", "ru", "en", false)
+        assertEquals("В 7:15 вечера.",VoxSpokenClock.prepare("В 7:15 вечера.","ru","en"))
+    }
+
     @Test fun equivalentAndReversedExplicitBounds() {
         compare("No less than 5 minutes.","Не менее 5 минут.","en","ru",false)
         compare("No less than 5 minutes.","Не более 5 минут.","en","ru",true)
