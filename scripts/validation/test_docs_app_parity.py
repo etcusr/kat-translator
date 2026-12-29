@@ -21,7 +21,7 @@ DOCS_RU = [ROOT / "docs/CURRENT_STATE.ru.md", ROOT / "docs/ARCHITECTURE.ru.md"]
 def facts():
     capabilities = json.loads((CATALOGS / "android-capabilities.json").read_text())
     return {
-        "apple index languages": len(set(capabilities["index"]) - {"uk"}),
+        "apple index languages": len(set(capabilities["index"])),
         "index languages": len(capabilities["index"]),
         "ultra languages": len(capabilities["ultra"]),
         "omnilingual languages": len(capabilities["omnilingual"]),
@@ -77,8 +77,9 @@ class DocsAppParityTests(unittest.TestCase):
         core = ROOT / "shared/packages/OfflineCore/Sources/OfflineCore"
         catalog = (core / "LanguageSelection.swift").read_text()
         android = json.loads((CATALOGS / "android-capabilities.json").read_text())["index"]
-        apple = set(re.findall(r'\.init\(id: "([^"]+)"', catalog)) - {"uk", "zh-Hant"}
-        self.assertEqual(apple, (set(android) - {"uk"}) | {"ban"})
+        apple = set(re.findall(r'\.init\(id: "([^"]+)"', catalog)) - {"zh-Hant"}
+        self.assertIn("uk", apple)
+        self.assertEqual(apple, set(android) | {"ban"})
         for project in ("ios/OfflineTranslator", "macos/KatTranslatorMac"):
             self.assertNotIn("opus", (ROOT / f"apps/{project}.xcodeproj/project.pbxproj").read_text().lower())
         for script in ("generate-project.py", "generate-macos-project.py", "bundle-macos-runtimes.py", "compact-translation.py"):

@@ -34,7 +34,7 @@ final class LanguageSelectionTests: XCTestCase {
         XCTAssertFalse(balinese.connected(to: .index9B))
         XCTAssertNil(balinese.whisperCode)
         XCTAssertTrue(balinese.hasVoice)
-        XCTAssertEqual(TranslationLanguage.catalog.filter { $0.connected(to: .index9B) }.count, 149)
+        XCTAssertEqual(TranslationLanguage.catalog.filter { $0.connected(to: .index9B) }.count, 150)
         XCTAssertEqual(TranslationLanguage.catalog.filter { $0.connected(to: .mil4B) }.count, 45)
         XCTAssertEqual(SpeechLanguage(rawValue: "jv")?.whisperCode, "jw")
         XCTAssertNil(SpeechLanguage(rawValue: "sr-Latn")?.whisperCode)
@@ -70,7 +70,7 @@ final class LanguageSelectionTests: XCTestCase {
         XCTAssertEqual(selection, LanguageSelection(sourceID: "de", targetID: "fr"))
         selection.reverseTextDirection(detectedSource: .english)
         XCTAssertEqual(selection, LanguageSelection(sourceID: "fr", targetID: "de"))
-        for source: SpeechLanguage? in [nil, .german, .lang_uk] {
+        for source: SpeechLanguage? in [nil, .german, .lang_zh_Hant] {
             var fallback = LanguageSelection(sourceID: "en", targetID: "de", automaticRequested: true)
             fallback.reverseTextDirection(detectedSource: source)
             XCTAssertEqual(fallback, LanguageSelection(sourceID: "de", targetID: "en", automaticRequested: true))

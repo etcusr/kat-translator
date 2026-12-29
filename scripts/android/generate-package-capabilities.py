@@ -17,9 +17,6 @@ ultra = re.findall(r'"([^"]+)"', recognition.split('ultraLanguages: Set<String> 
 omni_section = recognition.split('omnilingualCodes: [String: String] = [')[1].split(']')[0]
 omni = dict(re.findall(r'"([^"]+)": "([^"]+)"', omni_section))
 supertonic = ['ru', 'en'] + re.findall(r'"([^"]+)"', coordinator.split('let supertonicLanguages: Set<String> = [')[1].split(']')[0])
-# Android retains its existing Ukrainian option even when Apple uses a different voice.
-if 'uk' not in supertonic:
-    supertonic.insert(supertonic.index('id') + 1, 'uk')
 parts = []
 for ident, title, url, size, sha in re.findall(r'ModelDescriptor\(id: "([^"]+)", title: L10n.text\("([^"]+)"\),\s*remoteURL: URL\(string: "([^"]+)"\)!,\s*byteCount: (\d+), sha256: "([^"]+)"', wayu):
     parts.append(dict(id=ident, title=title, path=ident+'.bin', remoteURL=url, byteCount=int(size), sha256=sha))

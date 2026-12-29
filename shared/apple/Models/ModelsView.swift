@@ -553,7 +553,7 @@ enum ModelAdvice {
         switch model {
         case .voxNexus: return L10n.text("31 язык")
         case .gemma4B: return L10n.text("55 языков")
-        case .index9B: return L10n.text("149 языков")
+        case .index9B: return L10n.text("150 языков")
         case .index2B, .opusBig, .opusTiny, .opusDirections: return ""
         case .qwen9B: return L10n.text("201 язык и диалект")
         case .mil4B, .mil12B: return L10n.text("46 языков и вариантов")
@@ -561,9 +561,9 @@ enum ModelAdvice {
     }
     static func startingPoint(memory: UInt64) -> String {
         if CompactPack.voxAvailable {
-            return L10n.text("VoxNexus для 31 языка и Index 9B для 149 языков.")
+            return L10n.text("VoxNexus для 31 языка и Index 9B для 150 языков.")
         }
-        return L10n.text("Index 9B поддерживает 149 языков.")
+        return L10n.text("Index 9B поддерживает 150 языков.")
     }
     static func recommendation(_ model: TranslationModel, memory: UInt64) -> String {
         switch model {
@@ -572,7 +572,7 @@ enum ModelAdvice {
         case .mil12B: return L10n.text("Не рекомендуется для iPhone")
         case .index9B:
             if CompactPack.voxAvailable { return L10n.text("Для остальных языковых пар или ручного выбора.") }
-            return L10n.text("Index 9B поддерживает 149 языков.")
+            return L10n.text("Index 9B поддерживает 150 языков.")
         case .qwen9B: return memory >= 10_500_000_000 ? L10n.text("Альтернатива Index · сравните качество") : L10n.text("Много памяти · для поддерживаемых пар можно выбрать VoxNexus")
         case .gemma4B: return memory < 6_000_000_000 ? L10n.text("Компактная · запас памяти ограничен") : L10n.text("Компактная · меньше расход памяти")
         case .mil4B: return memory < 6_000_000_000 ? L10n.text("Компактная · запас памяти ограничен") : L10n.text("Компактная альтернатива · для сравнения")

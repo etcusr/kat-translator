@@ -65,30 +65,13 @@ public enum RetiredTranslationModels {
             defaults.set(TranslationModel.index9B.rawValue, forKey: "selectedTranslationModel")
             defaults.set(false, forKey: "downloadAllPending")
         }
-        if defaults.string(forKey: "translationSource") == "uk" || defaults.string(forKey: "translationTarget") == "uk" {
-            // Keep the other side. Show setup before first use of the replacement pair.
-            let source = defaults.string(forKey: "translationSource") ?? "ru"
-            let target = defaults.string(forKey: "translationTarget") ?? "en"
-            let nextSource = source == "uk" ? (target == "en" ? "ru" : "en") : source
-            let nextTarget = target == "uk" ? (nextSource == "en" ? "ru" : "en") : target
-            defaults.set(nextSource, forKey: "translationSource")
-            defaults.set(nextTarget, forKey: "translationTarget")
-            defaults.set(true, forKey: "reviewChangedLanguagePair")
-        }
         // The traditional-script entry is retired, not ordinary Chinese.
         for key in ["translationSource", "translationTarget", "quickTranslationTarget"] {
             if defaults.string(forKey: key) == "zh-Hant" { defaults.set("zh", forKey: key) }
         }
         if let data = defaults.data(forKey: "languageSetup"),
            var setup = try? JSONDecoder().decode(LanguageSetup.self, from: data),
-           setup.primaryID == "zh-Hant" || setup.targetIDs.contains("zh-Hant") || setup.primaryID == "uk" || setup.targetIDs.contains("uk") {
-            if setup.primaryID == "uk" || setup.targetIDs.contains("uk") {
-                defaults.set(false, forKey: "downloadAllPending")
-                setup.targetIDs.removeAll { $0 == "uk" }
-                if setup.primaryID == "uk" {
-                    setup.primaryID = setup.targetIDs.first ?? defaults.string(forKey: "translationSource") ?? "ru"
-                }
-            }
+           setup.primaryID == "zh-Hant" || setup.targetIDs.contains("zh-Hant") {
             if setup.primaryID == "zh-Hant" { setup.primaryID = "zh" }
             setup.targetIDs = setup.targetIDs.map { $0 == "zh-Hant" ? "zh" : $0 }
             var seen = Set([setup.primaryID])

@@ -36,7 +36,7 @@ final class VoxNexusTests: XCTestCase {
 
     func testPairMatrixAcrossOfflineLanguages() throws {
         let enabled = try TranslationLanguage.supported(by: .index9B).map { try XCTUnwrap(SpeechLanguage(rawValue: $0.id)) }
-        XCTAssertEqual(enabled.count, 149)
+        XCTAssertEqual(enabled.count, 150)
         var count = 0
         for source in enabled {
             for target in enabled where source != target {
@@ -51,10 +51,11 @@ final class VoxNexusTests: XCTestCase {
                 count += 1
             }
         }
-        XCTAssertEqual(count, 22_052)
-        XCTAssertNil(VoxNexus.modelForPair(source: .lang_uk, target: .lang_fi))
-        XCTAssertNil(AutoTranslation.resolve(source: .lang_fi, target: .lang_uk, strongDevice: true,
-                    installed: { _ in true }))
+        XCTAssertEqual(count, 22_350)
+        XCTAssertEqual(VoxNexus.modelForPair(source: .lang_uk, target: .lang_fi), .index9B)
+        XCTAssertEqual(AutoTranslation.resolve(source: .lang_fi, target: .lang_uk, strongDevice: true,
+                    installed: { _ in true }), .index9B)
+        XCTAssertNil(AutoTranslation.resolve(source: .english, target: .lang_uk, installed: { $0 == .voxNexus }))
     }
 
 

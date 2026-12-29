@@ -32,10 +32,9 @@ internal object UiStringsEn {
         "%@ языков" to "%@ languages",
         "100% — суммарное время всех ядер CPU. GPU и Neural Engine сюда не входят." to "100% is the combined time across all CPU cores. GPU and Neural Engine usage are not included.",
         "12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам." to "12 voices. Unfamiliar names in Latin script have approximate pronunciations. Codes and difficult spellings are read letter by letter.",
-        "149 языков" to "149 languages",
-        "149 языков. Ускоренный локальный перевод на Mac." to "149 languages. Faster local translation on Mac.",
         "150 языков" to "150 languages",
         "150 языков · максимальное качество · требует больше памяти и времени" to "150 languages · maximum quality · uses more memory and time",
+        "150 языков. Ускоренный локальный перевод на Mac." to "150 languages. Faster local translation on Mac.",
         "201 язык и диалект" to "201 languages and dialects",
         "31 язык" to "31 languages",
         "46 языков и вариантов" to "46 languages and variants",
@@ -57,7 +56,6 @@ internal object UiStringsEn {
         "Footprint — память, которую macOS учитывает за приложением. Резидентная RAM также включает страницы файлов моделей; часть из них может быть общей или освобождаться системой. Эти значения не складываются. macOS не предоставляет приложению фиксированный лимит RAM." to "Footprint is the memory macOS accounts for the app. Resident RAM also includes model file pages; some may be shared or reclaimed by the system. Do not add these values together. macOS does not provide a fixed per-app RAM budget.",
         "Huayan · условия исходных данных не указаны" to "Huayan · source data terms unspecified",
         "ID сборки" to "Build ID",
-        "Index 9B поддерживает 149 языков." to "Index 9B supports 149 languages.",
         "Index 9B поддерживает 150 языков." to "Index 9B supports 150 languages.",
         "Mac не успевает обработать запись. Попробуйте снова." to "The Mac could not process the recording in time. Try again.",
         "Meta Omnilingual · дополнительная речь" to "Meta Omnilingual · additional speech recognition",
@@ -86,7 +84,7 @@ internal object UiStringsEn {
         "Ultra поддерживает 25 языков, включая русский и английский. Для остальных выберите Авто или Whisper." to "Ultra supports 25 languages, including Russian and English. For other languages, choose Auto or Whisper.",
         "VoxNexus · Действуют ограничения Gemma (§ 3.2)" to "VoxNexus · Gemma use restrictions apply (§ 3.2)",
         "VoxNexus встроен в приложение. Проверяйте имена, числа и даты." to "VoxNexus is built in. Check names, numbers and dates.",
-        "VoxNexus для 31 языка и Index 9B для 149 языков." to "VoxNexus covers 31 languages and Index 9B covers 149.",
+        "VoxNexus для 31 языка и Index 9B для 150 языков." to "VoxNexus covers 31 languages and Index 9B covers 150.",
         "VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты." to "VoxNexus translates between 31 languages. Check numbers, names and dates.",
         "Whisper (классический)" to "Whisper (classic)",
         "Whisper повторно проверяет неоднозначные дату и время в русской речи. Может увеличить ожидание." to "Whisper rechecks ambiguous dates and times in Russian speech. May increase waiting time.",
@@ -118,10 +116,10 @@ internal object UiStringsEn {
         "Архив оборван" to "Archive is truncated",
         "Аудио и текстовый файл готовы. В открывшемся мессенджере выберите чат и вставьте их сочетанием ⌘V." to "The audio and text files are ready. Select a chat in the messenger and paste them with ⌘V.",
         "Аудио не сохранено или удалено по настройкам хранения" to "Audio was not saved or was removed by your retention settings",
-    )
-    private fun part1() = mapOf(
         "Аудиофайл" to "Audio file",
         "Аудиофайл пустой или слишком короткий." to "The audio file is empty or too short.",
+    )
+    private fun part1() = mapOf(
         "Аудиофайл слишком длинный. Максимальная длительность — %@ мин." to "The audio file is too long. Maximum duration: %@ min.",
         "Балийский" to "Balinese",
         "Балийский · словарь голоса" to "Balinese · voice vocabulary",
@@ -176,6 +174,7 @@ internal object UiStringsEn {
         "Вежливый" to "Polite",
         "Вернитесь в «%@». Kat переведёт выделенный текст." to "Return to %@. Kat will translate the selected text.",
         "Вернитесь в приложение и повторите действие." to "Return to the app and try again.",
+        "Вернуть %@" to "Restore %@",
         "Вернуться к камере" to "Return to camera",
         "Версия" to "Version",
         "Виброотклик при нажатии" to "Vibrate on keypress",
@@ -220,9 +219,9 @@ internal object UiStringsEn {
         "Выберите снимок экрана или аудиофайл." to "Choose a screenshot or audio file.",
         "Выберите текст" to "Choose text",
         "Выберите язык" to "Choose a language",
+        "Выберите язык текста на изображении." to "Select the language of the image text.",
     )
     private fun part2() = mapOf(
-        "Выберите язык текста на изображении." to "Select the language of the image text.",
         "Выберите языки и нажмите «Перевести»." to "Choose the languages and tap Translate.",
         "Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже." to "Choose your languages. Shared models are downloaded once. You can add more later.",
         "Выбирать язык вручную" to "Choose language manually",
@@ -322,9 +321,9 @@ internal object UiStringsEn {
         "Для этой пары не установлена модель перевода. Откройте «Настроить языки и загрузку»." to "No translation model is installed for this pair. Open language setup.",
         "До готовности текста: %@" to "Time to text: %@",
         "До запуска озвучки" to "Until playback starts",
+        "Добавить" to "Add",
     )
     private fun part3() = mapOf(
-        "Добавить" to "Add",
         "Добавьте подписанную команду Kat-chat из тестовой сборки." to "Add the signed Kat-chat shortcut from the test build.",
         "Добавьте ⌘, ⌃ или ⌥, чтобы не мешать вводу текста." to "Add ⌘, ⌃ or ⌥ to avoid interfering with typing.",
         "Дождитесь перевода предыдущего снимка." to "Wait for the previous screenshot to finish translating.",
@@ -424,9 +423,9 @@ internal object UiStringsEn {
         "Использовать для распознавания" to "Use for recognition",
         "Использовать открытый OCR" to "Use open-source OCR",
         "Использовать этот голос" to "Use this voice",
+        "Исправлять дату и время" to "Correct date and time",
     )
     private fun part4() = mapOf(
-        "Исправлять дату и время" to "Correct date and time",
         "Исправляю перспективу…" to "Correcting perspective…",
         "История и отчёты" to "History and reports",
         "История очищена" to "History cleared",
@@ -526,9 +525,9 @@ internal object UiStringsEn {
         "На основной язык" to "To primary language",
         "На паузе" to "Paused",
         "На снимке не найден текст." to "No text found in the screenshot.",
+        "На этом устройстве" to "On this device",
     )
     private fun part5() = mapOf(
-        "На этом устройстве" to "On this device",
         "На язык" to "To",
         "Наведите камеру на текст" to "Point the camera at text",
         "Наведите камеру на текст и нажмите «Снять». После перевода зафиксированного кадра его можно сохранить или отправить. Обработка выполняется на iPhone." to "Point the camera at text and tap Capture. Once the photo is translated, you can save or share it. Processing runs on your iPhone.",
@@ -615,6 +614,7 @@ internal object UiStringsEn {
         "Не удалось скачать %@. Нажмите, чтобы повторить." to "Could not download %@. Tap to retry.",
         "Не удалось скачать озвучку для языка «%@». Нажмите, чтобы повторить." to "Could not download the %@ voice. Tap to retry.",
         "Не удалось скачать пакет распознавания. Можно продолжить загрузку." to "Could not download the speech recognition package. You can resume the download.",
+        "Не удалось скопировать изображение." to "Could not copy the image.",
         "Не удалось создать звук." to "Could not generate audio.",
         "Не удалось создать папку пакета" to "Could not create the package folder",
         "Не удалось сохранить запись оригинала: " to "Could not save the original recording: ",
@@ -710,6 +710,7 @@ internal object UiStringsEn {
         "Освободить память" to "Free memory",
         "Освобождаю память…" to "Freeing memory…",
         "Основной язык" to "Your main language",
+        "Основной язык сохранён" to "Main language saved",
         "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях." to "Keep Kat running to use these shortcuts in other apps.",
         "Оставьте нужный экран открытым и удерживайте кнопку действия. Если iOS запросит доступ, проверьте снимок перед отправкой в Kat." to "Keep the screen you want to translate open and hold the Action button. If iOS asks for permission, check the screenshot before sharing it with Kat.",
         "Осталось подготовить: " to "Remaining preparation: ",
@@ -729,9 +730,9 @@ internal object UiStringsEn {
         "Отключено" to "Disabled",
         "Отключить" to "Disable",
         "Откройте настройки клавиатуры вручную в настройках Android." to "Open keyboard settings manually in Android settings.",
-        "Откройте файл или вставьте изображение из буфера обмена." to "Open a file or paste an image from the clipboard.",
     )
     private fun part7() = mapOf(
+        "Откройте файл или вставьте изображение из буфера обмена." to "Open a file or paste an image from the clipboard.",
         "Открываю запись…" to "Opening recording…",
         "Открываю изображение…" to "Opening image…",
         "Открытые компоненты и модели" to "Open components and models",
@@ -831,9 +832,9 @@ internal object UiStringsEn {
         "Перевод → Kat translator" to "Translation → Kat translator",
         "Перевод: %@" to "Translation: %@",
         "Переводить во время записи" to "Translate during recording",
-        "Переводить по частям" to "Translate in parts",
     )
     private fun part8() = mapOf(
+        "Переводить по частям" to "Translate in parts",
         "Переводчик по умолчанию" to "Default translation app",
         "Перевожу" to "Translating",
         "Перевожу надписи…" to "Translating text…",
@@ -933,9 +934,9 @@ internal object UiStringsEn {
         "При удержании запись идёт до отпускания кнопки или лимита. Остановка после тишины действует в режиме нажатия. Настройки применяются со следующей записи." to "When holding, recording continues until release or the time limit. Silence stops recording in tap mode. Changes apply to the next recording.",
         "Приблизительное чтение" to "Approximate pronunciation",
         "Приложение использует открытые компоненты, включая whisper.cpp, llama.cpp, sherpa-onnx и ONNX Runtime. У программных компонентов, моделей и голосов разные лицензии; некоторые веса имеют ограничения, в том числе на коммерческое использование. Открытость исходного кода не означает одинаковые условия для всех моделей и не гарантирует точность результата." to "The app uses open components including whisper.cpp, llama.cpp, sherpa-onnx and ONNX Runtime. Software components, models and voices have different licenses; some weights have restrictions, including on commercial use. Open source does not imply identical terms for all models or guarantee accurate results.",
-        "Принимаю условия Gemma для модели перевода" to "I accept the Gemma terms for the translation model",
     )
     private fun part9() = mapOf(
+        "Принимаю условия Gemma для модели перевода" to "I accept the Gemma terms for the translation model",
         "Принимаю условия VoxNexus и Gemma" to "I accept the VoxNexus and Gemma terms",
         "Приостановить запись" to "Pause recording",
         "Приостановить озвучку" to "Pause playback",
@@ -1035,9 +1036,9 @@ internal object UiStringsEn {
         "Распознавание речи" to "Speech recognition",
         "Распознавание речи недоступно" to "Speech recognition unavailable",
         "Распознавание речи поддерживается" to "Speech recognition supported",
-        "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Speech recognition, speech playback, and image translation may support fewer languages.",
     )
     private fun part10() = mapOf(
+        "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Speech recognition, speech playback, and image translation may support fewer languages.",
         "Распознавание речи: скачайте пакет Meta" to "Speech recognition: download the Meta package",
         "Распознавание текста" to "Text recognition",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "Camera text recognition is not available for this language yet. Choose another source language or use text or voice mode.",
@@ -1131,15 +1132,16 @@ internal object UiStringsEn {
         "Скопировано" to "Copied",
         "Скопировать" to "Copy",
         "Скопировать версию и сборку" to "Copy version and build",
+        "Скопировать изображение" to "Copy image",
         "Скопировать оригинал" to "Copy original",
         "Скопировать перевод" to "Copy translation",
         "Скорость " to "Speed ",
         "Скорость озвучки" to "Playback speed",
         "Скорость чтения и объём памяти помогают подобрать размер модели." to "Memory size and read speed help choose a model that fits.",
-        "Скрыть клавиатуру" to "Hide keyboard",
-        "Скрыть пояснения" to "Hide details",
     )
     private fun part11() = mapOf(
+        "Скрыть клавиатуру" to "Hide keyboard",
+        "Скрыть пояснения" to "Hide details",
         "Слишком большой объём данных для онлайн-перевода." to "The content is too large for online translation.",
         "Слишком много перенаправлений" to "Too many redirects",
         "Слишком много файлов в архиве" to "Too many archive entries",
@@ -1173,6 +1175,7 @@ internal object UiStringsEn {
         "Сохраните команду в «Файлы» и откройте её оттуда, чтобы добавить в «Команды»." to "Save the shortcut to Files, then open it there to add it to Shortcuts.",
         "Сохранить" to "Save",
         "Сохранить настройки хранения" to "Save retention settings",
+        "Сохранить основной язык" to "Save main language",
         "Сохранить перевод…" to "Save translation…",
         "Сохранить файл…" to "Save file…",
         "Сохранять аудио переводов" to "Save translation audio",
@@ -1182,6 +1185,7 @@ internal object UiStringsEn {
         "Список зависит от выбранной модели. Для речи нужны отдельные модели распознавания и голоса; для камеры — распознавание текста." to "The list depends on the selected model. Speech needs separate recognition and voice models; the camera needs text recognition.",
         "Способ перевода" to "Translation mode",
         "Сравниваю нагрузку при распознавании речи. Микрофон не используется." to "Testing speech processing speed without using the microphone.",
+        "Сравнить" to "Compare",
         "Срок хранения аудио в днях" to "Audio retention in days",
         "Срок хранения изображений в днях" to "Image retention in days",
         "Срок хранения текста в днях" to "Text retention in days",
@@ -1236,12 +1240,12 @@ internal object UiStringsEn {
         "Удаляю историю…" to "Deleting history…",
         "Удержание" to "Hold",
         "Удерживайте и говорите" to "Hold to speak",
+    )
+    private fun part12() = mapOf(
         "Удерживать для записи" to "Hold to record",
         "Уже установленные файлы не скачиваются повторно." to "Installed files are not downloaded again.",
         "Уменьшить" to "Zoom out",
         "Уменьшить изображение" to "Zoom out",
-    )
-    private fun part12() = mapOf(
         "Уместить изображение" to "Fit image",
         "Управление записью" to "Recording controls",
         "Условия VoxNexus и Gemma" to "VoxNexus and Gemma terms",

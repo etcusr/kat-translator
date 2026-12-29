@@ -181,7 +181,7 @@ struct LanguageSetupView: View {
     private var planned: [TranslationModel] { automatic ? autoPlan : [choice] }
     private var translationAdvice: String {
         #if os(macOS)
-        if choice == .index9B { return L10n.text("149 языков. Ускоренный локальный перевод на Mac.") }
+        if choice == .index9B { return L10n.text("150 языков. Ускоренный локальный перевод на Mac.") }
         #endif
         return ModelAdvice.explanation(choice, memory: ProcessInfo.processInfo.physicalMemory)
     }

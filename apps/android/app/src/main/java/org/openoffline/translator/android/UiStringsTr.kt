@@ -32,10 +32,9 @@ internal object UiStringsTr {
         "%@ языков" to "%@ dil",
         "100% — суммарное время всех ядер CPU. GPU и Neural Engine сюда не входят." to "100%, tüm CPU çekirdeklerinin toplam süresidir. GPU ve Neural Engine kullanımı dahil değildir.",
         "12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам." to "12 ses. Latin harfli yabancı adların telaffuzu yaklaşık olabilir. Kodlar ve zor birleşimler harf harf okunur.",
-        "149 языков" to "149 dil",
-        "149 языков. Ускоренный локальный перевод на Mac." to "149 dil. Mac'te daha hızlı yerel çeviri.",
         "150 языков" to "150 dil",
         "150 языков · максимальное качество · требует больше памяти и времени" to "150 dil · en yüksek kalite · daha fazla bellek ve süre gerektirir",
+        "150 языков. Ускоренный локальный перевод на Mac." to "150 dil. Mac'te daha hızlı yerel çeviri.",
         "201 язык и диалект" to "201 dil ve lehçe",
         "31 язык" to "31 dil",
         "46 языков и вариантов" to "46 dil ve varyant",
@@ -57,7 +56,6 @@ internal object UiStringsTr {
         "Footprint — память, которую macOS учитывает за приложением. Резидентная RAM также включает страницы файлов моделей; часть из них может быть общей или освобождаться системой. Эти значения не складываются. macOS не предоставляет приложению фиксированный лимит RAM." to "Footprint, macOS'un uygulamaya atfettiği bellektir. Yerleşik RAM, model dosyalarının sayfalarını da içerir; bunların bir kısmı paylaşılabilir veya sistem tarafından geri alınabilir. Bu değerleri toplamayın. macOS, uygulama başına sabit bir RAM sınırı belirtmez.",
         "Huayan · условия исходных данных не указаны" to "Huayan · kaynak verilerin koşulları belirtilmemiş",
         "ID сборки" to "Derleme kimliği",
-        "Index 9B поддерживает 149 языков." to "Index 9B 149 dili destekler.",
         "Index 9B поддерживает 150 языков." to "Index 9B 150 dili destekler.",
         "Mac не успевает обработать запись. Попробуйте снова." to "Mac kaydı zamanında işleyemedi. Yeniden deneyin.",
         "Meta Omnilingual · дополнительная речь" to "Meta Omnilingual · ek konuşma tanıma",
@@ -86,7 +84,7 @@ internal object UiStringsTr {
         "Ultra поддерживает 25 языков, включая русский и английский. Для остальных выберите Авто или Whisper." to "Ultra, Rusça ve İngilizce dahil 25 dili destekler. Diğer diller için Otomatik veya Whisper'ı seçin.",
         "VoxNexus · Действуют ограничения Gemma (§ 3.2)" to "VoxNexus · Gemma kullanım kısıtlamaları geçerlidir (§ 3.2)",
         "VoxNexus встроен в приложение. Проверяйте имена, числа и даты." to "VoxNexus uygulamaya dahildir. Adları, sayıları ve tarihleri kontrol edin.",
-        "VoxNexus для 31 языка и Index 9B для 149 языков." to "VoxNexus 31 dili, Index 9B ise 149 dili destekler.",
+        "VoxNexus для 31 языка и Index 9B для 150 языков." to "VoxNexus 31 dili, Index 9B ise 150 dili destekler.",
         "VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты." to "VoxNexus 31 dil arasında çeviri yapar. Sayıları, adları ve tarihleri kontrol edin.",
         "Whisper (классический)" to "Whisper (klasik)",
         "Whisper повторно проверяет неоднозначные дату и время в русской речи. Может увеличить ожидание." to "Whisper, Rusça konuşmadaki belirsiz tarih ve saatleri yeniden kontrol eder. Bekleme süresini artırabilir.",
@@ -118,10 +116,10 @@ internal object UiStringsTr {
         "Архив оборван" to "Arşiv kesilmiş",
         "Аудио и текстовый файл готовы. В открывшемся мессенджере выберите чат и вставьте их сочетанием ⌘V." to "Ses ve metin dosyaları hazır. Mesajlaşma uygulamasında bir sohbet seçip ⌘V ile yapıştırın.",
         "Аудио не сохранено или удалено по настройкам хранения" to "Ses kaydedilmedi veya saklama ayarlarınıza göre silindi",
-    )
-    private fun part1() = mapOf(
         "Аудиофайл" to "Ses dosyası",
         "Аудиофайл пустой или слишком короткий." to "Ses dosyası boş veya çok kısa.",
+    )
+    private fun part1() = mapOf(
         "Аудиофайл слишком длинный. Максимальная длительность — %@ мин." to "Ses dosyası çok uzun. En fazla: %@ dk.",
         "Балийский" to "Bali dili",
         "Балийский · словарь голоса" to "Bali dili · ses sözlüğü",
@@ -176,6 +174,7 @@ internal object UiStringsTr {
         "Вежливый" to "Kibar",
         "Вернитесь в «%@». Kat переведёт выделенный текст." to "“%@” uygulamasına dönün. Kat seçili metni çevirecek.",
         "Вернитесь в приложение и повторите действие." to "Uygulamaya dönüp yeniden deneyin.",
+        "Вернуть %@" to "%@ kısayolunu geri yükle",
         "Вернуться к камере" to "Kameraya dön",
         "Версия" to "Sürüm",
         "Виброотклик при нажатии" to "Tuşa basıldığında titreşim",
@@ -220,9 +219,9 @@ internal object UiStringsTr {
         "Выберите снимок экрана или аудиофайл." to "Bir ekran görüntüsü veya ses dosyası seçin.",
         "Выберите текст" to "Metni seçin",
         "Выберите язык" to "Bir dil seçin",
+        "Выберите язык текста на изображении." to "Görüntüdeki metnin dilini seçin.",
     )
     private fun part2() = mapOf(
-        "Выберите язык текста на изображении." to "Görüntüdeki metnin dilini seçin.",
         "Выберите языки и нажмите «Перевести»." to "Dilleri seçin ve Çevir’e dokunun.",
         "Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже." to "Dillerinizi seçin. Ortak modeller bir kez indirilir. Daha sonra başka diller ekleyebilirsiniz.",
         "Выбирать язык вручную" to "Dili elle seç",
@@ -322,9 +321,9 @@ internal object UiStringsTr {
         "Для этой пары не установлена модель перевода. Откройте «Настроить языки и загрузку»." to "Bu dil çifti için çeviri modeli yüklü değil. Dil ayarlarını açın.",
         "До готовности текста: %@" to "Metin hazır olana kadar geçen süre: %@",
         "До запуска озвучки" to "Oynatma başlayana kadar",
+        "Добавить" to "Ekle",
     )
     private fun part3() = mapOf(
-        "Добавить" to "Ekle",
         "Добавьте подписанную команду Kat-chat из тестовой сборки." to "Test sürümündeki imzalı Kat-chat kestirmesini ekleyin.",
         "Добавьте ⌘, ⌃ или ⌥, чтобы не мешать вводу текста." to "Yazmayı engellememek için ⌘, ⌃ veya ⌥ ekleyin.",
         "Дождитесь перевода предыдущего снимка." to "Önceki ekran görüntüsünün çevirisinin bitmesini bekleyin.",
@@ -424,9 +423,9 @@ internal object UiStringsTr {
         "Использовать для распознавания" to "Tanıma için kullan",
         "Использовать открытый OCR" to "Açık kaynaklı OCR kullan",
         "Использовать этот голос" to "Bu sesi kullan",
+        "Исправлять дату и время" to "Tarih ve saati düzelt",
     )
     private fun part4() = mapOf(
-        "Исправлять дату и время" to "Tarih ve saati düzelt",
         "Исправляю перспективу…" to "Perspektif düzeltiliyor…",
         "История и отчёты" to "Geçmiş ve raporlar",
         "История очищена" to "Geçmiş temizlendi",
@@ -526,9 +525,9 @@ internal object UiStringsTr {
         "На основной язык" to "Ana dile",
         "На паузе" to "Duraklatıldı",
         "На снимке не найден текст." to "Ekran görüntüsünde metin bulunamadı.",
+        "На этом устройстве" to "Bu cihazda",
     )
     private fun part5() = mapOf(
-        "На этом устройстве" to "Bu cihazda",
         "На язык" to "Hedef",
         "Наведите камеру на текст" to "Kamerayı metne doğrultun",
         "Наведите камеру на текст и нажмите «Снять». После перевода зафиксированного кадра его можно сохранить или отправить. Обработка выполняется на iPhone." to "Kamerayı metne doğrultup Çek'e dokunun. Fotoğraf çevrildikten sonra kaydedebilir veya paylaşabilirsiniz. İşleme iPhone'unuzda yapılır.",
@@ -615,6 +614,7 @@ internal object UiStringsTr {
         "Не удалось скачать %@. Нажмите, чтобы повторить." to "%@ indirilemedi. Yeniden denemek için dokunun.",
         "Не удалось скачать озвучку для языка «%@». Нажмите, чтобы повторить." to "%@ sesi indirilemedi. Yeniden denemek için dokunun.",
         "Не удалось скачать пакет распознавания. Можно продолжить загрузку." to "Konuşma tanıma paketi indirilemedi. İndirmeye devam edebilirsiniz.",
+        "Не удалось скопировать изображение." to "Görsel kopyalanamadı.",
         "Не удалось создать звук." to "Ses oluşturulamadı.",
         "Не удалось создать папку пакета" to "Paket klasörü oluşturulamadı",
         "Не удалось сохранить запись оригинала: " to "Orijinal kayıt kaydedilemedi: ",
@@ -710,6 +710,7 @@ internal object UiStringsTr {
         "Освободить память" to "Belleği boşalt",
         "Освобождаю память…" to "Bellek boşaltılıyor…",
         "Основной язык" to "Ana diliniz",
+        "Основной язык сохранён" to "Ana dil kaydedildi",
         "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях." to "Bu kestirmeleri diğer uygulamalarda kullanmak için Kat’i açık bırakın.",
         "Оставьте нужный экран открытым и удерживайте кнопку действия. Если iOS запросит доступ, проверьте снимок перед отправкой в Kat." to "Çevirmek istediğiniz ekran açıkken Eylem düğmesini basılı tutun. iOS izin isterse ekran görüntüsünü Kat ile paylaşmadan önce kontrol edin.",
         "Осталось подготовить: " to "Kalan hazırlık: ",
@@ -729,9 +730,9 @@ internal object UiStringsTr {
         "Отключено" to "Kapalı",
         "Отключить" to "Kapat",
         "Откройте настройки клавиатуры вручную в настройках Android." to "Android ayarlarından klavye ayarlarını açın.",
-        "Откройте файл или вставьте изображение из буфера обмена." to "Bir dosya açın veya panodan görüntü yapıştırın.",
     )
     private fun part7() = mapOf(
+        "Откройте файл или вставьте изображение из буфера обмена." to "Bir dosya açın veya panodan görüntü yapıştırın.",
         "Открываю запись…" to "Kayıt açılıyor…",
         "Открываю изображение…" to "Görüntü açılıyor…",
         "Открытые компоненты и модели" to "Açık bileşenler ve modeller",
@@ -831,9 +832,9 @@ internal object UiStringsTr {
         "Перевод → Kat translator" to "Çeviri → Kat translator",
         "Перевод: %@" to "Çeviri: %@",
         "Переводить во время записи" to "Kayıt sırasında çevir",
-        "Переводить по частям" to "Parçalar halinde çevir",
     )
     private fun part8() = mapOf(
+        "Переводить по частям" to "Parçalar halinde çevir",
         "Переводчик по умолчанию" to "Varsayılan çeviri uygulaması",
         "Перевожу" to "Çevriliyor…",
         "Перевожу надписи…" to "Metin çevriliyor…",
@@ -933,9 +934,9 @@ internal object UiStringsTr {
         "При удержании запись идёт до отпускания кнопки или лимита. Остановка после тишины действует в режиме нажатия. Настройки применяются со следующей записи." to "Basılı tutarken kayıt, düğme bırakılana veya süre sınırına ulaşılana kadar devam eder. Sessizlik, dokunma modunda kaydı durdurur. Değişiklikler sonraki kayda uygulanır.",
         "Приблизительное чтение" to "Yaklaşık telaffuz",
         "Приложение использует открытые компоненты, включая whisper.cpp, llama.cpp, sherpa-onnx и ONNX Runtime. У программных компонентов, моделей и голосов разные лицензии; некоторые веса имеют ограничения, в том числе на коммерческое использование. Открытость исходного кода не означает одинаковые условия для всех моделей и не гарантирует точность результата." to "Uygulama whisper.cpp, llama.cpp, sherpa-onnx ve ONNX Runtime gibi açık bileşenler kullanır. Yazılım bileşenleri, modeller ve seslerin lisansları farklıdır; bazı ağırlıklar ticari kullanım dahil kısıtlamalara tabidir. Açık kaynak, tüm modellerin aynı koşullara sahip olduğu veya sonuçların doğru olacağı anlamına gelmez.",
-        "Принимаю условия Gemma для модели перевода" to "Çeviri modeli için Gemma koşullarını kabul ediyorum",
     )
     private fun part9() = mapOf(
+        "Принимаю условия Gemma для модели перевода" to "Çeviri modeli için Gemma koşullarını kabul ediyorum",
         "Принимаю условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşullarını kabul ediyorum",
         "Приостановить запись" to "Kaydı duraklat",
         "Приостановить озвучку" to "Oynatmayı duraklat",
@@ -1035,9 +1036,9 @@ internal object UiStringsTr {
         "Распознавание речи" to "Konuşma tanıma",
         "Распознавание речи недоступно" to "Konuşma tanıma kullanılamıyor",
         "Распознавание речи поддерживается" to "Konuşma tanıma destekleniyor",
-        "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Konuşma tanıma, seslendirme ve görüntü çevirisi daha az dili destekleyebilir.",
     )
     private fun part10() = mapOf(
+        "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Konuşma tanıma, seslendirme ve görüntü çevirisi daha az dili destekleyebilir.",
         "Распознавание речи: скачайте пакет Meta" to "Konuşma tanıma: Meta paketini indirin",
         "Распознавание текста" to "Metin tanıma",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "Bu dil için kamerayla metin tanıma henüz kullanılamıyor. Başka bir kaynak dil seçin veya metin ya da ses modunu kullanın.",
@@ -1131,15 +1132,16 @@ internal object UiStringsTr {
         "Скопировано" to "Kopyalandı",
         "Скопировать" to "Kopyala",
         "Скопировать версию и сборку" to "Sürüm ve derlemeyi kopyala",
+        "Скопировать изображение" to "Görseli kopyala",
         "Скопировать оригинал" to "Orijinali kopyala",
         "Скопировать перевод" to "Çeviriyi kopyala",
         "Скорость " to "Hız ",
         "Скорость озвучки" to "Oynatma hızı",
         "Скорость чтения и объём памяти помогают подобрать размер модели." to "Bellek kapasitesi ve okuma hızı uygun model boyutunu belirlemeye yardımcı olur.",
-        "Скрыть клавиатуру" to "Klavyeyi gizle",
-        "Скрыть пояснения" to "Ayrıntıları gizle",
     )
     private fun part11() = mapOf(
+        "Скрыть клавиатуру" to "Klavyeyi gizle",
+        "Скрыть пояснения" to "Ayrıntıları gizle",
         "Слишком большой объём данных для онлайн-перевода." to "İçerik çevrimiçi çeviri için çok büyük.",
         "Слишком много перенаправлений" to "Çok fazla yönlendirme",
         "Слишком много файлов в архиве" to "Arşivde çok fazla dosya",
@@ -1173,6 +1175,7 @@ internal object UiStringsTr {
         "Сохраните команду в «Файлы» и откройте её оттуда, чтобы добавить в «Команды»." to "Kestirmeyi Dosyalar’a kaydedin, ardından Kestirmeler’e eklemek için oradan açın.",
         "Сохранить" to "Kaydet",
         "Сохранить настройки хранения" to "Saklama ayarlarını kaydet",
+        "Сохранить основной язык" to "Ana dili kaydet",
         "Сохранить перевод…" to "Çeviriyi kaydet…",
         "Сохранить файл…" to "Dosyayı kaydet…",
         "Сохранять аудио переводов" to "Çeviri seslerini kaydet",
@@ -1182,6 +1185,7 @@ internal object UiStringsTr {
         "Список зависит от выбранной модели. Для речи нужны отдельные модели распознавания и голоса; для камеры — распознавание текста." to "Liste seçili modele bağlıdır. Ses için ayrı tanıma ve ses modelleri; kamera için metin tanıma gerekir.",
         "Способ перевода" to "Çeviri modu",
         "Сравниваю нагрузку при распознавании речи. Микрофон не используется." to "Mikrofon kullanılmadan konuşma işleme hızı ölçülüyor.",
+        "Сравнить" to "Karşılaştır",
         "Срок хранения аудио в днях" to "Sesi saklama süresi (gün)",
         "Срок хранения изображений в днях" to "Görüntüyü saklama süresi (gün)",
         "Срок хранения текста в днях" to "Metni saklama süresi (gün)",
@@ -1236,12 +1240,12 @@ internal object UiStringsTr {
         "Удаляю историю…" to "Geçmiş siliniyor…",
         "Удержание" to "Basılı tut",
         "Удерживайте и говорите" to "Basılı tutup konuşun",
+    )
+    private fun part12() = mapOf(
         "Удерживать для записи" to "Kaydetmek için basılı tut",
         "Уже установленные файлы не скачиваются повторно." to "Yüklü dosyalar yeniden indirilmez.",
         "Уменьшить" to "Uzaklaştır",
         "Уменьшить изображение" to "Uzaklaştır",
-    )
-    private fun part12() = mapOf(
         "Уместить изображение" to "Görseli sığdır",
         "Управление записью" to "Kayıt kontrolleri",
         "Условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşulları",
