@@ -4,7 +4,8 @@
 
 - [iOS 1.6.6 (155) · Quick Setup, dictation and upgrade checks](publication/ios-1.6.6-2026-12-29.md) · 29 December 2026
 - [Adaptive Auto model selection — shared product decision](AUTO_MODEL_SELECTION.md) · 25 December 2026
-**Current release preparation:** [1.6.0 Apple / 0.7.0 Android](publication/kat-1.6.0-2026-12-23.md).
+- [Android 0.8.3 (43)](publication/android-0.8.3-2026-12-29.md) · Translate phrases as you dictate on the Kat keyboard. Replace a selection in your editor with the finished translation. Quick setup buttons scroll with the form in short windows.
+- [Apple 1.6.0 / Android 0.7.0](publication/kat-1.6.0-2026-12-23.md) · 23.12.2026
 
 - Local voice transfer on M1 Max ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) · OmniVoice, Chatterbox, Supertonic 3 and Piper · 21 December 2026
 - [Updated Kat 1.5.0 builds for App Review](publication/kat-apple-1.5.0-90-97-2026-12-20.md) · iOS 90, Mac 97 · 20 December 2026
@@ -16,7 +17,7 @@
 - Android 0.5.1 (25) · [Russian ↔ Vietnamese on Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.md) · VoxNexus, TinyASR, GigaAM, Whisper
 - Russian ↔ Vietnamese on Pixel 9 Pro ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) · 25 travel exchanges and 50 synthetic recordings · 16 December 2026
 - [Android 0.5.0 and Apple 1.4.0 candidates](publication/kat-2026-12-16.md) · 16 December 2026
-- Android 0.6.1 (29) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+- Android 0.8.3 (43) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 [Pending checks and next steps](open-experiments-2026-12-16.md) · 16.12.2026
 

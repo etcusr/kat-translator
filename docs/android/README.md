@@ -1,6 +1,8 @@
-# Android 0.8.2 (42) · ARM64 · Android 12+
+# Android 0.8.3 (43) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
+
+**[0.8.3 (43)](../publication/android-0.8.3-2026-12-29.md)** · Translate phrases as you dictate on the Kat keyboard. Replace a selection in your editor with the finished translation. Quick setup buttons scroll with the form in short windows.
 
 **Previous 0.7.1 (31) release:** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.md). Signed APK published; in-place upgrade from 0.7.0 and actual offline translation passed on an isolated emulator.
 
@@ -26,7 +28,7 @@
 
 **0.7.3 (33) release:** [Fluid Speech Pro and Auto](../publication/android-0.7.3-2026-12-25.md). Signed in-place update 32→33 passed on ARM64 emulator, preserving preferences, models and history.
 
-[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 

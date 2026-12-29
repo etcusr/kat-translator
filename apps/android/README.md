@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-[Download 0.8.2 (42) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
+[Download 0.8.3 (43) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../../docs/benchmarks/thai-voices-2026-12-20/integration.md).
 
