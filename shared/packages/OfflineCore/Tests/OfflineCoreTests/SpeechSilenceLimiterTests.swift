@@ -19,6 +19,46 @@ final class SpeechSilenceLimiterTests: XCTestCase {
         }
     }
 
+    @MainActor func testSpeechKeepsGroupedAmountsAcrossBothWordBoundarySearches() async throws {
+        for separator in ["\u{202F}", "\u{00A0}", "\u{2009}"] {
+            let amount = "$12\(separator)345.67"
+            // The second case has no safe space in the preferred window.
+            for (prefix, token) in [
+                (String(repeating: "word ", count: 17), amount),
+                ("Balance ", "$" + String(repeating: "123" + separator, count: 20) + "456.78")
+            ] {
+                let text = prefix + token + " " + String(repeating: "word ", count: 15)
+                for bySentence in [false, true] {
+                    let backend = SentenceSpeechRecorder()
+                    let producer = try SpeechPreparation(text: text, speech: backend, startWithSentence: bySentence)
+                    while try await producer.next() != nil {}
+                    let spoken = await backend.texts
+                    XCTAssertTrue(spoken.contains { $0.contains(token) }, token)
+                    XCTAssertEqual(spoken.joined(separator: " "), text.trimmingCharacters(in: .whitespaces))
+                    XCTAssertLessThanOrEqual(try XCTUnwrap(spoken.first).count, 90)
+                }
+            }
+        }
+    }
+
+    @MainActor func testSpeechKeepsCurrencyLabelsAndClockSuffixes() async throws {
+        for (count, expression) in [
+            (17, "$12 dollars"), (17, "$12 USD"), (16, "$12 US dollars"),
+            (16, "at 10:30 PM"), (16, "at 10:30\u{00A0}a.m.")
+        ] {
+            let text = String(repeating: "word ", count: count) + expression + " " + String(repeating: "word ", count: 14)
+            for bySentence in [false, true] {
+                let backend = SentenceSpeechRecorder()
+                let producer = try SpeechPreparation(text: text, speech: backend, startWithSentence: bySentence)
+                while try await producer.next() != nil {}
+                let spoken = await backend.texts
+                XCTAssertTrue(spoken.contains { $0.contains(expression) }, expression)
+                XCTAssertEqual(spoken.joined(separator: " "), text.trimmingCharacters(in: .whitespaces))
+                XCTAssertLessThanOrEqual(try XCTUnwrap(spoken.first).count, 90)
+            }
+        }
+    }
+
     @MainActor func testLongSpeechDoesNotCutAtHostnameOrTitleDots() async throws {
         for (text, intact) in [
             ("Please ask our support department at https://example.com/support/today before moving forward with your reservation.", "https://example.com/support/today"),

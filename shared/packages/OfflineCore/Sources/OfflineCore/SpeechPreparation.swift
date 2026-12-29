@@ -46,8 +46,15 @@ struct PreparedSpeech: Sendable {
         }
         // Prefer a balanced phrase, but use the full budget before cutting
         // through a word or synthesizing a very short prefix on its own.
-        if let space = window.dropFirst(limit / 3).lastIndex(where: \.isWhitespace)
-            ?? pending[...end].lastIndex(where: \.isWhitespace) {
+        // A thin or nonbreaking space can be a thousands separator. Inspect
+        // both neighbours in the full input, even at the edge of the budget.
+        func wordBreak(_ index: String.Index) -> Bool {
+            pending[index].isWhitespace &&
+                !TranslationNumberBoundary.inside(pending[..<index], pending[index...]) &&
+                !Self.insideSpokenExpression(pending, at: index)
+        }
+        if let space = window.dropFirst(limit / 3).indices.last(where: wordBreak)
+            ?? pending[...end].indices.last(where: wordBreak) {
             return space
         }
         // An unspaced language or a token longer than the model limit.
@@ -55,6 +62,23 @@ struct PreparedSpeech: Sendable {
         let prefix = String(pending.prefix(2 * limit))
         let pieces = try TextSegments.split(prefix, preferSentences: false) { $0.count <= limit }
         return pending.index(pending.startIndex, offsetBy: pieces[0].count)
+    }
+
+    // Keep Pocket's currency normalization and AM/PM fallback decisions
+    // intact. Only inspect a small neighbourhood of a candidate space.
+    private static let spokenExpression = try? NSRegularExpression(
+        pattern: #"(?i)(?:\bat\h+)?\b[0-9]{1,2}:[0-9]{2}(?:\h+[ap]\.?\h*m\b)?|(?:\bUSD\h+\$?[0-9]+|[0-9]+(?=\h))(?:\h+(?:USD|(?:US\h+)?dollars?|cents?)\b)?"#
+    )
+
+    private static func insideSpokenExpression(_ text: Substring, at index: String.Index) -> Bool {
+        let left = text[..<index].suffix(24)
+        let right = text[index...].prefix(24)
+        guard left.contains(where: \.isNumber) || right.contains(where: \.isNumber),
+              let pattern = spokenExpression else { return false }
+        let sample = String(left) + right
+        let cut = left.utf16.count
+        return pattern.matches(in: sample, range: NSRange(location: 0, length: sample.utf16.count))
+            .contains { $0.range.location < cut && NSMaxRange($0.range) > cut }
     }
 
     // Sentence enumeration can also return boundaries inside a single token.
