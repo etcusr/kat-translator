@@ -691,6 +691,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun selectTranslation(value:String) {
         if (supportedTranslation(value) != value) return
         if(busy || recording || value==translationModel)return
+        if(mode=="camera")stopLiveCamera()
         translationModel=value
         missingPackage=null
         automaticLoadAttempted=false
@@ -1860,29 +1861,33 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         return result
     }
     private val cameraEpoch=java.util.concurrent.atomic.AtomicLong(0)
-    @Volatile private var latestCameraSignature:IntArray?=null
-    private var cameraAnchor:IntArray?=null
+    @Volatile private var latestCameraSignature:CameraSample?=null
+    private var cameraAnchor:CameraSample?=null
     var liveCameraProcessing by mutableStateOf(false);private set
     var liveCameraOverlay by mutableStateOf<Bitmap?>(null);private set
     var liveCameraMessage by mutableStateOf<String?>(null);private set
-    private val cameraTranslations=linkedMapOf<String,String>() // worker-owned, bounded
-    private fun cameraSignature(bitmap:Bitmap)=IntArray(24*24) { index ->
-        val c=bitmap.getPixel((index%24*bitmap.width/24).coerceAtMost(bitmap.width-1),(index/24*bitmap.height/24).coerceAtMost(bitmap.height-1))
-        (android.graphics.Color.red(c)*77+android.graphics.Color.green(c)*150+android.graphics.Color.blue(c)*29)/256
-    }
-    private fun cameraDistance(a:IntArray,b:IntArray)=a.indices.sumOf { kotlin.math.abs(a[it]-b[it]) }.toFloat()/(255*a.size)
+    private val cameraRefresh=CameraRefresh()
+    private var cameraTranslations=CameraTranslation(128)
+    private fun cameraRoute(source:String, target:String) =
+        CameraTranslation.Route(source, target, resolveModel(source,target), prefs.getBoolean("indexConditionalQuality", true))
+
     fun stopLiveCamera() {
         cameraEpoch.incrementAndGet();liveCameraOverlay=null;cameraAnchor=null;latestCameraSignature=null
+        cameraRefresh.reset();cameraTranslations=CameraTranslation(128);liveCameraMessage=null
         if(liveCameraProcessing) { mlKitOcr.cancel();engine?.cancel();vox?.cancel();media.cancel() }
     }
     fun receiveCameraFrame(frame:org.openoffline.translator.android.camera.CameraFrame,isCurrent:()->Boolean) {
         if(planEnabled || closed.get() || mode!="camera" || image!=null || busy || recording || !isCurrent()) { frame.close();return }
-        val signature=cameraSignature(frame.bitmap);latestCameraSignature=signature
-        if(cameraAnchor?.let { cameraDistance(it,signature)>.025f }==true) {
+        val signature=frame.sample;latestCameraSignature=signature
+        if(cameraAnchor?.moved(signature)==true) {
+            cameraRefresh.reset()
             cameraEpoch.incrementAndGet();liveCameraOverlay=null;cameraAnchor=signature
             if(liveCameraProcessing) { mlKitOcr.cancel();engine?.cancel();vox?.cancel();media.cancel() }
         }
-        if(liveCameraProcessing) { frame.close();return }
+        if(liveCameraProcessing || cameraRefresh.maySkip(signature,android.os.SystemClock.elapsedRealtime())) {
+            frame.close();return
+        }
+        val memo=cameraTranslations
         cameraAnchor=signature;val epoch=cameraEpoch.get();val from=cameraSource;val fixedTarget=target;val pair=dialog
         liveCameraProcessing=true;liveCameraMessage=text("Распознаю текст…","Recognizing text…");cancelled.set(false)
         worker.execute {
@@ -1894,23 +1899,24 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 val language=pair?.other(resolved) ?: fixedTarget
                 fun current()=epoch==cameraEpoch.get() && isCurrent() && !closed.get() && !cancelled.get()
                 if(!current())return@execute
-                if(blocks.isEmpty()) { ui { if(current()) { liveCameraOverlay=null;liveCameraMessage=text("Наведите камеру на текст","Point the camera at text") } };return@execute }
+                if(blocks.isEmpty()) { ui { if(current()) {
+                    cameraRefresh.completed(signature,android.os.SystemClock.elapsedRealtime())
+                    liveCameraOverlay=null;liveCameraMessage=text("Наведите камеру на текст","Point the camera at text") } };return@execute }
                 ui { if(current())liveCameraMessage=text("Перевожу надписи…","Translating text…") }
-                val translated=blocks.map { block ->
-                    check(current())
-                    val key="$resolved|$language|${block.text}"
-                    cameraTranslations[key] ?: translateParts(block.text,language,resolved).also {
-                        cameraTranslations[key]=it
-                        if(cameraTranslations.size>128)cameraTranslations.remove(cameraTranslations.keys.first())
-                    }
+                val route=cameraRoute(resolved,language)
+                val lines=memo.translate(blocks.map { it.text },route,{ check(current()) }) {
+                    translateParts(it,language,resolved)
                 }
                 check(current())
-                val transparent=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888)
-                val overlay=renderImage(transparent,blocks,translated);transparent.recycle()
+                val warning=lines.any { it.checkAmounts }
+                val overlay=renderLiveOverlay(width,height,blocks,lines.map { it.text })
                 ui {
                     val latest=latestCameraSignature
-                    if(current() && latest!=null && cameraDistance(signature,latest)<=.025f) {
-                        liveCameraOverlay=overlay;liveCameraMessage=text("Перевод обновляется при изменении текста","Translation updates when text changes")
+                    if(current() && latest!=null && !signature.moved(latest)) {
+                        cameraRefresh.completed(signature,android.os.SystemClock.elapsedRealtime())
+                        liveCameraOverlay=overlay
+                        liveCameraMessage=if(warning)text("Сверьте с оригиналом сумму, валюту, вес или время.")
+                            else text("Перевод обновляется при изменении текста","Translation updates when text changes")
                     } else overlay.recycle()
                 }
             } catch(e:Exception) {
@@ -1937,24 +1943,25 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         ui { cameraNotice=if(script!=null)text("OCR: Google ML Kit · на устройстве", "OCR: Google ML Kit · on device") else text("OCR: PP-OCR · на устройстве", "OCR: PP-OCR · on device") }
         return if(script!=null)mlKitOcr.recognize(bitmap,script,isCancelled) else recognizeOpenBlocks(bitmap,from)
     }
+    // Two immutable bundled dictionaries. The serial OCR worker never caches package paths or leases.
+    private val cameraDictionaries=mutableMapOf<String,List<String>>()
     private fun recognizeOpenBlocks(bitmap:Bitmap,from:String):List<OcrBlock> {
         val detectorId=if(packages.installedPath("ppocr-v5-mobile-det")!=null)"ppocr-v5-mobile-det" else "ppocr-v5-det"
-        val detector=requirePackagePath(OCR_DETECTOR_DOWNLOAD,packages.installedPath(detectorId)) { text("Установите модель поиска текста OCR в разделе «Модели».","Install the OCR text detector in Models.") }
-        val choices=listOf(installedPackage(PackageCategory.OCR,from).first)
-        check(choices.isNotEmpty()) { text("Установите OCR-пакет в разделе «Модели».","Install an OCR package in Models.") }
-        val leases=mutableListOf<AutoCloseable>()
-        try {
-            leases+=packages.acquire(detectorId)
-            val recognizers=choices.map { pack ->
-                leases+=packages.acquire(pack.id)
+        val detector=requirePackagePath(OCR_DETECTOR_DOWNLOAD,packages.installedPath(detectorId)) {
+            text("Установите модель поиска текста OCR в разделе «Модели».","Install the OCR text detector in Models.")
+        }
+        val pack=installedPackage(PackageCategory.OCR,from).first
+        return packages.acquire(detectorId).use {
+            packages.acquire(pack.id).use {
                 val path=packages.installedPath(pack.id) ?: error(text("OCR-пакет недоступен.","OCR package unavailable."))
-                val dictionaryName=if(pack.id.contains("eslav"))"ocr-eslav-characters.json" else "ocr-english-characters.json"
-                val chars=JSONArray(getApplication<Application>().assets.open(dictionaryName).bufferedReader().use { it.readText() })
-                org.openoffline.translator.inference.OcrRecognizer(pack.id,path.path,(0 until chars.length()).map { chars.getString(it) })
+                val name=if(pack.id.contains("eslav"))"ocr-eslav-characters.json" else "ocr-english-characters.json"
+                val dictionary=cameraDictionaries.getOrPut(name) {
+                    val chars=JSONArray(getApplication<Application>().assets.open(name).bufferedReader().use { it.readText() })
+                    List(chars.length()) { chars.getString(it) }
+                }
+                media.recognize(bitmap,detector.path,path.path,dictionary)
             }
-            val one=recognizers.single()
-            return media.recognize(bitmap,detector.path,one.path,one.dictionary)
-        } finally { leases.asReversed().forEach { it.close() } }
+        }
     }
     // A Share action opens a local preview only. Neither OCR nor a remote
     // request is authorized until the user presses Translate in Kat.
@@ -2055,17 +2062,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             check(blocks.isNotEmpty()) { text("Текст не найден. Измените область или язык.","No text found. Change the crop or source language.") }
             val destination=pair?.from(detected)?.second ?: language
             val original=blocks.joinToString("\n") { it.text }
-            ui { ocrBlocks=blocks;inputs["camera"]=original }
+            ui { if(!cancelled.get() && image===bitmap) { ocrBlocks=blocks;inputs["camera"]=original } }
             val localVox=answer==null && resolveModel(detected,destination)=="vox"
-            val travel=localVox && VoxTravel.supports(detected,destination)
             var review=false
-            val translated=answer?.translations ?: blocks.map {
-                checkCancelled()
-                val request=if(travel) VoxTravel.prepare(it.text,detected,destination,false) else it.text
-                val raw=translateParts(request,destination,detected)
-                if(!travel) raw else VoxAmounts.restoreDong(request,raw,destination).also { result ->
-                    if(VoxAmounts.mismatch(request,result)) review=true
-                }
+            val translated=answer?.translations ?: CameraTranslation().translate(
+                blocks.map { it.text },cameraRoute(detected,destination),::checkCancelled
+            ) { translateParts(it,destination,detected) }.map {
+                if(it.checkAmounts)review=true
+                it.text
             }
             checkCancelled()
             val result=translated.joinToString("\n")
@@ -2131,13 +2135,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         finally { rendered.recycle() }
     }
     // The live viewfinder keeps its single-pass renderer.
-    private fun renderImage(bitmap:Bitmap,blocks:List<OcrBlock>,translations:List<String>):Bitmap {
-        val rendered=bitmap.copy(Bitmap.Config.ARGB_8888,true);val canvas=android.graphics.Canvas(rendered);val paint=android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+    private fun renderLiveOverlay(w:Int,h:Int,blocks:List<OcrBlock>,translations:List<String>):Bitmap {
+        val rendered=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);val canvas=android.graphics.Canvas(rendered);val paint=android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
         blocks.zip(translations).forEach { (block,text) ->
-            val left=block.left*bitmap.width;val top=block.top*bitmap.height;val width=((block.right-block.left)*bitmap.width).toInt().coerceAtLeast(40)
-            val textPaint=android.text.TextPaint(paint).apply { color=android.graphics.Color.BLACK;textSize=maxOf(12f,(block.bottom-block.top)*bitmap.height*.7f) }
+            val left=block.left*w;val top=block.top*h;val width=((block.right-block.left)*w).toInt().coerceAtLeast(40)
+            val textPaint=android.text.TextPaint(paint).apply { color=android.graphics.Color.BLACK;textSize=maxOf(12f,(block.bottom-block.top)*h*.7f) }
             val layout=android.text.StaticLayout.Builder.obtain(text,0,text.length,textPaint,width).build()
-            paint.color=android.graphics.Color.WHITE;canvas.drawRect(left,top,left+width,top+maxOf(layout.height.toFloat(),(block.bottom-block.top)*bitmap.height),paint)
+            paint.color=android.graphics.Color.WHITE;canvas.drawRect(left,top,left+width,top+maxOf(layout.height.toFloat(),(block.bottom-block.top)*h),paint)
             canvas.save();canvas.translate(left,top);layout.draw(canvas);canvas.restore()
         };return rendered
     }
