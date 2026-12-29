@@ -2,6 +2,10 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**Text direction and model reuse on iOS.** Swapping a detected source sets a fixed reverse direction. Returning to Text and changing a pair both check the completed translation against the current direction. Cold read-aloud prepares voices alone. The first local translation can then load its own model. When a whole-document translation loses paragraph boundaries, the fallback translates byte-identical UTF-8 paragraphs once within the request.
+
+Auto may select another installed recognition profile if it covers all selected languages and supports the required conversation mode. Package refresh keeps TinyASR or Whisper ready only if the preference, resolved path and file metadata match. In Kat-chat, TinyASR EN/RU/UK skips leading zero samples in its decoder copy alone. The recording and sample cursor remain intact.
+
 **iOS text and model selection.** A native `UITextView` owns the draft during typing. Its delegate forwards text and focus changes. SwiftUI only replaces the buffer for an external edit, such as Clear or an incoming text request. Editing a completed source clears its translation and speech cache in the Text tab. Single-language and two-way detection use the same sample without URLs or email addresses. The translator receives the original input.
 
 In Auto, setup reuses an installed Index 9B when VoxNexus is missing and Index supports all selected languages. `setupDownloadEstimate` counts missing files once and reports network and bundled bytes separately. Kat-chat keeps live updates per phrase. After Stop, it finishes recognition, releases the recognizer and translates the backlog in a single VoxNexus context. `SpeechPreparation` finds bounded 90- and 180-character slices as the synthesizer asks for them. Supertonic retains its initial sentence grouping.
