@@ -47,6 +47,7 @@ public sealed class WhisperRecognizer : IDisposable
     {
         if ((language!=null&&!Supports(language)) || samples.Length == 0 || samples.Length > WaveInput.MaximumSamples)
             throw new ArgumentException("Unsupported speech language or WAV duration.");
+        bool repairDateTime=RepairDateTime;
         await operation.WaitAsync(token).ConfigureAwait(false);
         try {
             ObjectDisposedException.ThrowIf(disposed, this);
@@ -77,11 +78,14 @@ public sealed class WhisperRecognizer : IDisposable
                     }finally{if(result!=0)kat_whisper_release(result);}
                 }
                 var transcript=Decode(language,false);
-                if(transcript!=null&&samples.Length<=30*16000&&WhisperDateTimeRepair.NeedsRetry(transcript.Text,transcript.Language,RepairDateTime))
+                if(repairDateTime&&transcript!=null)
                 {
-                    var retry=Decode(transcript.Language,true);
-                    if(retry!=null)transcript=transcript with{Text=WhisperDateTimeRepair.Repair(transcript.Text,retry.Text)};
+                    var code=transcript.Language;
+                    string text=WhisperDateTimeRepair.Apply(transcript.Text,code,samples.Length,repairDateTime,
+                        ()=>Decode(code,true)?.Text,token);
+                    if(text!=transcript.Text)transcript=transcript with{Text=text};
                 }
+                token.ThrowIfCancellationRequested();
                 return transcript;
             }, token).ConfigureAwait(false);
         } finally { operation.Release(); }
