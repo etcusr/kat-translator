@@ -72,6 +72,10 @@ public struct TranslatedImageBlock: Sendable {
     private var target: SpeechLanguage = .english
     private var cache: [String: String] = [:]
     private var order: [String] = []
+    private var protectedKeys: Set<String>?
+    private var weights: [String: (length: Int, occurrences: Int)] = [:]
+    private var totalCharacters = 0
+    private var finishedCharacters = 0
     private var generation = 0
     private var job: Task<Void, Never>?
     private var closing: Task<Void, Never>?
@@ -94,7 +98,7 @@ public struct TranslatedImageBlock: Sendable {
         guard closing == nil, !answer.blocks.isEmpty else { return }
         if job != nil { generation += 1; job?.cancel(); backend.cancel() }
         scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
-        document = nil; error = nil
+        document = nil; error = nil; protectedKeys = nil; weights = [:]
         self.source = answer.language; self.target = target
         blocks = answer.blocks.map { ImageTextBlock(text: $0.original, box: $0.box) }
         review = []
@@ -102,6 +106,16 @@ public struct TranslatedImageBlock: Sendable {
         timing = TranslationTiming(recognitionSeconds: nil, translationSeconds: seconds)
         complete = true
     }
+    /// Repeated live OCR must not rewind the current block, redraw the same
+    /// overlay or invalidate progress callbacks. A moved label is a new frame.
+    public func submitLiveFrame(_ blocks: [ImageTextBlock], source: SpeechLanguage, target: SpeechLanguage,
+                                recognitionSeconds: Double) {
+        guard ready, closing == nil else { return }
+        if !usesDocumentContext, document == nil, error == nil, complete || working,
+           source == self.source, target == self.target, blocks == self.blocks { return }
+        submit(blocks, source: source, target: target, recognitionSeconds: recognitionSeconds)
+    }
+
     public func submit(_ blocks: [ImageTextBlock], source: SpeechLanguage, target: SpeechLanguage? = nil, recognitionSeconds: Double? = nil) {
         guard ready, closing == nil else { return }
         scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
@@ -109,13 +123,25 @@ public struct TranslatedImageBlock: Sendable {
         timing = nil; self.recognitionSeconds = recognitionSeconds; translationSeconds = 0
         self.blocks = blocks.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.box.width > 0 && $0.box.height > 0 }
         document = usesDocumentContext ? TranslationDocument(text: self.blocks.map(\.text).joined(separator: "\n\n")) : nil
-        self.source = source; self.target = target ?? source.opposite; error = nil; publish()
+        self.source = source; self.target = target ?? source.opposite; error = nil
+        protectedKeys = nil
+        weights = [:]
+        totalCharacters = 0
+        for block in self.blocks {
+            let count = block.text.count
+            weights[block.text, default: (count, 0)].occurrences += 1
+            totalCharacters += count
+        }
+        trimCache()
+        publish()
         updateProgress()
         startIfNeeded()
     }
     private func publish() {
+        finishedCharacters = 0
         translated = blocks.compactMap { block in
             guard let text = source == target ? block.text : cache[key(block.text, source, target)] else { return nil }
+            finishedCharacters += weights[block.text]?.length ?? 0
             return TranslatedImageBlock(original: block.text, translation: text, box: block.box)
         }
         complete = !blocks.isEmpty && translated.count == blocks.count
@@ -132,18 +158,17 @@ public struct TranslatedImageBlock: Sendable {
     /// Keep one scene-wide denominator even when the backend retries or starts a new request.
     private func updateProgress(activeText: String? = nil, local: TranslationProgress? = nil) {
         guard !blocks.isEmpty, !complete else { progress = nil; return }
-        var completed = 0, finished = 0
-        let total = blocks.reduce(0) { $0 + $1.text.count }
-        for block in blocks {
-            if cache[key(block.text, source, target)] != nil {
-                completed += block.text.count; finished += 1
-            } else if let local = block.text == activeText ? local : nil {
-                completed += Int(Double(block.text.count) * min(1, max(0, local.fraction)))
-            }
+        // A backend can report many times per block. Count identical labels
+        // together without rescanning the entire OCR page on the main actor.
+        var completed = finishedCharacters
+        if let activeText, let local, let weight = weights[activeText] {
+            completed += Int(Double(weight.length) * min(1, max(0, local.fraction))) * weight.occurrences
         }
+        let visible = min(totalCharacters, max(progress?.completedCharacters ?? 0, completed))
+        if progress?.completedCharacters == visible, progress?.completedParts == translated.count { return }
         progress = TranslationProgress(
-            completedCharacters: min(total, max(progress?.completedCharacters ?? 0, completed)),
-            totalCharacters: total, completedParts: finished, totalParts: blocks.count,
+            completedCharacters: visible, totalCharacters: totalCharacters,
+            completedParts: translated.count, totalParts: blocks.count,
             revision: (progress?.revision ?? 0) + 1)
     }
     private func startIfNeeded() {
@@ -151,10 +176,10 @@ public struct TranslatedImageBlock: Sendable {
         let id = generation; working = true
         job = Task { [self] in
             defer { partialRequest = nil; partialTranslation = nil; progress = nil; working = false; job = nil }
-            do {
-                while id == generation, !Task.isCancelled,
-                      let block = blocks.first(where: { cache[key($0.text, source, target)] == nil }) {
-                    let language = source, destination = target, cacheKey = key(block.text, source, target), requestScene = scene
+            while id == generation, !Task.isCancelled, !complete,
+                  let block = blocks.first(where: { cache[key($0.text, source, target)] == nil }) {
+                let language = source, destination = target, cacheKey = key(block.text, source, target), requestScene = scene
+                do {
                     let request = UUID(), display = displayPartials
                     partialRequest = request
                     let document = self.document
@@ -165,8 +190,9 @@ public struct TranslatedImageBlock: Sendable {
                         }
                     }
                     let reportPartial: @Sendable (String) -> Void = { [weak self] text in
+                        guard display else { return }
                         Task { @MainActor [weak self] in
-                            guard display, let self, self.generation == id, self.scene == requestScene, self.partialRequest == request else { return }
+                            guard let self, self.generation == id, self.scene == requestScene, self.partialRequest == request else { return }
                             self.partialTranslation = TranslatedImageBlock(original: block.text, translation: text, box: block.box)
                         }
                     }
@@ -181,28 +207,51 @@ public struct TranslatedImageBlock: Sendable {
                     guard !result.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
                     if requestScene == scene { translationSeconds += max(0, result.processingSeconds) }
                     cache[cacheKey] = result.text; order.append(cacheKey)
-                    evictOldCacheEntry()
+                    trimCache()
                     publish()
                     updateProgress()
+                } catch {
+                    guard id == generation, !Task.isCancelled else { return }
+                    // A new import can replace the scene while the previous
+                    // block is still running. Its failure belongs to that block.
+                    if requestScene != scene { continue }
+                    if !(error is CancellationError) { self.error = error.localizedDescription }
+                    return
                 }
-            } catch is CancellationError {} catch { if id == generation { self.error = error.localizedDescription } }
+            }
         }
     }
 
-    private func evictOldCacheEntry() {
-        // Keep the current scene, including identical text at different boxes.
-        if order.count > 256, let victim = order.first(where: { candidate in !blocks.contains { key($0.text, source, target) == candidate } }) {
-            cache[victim] = nil; order.removeAll { $0 == victim }
+    private func trimCache() {
+        var excess = order.count - 256
+        guard excess > 0 else { return }
+        // A dense page can use more entries than the idle cache limit.
+        // Keep all visible labels and trim the old page in a single pass.
+        if protectedKeys == nil {
+            protectedKeys = Set(blocks.map { key($0.text, source, target) })
+        }
+        guard let protectedKeys else { return }
+        order.removeAll { candidate in
+            guard excess > 0, !protectedKeys.contains(candidate) else { return false }
+            cache[candidate] = nil
+            excess -= 1
+            return true
         }
     }
 
-    public func clearScene() { scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil; blocks = []; recognitionSeconds = nil; translationSeconds = 0; publish() }
+    public func clearScene() {
+        scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
+        blocks = []; document = nil; protectedKeys = nil; weights = [:]; totalCharacters = 0
+        recognitionSeconds = nil; translationSeconds = 0; error = nil
+        trimCache()
+        publish()
+    }
     public func waitForIdle() async { await job?.value }
     public func close(preservingResult: Bool = false) async {
         if let closing { await closing.value; return }
         generation += 1; partialRequest = nil; partialTranslation = nil; progress = nil; ready = false; job?.cancel(); backend.cancel(); if !preservingResult { clearScene() }
         let previous = job
-        let task = Task { await previous?.value; await backend.unload(); cache = [:]; order = []; closing = nil }
+        let task = Task { await previous?.value; await backend.unload(); cache = [:]; order = []; protectedKeys = nil; closing = nil }
         closing = task; await task.value
     }
 }
