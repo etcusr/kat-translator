@@ -23,6 +23,26 @@ final class EnglishSpeechTextTests: XCTestCase {
         }
     }
 
+    func testRedundantDollarLabelsAreSpokenOnceBeforeCents() {
+        let cases = [
+            ("Pay $18.45 USD.", "Pay eighteen US dollars and forty-five cents."),
+            ("Pay USD $1.00.", "Pay one US dollar."),
+            ("Pay USD 10 dollars.", "Pay ten US dollars."),
+            ("The total is $42.18 dollars.", "The total is forty-two dollars and eighteen cents."),
+            ("Pay $1.01\u{00a0}US dollars and $2.", "Pay one US dollar and one cent and two dollars."),
+            ("Pay $1.00 and USD 2.01.", "Pay one dollar and two US dollars and one cent.")
+        ]
+        for (original, expected) in cases {
+            XCTAssertEqual(EnglishSpeechText.prepareForPocket(original), expected, original)
+        }
+        XCTAssertNil(EnglishSpeechText.prepareForPocket("Pay $42.18 USD to account 0042."))
+        XCTAssertNil(EnglishSpeechText.prepareForPocket("Pay $12.30 CAD."))
+        for space in [" ", "\u{00a0}", "\u{202f}"] {
+            XCTAssertNil(EnglishSpeechText.prepareForPocket("Pay $1" + space + "250 dollars."))
+            XCTAssertNil(EnglishSpeechText.prepareForPocket("Pay USD 1" + space + "250 dollars."))
+        }
+    }
+
     func testAmbiguityAndIdentifiersUseUnchangedFallback() {
         let cases = [
             "", "Invoice 004219.", "Serial MX-42B.", "The voltage is 12.5 V.",

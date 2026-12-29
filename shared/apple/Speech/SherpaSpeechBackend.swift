@@ -17,7 +17,7 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
     private var wayuDirectory: URL?
     private var wayuVoice = WayuVoice.defaultVoice
     private var diagnosticModel = ""
-    private var mmsTokens: String?
+    private var mmsText: MMSSpeechText?
     private var supertonic = false
     private var languageCode = "en"
     private let lock = NSLock()
@@ -88,7 +88,7 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
             if let context = self.context { SherpaOnnxDestroyOfflineTts(context); self.context = nil }
             #endif
             if let wayu = self.wayuContext { ot_wayu_free(wayu); self.wayuContext = nil }
-            self.wayuDirectory = nil; self.mmsTokens = nil
+            self.wayuDirectory = nil; self.mmsText = nil
             if language == .thai, let fragment = directory.fragment, fragment.hasPrefix("wayu:") || fragment == "makham" {
                 guard ot_wayu_frontend_init(Bundle.main.resourcePath ?? Bundle.main.bundlePath) != 0 else { c.resume(throwing: PipelineError.modelLoad); return }
                 self.wayuVoice = WayuVoice(rawValue: String(fragment.dropFirst(5))) ?? WayuVoice.defaultVoice
@@ -139,7 +139,7 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
                 guard let tokens = try? String(contentsOf: directory.appendingPathComponent("tokens.txt"), encoding: .utf8) else {
                     c.resume(throwing: PipelineError.modelLoad); return
                 }
-                self.mmsTokens = tokens
+                self.mmsText = MMSSpeechText(tokens: tokens)
             }
             var data = directory.appendingPathComponent("espeak-ng-data").path
             if directory.lastPathComponent.hasPrefix("piper-"), !FileManager.default.fileExists(atPath: data) {
@@ -226,7 +226,7 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
                 // Voices read "16-е" as digits plus a letter; spell such ordinals out first.
                 let text = self.languageCode == "ru" ? RussianSpeechText.expandOrdinals(text) : text
                 let input: String
-                do { input = try self.mmsTokens.map { try MMSSpeechText.prepare(text, tokens: $0, language: self.languageCode) } ?? text }
+                do { input = try self.mmsText?.prepare(text, language: self.languageCode) ?? text }
                 catch { continuation.resume(throwing: error); return }
                 let synthesisStart = Date.timeIntervalSinceReferenceDate
                 SpeechMemoryTrace.record("synthesis.begin", model: self.diagnosticModel)
@@ -249,7 +249,7 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
     func unload() async {
         cancel()
         await withCheckedContinuation { c in queue.async {
-            self.omniVoice = nil
+            self.omniVoice = nil; self.mmsText = nil
             #if os(macOS)
             self.releaseLegacyContext(retainCached: false)
             #else
