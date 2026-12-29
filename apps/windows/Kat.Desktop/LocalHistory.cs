@@ -68,8 +68,15 @@ internal sealed class HistoryFileStore
     private List<HistoryEntry> Read()
     {
         if(!File.Exists(EntriesPath))return [];
-        if(new FileInfo(EntriesPath).Length>32*1024*1024)throw new InvalidDataException("Local history exceeds configured bound.");
-        var entries=JsonSerializer.Deserialize<List<HistoryEntry>>(File.ReadAllText(EntriesPath))??throw new InvalidDataException("Invalid local history.");
+        using var input=File.OpenRead(EntriesPath);
+        if(input.Length>32*1024*1024)throw new InvalidDataException("Local history exceeds configured bound.");
+        // The store writes UTF-8. Stream it without a second, UTF-16 copy of
+        // the entire archive. Keep BOM-based decoding for older imports.
+        int first=input.ReadByte();
+        input.Position=0;
+        using var legacy=first is 0 or 0xff or 0xfe?new StreamReader(input):null;
+        var entries=(legacy==null?JsonSerializer.Deserialize<List<HistoryEntry>>(input):
+            JsonSerializer.Deserialize<List<HistoryEntry>>(legacy.ReadToEnd()))??throw new InvalidDataException("Invalid local history.");
         if(entries.Any(e=>e==null||e.Id==Guid.Empty||!ValidMedia(e)||e.Mode is not ("Text" or "Voice" or "Image")||e.Original==null||e.Translation==null)||entries.Select(e=>e.Id).Distinct().Count()!=entries.Count)
             throw new InvalidDataException("Invalid local history.");
         return entries;
@@ -77,24 +84,31 @@ internal sealed class HistoryFileStore
     private void Write<T>(string p,T value)
     {
         Directory.CreateDirectory(root);
-        byte[] data=JsonSerializer.SerializeToUtf8Bytes(value);
-        if(data.Length>32*1024*1024)throw new InvalidDataException("Local history exceeds configured bound.");
-        Atomic(p,data);
+        Atomic(p,file=>{
+            JsonSerializer.Serialize(file,value);
+            if(file.Length>32*1024*1024)throw new InvalidDataException("Local history exceeds configured bound.");
+            return true;
+        });
     }
     internal static void Atomic(string path,byte[] data)
         =>Atomic(path,file=>{file.Write(data);return true;});
-    private static T Atomic<T>(string path,Func<FileStream,T> write)
+    internal static T Atomic<T>(string path,Func<FileStream,T> write,CancellationToken cancel=default)
     {
         string temporary=path+"."+Guid.NewGuid().ToString("N")+".part";
+        bool owned=false;
         try{
             T value;
+            cancel.ThrowIfCancellationRequested();
             using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+                owned=true;
                 value=write(file);file.Flush(true);
             }
+            cancel.ThrowIfCancellationRequested();
             File.Move(temporary,path,true);
+            owned=false;
             return value;
         }
-        finally{if(File.Exists(temporary))File.Delete(temporary);}
+        finally{if(owned)File.Delete(temporary);}
     }
     private List<HistoryEntry> Prune(List<HistoryEntry> entries)
     {
@@ -147,11 +161,17 @@ internal sealed class HistoryFileStore
     // The full transaction stays on one worker thread, including ownership
     // of the cross-process mutex. The UI awaits it before starting playback.
     internal Task<(bool saved,Guid? id)> RecordVoiceAsync(string source,string target,string original,string result,float[] samples)
+        =>RecordCompletedAsync("Voice",source,target,original,result,null,samples);
+    internal Task<(bool saved,Guid? id)> RecordTextAsync(string source,string target,string original,string result)
+        =>RecordCompletedAsync("Text",source,target,original,result,null,null);
+    internal Task<(bool saved,Guid? id)> RecordImageAsync(string source,string target,string original,string result,OcrImage image)
+        =>RecordCompletedAsync("Image",source,target,original,result,()=>HistoryMedia.Image(image),null);
+    private Task<(bool saved,Guid? id)> RecordCompletedAsync(string mode,string source,string target,string original,string result,Func<byte[]>? media,float[]? samples)
         =>Task.Run<(bool saved,Guid? id)>(()=>{
             try{
-                bool saved=Record("Voice",source,target,original,result,null,out var id,samples);
+                bool saved=Record(mode,source,target,original,result,media,out var id,samples);
                 return (saved,id);
-            }catch(Exception e) when(e is IOException or UnauthorizedAccessException or InvalidDataException or JsonException or CryptographicException){
+            }catch(Exception e) when(e is IOException or UnauthorizedAccessException or InvalidDataException or JsonException or CryptographicException or System.Runtime.InteropServices.COMException){
                 return (false,null);
             }
         });
@@ -189,7 +209,7 @@ internal sealed class HistoryFileStore
                             var withMedia=entry with{Payload=new(kind,bytes.LongLength,Convert.ToHexString(SHA256.HashData(bytes)))};
                             Atomic(PayloadPath(withMedia),bytes);entry=withMedia;
                         }
-                    }catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or CryptographicException){mediaFailure=true;}
+                    }catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or CryptographicException or System.Runtime.InteropServices.COMException){mediaFailure=true;}
                 }
                 entries.Add(entry);var current=Prune(entries);Write(EntriesPath,current);committed=true;
                 if((mode=="Image"&&Options.RetainTranslatedImage||entry.SpeechOptedIn)&&current.Any(e=>e.Id==entry.Id))translatedMediaId=entry.Id;
@@ -218,7 +238,7 @@ internal sealed class HistoryFileStore
                 if(File.Exists(path))throw new InvalidDataException("History media path already exists.");
                 Atomic(path,bytes);staged=path;entries[index]=updated;Write(EntriesPath,entries);committed=true;Cleanup(entries);
                 return true;
-            }catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or JsonException){return false;}
+            }catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or JsonException or CryptographicException or System.Runtime.InteropServices.COMException){return false;}
             finally{if(!committed&&staged!=null)try{File.Delete(staged);}catch(IOException){}catch(UnauthorizedAccessException){}}
         }
     }
@@ -283,8 +303,6 @@ internal static class LocalHistory
     internal static IReadOnlyList<HistoryEntry> Entries()=>Store.Entries();
     internal static void SaveOptions(HistoryOptions o)=>Store.SaveOptions(o);
     internal static bool Record(string mode,string source,string target,string original,string result,Func<byte[]>? media=null){try{return Store.Record(mode,source,target,original,result,media);}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}}
-    internal static bool RecordResult(string mode,string source,string target,string original,string result,Func<byte[]>? media,out Guid? id)
-    {id=null;try{return Store.Record(mode,source,target,original,result,media,out id);}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}}
     internal static bool SpeechEligible(Guid id,string text,string language)
     {try{return Store.SpeechEligible(id,text,language);}catch(Exception e) when(e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException){return false;}}
     internal static bool AttachSpeech(Guid id,string text,string language,Func<byte[]> media,CancellationToken cancel)

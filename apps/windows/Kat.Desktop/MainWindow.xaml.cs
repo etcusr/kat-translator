@@ -1060,7 +1060,10 @@ public partial class MainWindow : Window
                 StatusText.Text=UiText.T("Translation: ")+$"{timer.Elapsed.TotalSeconds:F2} s · "+UiText.T("Online")+" · "+online.Model+(online.Low?" · fast":"")+$" · first {online.FirstTextSeconds:F2} s";
             else StatusText.Text=UiText.T("Translation: ")+$"{timer.Elapsed.TotalSeconds:F2} s · "+UiText.T("Offline")+(useIndex?" · Index9B "+index.ActiveBackend:"")+(fellBack?UiText.T(" · Auto fallback"):"")+(automatic||twoWay?" · "+source.Code+" → "+target.Code:"");
             RememberPipeline(trace.Complete("Text",route.online&&online!=null?"ChatGPT · "+online.Model:passthrough?source.Code+" → "+target.Code:useIndex?"Index9B · "+index.ActiveBackend:"VoxNexus",fellBack,original,route.result));
-            if(!LocalHistory.RecordResult("Text",source.Code,target.Code,original,route.result,null,out finalSpeechHistoryId))StatusText.Text+=UiText.T(" · History unavailable");
+            ++previewVersion;CancelButton.IsEnabled=false;
+            var history=await LocalHistory.Store.RecordTextAsync(source.Code,target.Code,original,route.result);
+            finalSpeechHistoryId=history.id;
+            if(!history.saved)StatusText.Text+=UiText.T(" · History unavailable");
             finalSource=new(source.Code,selectedSource.Code,selectedTarget.Code);
             committed=true;
         }
@@ -1645,7 +1648,8 @@ public partial class MainWindow : Window
             status==ImageAccessStatus||status.StartsWith(UiText.T("Translation: "),StringComparison.Ordinal)||
             status.StartsWith(UiText.T("Voice file translation complete"),StringComparison.Ordinal)||status.StartsWith(UiText.T("Voice recording translation complete"),StringComparison.Ordinal)||
             status.StartsWith(UiText.T("Image translation complete"),StringComparison.Ordinal);
-        bool visible=active!=null||LocalHistory.Options.Diagnostics||!routine;
+        bool visible=active!=null||LocalHistory.Options.Diagnostics||!routine||
+            status.Contains(UiText.T(" · History unavailable"),StringComparison.Ordinal);
         StatusText.Opacity=visible?1:0;StatusText.Height=visible?double.NaN:0;
         if(StatusPanel!=null)StatusPanel.Margin=visible?new Thickness(0,8,0,0):new Thickness(0);
     }

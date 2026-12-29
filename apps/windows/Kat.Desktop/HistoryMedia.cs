@@ -90,6 +90,28 @@ internal static class HistoryMedia
             throw new InvalidDataException("Invalid generated speech rate or duration.");
         return rate;
     }
+    internal static BitmapSource DecodeImage(byte[] bytes,bool thumbnail=false)
+    {
+        using var stream=new MemoryStream(bytes,writable:false);
+        var decoder=BitmapDecoder.Create(stream,BitmapCreateOptions.DelayCreation,BitmapCacheOption.None);
+        if(decoder is not PngBitmapDecoder||decoder.Frames.Count!=1)throw new InvalidDataException("Invalid retained PNG.");
+        var frame=decoder.Frames[0];
+        int w=frame.PixelWidth,h=frame.PixelHeight;
+        if(w<=0||h<=0||(long)w*h>OcrImage.MaximumPixels)throw new InvalidDataException("Image bounds.");
+        stream.Position=0;
+        var image=new BitmapImage();
+        image.BeginInit();
+        if(thumbnail){
+            // Constrain the longer axis, including very tall screenshots.
+            if(w*140L>=h*240L)image.DecodePixelWidth=Math.Min(w,240);
+            else image.DecodePixelHeight=Math.Min(h,140);
+        }
+        image.CacheOption=BitmapCacheOption.OnLoad;
+        image.StreamSource=stream;
+        image.EndInit();image.Freeze();
+        return image;
+    }
+
     internal static byte[] Image(OcrImage image)
     {
         image.Validate();

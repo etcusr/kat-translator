@@ -33,7 +33,7 @@ internal sealed class HistoryImageReader:Window
         var root=new Grid{ClipToBounds=true};
         var image=new Image{Source=bitmap,Stretch=Stretch.Uniform,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
         AutomationProperties.SetAutomationId(image,"HistoryImageBitmap");AutomationProperties.SetName(image,title);
-        var scroll=new ScrollViewer{Content=image,HorizontalContentAlignment=HorizontalAlignment.Center,VerticalContentAlignment=VerticalAlignment.Center};
+        var scroll=new ScrollViewer{Content=new Border{Child=image,Background=Brushes.White},HorizontalContentAlignment=HorizontalAlignment.Center,VerticalContentAlignment=VerticalAlignment.Center};
         root.Children.Add(scroll);panel.Children.Add(root);double zoom=1;
         void Fit(){
             if(root.ActualWidth<=0||root.ActualHeight<=0)return;

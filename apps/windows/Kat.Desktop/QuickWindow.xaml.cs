@@ -486,13 +486,12 @@ public partial class QuickWindow : Window
             reportPipeline?.Invoke(trace.Complete("Quick",actualSpeech is null?backend:actualSpeech+" · "+backend,fellBack,input,result));
             finalSourceChoice=(QuickSourceLanguage.SelectedItem as Language)?.Code;
             committed=true;
-            if(retainedPcm!=null){
-                ++previewVersion;QuickCancel.IsEnabled=false;
-                var history=await LocalHistory.Store.RecordVoiceAsync(source.Code,target.Code,input,result,retainedPcm);
-                finalSpeechHistoryId=history.id;
-                if(!history.saved)QuickStatus.Text+=UiText.T(" · History unavailable");
-            }else if(!LocalHistory.RecordResult("Text",source.Code,target.Code,input,result,null,out finalSpeechHistoryId))
-                QuickStatus.Text+=UiText.T(" · History unavailable");
+            ++previewVersion;QuickCancel.IsEnabled=false;
+            var history=retainedPcm!=null
+                ?await LocalHistory.Store.RecordVoiceAsync(source.Code,target.Code,input,result,retainedPcm)
+                :await LocalHistory.Store.RecordTextAsync(source.Code,target.Code,input,result);
+            finalSpeechHistoryId=history.id;
+            if(!history.saved)QuickStatus.Text+=UiText.T(" · History unavailable");
         }
         catch (OperationCanceledException)
         {
