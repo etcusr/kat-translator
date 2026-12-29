@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · [Mac shortcuts, text selection and speech](benchmarks/mac-shortcuts-speech-2026-12-29/README.ru.md).** The next Mac build can restore individual shortcuts and preserves plain-text indentation in Services. Sharing groups a recording and its text by export time. Synthesized audio is checked outside the main actor during loudness analysis. Recordings need at least 100 ms of above-floor windows for playback gain.
+
 **29 December 2026 · [Mac history and media checks](benchmarks/mac-history-media-2026-12-29/README.ru.md).** The next Mac build searches the full original and translated text in history. A matching completed recording can play again without synthesis when audio history is disabled. Imports reject non-finite audio and preserve the end of the previous segment across sample-rate changes. Under memory pressure, an idle translator can release its weights while retaining the selected route. In Quick Setup, rows and the scroll bar stay clear of the close button and download controls. Short windows let you scroll down to the actions.
 
 **29 December 2026 · [Mac input and translation checks](benchmarks/mac-input-quality-2026-12-29/README.ru.md).** In the next Mac build, Quick Input keeps an unfinished draft when reopened. Editing in the main window clears the old translation or error. Detection filters links and timestamps without changing the text sent for translation. Long translations preserve line breaks across retries. A failed image translation no longer blocks the next image.
