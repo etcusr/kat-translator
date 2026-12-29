@@ -1,0 +1,10 @@
+{
+  "version": "1.6.6",
+  "build": 141,
+  "macos": {
+    "en-US": "Quick Setup now keeps the language and model lists clear of the buttons while you scroll. Search History in both the original text and the translation. Restore a single keyboard shortcut without changing the others. Kat also preserves indentation when translating selected text and handles pauses more reliably during speech playback.",
+    "ru": "В «Быстрой настройке» списки языков и моделей больше не перекрывают кнопки при прокрутке. В истории можно искать по оригиналу и переводу. Отключённое сочетание клавиш можно вернуть отдельно. При переводе выделенного текста сохраняются отступы, а при озвучке точнее обрабатываются паузы.",
+    "es-ES": "Al desplazarte por la configuración rápida, las listas de idiomas y modelos ya no se superponen a los botones. Busca en el historial tanto en el original como en la traducción. Puedes restaurar un solo atajo de teclado sin cambiar los demás. Kat conserva la sangría del texto seleccionado y gestiona mejor las pausas durante la lectura en voz alta.",
+    "tr": "Hızlı kurulumda sayfayı kaydırırken dil ve model listeleri artık düğmelerin üzerine gelmiyor. Geçmişte hem özgün metinde hem de çeviride arama yapabilirsiniz. Diğer klavye kısayollarını değiştirmeden tek bir kısayolu geri yükleyebilirsiniz. Kat, seçili metni çevirirken girintileri koruyor ve sesli okumada duraklamaları daha iyi işliyor."
+  }
+}
