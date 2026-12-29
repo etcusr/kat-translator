@@ -92,10 +92,14 @@ struct RecordedReply {
 
     private func recognize(_ samples: ArraySlice<Float>) async throws -> String? {
         try Task.checkCancellation()
-        guard samples.contains(where: { $0 != 0 }) else { return nil }
+        guard let first = samples.firstIndex(where: { $0 != 0 }) else { return nil }
         let backend = try await recognizer()
+        // Poll timing changes how much digital silence leads the next phrase.
+        // TinyASR supplies its own fixed lead-in. Only trim exact leading zeros
+        // in the decoder input, never in the recording or its sample cursor.
+        let input = selected?.id == TinyASRPack.east.id ? samples[first...] : samples
         do {
-            return try await RussianDictation.transcribe(CapturedAudio(samples: Array(samples)), using: backend)
+            return try await RussianDictation.transcribe(CapturedAudio(samples: Array(input)), using: backend)
         } catch PipelineError.noSpeech {
             return nil
         } catch WhisperError.noSpeech {

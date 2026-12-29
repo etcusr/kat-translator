@@ -6,6 +6,7 @@ enum PipelineError: Error { case noSpeech, modelLoad, inference }
 enum WhisperError: Error { case noSpeech }
 enum AudioError: Error { case invalidFormat }
 enum ModelDescriptor { static let turbo = (id: "whisper", bytes: 0) }
+enum TinyASRPack { static let east = (id: "tiny", bytes: 0) }
 enum RecognitionCatalog { static let ultraID = "ultra" }
 struct CapturedAudio { let samples: [Float] }
 enum SpeechLanguage { case english, russian }
@@ -26,6 +27,8 @@ enum PackageDownloadCoordinator {
     static var current = Probe()
     var asrLoads = 0, voxLoads = 0, speechCalls = 0, translations = 0
     var asrActive = false, voxActive = false
+    var model = ModelDescriptor.turbo.id
+    var expectedPCM: [Float]?
     var fault = ""
     var lengths = [Int]()
 }
@@ -47,12 +50,13 @@ enum PackageDownloadCoordinator {
 
 @MainActor enum RussianDictation {
     static func selectedModel() async throws -> (backend: any ASRBackend, url: URL, id: String) {
-        (Speech(), URL(fileURLWithPath: "/unused"), ModelDescriptor.turbo.id)
+        (Speech(), URL(fileURLWithPath: "/unused"), Probe.current.model)
     }
     static func transcribe(_ audio: CapturedAudio, using: any ASRBackend) async throws -> String {
         let p = Probe.current
         precondition(p.asrActive && !p.voxActive)
         p.speechCalls += 1
+        if let expected = p.expectedPCM { precondition(audio.samples == expected) }
         p.lengths.append(audio.samples.count)
         return "фраза-\(p.speechCalls)"
     }
@@ -119,7 +123,25 @@ struct RecordingSink {
         precondition(!p.asrActive && !p.voxActive)
     }
 
+    @MainActor static func checkLeadingSilence() async throws {
+        // Keep even the quietest nonzero sample, internal pauses and the tail.
+        let phrase: [Float] = [1e-10, 0.1, 0, 0, -0.02, 0, 0]
+        for model in [TinyASRPack.east.id, ModelDescriptor.turbo.id] {
+            for zeros in [0, 15_936, 37_184] {
+                let p = Probe()
+                Probe.current = p
+                p.model = model
+                let samples = [Float](repeating: 0, count: zeros) + phrase
+                p.expectedPCM = model == TinyASRPack.east.id ? phrase : samples
+                let live = ChatDictationStream()
+                _ = try await live.finish(CapturedAudio(samples: samples))
+                precondition(p.speechCalls == 1 && live.cursor == samples.count)
+            }
+        }
+    }
+
     static func main() async throws {
+        try await checkLeadingSilence()
         for fault in ["", "missing", "cancel"] {
             try await Task { try await run(fault: fault) }.value
         }
