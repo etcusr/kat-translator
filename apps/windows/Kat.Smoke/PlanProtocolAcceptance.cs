@@ -37,7 +37,31 @@ internal static class PlanProtocolAcceptance
         lines.Line(Done(blocks));
         if(preview!="один\nдва\n\n\nтри"||preview!=lines.Finish().Translation)
             throw new Exception("Hard line spacing differs between preview and final.");
-        Console.WriteLine("STREAM_PASS fragmented text, mixed line spacing and final output.");
+        string? prefix=null;
+        var partial=new PlanWire.StreamResult("a\nb",source,new("fixture",false),x=>prefix=x);
+        partial.Line(Delta(start+"раз\"},{\"translation\":\""));
+        if(prefix!="раз")throw new Exception("An empty draft block erased the preceding line.");
+        static string Response(params string[] values)=>JsonSerializer.Serialize(new{language="en",
+            blocks=values.Select(value=>new{translation=value}).ToArray()});
+        void Layout(string original,string json,string expected)
+        {
+            string? shown=null;
+            var check=new PlanWire.StreamResult(original,source,new("fixture",false),x=>shown=x);
+            check.Line(Delta(json));check.Line(Done(json));
+            if(check.Finish().Translation!=expected||shown!=expected)
+                throw new Exception("Online draft or result dropped structural whitespace.");
+        }
+        Layout("\r\n  one \t\r\n\t two\r\n\r\nthree \n",Response("один","два","три"),"\n  один \t\n\t два\n\nтри \n");
+        Layout("one\u2028two\u2029three",Response("один","два","три"),"один\nдва\nтри");
+        var many=Enumerable.Range(1,257).Select(x=>x.ToString()).ToArray();
+        Layout(string.Join("\n\n  ",many),Response(string.Join("\n",many)),string.Join("\n\n  ",many));
+        foreach(string malformed in new[]{Response("one"),Response("one\nextra","two"),Response("one"," ")}){
+            var invalid=new PlanWire.StreamResult("a\nb",source,new("fixture",false),null);
+            invalid.Line(Done(malformed));
+            try{invalid.Finish();throw new Exception("Invalid per-line response admitted.");}
+            catch(PlanException ex) when(ex.Problem==PlanProblem.Invalid){}
+        }
+        Console.WriteLine("STREAM_PASS fragmented text, indentation, 257 lines, malformed layout and final output.");
     }
 
     internal static async Task Run()
