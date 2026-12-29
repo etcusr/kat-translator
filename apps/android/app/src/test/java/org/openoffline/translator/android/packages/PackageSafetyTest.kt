@@ -261,7 +261,7 @@ class PackageSafetyTest {
     }
 
     @Test fun sharedCatalogHasRealHashesAndHonestPlatformConstraints() {
-        var root = File(System.getProperty("user.dir"))
+        var root = File(requireNotNull(System.getProperty("user.dir")))
         while (!File(root, "assets/catalogs/models.json").exists()) root = root.parentFile ?: error("Repository root not found")
         val catalog = PackageCatalog.load { File(root, "assets/catalogs/$it").readText() }
         assertTrue(catalog.size > 75)
