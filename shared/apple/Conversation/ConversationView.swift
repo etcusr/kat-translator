@@ -115,7 +115,11 @@ struct ConversationView: View {
     @State private var typedText = ""
     @State private var identifiedSource: SpeechLanguage?
     @State private var desktopEditorHeight: CGFloat = 340
+    #if os(iOS)
+    @State private var editingText = false
+    #else
     @FocusState private var editingText: Bool
+    #endif
     @State private var speakingField: String?
     @State private var showReport = false
     @State private var originalExpanded = AppPlatform.expandOriginal
@@ -738,6 +742,12 @@ struct ConversationView: View {
             if model.textLanguageChoice != text { model.textLanguageChoice = nil }
             #if os(iOS)
             identifiedSource = nil
+            // The previous translation, its speech and its share actions no
+            // longer describe the draft. Keep the Voice tab and history intact.
+            if !session.isBusy, !session.textFields.displayedTranslation.isEmpty,
+               text != session.textFields.sourceText {
+                session.clearFields(in: .text)
+            }
             #else
             identifyDraft()
             #endif

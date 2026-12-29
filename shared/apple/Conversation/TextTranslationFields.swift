@@ -6,6 +6,12 @@ import AppKit
 #endif
 import OfflineCore
 
+#if os(iOS)
+typealias DraftFocusBinding = Binding<Bool>
+#else
+typealias DraftFocusBinding = FocusState<Bool>.Binding
+#endif
+
 struct TextTranslationFields: View {
     let session: ConversationPipeline
     @Binding var input: String
@@ -20,7 +26,7 @@ struct TextTranslationFields: View {
     let speed: PlaybackSpeed
     let pauseResume: () -> Void
     let selectSpeed: (PlaybackSpeed) -> Void
-    let editing: FocusState<Bool>.Binding
+    let editing: DraftFocusBinding
     let clearSource: () -> Void
     let clearTarget: () -> Void
     let speak: (String, SpeechLanguage, String) -> Void
@@ -65,6 +71,60 @@ struct TextTranslationFields: View {
         #endif
     }
 }
+#if os(iOS)
+/// The editor owns typing, selection and marked text. SwiftUI can redraw
+/// language controls between two keystrokes, so only replace the native
+/// buffer for an external edit such as Clear or an incoming translation.
+private struct DraftTextEditor: UIViewRepresentable {
+    @Binding var text: String
+    let editing: DraftFocusBinding
+    let busy: Bool
+
+    @MainActor final class Coordinator: NSObject, UITextViewDelegate {
+        var owner: DraftTextEditor
+        var latest: String
+
+        init(_ owner: DraftTextEditor) {
+            self.owner = owner
+            self.latest = owner.text
+        }
+
+        func textViewDidChange(_ view: UITextView) {
+            latest = view.text
+            owner.text = latest
+        }
+        func textViewDidBeginEditing(_ view: UITextView) { owner.editing.wrappedValue = true }
+        func textViewDidEndEditing(_ view: UITextView) { owner.editing.wrappedValue = false }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextView {
+        let view = UITextView()
+        view.backgroundColor = .clear
+        view.font = AppPlatform.translationEditorFont
+        view.adjustsFontForContentSizeCategory = true
+        view.textColor = .label
+        view.text = text
+        view.delegate = context.coordinator
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        return view
+    }
+
+    func updateUIView(_ view: UITextView, context: Context) {
+        let delegate = context.coordinator
+        delegate.owner = self
+        view.accessibilityLabel = L10n.text("Текст оригинала")
+        if view.isEditable != !busy { view.isEditable = !busy }
+        if view.isFirstResponder && !editing.wrappedValue { view.resignFirstResponder() }
+        if text != delegate.latest {
+            delegate.latest = text
+            view.text = text
+        }
+    }
+}
+#endif
+
 private struct TextFieldPanel: View {
     #if os(macOS)
     @ObservedObject private var shortcuts = MacShortcutSettings.shared
@@ -80,7 +140,7 @@ private struct TextFieldPanel: View {
     let speaking: Bool
     let speak: () -> Void
     let stop: () -> Void
-    let editing: FocusState<Bool>.Binding
+    let editing: DraftFocusBinding
     let clear: () -> Void
     let paused: Bool
     let speed: PlaybackSpeed
@@ -200,9 +260,8 @@ private struct TextFieldPanel: View {
                     .font(.caption2).foregroundStyle(.secondary)
             }
             if let editable {
-                TextEditor(text: editable).frame(minHeight: AppPlatform.editorHeight, maxHeight: AppPlatform.editorHeight + 80).scrollContentBackground(.hidden)
-                    .font(AppPlatform.translationFont)
-                    .accessibilityLabel(L10n.text("Текст оригинала")).disabled(busy).focused(editing)
+                DraftTextEditor(text: editable, editing: editing, busy: busy)
+                    .frame(minHeight: AppPlatform.editorHeight, maxHeight: AppPlatform.editorHeight + 80)
                     .overlay(alignment: .topLeading) {
                         if text.isEmpty {
                             Text(L10n.text("Введите текст")).font(AppPlatform.translationFont)

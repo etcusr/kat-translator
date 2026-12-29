@@ -191,14 +191,10 @@ final class SimulatorNavigationTests: XCTestCase {
     }
 
     @MainActor private func enterDraft(_ text: String, in editor: XCUIElement) {
-        // Wait for the first key to reach the editor before sending the
-        // remaining batch during the simulator keyboard transition.
+        // A single uninterrupted batch caught a dropped second character
+        // while the editor and draft-language controls were redrawing.
         editor.tap()
-        let first = String(text.prefix(1))
-        editor.typeText(first)
-        let received = expectation(for: NSPredicate(format: "value == %@", first), evaluatedWith: editor)
-        wait(for: [received], timeout: 5)
-        editor.typeText(String(text.dropFirst()))
+        editor.typeText(text)
         XCTAssertEqual(editor.value as? String, text)
     }
 

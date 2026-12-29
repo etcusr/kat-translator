@@ -95,6 +95,9 @@ import UIKit
         return Color(uiColor: .secondarySystemGroupedBackground)
         #endif
     }
+    #if os(iOS)
+    static var translationEditorFont: UIFont { .preferredFont(forTextStyle: .body) }
+    #endif
     static var translationFont: Font {
         #if os(macOS)
         return .system(size: 22)

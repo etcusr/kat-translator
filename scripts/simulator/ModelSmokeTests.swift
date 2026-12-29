@@ -30,7 +30,7 @@ final class ModelSmokeTests: XCTestCase {
         app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
             "-appInterfaceLanguage", "en", "-selectedTranslationModel", "index-translate-2b-q4km",
             "-translationAuto", "NO", "-translationSource", "ru", "-translationTarget", "en",
-            "-automaticSpeechVoice", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO"]
+            "-automaticSpeechVoice", "NO", "-automaticSpeechText", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO"]
         app.launch()
         XCTAssertTrue(app.buttons["settings.open"].waitForExistence(timeout: 120))
         app.segmentedControls.firstMatch.buttons["Text"].tap()
@@ -48,6 +48,12 @@ final class ModelSmokeTests: XCTestCase {
         print("SIMULATOR_TRANSLATION " + english.label)
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "seeded-model-translation"
         shot.lifetime = .keepAlways; add(shot)
+        if !editor.isHittable { app.swipeDown() }
+        editor.tap()
+        editor.typeText("A")
+        XCTAssertFalse(result.isEnabled)
+        XCTAssertFalse(app.buttons["text.share.target"].isEnabled)
+        XCTAssertFalse(app.buttons["text.clear.target"].isEnabled)
         app.buttons["text.clear.source"].tap()
         app.segmentedControls.firstMatch.buttons["Voice"].tap()
         #endif

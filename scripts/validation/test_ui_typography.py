@@ -67,6 +67,16 @@ class UITypographyTests(unittest.TestCase):
         for screen, by_view in fonts.items():
             self.assertEqual(len(set(by_view.values())), 1, f"{screen}: different fonts {by_view}")
 
+    def test_native_ios_draft_matches_dynamic_translation_font(self):
+        field = (APPLE / "Conversation/TextTranslationFields.swift").read_text()
+        platform = (APPLE / "Conversation/AppPlatform.swift").read_text()
+        self.assertIn("view.font = AppPlatform.translationEditorFont", field)
+        self.assertIn("view.adjustsFontForContentSizeCategory = true", field)
+        style = re.search(r"translationEditorFont: UIFont .*?preferredFont\(forTextStyle: (\.\w+)\)", platform)
+        self.assertIsNotNone(style)
+        result = platform.split("static var translationFont: Font {", 1)[1].split("#else", 1)[1].split("#endif", 1)[0]
+        self.assertEqual(result.strip(), "return " + style.group(1))
+
     def test_panel_screens_use_only_shared_fonts(self):
         # Mixed .caption/.headline and system defaults made the Mac language setup look uneven.
         for name in PANEL_SCREENS:

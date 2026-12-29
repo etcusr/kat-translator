@@ -29,6 +29,8 @@ The command selects the newest installed iOS runtime supporting iPhone 17 Pro, b
 3. Russian Text/settings/language-picker layouts in both landscape orientations and portrait, retaining entered text and reachable controls.
 4. Automatic source detection while typing, clearing stale language labels and finding optional voice downloads in Text.
 
+The keyboard test types each draft in one batch and compares the entire value. The optional seeded translation test edits the source and checks that actions for the previous result are disabled.
+
 Tests use synthetic English text. Launch arguments select English or Russian and suppress automatic model loading and the first-launch wizard **for the simulator process**. Quick setup is still opened through Settings. No weights are downloaded and no recording or translation is started. This is UI coverage, not inference or first-install onboarding acceptance.
 
 ## Device profiles
