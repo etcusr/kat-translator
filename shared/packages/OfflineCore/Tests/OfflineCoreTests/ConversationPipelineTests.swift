@@ -1578,6 +1578,101 @@ private actor StreamingMT: TranslationBackend {
         let afterReplay = try await archive.list()
         XCTAssertEqual(afterReplay, entries, "No duplicate entry on repeated playback")
     }
+    func testTemporaryReplaySeparatesOriginalTranslationAndVoiceWithoutHistory() async throws {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        defer { pipeline.clearTemporarySpeech() }
+        await pipeline.prepare(files, memorySaving: false)
+        await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true)
+        await pipeline.run(audio: nil, text: "текст", source: .russian, speakResult: true, inputMode: "text", thermal: "nominal")
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, speakResult: true, inputMode: "voice", thermal: "nominal")
+        await calls.reset()
+        await pipeline.readAloud("  Hello  ", language: .english, mode: .text, archiveOriginal: true)
+        await pipeline.replay(mode: .text)
+        await pipeline.replay(mode: .voice)
+        let reused = await calls.items
+        XCTAssertEqual(reused, ["playFile", "playFile", "playFile"])
+        pipeline.clearFields(in: .text)
+        await calls.reset()
+        await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true)
+        await pipeline.replay(mode: .voice)
+        let cleared = await calls.items
+        XCTAssertEqual(cleared, ["TTS:Hello", "play", "playFile"])
+        XCTAssertNil(pipeline.error)
+    }
+
+    func testTemporaryReplayDoesNotRelabelArchivedVoiceOrBlockReenabledRecording() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let calls = Calls(), archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls),
+                                            player: TestPlayer(calls), archive: archive)
+        await pipeline.prepare(files, memorySaving: false)
+        await pipeline.run(audio: nil, text: "текст", source: .russian, speakResult: true, inputMode: "text", thermal: "nominal")
+        let archivedID = try XCTUnwrap(pipeline.lastHistoryID)
+        await archive.setRecording(text: true, audio: false)
+        await pipeline.updateVoices(files.voices, modelIDs: [.english: "other-model"])
+        await calls.reset()
+        await pipeline.replay(mode: .text)
+        await pipeline.replay(mode: .text)
+        let temporary = await calls.items
+        XCTAssertEqual(temporary, ["loadTTS:en", "TTS:Do not add sugar", "play", "playFile"])
+        await archive.setRecording(text: true, audio: true)
+        await calls.reset()
+        await pipeline.replay(mode: .text)
+        await pipeline.replay(mode: .text)
+        let recorded = await calls.items
+        XCTAssertEqual(recorded, ["TTS:Do not add sugar", "play", "playFile"])
+        let entries = try await archive.list()
+        XCTAssertEqual(entries.map(\.id), [archivedID])
+        XCTAssertTrue(try XCTUnwrap(entries.first).hasAudio)
+        XCTAssertNil(pipeline.archiveWarning)
+    }
+
+    func testTemporarySpeechRejectsChangedVoiceIncompleteAndMissingFiles() throws {
+        let cache = TextSpeechShareCache()
+        defer { cache.clear() }
+        let voice = URL(fileURLWithPath: "/voice")
+        func file(_ url: URL, language: SpeechLanguage = .english, original: Bool = false) -> URL? {
+            cache.playbackFile(text: "Hello", language: language, original: original, voice: url, voiceModelID: "test")
+        }
+        try cache.begin(text: "Hello", language: .english, original: false, voice: voice, voiceModelID: "test")
+        try cache.append(SpeechPCM(samples: Array(repeating: 0.1, count: 1600), sampleRate: 16_000))
+        XCTAssertNil(file(voice))
+        cache.finish()
+        let saved = try XCTUnwrap(file(voice))
+        XCTAssertNil(file(voice, original: true))
+        XCTAssertNil(file(voice, language: .russian))
+        XCTAssertNil(file(URL(fileURLWithPath: "/new-voice")))
+        try FileManager.default.removeItem(at: saved)
+        XCTAssertNil(file(voice))
+    }
+
+    func testTemporaryReplayCancellationKeepsRecordingAndPlaybackSpeed() async throws {
+        let calls = Calls(), player = BlockingPlayer()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: player)
+        defer { pipeline.clearTemporarySpeech() }
+        await pipeline.prepare(files, memorySaving: false)
+        player.count = 1 // Only block on the subsequent file replay.
+        await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true)
+        pipeline.setPlaybackSpeed(.oneAndHalf)
+        await calls.reset()
+        let work = Task { await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true) }
+        for _ in 0..<500 where player.continuation == nil { try await Task.sleep(nanoseconds: 1_000_000) }
+        XCTAssertNotNil(player.continuation)
+        XCTAssertFalse(pipeline.isWaitingForSpeech)
+        XCTAssertEqual(player.rate, 1.5)
+        pipeline.cancel()
+        await work.value
+        let events = await calls.items
+        XCTAssertTrue(events.isEmpty)
+        let file = try XCTUnwrap(player.lastFile)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: file.path))
+        XCTAssertFalse(pipeline.isBusy)
+        pipeline.clearTemporarySpeech()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+    }
+
     func testTextSharingKeepsOriginalAndTranslationAudioWithoutHistory() async throws {
         let calls = Calls()
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))

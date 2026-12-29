@@ -253,6 +253,19 @@ public struct ConversationFields: Sendable {
     }
     private let textSpeechShareCache = TextSpeechShareCache()
     private let voiceSpeechShareCache = TextSpeechShareCache()
+    private var activeSpeechCache: TextSpeechShareCache? {
+        switch activeMode {
+        case .voice: voiceSpeechShareCache
+        case .text: textSpeechShareCache
+        case .quick: nil
+        }
+    }
+    private var recordsSpeech: Bool {
+        get async {
+            if let history = archive as? TranslationHistory { return await history.recordsAudio }
+            return archive != nil
+        }
+    }
     private let voiceRecording = VoiceRecordingCache()
     private var archivedSpeech: [ConversationMode: ArchivedSpeech] = [:]
     private var archivedOriginalSpeech: [ConversationMode: ArchivedSpeech] = [:]
@@ -568,7 +581,7 @@ public struct ConversationFields: Sendable {
         currentFields = ConversationFields()
         sourceText = text
         var fallback = false
-        let job = Task {
+        let job = Task { [self] in
             defer {
                 currentFields.partialTranslation = nil; currentFields.isOnlinePreview = false
                 usesPartialTranslationPresentation = false
@@ -650,7 +663,7 @@ public struct ConversationFields: Sendable {
         currentFields.fileDirectionRetry = nil
         currentFields.timing = nil; currentFields.completionOrder = nil; currentFields.partialTranslation = nil; currentFields.isLocalTextPreview = false
         isBusy = true; error = nil; resolvedSource = nil; resolvedTarget = nil; speechNotice = nil; sourceText = ""; translatedText = ""; lastHistoryID = nil; archiveWarning = nil; player.stop()
-        let job = Task {
+        let job = Task { [self] in
             var files = files
             var source = verifyPreview ? requestedSource : (preview?.source ?? requestedSource)
             var metric = PipelineBenchmark(source: requestedSource, inputKind: audio == nil ? "text" : "speech", inputMode: inputMode,
@@ -1094,9 +1107,14 @@ public struct ConversationFields: Sendable {
             (remaining.utf16.count > 90 ? playbackSpeed.rawValue <= 1.25 : !continuingPlayback && validCache == nil)
         let producer = try SpeechPreparation(text: remaining, speech: speech, startWithSentence: bySentence)
         var savingID = historyID
-        let shareCache: TextSpeechShareCache? = activeMode == .text ? textSpeechShareCache : activeMode == .voice ? voiceSpeechShareCache : nil
+        // A text-only history entry has an ID, but must never acquire a replay identity
+        // for an older voice when audio recording is switched off.
+        if savingID != nil, !(await recordsSpeech) { savingID = nil }
+        try check(id)
+        let shareCache = activeSpeechCache
         do {
-            try shareCache?.begin(text: continuingPlayback ? translatedText : text, language: target, original: archiveOriginal)
+            try shareCache?.begin(text: continuingPlayback ? translatedText : text, language: target, original: archiveOriginal,
+                                  voice: voice, voiceModelID: files.voiceModelIDs[target])
             if let completedPrefix { try shareCache?.append(completedPrefix) }
         } catch {
             shareCache?.abort(); archiveWarning = L10n.text("Озвучка не сохранена: ") + error.localizedDescription
@@ -1129,10 +1147,12 @@ public struct ConversationFields: Sendable {
                 try await player.play(part.pcm); try check(id)
                 metric.spokenSeconds += Double(part.pcm.samples.count) / Double(part.pcm.sampleRate); metric.ttsFragments += 1
             }
+            try check(id)
             shareCache?.finish()
             if let archive, let entry = savingID {
                 do {
                     try await archive.finishAudio(entry)
+                    guard await recordsSpeech, id == generation else { return }
                     if archiveOriginal {
                         archivedOriginalSpeech[activeMode] = ArchivedSpeech(historyID: entry, text: text, language: target,
                             voice: files.voice(target), voiceModelID: files.voiceModelIDs[target])
@@ -1197,6 +1217,14 @@ public struct ConversationFields: Sendable {
         guard let target = result.resolvedTarget else { return }
         await readAloud(result.translatedText, language: target, mode: selectedMode)
     }
+    private func playCompletedSpeech(_ audio: URL, id: Int) async throws {
+        try check(id)
+        stage = L10n.text("Озвучиваю…")
+        player.setRate(Float(playbackSpeed.rawValue))
+        try await player.play(file: audio)
+        await releaseRecognitionIfRequested()
+        try check(id)
+    }
     /// Reuse complete translated audio; first manual playback can attach audio to its existing history entry.
     /// Original speech has a separate history entry and never replaces translated audio.
     public func readAloud(_ text: String, language: SpeechLanguage, mode: ConversationMode? = nil, archiveOriginal: Bool = false) async {
@@ -1212,6 +1240,15 @@ public struct ConversationFields: Sendable {
             defer { player.stop(); isSpeaking = false; isSpeechPaused = false; isWaitingForSpeech = false; isBusy = false; stage = ""; active = nil }
             do {
                 try TranslationPrompt.validate(text)
+                // No archive write is due. Stream the already finalized file in its own workspace,
+                // without loading the synthesizer or copying its audio into memory.
+                if let cache = activeSpeechCache, let voice = files.voice(language), !(await recordsSpeech),
+                   let audio = cache.playbackFile(text: text, language: language, original: archiveOriginal,
+                                                  voice: voice, voiceModelID: files.voiceModelIDs[language]) {
+                    try await playCompletedSpeech(audio, id: id)
+                    return
+                }
+                try check(id)
                 let identity: ArchivedSpeech?
                 if archiveOriginal {
                     identity = archivedOriginalSpeech[activeMode].flatMap {
@@ -1227,11 +1264,7 @@ public struct ConversationFields: Sendable {
                     let audio = try? await archive.copyAudio(identity.historyID, into: directory)
                     try check(id)
                     if let audio {
-                        stage = L10n.text("Озвучиваю…")
-                        player.setRate(Float(playbackSpeed.rawValue))
-                        try await player.play(file: audio)
-                        await releaseRecognitionIfRequested()
-                        try check(id)
+                        try await playCompletedSpeech(audio, id: id)
                         return
                     }
                 }
