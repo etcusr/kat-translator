@@ -2,7 +2,7 @@ import Foundation
 
 // Compile the real segmenter, stream and translation loop with deterministic
 // model doubles. Neither audio hardware nor installed models are required.
-enum PipelineError: Error { case noSpeech, modelLoad, inference }
+enum PipelineError: Error { case noSpeech, modelLoad, inference, tooLong }
 enum WhisperError: Error { case noSpeech }
 enum AudioError: Error { case invalidFormat }
 enum ModelDescriptor { static let turbo = (id: "whisper", bytes: 0) }

@@ -22,7 +22,7 @@ class ChatDrainTests(unittest.TestCase):
             src.write_text(fixture.replace("// TRANSLATE", translator) + "\n" + stream)
             build = subprocess.run(["swiftc", "-parse-as-library", "-D", "KAT_CHAT_SHORTCUT",
                                     "-module-cache-path", tmp + "/modules", str(src), str(segmenter),
-                                    "-o", str(exe)], text=True, capture_output=True)
+                                    str(segmenter.with_name("TranslationChunks.swift")), "-o", str(exe)], text=True, capture_output=True)
             self.assertEqual(build.returncode, 0, build.stderr)
             check = subprocess.run([str(exe)], text=True, capture_output=True, timeout=30)
             self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
