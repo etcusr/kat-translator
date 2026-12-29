@@ -35,26 +35,27 @@ internal sealed record RuntimePreferences(bool AutoSpeak=false,double SpeechSpee
     }
 }
 
-// Explicitly applied setup plan only. No download or automatic selection on
-// startup; changing the main language pair doesn't overwrite this plan.
-internal sealed record SetupSelection(string Primary,string[] Targets,bool Index,bool Speech,bool Images,bool Voices)
+// A saved setup is independent of the current translation and its package checks.
+internal sealed record SetupSelection(string Primary,string[] Targets,bool Index,bool Speech,bool Images,bool Voices);
+
+internal sealed class SetupSelectionStore(string directory)
 {
-    private static string PathName=>System.IO.Path.Combine(Kat.Core.VoxPackage.StorageRoot,"language-setup.json");
-    internal static SetupSelection? Load()
+    private readonly string path=Path.Combine(directory,"language-setup.json");
+    internal SetupSelection? Load()
     {
         try{
-            var file=new System.IO.FileInfo(PathName);
-            if(!file.Exists||file.Length>8192||file.Attributes.HasFlag(System.IO.FileAttributes.ReparsePoint))return null;
-            var value=System.Text.Json.JsonSerializer.Deserialize<SetupSelection>(System.IO.File.ReadAllText(PathName));
-            return value!=null&&value.Targets is {Length:>0 and <=15}&&Kat.Core.IndexLanguages.Supports(value.Primary)&&
-                value.Targets.All(x=>Kat.Core.IndexLanguages.Supports(x)&&x!=value.Primary)&&value.Targets.Distinct().Count()==value.Targets.Length?value:null;
-        }catch(System.IO.IOException){return null;}catch(UnauthorizedAccessException){return null;}catch(System.Text.Json.JsonException){return null;}
+            var file=new FileInfo(path);
+            if(!file.Exists||file.Length>8192||file.Attributes.HasFlag(FileAttributes.ReparsePoint))return null;
+            var value=JsonSerializer.Deserialize<SetupSelection>(File.ReadAllText(path));
+            return value!=null&&value.Targets is {Length:>0 and <=15}&&IndexLanguages.Supports(value.Primary)&&
+                value.Targets.All(x=>IndexLanguages.Supports(x)&&x!=value.Primary)&&value.Targets.Distinct().Count()==value.Targets.Length?value:null;
+        }catch(IOException){return null;}catch(UnauthorizedAccessException){return null;}catch(JsonException){return null;}
     }
-    internal void Save()
+    internal void Save(SetupSelection value)
     {
-        System.IO.Directory.CreateDirectory(Kat.Core.VoxPackage.StorageRoot);
-        string temporary=PathName+"."+Guid.NewGuid().ToString("N")+".part";
-        try{System.IO.File.WriteAllBytes(temporary,System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(this));System.IO.File.Move(temporary,PathName,true);}
-        finally{if(System.IO.File.Exists(temporary))System.IO.File.Delete(temporary);}
+        Directory.CreateDirectory(directory);
+        string temporary=path+"."+Guid.NewGuid().ToString("N")+".part";
+        try{File.WriteAllBytes(temporary,JsonSerializer.SerializeToUtf8Bytes(value));File.Move(temporary,path,true);}
+        finally{if(File.Exists(temporary))File.Delete(temporary);}
     }
 }

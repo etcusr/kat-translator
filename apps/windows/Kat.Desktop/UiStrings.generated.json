@@ -1469,6 +1469,11 @@
     "es": "Nombre del idioma, nombre nativo o código",
     "tr": "Dil adı, yerel adı veya kodu"
   },
+  "Languages saved": {
+    "ru": "Языки сохранены",
+    "es": "Idiomas guardados",
+    "tr": "Diller kaydedildi"
+  },
   "Latest completed pipeline measurements · this session only": {
     "ru": "Последние замеры завершённых переводов · только текущий сеанс",
     "es": "Últimas mediciones completadas · solo esta sesión",
@@ -2609,6 +2614,11 @@
     "es": "Guardar imagen…",
     "tr": "Görüntüyü kaydet…"
   },
+  "Save languages": {
+    "ru": "Сохранить языки",
+    "es": "Guardar idiomas",
+    "tr": "Dilleri kaydet"
+  },
   "Save retained media…": {
     "ru": "Сохранить медиа…",
     "es": "Guardar archivo multimedia…",
@@ -3653,6 +3663,11 @@
     "ru": "Да",
     "es": "Sí",
     "tr": "Evet"
+  },
+  "Your main language": {
+    "ru": "Основной язык",
+    "es": "Su idioma principal",
+    "tr": "Ana diliniz"
   },
   "Zoom in": {
     "ru": "Увеличить изображение",
