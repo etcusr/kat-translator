@@ -515,6 +515,11 @@ private extension AppIntent {
     }
 
     #if targetEnvironment(simulator)
+    private enum ReplayError: Error {
+        case noFinalTranslation(parts: Int, samples: Int)
+        case noTranslationBeforeStop(parts: Int, samples: Int, finalParts: Int, finalSamples: Int)
+    }
+
     /// Replay synthetic PCM through the real recorder without reading the mic
     /// or touching the pasteboard. Only the simulator fixture can call this.
     static func testLive() async throws -> String {
@@ -555,8 +560,13 @@ private extension AppIntent {
                 }
                 let reply = try await live.finish()
                 let elapsed = ProcessInfo.processInfo.systemUptime - stop
-                guard let first, count > 0, before > 0, first < stop,
-                      let english = reply.translated, !english.isEmpty else { throw PipelineError.inference }
+                guard let english = reply.translated, !english.isEmpty else {
+                    throw ReplayError.noFinalTranslation(parts: live.stream.parts, samples: live.stream.cursor)
+                }
+                guard let first, count > 0, before > 0, first < stop else {
+                    throw ReplayError.noTranslationBeforeStop(parts: count, samples: before,
+                        finalParts: live.stream.parts, finalSamples: live.stream.cursor)
+                }
                 return "earlyTranslation=\(first - start) stopAt=\(stop - start) stopWait=\(elapsed) " +
                        "before=\(before) samples=\(live.stream.cursor) beforeParts=\(count) parts=\(live.stream.parts)\n" +
                        "source \(reply.original)\noutput \(english)"

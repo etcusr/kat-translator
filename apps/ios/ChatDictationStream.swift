@@ -73,7 +73,9 @@ struct RecordedReply {
                                                   minimumSeconds: minimumSeconds) {
             committing = true
             defer { committing = false }
-            try await accept(samples.prefix(cut.length), isPause: cut.isPause, update: update)
+            let text = try await accept(samples.prefix(cut.length), isPause: cut.isPause)
+            update()
+            if let text { try await translate([text], final: false, update: update) }
             return true
         }
         // Give Whisper one early draft. Repeating the encoder for every word
@@ -101,21 +103,24 @@ struct RecordedReply {
         }
     }
 
-    private func accept(_ samples: ArraySlice<Float>, isPause: Bool, update: () -> Void) async throws {
+    private func accept(_ samples: ArraySlice<Float>, isPause: Bool) async throws -> String? {
         let text = try await recognize(samples)
         try Task.checkCancellation()
         cursor += samples.count
         provisional = ""
-        guard let text else { update(); return }
+        guard let text else { return nil }
         original = DictationSegmenter.join(original, text, afterPause: afterPause)
         afterPause = isPause
         parts += 1
-        update()
-        guard translationAvailable, target != nil else { return }
+        return text
+    }
+
+    private func translate(_ phrases: [String], final: Bool, update: () -> Void = {}) async throws {
+        guard !phrases.isEmpty, translationAvailable, target != nil else { return }
         // Never keep a large speech model resident while loading VoxNexus.
-        if whisper || selected?.id == RecognitionCatalog.ultraID { await unload() }
+        if final || whisper || selected?.id == RecognitionCatalog.ultraID { await unload() }
         do {
-            let result = try await ChatTranslateReply.translate(text, languages: languages)
+            let result = try await ChatTranslateReply.translate(phrases, languages: languages)
             try Task.checkCancellation()
             if !translated.isEmpty { translated.append(" ") }
             translated.append(result)
@@ -134,11 +139,17 @@ struct RecordedReply {
     func finish(_ audio: CapturedAudio) async throws -> RecordedReply {
         try Task.checkCancellation()
         guard cursor <= audio.samples.count else { throw AudioError.invalidFormat }
+        // The card is closed. Drain ASR first, then load Vox once for the
+        // backlog. Preserve the same phrase boundaries and committed prefix.
+        var pending: [String] = []
         while let cut = DictationSegmenter.boundary(in: audio.samples[cursor...], final: true,
                                                       minimumSeconds: minimumSeconds) {
-            try await accept(audio.samples[cursor..<(cursor + cut.length)], isPause: cut.isPause, update: {})
+            if let text = try await accept(audio.samples[cursor..<(cursor + cut.length)], isPause: cut.isPause) {
+                pending.append(text)
+            }
         }
         guard !original.isEmpty else { throw PipelineError.noSpeech }
+        try await translate(pending, final: true)
         return RecordedReply(original: original, translated: translated.isEmpty ? nil : translated, target: target)
     }
 }

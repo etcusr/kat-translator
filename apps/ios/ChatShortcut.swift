@@ -44,7 +44,7 @@ struct ChatTranslateReply: AppIntent {
         // splits long inputs at model boundaries and rejoins the translations.
         guard input.utf8.count <= 64 * 1024 else { throw PipelineError.tooLong }
         let output = try await ScreenPreview.run {
-            try await Self.translate(input, languages: AppModel.savedLanguages())
+            try await Self.translate([input], languages: AppModel.savedLanguages())
         }
         return .result(value: output)
     }
@@ -58,7 +58,7 @@ struct ChatTranslateReply: AppIntent {
         return target
     }
 
-    @MainActor static func translate(_ text: String, languages: LanguageSelection) async throws -> String {
+    @MainActor static func translate(_ phrases: [String], languages: LanguageSelection) async throws -> String {
         try Task.checkCancellation()
         let target = try destination(languages)
         let pack = PackageDownloadCoordinator.shared.vox
@@ -67,13 +67,20 @@ struct ChatTranslateReply: AppIntent {
         }
         let backend = VoxTranslationBackend(useMetal: false)
         do {
-            let answer = try await withTaskCancellationHandler {
+            let output = try await withTaskCancellationHandler {
                 try await backend.load(modelURL: url)
+                var result = ""
+                for text in phrases {
+                    try Task.checkCancellation()
+                    let answer = try await backend.translate(text: text, source: .russian, target: target).text
+                    let phrase = answer.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard !phrase.isEmpty else { throw PipelineError.inference }
+                    if !result.isEmpty { result.append(" ") }
+                    result.append(phrase)
+                }
                 try Task.checkCancellation()
-                return try await backend.translate(text: text, source: .russian, target: target).text
+                return result
             } onCancel: { backend.cancel() }
-            let output = answer.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !output.isEmpty else { throw PipelineError.inference }
             await backend.unload()
             return output
         } catch {
