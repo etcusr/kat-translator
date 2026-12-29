@@ -2,6 +2,7 @@
 
 [English](README.md) | **Русский**
 
+- [Windows Direct Preview 0.1.4 (51)](publication/windows-preview-0.1.4-2026-12-29.ru.md) · Основной язык, украинский и перевод снимков · 29 декабря 2026
 - [Mac Direct 1.6.6 (141)](publication/macos-direct-1.6.6-2026-12-29.ru.md) · [Mac App Store 1.6.6 (141)](publication/macos-1.6.6-2026-12-29.ru.md) · 29.12.2026
 - [iOS 1.6.6 (155) · Быстрая настройка, диктовка и проверка обновления](publication/ios-1.6.6-2026-12-29.ru.md) · 29 декабря 2026
 - [Адаптивный выбор моделей Auto — единое решение для платформ](AUTO_MODEL_SELECTION.ru.md) · 25 декабря 2026

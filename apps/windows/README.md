@@ -2,12 +2,12 @@
 
 **English** · [Русский](README.ru.md)
 
-[Download Kat](https://etcusr.github.io/kat-translator/?language=en#download) · [Release 0.1.3 (50) and checksums](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.3-50)
+[Download Kat](https://etcusr.github.io/kat-translator/?language=en#download) · [Release 0.1.4 (51) and checksums](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.4-51)
 
 ## Install
 
 1. Check **Settings → System → About → System type**. Use **x64** for a 64-bit Intel or AMD PC, or **ARM64** for an Arm PC. The installer requires Windows build 19041 or newer. We tested on Windows 11 Arm, including x64 under emulation. Physical x64 PCs, microphones and speakers still need testing.
-2. Download the matching EXE from the official site. In PowerShell, run `Get-FileHash .\kat-translator-0.1.3-50-x64-setup.exe` with your file name and compare the result with SHA256SUMS on the release page. **These installers have no Windows code signature.** Windows may report an unknown publisher or block installation. Leave system protections enabled. Kat does not require developer certificates.
+2. Download the matching EXE from the official site. In PowerShell, run `Get-FileHash .\kat-translator-0.1.4-51-x64-setup.exe` with your file name and compare the result with SHA256SUMS on the release page. **These installers have no Windows code signature.** Windows may report an unknown publisher or block installation. Leave system protections enabled. Kat does not require developer certificates.
 3. Run Setup for your Windows user. The .NET runtime is included. Choose your languages in Kat. For offline translation, download Index in the model settings or import an authorized copy of VoxNexus MT 0.6B Q4_0. Kat checks the file size and SHA-256. The installer contains neither translation model. Download the speech, voice or image models you need before going offline.
 
 **Live voice translation.** Click the microphone in the main or quick window. In local mode, Kat adds to the transcript and translation while you speak. Stop recording to finish the text. Online translation starts after you stop. [How it works](../../docs/benchmarks/desktop-live-dictation-2026-12-28/README.md).
@@ -15,6 +15,12 @@
 **Keyboard shortcuts.** In the Alt+1 window, open the language picker and type a code such as `ru` or a language name. Enter selects an exact code or the only match. The footer shows your configured translate shortcut. If a voice is unavailable, hover over the speaker icon for details. [Windows tests](../../docs/benchmarks/windows-interaction-2026-12-29/README.md).
 
 Offline translation reuses completed identical paragraphs within one request and keeps spacing and indentation between them.
+
+**Main language.** In Settings → Quick setup, select your main language and click **Save languages**. Switching the working pair or requesting language packs for it keeps your selection. Images default to automatic language detection with your main language as the target. An explicit pair takes precedence. Still WebP images require a Windows decoder.
+
+**Ukrainian.** Translate text online or with a downloaded Index 9B model. VoxNexus does not support Ukrainian. For text recognition on images, install the shared East Slavic OCR pack.
+
+**Selected text from other apps.** Select text and press Alt+1. Kat can read the selection if the other app exposes it through Windows UI Automation. Otherwise the editor opens empty and you can paste text manually.
 
 **Quick setup.** The target selector changes the first pair immediately. Use **Add target language** for extra languages. Returning from model management keeps the draft. An interrupted model download can resume twice during the same session. Local imports still check the staged files before replacing the installed copy. [Windows checks](../../docs/benchmarks/windows-transfer-2026-12-29/README.md).
 
