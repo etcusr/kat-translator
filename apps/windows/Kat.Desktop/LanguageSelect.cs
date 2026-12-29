@@ -128,8 +128,9 @@ public sealed class LanguageSelect : Button
         if(picker?.IsOpen==true){picker.IsOpen=false;return;}
         var owner=Window.GetWindow(this);
         if(owner is null)return;
-        var body=new DockPanel{LastChildFill=true,Width=Math.Min(540,owner.ActualWidth-34),
-            MaxHeight=Math.Min(620,Math.Max(200,SystemParameters.WorkArea.Height-48)),Background=Surface};
+        var area=KatDialog.WorkArea(owner);
+        var body=new DockPanel{LastChildFill=true,Width=Math.Min(540,Math.Min(area.Width,owner.ActualWidth)-34),
+            MaxHeight=Math.Min(620,Math.Max(200,area.Height-48)),Background=Surface};
         var header=new DockPanel{Margin=new Thickness(14,8,14,4)};
         var close=new Button{Content="×",FontSize=18,MinWidth=32,Padding=new Thickness(6),Margin=new Thickness(0)};
         AutomationProperties.SetAutomationId(close,"LanguagePickerClose");
@@ -191,6 +192,7 @@ public sealed class LanguageSelect : Button
         var catalog=ItemsSource.Select(l=>(Language:l,Search:new[]{l.Code,l.Name,NativeLabel(l),Display(l)}))
             .OrderBy(x=>x.Search[3],StringComparer.Create(CultureInfo.GetCultureInfo(UiText.Current),true)).ToArray();
         Language? keyboardChoice=null;
+        Language[]? shown=null;
         void Choose(Language language)
         {
             SelectedItem=language;
@@ -204,7 +206,7 @@ public sealed class LanguageSelect : Button
                 Padding=new Thickness(7,2,7,2),Margin=new Thickness(2),ToolTip=UiText.T("Toggle favorite")};
             AutomationProperties.SetAutomationId(star,"LanguageFavorite."+l.Code);
             AutomationProperties.SetName(star,UiText.T("Favorite")+" "+Display(l));
-            star.Click+=(_,_)=>{if(!Favorites.Add(l.Code))Favorites.Remove(l.Code);SaveFavorites();Render();};
+            star.Click+=(_,_)=>{if(!Favorites.Add(l.Code))Favorites.Remove(l.Code);SaveFavorites();shown=null;Render();};
             if(l.Code!="auto"){
                 DockPanel.SetDock(star,Dock.Right);row.Children.Add(star);
                 bool hasVoice=voiceRuntime&&SpeechVoicePackage.Supports(l.Code);
@@ -242,8 +244,27 @@ public sealed class LanguageSelect : Button
         void Render()
         {
             string q=search.Text.Trim();
-            var all=catalog.Where(x=>string.IsNullOrEmpty(q)||x.Search.Any(v=>CultureInfo.InvariantCulture.CompareInfo.IndexOf(v,q,CompareOptions.IgnoreCase|CompareOptions.IgnoreNonSpace)>=0)).Select(x=>x.Language).ToArray();
-            keyboardChoice=q.Length==0?null:all.Length==1?all[0]:all.FirstOrDefault(l=>l.Code.Equals(q,StringComparison.OrdinalIgnoreCase));
+            const CompareOptions options=CompareOptions.IgnoreCase|CompareOptions.IgnoreNonSpace;
+            var compare=CultureInfo.InvariantCulture.CompareInfo;
+            var matches=new List<Language>();
+            Language? code=null,exact=null;
+            int exactNames=0;
+            foreach(var (language,terms) in catalog){
+                if(q.Length==0){matches.Add(language);continue;}
+                bool found=false;
+                foreach(string term in terms){
+                    if(compare.IndexOf(term,q,options)<0)continue;
+                    found=true;
+                    if(compare.Compare(term,q,options)==0){exact=language;exactNames++;break;}
+                }
+                if(found)matches.Add(language);
+                if(language.Code.Equals(q,StringComparison.OrdinalIgnoreCase))code=language;
+            }
+            // An exact code wins, then a single result or an unambiguous full
+            // name. Update Enter even when the visible rows did not change.
+            keyboardChoice=q.Length==0?null:code??(matches.Count==1?matches[0]:exactNames==1?exact:null);
+            if(shown!=null&&matches.SequenceEqual(shown)){rows.ResetScroll();return;}
+            var all=shown=matches.ToArray();
             var items=new List<Func<FrameworkElement>>();
             void Group(string title,IEnumerable<Language> values)
             {
