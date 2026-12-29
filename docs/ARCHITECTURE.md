@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**iOS speech boundaries.** In both searches for a word break, `SpeechPreparation` checks the surrounding digits with `TranslationNumberBoundary`. This keeps grouped digits together across narrow, nonbreaking and thin spaces. The same searches examine up to 24 characters on either side for timestamps with AM/PM and English dollar amounts. The tests exercise first-sentence playback and ordinary playback. See [iOS 1.6.6](publication/ios-1.6.6-2026-12-29.md).
+
 **iOS Quick Setup.** LanguageSetupView uses ScrollViewReader to align the focused language search field with the top of the form. Focus, compact vertical size class or accessibility text size moves the action panel into the scroll content. Otherwise the panel sits below the clipped viewport. AnyLayout preserves the language pickers when switching between two columns and a vertical stack.
 
 **iOS camera, history and audio import.** Each frozen image gets a unique ID. HybridOCR retains the raw lines for one image on its serial queue. The key includes the source language, engine override, model URL and CPU setting. The reading order and target language can change without running recognition again. Live frames bypass this cache. Identical live blocks in the same direction preserve translation progress. A new position updates the overlay. The active page keeps its translations even above the normal 256-entry cache limit.
