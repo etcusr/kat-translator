@@ -40,6 +40,7 @@ internal data class DialogPair(val first: String, val second: String) {
 
 /** Completed imported audio can use the existing playback PCM for one explicit, local retry.
  * No recording, URI or duplicate text is kept by this direction request. */
+@ConsistentCopyVisibility
 internal data class ImportedAudioRetry private constructor(
     val pair:DialogPair,val source:String,val target:String,val version:Int
 ) {

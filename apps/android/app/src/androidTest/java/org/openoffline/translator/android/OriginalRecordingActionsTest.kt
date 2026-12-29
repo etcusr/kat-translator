@@ -1,6 +1,7 @@
 package org.openoffline.translator.android
 
 import android.net.Uri
+import androidx.core.content.IntentCompat
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -188,10 +189,10 @@ class OriginalRecordingActionsTest {
             try {
                 ui.onNodeWithTag("text.share.source").performClick()
                 ui.waitUntil(5_000) { captured.get()!=null && !state.busy }
-                val send=captured.get().getParcelableExtra<android.content.Intent>(android.content.Intent.EXTRA_INTENT)!!
+                val send=IntentCompat.getParcelableExtra(captured.get(),android.content.Intent.EXTRA_INTENT,android.content.Intent::class.java)!!
                 assertEquals("audio/wav",send.type)
                 assertEquals(android.content.Intent.ACTION_SEND,send.action)
-                val uri=send.getParcelableExtra<Uri>(android.content.Intent.EXTRA_STREAM)!!
+                val uri=IntentCompat.getParcelableExtra(send,android.content.Intent.EXTRA_STREAM,Uri::class.java)!!
                 exported=File(inst.targetContext.cacheDir,"shared-original-check.wav")
                 inst.targetContext.contentResolver.openInputStream(uri)!!.use { input -> exported!!.outputStream().use { input.copyTo(it) } }
                 inst.targetContext.contentResolver.delete(uri,null,null)
@@ -239,9 +240,9 @@ class OriginalRecordingActionsTest {
         try {
             ui.onNodeWithTag("text.share.target").performScrollTo().assertContentDescriptionEquals("Поделиться аудио перевода").performClick()
             ui.waitUntil(5_000) { chooser!=null }
-            val send=chooser!!.getParcelableExtra<android.content.Intent>(android.content.Intent.EXTRA_INTENT)!!
+            val send=IntentCompat.getParcelableExtra(chooser!!,android.content.Intent.EXTRA_INTENT,android.content.Intent::class.java)!!
             assertEquals("audio/wav",send.type)
-            val uri=send.getParcelableExtra<Uri>(android.content.Intent.EXTRA_STREAM)!!
+            val uri=IntentCompat.getParcelableExtra(send,android.content.Intent.EXTRA_STREAM,Uri::class.java)!!
             inst.targetContext.contentResolver.openInputStream(uri)!!.use { assertTrue(it.readBytes().size>44) }
             inst.targetContext.contentResolver.delete(uri,null,null)
         } finally { inst.removeMonitor(monitor);ui.runOnIdle { state.stopPlayback() } }
