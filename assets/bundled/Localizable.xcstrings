@@ -21419,6 +21419,35 @@
         }
       }
     },
+    "Вернуть %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернуть %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kısayolunu geri yükle"
+          }
+        }
+      }
+    },
     "Сбросить горячие клавиши": {
       "extractionState": "manual",
       "localizations": {

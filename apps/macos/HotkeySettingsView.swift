@@ -17,7 +17,8 @@ struct HotkeySettingsView: View {
                             if let key = Self.helpKey(for: action, settings: settings) {
                                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                                     Text(verbatim: key).font(AppPlatform.settingsRowFont.monospaced().weight(.medium))
-                                        .foregroundStyle(KatTheme.accent).frame(width: 64, alignment: .leading)
+                                        .foregroundStyle(KatTheme.accent).fixedSize()
+                                        .frame(minWidth: 64, alignment: .leading)
                                     Text(verbatim: Self.explanation(for: action))
                                         .fixedSize(horizontal: false, vertical: true)
                                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -82,17 +83,25 @@ struct HotkeySettingsView: View {
                     Text(action.title).font(.title2)
                     Text(L10n.text("Нажмите новое сочетание клавиш"))
                     ShortcutRecorder { event in
+                        guard settings.recordingAction == action else { return }
                         if event.keyCode == 53 && event.modifierFlags.intersection(MacShortcut.modifierMask).isEmpty {
                             settings.recordingAction = nil; return
                         }
-                        error = settings.set(MacShortcut(event: event), for: action)
-                        if error == nil { settings.recordingAction = nil }
+                        assign(MacShortcut(event: event), to: action)
                     }.frame(width: 1, height: 1).accessibilityIdentifier("shortcuts.recorder")
                     if let error { Text(error).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true) }
                     Text(L10n.text("Esc — отменить изменение")).font(.callout).foregroundStyle(.secondary)
+                    // Esc always dismisses this sheet, even when restoring the cancel shortcut.
+                    if settings.shortcut(for: action) != action.defaultShortcut {
+                        Button(L10n.text("Вернуть \(action.defaultShortcut.label)")) {
+                            assign(action.defaultShortcut, to: action)
+                        }.accessibilityIdentifier("shortcuts.restore")
+                    }
                     HStack {
-                        Button(L10n.text("Отключить")) { settings.set(nil, for: action); settings.recordingAction = nil }
-                            .accessibilityIdentifier("shortcuts.disable")
+                        if settings.shortcut(for: action) != nil {
+                            Button(L10n.text("Отключить")) { assign(nil, to: action) }
+                                .accessibilityIdentifier("shortcuts.disable")
+                        }
                         Spacer()
                         Button(L10n.text("Отмена")) { settings.recordingAction = nil }
                     }
@@ -100,6 +109,10 @@ struct HotkeySettingsView: View {
                     .preferredColorScheme(.dark).tint(KatTheme.accent)
             }
             .onDisappear { settings.recordingAction = nil }
+    }
+    private func assign(_ shortcut: MacShortcut?, to action: MacShortcutAction) {
+        error = settings.set(shortcut, for: action)
+        if error == nil { settings.recordingAction = nil }
     }
     static func helpKey(for action: MacShortcutAction, settings: MacShortcutSettings) -> String? {
         guard action.global, settings.registrationErrors[action] == nil else { return nil }

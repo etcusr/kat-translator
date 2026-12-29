@@ -105,7 +105,6 @@ enum MacShortcutAction: String, CaseIterable, Identifiable {
     private let defaults: UserDefaults
     let selectionManagedBySystem: Bool
     @Published private var bindings: [String: Binding]
-    @Published private(set) var revision = 0
     @Published var recordingAction: MacShortcutAction?
     @Published var registrationErrors: [MacShortcutAction: String] = [:]
     init(defaults: UserDefaults = .standard, selectionManagedBySystem: Bool? = nil) {
@@ -113,7 +112,24 @@ enum MacShortcutAction: String, CaseIterable, Identifiable {
         self.selectionManagedBySystem = selectionManagedBySystem ?? MacSelectionAccess.usesSelectionService
         bindings = defaults.data(forKey: "macShortcuts").flatMap { try? JSONDecoder().decode([String: Binding].self, from: $0) } ?? [:]
     }
+    // While recording, suspend Carbon just once. Saving a new binding and
+    // dismissing the recorder otherwise unregister and register the same keys twice.
+    var globalShortcuts: AnyPublisher<[MacShortcutAction: MacShortcut], Never> {
+        $bindings.combineLatest($recordingAction)
+            .map { [weak self] bindings, recording -> [MacShortcutAction: MacShortcut] in
+                guard let self, recording == nil else { return [:] }
+                var keys: [MacShortcutAction: MacShortcut] = [:]
+                for action in MacShortcutAction.allCases where action.global {
+                    keys[action] = self.shortcut(for: action, in: bindings)
+                }
+                return keys
+            }
+            .removeDuplicates().eraseToAnyPublisher()
+    }
     func shortcut(for action: MacShortcutAction) -> MacShortcut? {
+        shortcut(for: action, in: bindings)
+    }
+    private func shortcut(for action: MacShortcutAction, in bindings: [String: Binding]) -> MacShortcut? {
         // Carbon consumes the keystroke before the source app's Services menu.
         // Leave direct-build bindings intact when upgrading or switching editions.
         if action == .selectedText && selectionManagedBySystem { return nil }
@@ -127,11 +143,19 @@ enum MacShortcutAction: String, CaseIterable, Identifiable {
                 return L10n.text("Это сочетание уже используется: ") + other.title
             }
         }
-        bindings[action.rawValue] = Binding(shortcut: shortcut)
+        guard self.shortcut(for: action) != shortcut else { return nil }
+        // Missing means follow the default. An explicit nil shortcut means disabled.
+        bindings[action.rawValue] = shortcut == action.defaultShortcut ? nil : Binding(shortcut: shortcut)
         save(); return nil
     }
-    func reset() { bindings = [:]; save() }
-    private func save() { defaults.set(try? JSONEncoder().encode(bindings), forKey: "macShortcuts"); revision += 1 }
+    func reset() {
+        // The Services edition does not own the Direct selection shortcut.
+        let kept = bindings.filter { selectionManagedBySystem && $0.key == MacShortcutAction.selectedText.rawValue }
+        guard kept.count != bindings.count else { return }
+        bindings = kept
+        save()
+    }
+    private func save() { defaults.set(try? JSONEncoder().encode(bindings), forKey: "macShortcuts") }
     func validationError(_ shortcut: MacShortcut, for action: MacShortcutAction) -> String? {
         let flags = shortcut.modifiers
         guard shortcut.keyCode < 128, !shortcut.character.isEmpty else { return L10n.text("Выберите другую клавишу.") }

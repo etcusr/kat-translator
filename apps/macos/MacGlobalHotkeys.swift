@@ -31,22 +31,25 @@ import OfflineCore
         guard status == noErr else {
             settings.registrationErrors = Dictionary(uniqueKeysWithValues: MacShortcutAction.allCases.filter(\.global).map { ($0, L10n.text("Не удалось включить глобальные горячие клавиши.")) }); return
         }
-        observation = settings.$revision.combineLatest(settings.$recordingAction).sink { [weak self] _, _ in
-            DispatchQueue.main.async { self?.reload() }
+        observation = settings.globalShortcuts.receive(on: DispatchQueue.main).sink { [weak self] _ in
+            self?.reload()
         }
     }
     func reload() {
         guard handler != nil else { return }
         for item in registrations { UnregisterEventHotKey(item) }; registrations = []; pressed = []
-        settings.registrationErrors = [:]
+        var errors: [MacShortcutAction: String] = [:]
+        defer {
+            if settings.registrationErrors != errors { settings.registrationErrors = errors }
+        }
         guard settings.recordingAction == nil else { return }
         for (index, action) in MacShortcutAction.allCases.enumerated() where action.global {
             guard let key = settings.shortcut(for: action) else { continue }
-            if let error = settings.validationError(key, for: action) { settings.registrationErrors[action] = error; continue }
+            if let error = settings.validationError(key, for: action) { errors[action] = error; continue }
             var reference: EventHotKeyRef?
             let result = RegisterEventHotKey(UInt32(key.keyCode), key.carbonModifiers, EventHotKeyID(signature: 0x4B415454, id: UInt32(index + 1)), GetApplicationEventTarget(), 0, &reference)
             if result == noErr, let reference { registrations.append(reference) }
-            else { settings.registrationErrors[action] = L10n.text("Сочетание занято другим приложением или недоступно. Выберите другое.") }
+            else { errors[action] = L10n.text("Сочетание занято другим приложением или недоступно. Выберите другое.") }
         }
     }
     func stop() {

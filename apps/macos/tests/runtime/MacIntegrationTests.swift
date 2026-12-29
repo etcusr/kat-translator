@@ -590,8 +590,12 @@ import SwiftUI
         XCTAssertNil(MacShortcutAction(rawValue: "clipboardText"))
         XCTAssertEqual(MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
             .shortcut(for: .selectedText), custom)
+        XCTAssertNil(store.set(nil, for: .screenRegion))
         store.reset()
         XCTAssertNil(store.shortcut(for: .selectedText))
+        XCTAssertEqual(store.shortcut(for: .screenRegion), MacShortcutAction.screenRegion.defaultShortcut)
+        XCTAssertEqual(MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+            .shortcut(for: .selectedText), custom, "Resetting visible shortcuts must not erase the hidden Direct binding")
     }
 
     func testDirectSelectionChecksGrantsWithoutPromptWhenRequestsAreUnavailable() async {
@@ -1239,6 +1243,50 @@ import SwiftUI
         XCTAssertNil(integration.message)
     }
 
+    func testRestoreSingleShortcutKeepsOtherBindingsAndRejectsConflicts() throws {
+        let suite = "kat.shortcut.restore." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        let submit = MacShortcut(keyCode: 36, modifiers: .command, character: "\r")
+        XCTAssertNil(settings.set(submit, for: .submit))
+        XCTAssertNil(settings.set(nil, for: .cancel))
+        XCTAssertNil(settings.set(nil, for: .imageOpen))
+        let escape = MacShortcutAction.cancel.defaultShortcut
+        XCTAssertNil(settings.set(escape, for: .cancel))
+        let restored = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        XCTAssertEqual(restored.shortcut(for: .cancel), escape)
+        XCTAssertEqual(restored.shortcut(for: .submit), submit)
+        XCTAssertNil(restored.shortcut(for: .imageOpen))
+        let open = MacShortcutAction.imageOpen.defaultShortcut
+        XCTAssertNil(restored.set(open, for: .submit))
+        XCTAssertNotNil(restored.set(open, for: .imageOpen))
+        XCTAssertEqual(restored.shortcut(for: .submit), open)
+        XCTAssertNil(restored.shortcut(for: .imageOpen))
+    }
+    func testGlobalShortcutChangesSkipDuplicateRegistrationsDuringRecording() throws {
+        let suite = "kat.shortcut.changes." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        var changes: [[MacShortcutAction: MacShortcut]] = []
+        let token = settings.globalShortcuts.sink { changes.append($0) }
+        defer { token.cancel() }
+        XCTAssertEqual(changes.count, 1)
+        XCTAssertNil(settings.set(nil, for: .submit))
+        settings.recordingAction = nil
+        XCTAssertEqual(changes.count, 1, "Local-only changes must leave Carbon bindings alone")
+        settings.recordingAction = .screenRegion
+        XCTAssertNil(settings.set(nil, for: .screenRegion))
+        XCTAssertEqual(changes.count, 2)
+        XCTAssertEqual(changes.last, [:])
+        settings.recordingAction = nil
+        XCTAssertEqual(changes.count, 3)
+        XCTAssertEqual(changes.last, [.selectedText: MacShortcutAction.selectedText.defaultShortcut])
+        settings.reset()
+        XCTAssertEqual(changes.count, 4)
+        XCTAssertEqual(changes.first, changes.last)
+    }
     func testShortcutPersistenceDisablingAndConflicts() throws {
         let name = "shortcut-test-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
