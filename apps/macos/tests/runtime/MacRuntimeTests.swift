@@ -35,6 +35,17 @@ final class MacRuntimeTests: XCTestCase {
         }
     }
 
+    func testRecognitionTransferShowsResumeAndVerificationForMultipartDownloads() {
+        let status = MacRecognitionTransfer.status
+        XCTAssertEqual(status([.installed, .paused], false, false), .paused)
+        XCTAssertEqual(status([.installed, .checking], true, false), .verifying)
+        XCTAssertEqual(status([.installed, .installed], true, false), .verifying)
+        XCTAssertEqual(status([.installed, .installed], false, false), .idle)
+        XCTAssertEqual(status([.paused, .downloading], true, false), .active)
+        XCTAssertEqual(status([.downloading], true, true), .managing)
+        XCTAssertEqual(status([], false, false), .idle)
+    }
+
     func testTransferFailureDoesNotExposeSystemDescriptionsOrLocations() {
         let synthetic = "https://example.invalid/private-fixture"
         let error = NSError(domain: NSURLErrorDomain, code: URLError.networkConnectionLost.rawValue,
