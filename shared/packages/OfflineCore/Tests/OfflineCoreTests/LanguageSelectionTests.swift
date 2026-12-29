@@ -64,6 +64,32 @@ final class LanguageSelectionTests: XCTestCase {
         XCTAssertEqual(pair.sourceID, "en"); XCTAssertEqual(pair.targetID, "ru")
         XCTAssertFalse(pair.automaticRequested, "Choosing a source explicitly leaves automatic mode")
     }
+    func testExplicitSwapUsesDetectedTextDirectionOnlyWhenAvailable() {
+        var selection = LanguageSelection(sourceID: "en", targetID: "de", automaticRequested: true, twoWay: true)
+        selection.reverseTextDirection(detectedSource: .french)
+        XCTAssertEqual(selection, LanguageSelection(sourceID: "de", targetID: "fr"))
+        selection.reverseTextDirection(detectedSource: .english)
+        XCTAssertEqual(selection, LanguageSelection(sourceID: "fr", targetID: "de"))
+        for source: SpeechLanguage? in [nil, .german, .lang_uk] {
+            var fallback = LanguageSelection(sourceID: "en", targetID: "de", automaticRequested: true)
+            fallback.reverseTextDirection(detectedSource: source)
+            XCTAssertEqual(fallback, LanguageSelection(sourceID: "de", targetID: "en", automaticRequested: true))
+        }
+    }
+
+    func testTextResultIsBoundToItsDirection() {
+        var selection = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: true)
+        XCTAssertTrue(selection.matchesTextResult(source: .french, target: .russian))
+        XCTAssertFalse(selection.matchesTextResult(source: .french, target: .german))
+        selection.selectSource("en")
+        XCTAssertFalse(selection.matchesTextResult(source: .french, target: .russian))
+        XCTAssertTrue(selection.matchesTextResult(source: .english, target: .russian))
+        selection.twoWay = true
+        XCTAssertTrue(selection.matchesTextResult(source: .russian, target: .english))
+        XCTAssertFalse(selection.matchesTextResult(source: .french, target: .english))
+        XCTAssertFalse(selection.matchesTextResult(source: .russian, target: nil))
+    }
+
     func testAutomaticSupportsAnyValidPairInEveryMode() {
         let pair = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: true)
         XCTAssertTrue(pair.automaticActive(in: .voice))

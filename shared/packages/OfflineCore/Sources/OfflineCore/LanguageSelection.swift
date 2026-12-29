@@ -234,6 +234,26 @@ public struct LanguageSelection: Equatable, Sendable {
     public var runtimeSource: SpeechLanguage? { isAvailable ? SpeechLanguage(rawValue: sourceID) : nil }
     public var runtimeTarget: SpeechLanguage? { isAvailable ? SpeechLanguage(rawValue: targetID) : nil }
     public mutating func reverse() { (sourceID, targetID) = (targetID, sourceID) }
+
+    /// An explicit swap should use the language visible in the automatic
+    /// picker, even when the last manual choice was a different language.
+    public mutating func reverseTextDirection(detectedSource: SpeechLanguage?) {
+        guard automaticRequested, let source = detectedSource, source.isEnabled,
+              source.rawValue != targetID else { reverse(); return }
+        sourceID = targetID
+        targetID = source.rawValue
+        automaticRequested = false
+        twoWay = false
+    }
+
+    /// Keep a completed translation when the same direction is still valid,
+    /// including a switch to two-way input. A new pair needs a new result.
+    public func matchesTextResult(source: SpeechLanguage?, target: SpeechLanguage?) -> Bool {
+        guard let target else { return false }
+        if let pair, let source { return pair.other(than: source) == target }
+        return target == runtimeTarget && (automaticActive(in: .text) || source == runtimeSource)
+    }
+
     public mutating func selectSource(_ id: String) {
         automaticRequested = false
         if id == targetID { reverse() } else { sourceID = id }

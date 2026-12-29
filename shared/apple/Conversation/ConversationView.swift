@@ -754,6 +754,16 @@ struct ConversationView: View {
         }
         #if os(iOS)
         .onChange(of: model.languages) { _, _ in identifiedSource = nil }
+        // The pair is shared with Voice. Recheck on return to Text and
+        // after any pending model preparation, without cancelling a turn.
+        .onChange(of: input == .text && !session.isBusy ? model.languages : nil) { _, selection in
+            guard let selection else { return }
+            let result = session.textFields
+            if !result.displayedTranslation.isEmpty,
+               !selection.matchesTextResult(source: result.resolvedSource, target: result.resolvedTarget) {
+                session.clearFields(in: .text)
+            }
+        }
         .task(id: draftRequest) { [request = draftRequest] in
             guard let request, let language = try? await request.detect(),
                   !Task.isCancelled, request == draftRequest, identifiedSource == nil else { return }

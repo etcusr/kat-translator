@@ -187,6 +187,17 @@ final class SimulatorNavigationTests: XCTestCase {
         XCTAssertEqual(app.staticTexts["text.source.language"].label, "Auto")
         attach(app, "automatic-ambiguous-draft")
         app.buttons["text.clear.source"].tap()
+
+        // The stored manual source is English. The visible source is French.
+        enterDraft("Bonjour", in: editor)
+        if app.buttons["Hide keyboard"].exists, app.buttons["Hide keyboard"].isHittable { app.buttons["Hide keyboard"].tap() }
+        let french = expectation(for: NSPredicate(format: "value == 'auto:fr'"), evaluatedWith: language)
+        wait(for: [french], timeout: 10)
+        app.buttons["Swap languages"].tap()
+        XCTAssertEqual(language.value as? String, "ru")
+        XCTAssertEqual(app.buttons["language.target"].value as? String, "fr")
+        XCTAssertEqual(editor.value as? String, "Bonjour")
+        app.buttons["text.clear.source"].tap()
         #endif
     }
 

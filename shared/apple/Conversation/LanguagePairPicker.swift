@@ -34,7 +34,15 @@ struct LanguagePairPicker: View {
     private var swapButton: some View {
         Button {
             var value = selection
+            #if os(iOS)
+            if mode == .text {
+                value.reverseTextDirection(detectedSource: detectedSource)
+            } else {
+                value.reverse()
+            }
+            #else
             value.reverse()
+            #endif
             if offersTwoWay { value.twoWay = false }
             selection = value
         } label: {
