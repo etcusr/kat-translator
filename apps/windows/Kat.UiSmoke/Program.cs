@@ -155,6 +155,46 @@ internal static class Program
         Console.WriteLine("RESULTS_PASS edit, changed pair, reversed direction, retry, swap.");
     }
 
+    static void TextRouting(VoxTranslator engine,WhisperRecognizer recognizer)
+    {
+        if(!TextLanguageDetector.Available)return;
+        int remoteCalls=0;
+        var requests=new List<QuickSetupRequest>();
+        var popup=new QuickWindow(engine,recognizer,false,null,null,null,externalLaunch:true,
+            access:TranslationAccess.Automatic,approved:true,remoteConnected:()=>true,
+            remoteTranslate:(text,from,to,draft,cancel)=>{
+                remoteCalls++;
+                return Task.FromResult(new PlanTextResult("ru","Hello","fixture",false,0,0));
+            },
+            requestSetup:request=>{requests.Add(request);return Task.CompletedTask;},
+            translationResolver:(from,to)=>TranslationModelRouting.Resolve(TranslationModelPreference.Auto,from,to,new(true,true,false,false)));
+        popup.Show();Flush();
+        popup.QuickAutoCopy.IsChecked=false;
+        popup.QuickSourceLanguage.SelectedItem=TextLanguageDetector.Automatic;
+        popup.QuickTargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="en");
+        void Run(string input)
+        {
+            popup.QuickSourceText.Text=input;
+            Click(popup.QuickTranslate);
+            var clock=Stopwatch.StartNew();
+            do{Flush();if(clock.Elapsed>TimeSpan.FromSeconds(15))throw new TimeoutException("Automatic text route did not finish.");}
+            while(!popup.QuickTranslate.IsEnabled);
+        }
+        Run("  Please tell me where to find the nearest railway station.\r\n");
+        Check(remoteCalls==0&&requests.Count==0&&!engine.IsLoaded&&popup.QuickCopy.IsEnabled&&
+            popup.QuickResultText.Text==popup.QuickSourceText.Text,"Same-language input was changed, sent or requested a model.");
+        Run("Подскажите, пожалуйста, где находится ближайшая железнодорожная станция?");
+        Check(remoteCalls==1&&requests.Count==0&&popup.QuickResultText.Text=="Hello","Compatible automatic pair missed the online route.");
+        if(IndexTranslator.RuntimeAvailable){
+            Run("Helsinki on Suomen pääkaupunki ja maan suurin kaupunki. Huomenna matkustamme junalla Tampereelle.");
+            Check(remoteCalls==1&&requests.Count==1&&requests[0]==new QuickSetupRequest("fi","en",false,true,true)&&
+                popup.QuickSourceLanguage.SelectedItem is Language{Code:"auto"}&&popup.QuickSourceText.Text.StartsWith("Helsinki")&&
+                !popup.QuickCopy.IsEnabled,"Automatic Finnish text did not request the right model or lost the draft.");
+        }
+        popup.Close();Flush();
+        Console.WriteLine($"QUICK_ROUTE_PASS remote={remoteCalls} setup={requests.Count}");
+    }
+
     static void Editors()
     {
         // Only a dedicated fixture build may create both windows. It cannot
@@ -186,6 +226,7 @@ internal static class Program
         Check(!popup.QuickTranslate.IsEnabled,"Quick text accepted empty input.");
         popup.Close();
         QuickRetry(engine,recognizer);
+        TextRouting(engine,recognizer);
         // Inspect before showing the sheet. No automatic verification or
         // authorized transfers are started in this test.
         var setup=new DesktopPanels(main,"Quick setup",quickSetup:new("auto","en",false,false,true));
@@ -206,6 +247,9 @@ internal static class Program
         var app=new App(true){ShutdownMode=ShutdownMode.OnExplicitShutdown};
         try{
             app.InitializeComponent();
+            // This harness pumps the dispatcher explicitly without App.Run.
+            // Async button handlers must resume on the same thread as WPF.
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(app.Dispatcher));
             var timer=Stopwatch.StartNew();
             for(int i=0;i<200;i++)AdaptiveRecognition.Current("ru");
             Console.WriteLine($"PROFILE_CHECK 200 ru ms={timer.Elapsed.TotalMilliseconds:F1}");

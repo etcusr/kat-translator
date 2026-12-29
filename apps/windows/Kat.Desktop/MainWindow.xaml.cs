@@ -272,9 +272,13 @@ public partial class MainWindow : Window
         catch(IOException){return null;}catch(UnauthorizedAccessException){return null;}
     }
     internal TranslationModelPreference TranslationPreference=>translationPreference;
-    internal TranslationModelAvailability TranslationAvailability=>new(
-        File.Exists(Path.Combine(AppContext.BaseDirectory,"KatVoxRuntime.dll")),HasIndexRuntime,
-        RequiredTranslationPresent(false),RequiredTranslationPresent(true));
+    internal TranslationModelAvailability TranslationAvailability=>Availability(IndexCapability.Status());
+    private TranslationModelAvailability Availability(IndexCapability.Readiness state)
+    {
+        var stamp=VoxStamp();
+        return new(File.Exists(Path.Combine(AppContext.BaseDirectory,"KatVoxRuntime.dll")),state.available,
+            stamp is {} f&&f.bytes==VoxPackage.Bytes&&stamp!=invalidVox,state.ready);
+    }
     internal TranslationModelDecision? ResolveTranslation(string source,string target,TranslationModelPreference? preference=null)=>
         TranslationModelRouting.Resolve(preference??translationPreference,source,target,TranslationAvailability);
     private TranslationModelDecision? CurrentTranslation=>ResolveTranslation(CurrentSourceCode,CurrentTargetCode);
@@ -324,13 +328,15 @@ public partial class MainWindow : Window
         try{
             ApplyLanguageScope();
             var state=IndexCapability.Status();
+            var available=Availability(state);
+            bool accurate=TranslationModelRouting.Resolve(translationPreference,CurrentSourceCode,CurrentTargetCode,available)?.Backend==TranslationBackend.Index9B;
             bool online=(voiceMode?voiceAccess:imageMode?imageAccess:textAccess)==TranslationAccess.Online;
-            MoreAccurate.IsEnabled=TranslationModelRouting.QualitySwitchEnabled(CurrentSourceCode,CurrentTargetCode,TranslationAvailability,online,active!=null);
+            MoreAccurate.IsEnabled=TranslationModelRouting.QualitySwitchEnabled(CurrentSourceCode,CurrentTargetCode,available,online,active!=null);
             MoreAccurate.IsChecked=accuratePreference;
             MoreAccurate.ToolTip=online?UiText.T("Index accuracy selection applies to local translation."):UiText.IndexReason(state.reason);
-            if(imageMode)RefreshOcrEngineLabel();
-            else if(voiceMode)RefreshSpeechEngineLabel();
-            else EngineLabel.Text=online?"ChatGPT":UseAccurate?"Index-Translate 9B · "+(index.ActiveBackend??IndexTranslator.BackendName):"VoxNexus · 0.6B · CPU";
+            if(imageMode)EngineLabel.Text=OcrEngineLabel(accurate);
+            else if(voiceMode)RefreshSpeechEngineLabel(accurate);
+            else EngineLabel.Text=online?"ChatGPT":accurate?"Index-Translate 9B · "+(index.ActiveBackend??IndexTranslator.BackendName):"VoxNexus · 0.6B · CPU";
         }finally{updatingAccuracy=false;}
     }
     internal bool CanVoxBenchmark=>!closing&&active==null&&quickWindow==null&&preview==null&&recording==null&&File.Exists(VoxPackage.InstalledPath);
@@ -898,11 +904,6 @@ public partial class MainWindow : Window
         try{var file=new FileInfo(VoxPackage.InstalledPath);return file.Exists&&!file.Attributes.HasFlag(FileAttributes.ReparsePoint)?(file.Length,file.LastWriteTimeUtc):null;}
         catch(IOException){return null;}catch(UnauthorizedAccessException){return null;}
     }
-    private bool RequiredTranslationPresent(bool useIndex)
-    {
-        if(useIndex)return IndexCapability.Status().ready;
-        var stamp=VoxStamp();return stamp is {} f&&f.bytes==VoxPackage.Bytes&&stamp!=invalidVox;
-    }
     private async Task LoadVerifiedVoxCore(CancellationToken token)
     {
         var stamp=VoxStamp();
@@ -946,10 +947,7 @@ public partial class MainWindow : Window
             LocalTranslationRequired&&CurrentTranslation is not {Ready:true};
         if(missing)OpenPanel("Quick setup");
     }
-    private async void TranslateClicked(object sender,RoutedEventArgs e){
-        if(LocalTranslationRequired&&CurrentTranslation is not {Ready:true}){OpenPanel("Quick setup");return;}
-        await RunTranslation();
-    }
+    private async void TranslateClicked(object sender,RoutedEventArgs e)=>await RunTranslation();
     internal void StartAutomaticPreparation()
     {
         // Do not eager-load the large Index model or start a benchmark.
@@ -977,13 +975,13 @@ public partial class MainWindow : Window
     private async Task RunTranslation()
     {
         if(active!=null||quickWindow!=null||capturingQuickSelection||voiceMode||imageMode)return;
-        bool useIndex=UseAccurate;
-        if(LocalTranslationRequired&&CurrentTranslation is not {Ready:true}){OpenPanel("Quick setup");return;}
         if(SourceLanguage.SelectedItem is not Language selectedSource||TargetLanguage.SelectedItem is not Language selectedTarget||string.IsNullOrWhiteSpace(SourceText.Text))
         {StatusText.Text=UiText.T("Choose both languages and enter text.");return;}
         string original=SourceText.Text;var previous=finalText;bool committed=false;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
         bool automatic=selectedSource.Code=="auto";
         bool twoWay=TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled;
+        bool useIndex=false,passthrough=false,needsSetup=false;
+        TranslationTextProbe probe=default;
         var source=selectedSource;var target=selectedTarget;
         var access=textAccess==TranslationAccess.Automatic&&!CurrentRemotePair?TranslationAccess.Offline:textAccess;var trace=new PipelineTrace();int ticket=++generation;var timer=System.Diagnostics.Stopwatch.StartNew();
         var token=new CancellationTokenSource();active=token;Busy(true);
@@ -997,7 +995,11 @@ public partial class MainWindow : Window
             if(twoWay||(allowAutomatic&&automatic))
             {
                 StatusText.Text=UiText.T("Detecting language locally…");
-                using var detection=trace.Measure("Language detection");var detected=await TextLanguageDetector.DetectAsync(original,cancel,HasIndexRuntime);
+                var detected=probe.LocalSource;
+                if(twoWay){
+                    using var detection=trace.Measure("Language detection");
+                    detected=await TextLanguageDetector.DetectAsync(original,cancel,HasIndexRuntime);
+                }
                 if(detected==null||(twoWay&&detected.Code!=source.Code&&detected.Code!=target.Code))
                     throw new InvalidDataException("Cannot confidently detect a supported source. Choose the source language manually.");
                 if(automatic)source=detected;
@@ -1008,8 +1010,12 @@ public partial class MainWindow : Window
         async Task<string> Offline(CancellationToken cancel)
         {
             await ResolveLocal(true,cancel);
+            if(probe.Passthrough){passthrough=true;return original;}
             var actual=ResolveTranslation(source.Code,target.Code);
-            if(actual is not {Ready:true})throw new PlanException(PlanProblem.NoLocalModel);
+            if(actual is not {Ready:true}){
+                needsSetup=true;useIndex=actual?.Backend==TranslationBackend.Index9B;
+                throw new PlanException(PlanProblem.NoLocalModel);
+            }
             useIndex=actual.Value.Backend==TranslationBackend.Index9B;
             if(useIndex)
             {
@@ -1039,13 +1045,17 @@ public partial class MainWindow : Window
         try
         {
             token.Token.ThrowIfCancellationRequested();
-            var route=await PlanRouting.TextAsync(access,onlineApproved,Online,Offline,()=>{previewVersion++;trace.ResetFirst();fellBack=true;online=null;ResultText.Clear();StatusText.Text=UiText.T("ChatGPT unavailable · verified offline fallback…");},token.Token);
+            bool detecting=automatic&&access!=TranslationAccess.Online;
+            if(detecting)StatusText.Text=UiText.T("Detecting language locally…");
+            using(detecting?trace.Measure("Language detection"):null)
+                probe=await TranslationModelRouting.ProbeTextAsync(original,selectedSource,selectedTarget,access,HasIndexRuntime,token.Token,twoWay);
+            var route=await PlanRouting.TextAsync(probe.Access,onlineApproved,Online,Offline,()=>{previewVersion++;trace.ResetFirst();fellBack=true;online=null;ResultText.Clear();StatusText.Text=UiText.T("ChatGPT unavailable · verified offline fallback…");},token.Token);
             token.Token.ThrowIfCancellationRequested();finalText=route.result;finalLanguage=target.Code;ResultText.Text=route.result;
             SourceLabel.Text=LanguageCode(source.Code);ResultLabel.Text=LanguageCode(target.Code);
             if(route.online&&online!=null)
                 StatusText.Text=UiText.T("Translation: ")+$"{timer.Elapsed.TotalSeconds:F2} s · "+UiText.T("Online")+" · "+online.Model+(online.Low?" · fast":"")+$" · first {online.FirstTextSeconds:F2} s";
             else StatusText.Text=UiText.T("Translation: ")+$"{timer.Elapsed.TotalSeconds:F2} s · "+UiText.T("Offline")+(useIndex?" · Index9B "+index.ActiveBackend:"")+(fellBack?UiText.T(" · Auto fallback"):"")+(automatic||twoWay?" · "+source.Code+" → "+target.Code:"");
-            RememberPipeline(trace.Complete("Text",route.online&&online!=null?"ChatGPT · "+online.Model:useIndex?"Index9B · "+index.ActiveBackend:"VoxNexus",fellBack,original,route.result));
+            RememberPipeline(trace.Complete("Text",route.online&&online!=null?"ChatGPT · "+online.Model:passthrough?source.Code+" → "+target.Code:useIndex?"Index9B · "+index.ActiveBackend:"VoxNexus",fellBack,original,route.result));
             if(!LocalHistory.RecordResult("Text",source.Code,target.Code,original,route.result,null,out finalSpeechHistoryId))StatusText.Text+=UiText.T(" · History unavailable");
             finalSource=new(source.Code,selectedSource.Code,selectedTarget.Code);
             committed=true;
@@ -1056,6 +1066,7 @@ public partial class MainWindow : Window
         catch(InvalidDataException e) when(e.Message.StartsWith("Cannot confidently",StringComparison.Ordinal)||e.Message.StartsWith("Index requires",StringComparison.Ordinal)){finalText=previous;finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;ResultText.Text=previous??"";ResultLabel.Text=UiText.T("Translation");StatusText.Text=UiText.T(e.Message);}
         catch(Exception){finalText=previous;finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;ResultText.Text=previous??"";ResultLabel.Text=UiText.T("Translation");StatusText.Text=UiText.T("Translation failed. Nothing partial was saved. Check models, languages and runtime.");if(invalidVox!=null&&invalidVox==VoxStamp())_=Dispatcher.BeginInvoke((Action)(()=>OpenPanel("Quick setup")));}
         finally{Finish(token);if(!closing)UpdateLanguageLabels();}
+        if(!closing&&needsSetup)OpenPanel("Quick setup",quickSetup:automatic||fellBack?new(source.Code,target.Code,false,useIndex,true):null);
         if(!closing&&voiceOutput.Automatic&&committed&&finalText!=null&&SpeechService.ReadyFor(finalLanguage??""))await PlayVoice(finalText,finalLanguage,finalSpeechHistoryId);
         if(runtimePrefs.MemorySaving&&ModelsLoaded)await ReleaseModelsAsync(false);
     }
@@ -1115,8 +1126,7 @@ public partial class MainWindow : Window
         TranslationAccess.Automatic=>UiText.T("Auto Image · local OCR, ChatGPT text when authorized; verified offline fallback."),
         TranslationAccess.Online=>UiText.T("Online Image · local OCR; recognized text only goes to ChatGPT."),
         _=>UiText.T("Choose an image. Processing stays local.")};
-    private string OcrEngineLabel=>"PP-OCRv5 · "+(OcrPackages.ForLanguage(CurrentSourceCode)?.Id["ppocr-v5-".Length..]??UiText.T("Unsupported OCR source"))+" · "+(imageAccess==TranslationAccess.Online?"ChatGPT":(imageAccess==TranslationAccess.Automatic?"ChatGPT / ":"")+(UseAccurate?"Index-Translate 9B":"VoxNexus")+" · CPU");
-    private void RefreshOcrEngineLabel()=>EngineLabel.Text=OcrEngineLabel;
+    private string OcrEngineLabel(bool accurate)=>"PP-OCRv5 · "+(OcrPackages.ForLanguage(CurrentSourceCode)?.Id["ppocr-v5-".Length..]??UiText.T("Unsupported OCR source"))+" · "+(imageAccess==TranslationAccess.Online?"ChatGPT":(imageAccess==TranslationAccess.Automatic?"ChatGPT / ":"")+(accurate?"Index-Translate 9B":"VoxNexus")+" · CPU");
     private async void ImportOcrModel(object sender,RoutedEventArgs e)
     {
         if(!imageMode||active is not null||quickWindow is not null||capturingQuickSelection)return;
@@ -1389,8 +1399,7 @@ public partial class MainWindow : Window
         finally { Finish(token); }
     }
 
-    private string SpeechEngineLabel=>(CurrentSourceCode=="auto"?AutomaticSpeechLanguageLabel:runtimePrefs.Recognition=="Auto"?AutoSpeechStatus:NemoPackages.Find(runtimePrefs.Recognition) is { } pack?pack.Title:runtimePrefs.Recognition=="TinyASR"?"TinyASR v10":"Whisper large-v3 turbo Q8")+" · "+(voiceAccess==TranslationAccess.Online?"ChatGPT":(UseAccurate?"Index9B":"VoxNexus"))+" · CPU";
-    private void RefreshSpeechEngineLabel()=>EngineLabel.Text=SpeechEngineLabel;
+    private void RefreshSpeechEngineLabel(bool? accurate=null)=>EngineLabel.Text=(CurrentSourceCode=="auto"?AutomaticSpeechLanguageLabel:runtimePrefs.Recognition=="Auto"?AutoSpeechStatus:NemoPackages.Find(runtimePrefs.Recognition) is { } pack?pack.Title:runtimePrefs.Recognition=="TinyASR"?"TinyASR v10":"Whisper large-v3 turbo Q8")+" · "+(voiceAccess==TranslationAccess.Online?"ChatGPT":((accurate??UseAccurate)?"Index9B":"VoxNexus"))+" · CPU";
     private bool VoiceReady(out Language source, out Language target)
     {
         source = null!; target = null!;

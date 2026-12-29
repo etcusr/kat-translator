@@ -259,7 +259,6 @@ public partial class QuickWindow : Window
         try{var file=new FileInfo(VoxPackage.InstalledPath);return file.Exists&&file.Length==VoxPackage.Bytes&&!file.Attributes.HasFlag(FileAttributes.ReparsePoint);}
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){return false;}
     }
-    private bool RemoteReady(){try{return remoteConnected();}catch(PlanException){return false;}}
     private async Task OpenRequiredSetup(Language from,Language to,bool voice,bool local){
         if(!voice)QuickSourcePanel.IsExpanded=true;
         QuickStatus.Text=UiText.T("Open Quick setup in Kat to prepare the required models.");
@@ -307,10 +306,10 @@ public partial class QuickWindow : Window
         { recording=null;UpdateMic(false);QuickStatus.Text = UiText.T("Choose both languages and enter text."); return; }
         if(requestAccess==TranslationAccess.Online&&!RemotePair(source.Code,target.Code)){QuickSourcePanel.IsExpanded=true;QuickStatus.Text=UiText.T("Choose a supported online language pair.");return;}
         if(requestAccess==TranslationAccess.Automatic&&!RemotePair(source.Code,target.Code))requestAccess=TranslationAccess.Offline;
-        bool localRequired=requestAccess==TranslationAccess.Offline||capture==null&&requestAccess==TranslationAccess.Automatic&&(!requestApproved||!RemoteReady());
-        if(localRequired&&Resolve(source.Code,target.Code,requestAccurate) is not {Ready:true}){
-            recording=null;UpdateMic(false);await OpenRequiredSetup(source,target,capture!=null,true);return;
+        if(capture!=null&&requestAccess==TranslationAccess.Offline&&Resolve(source.Code,target.Code,requestAccurate) is not {Ready:true}){
+            recording=null;UpdateMic(false);await OpenRequiredSetup(source,target,true,true);return;
         }
+        bool needsSetup=false;
         string original = QuickSourceText.Text;bool wasExpanded=QuickSourcePanel.IsExpanded;
         string? previous = finalText;bool previousOnline=lastOnline;bool committed=false;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
         var trace=new PipelineTrace();int ticket = ++generation;
@@ -389,6 +388,14 @@ public partial class QuickWindow : Window
             }
             string input=QuickSourceText.Text;
             var selectedSource=source;bool automatic=source.Code=="auto";
+            TranslationTextProbe probe=default;
+            if(capture==null){
+                bool detecting=automatic&&requestAccess!=TranslationAccess.Online;
+                if(detecting)QuickStatus.Text=UiText.T("Detecting language locally…");
+                using(detecting?trace.Measure("Language detection"):null)
+                    probe=await TranslationModelRouting.ProbeTextAsync(input,source,target,requestAccess,broadLanguages,token.Token);
+                requestAccess=probe.Access;
+            }
             void Draft(string? text,int version)=>Dispatcher.BeginInvoke((Action)(()=>{
                 if(generation==ticket&&active==token&&!token.IsCancellationRequested&&version==previewVersion){if(!string.IsNullOrWhiteSpace(text))trace.FirstOutput();QuickResultText.Text=text??"";}
             }));
@@ -397,18 +404,16 @@ public partial class QuickWindow : Window
                 source=selectedSource;
                 if(automatic)
                 {
-                    QuickStatus.Text=UiText.T("Detecting language locally…");
-                    using var detector=trace.Measure("Language detection");var detected=await TextLanguageDetector.DetectAsync(input,cancel,broadLanguages);
-                    if(detected==null)throw new InvalidDataException("Cannot confidently detect a supported source. Choose the source language manually.");
-                    source=detected;
+                    source=probe.LocalSource??throw new InvalidDataException("Cannot confidently detect a supported source. Choose the source language manually.");
                 }
+                if(probe.Passthrough){requestAccurate=false;backend=source.Code+" → "+target.Code;return input;}
                 if(completed?.Translation is { } translated)return translated;
                 return await TranslateLocal(input,source,target,cancel,false);
             }
             async Task<string> TranslateLocal(string text,Language from,Language to,CancellationToken cancel,bool live)
             {
                 var actual=Resolve(from.Code,to.Code,requestAccurate);
-                if(actual is not {Ready:true})throw new PlanException(PlanProblem.NoLocalModel);
+                if(actual is not {Ready:true}){needsSetup=capture==null;throw new PlanException(PlanProblem.NoLocalModel);}
                 requestAccurate=actual.Value.Backend==TranslationBackend.Index9B;
                 if(requestAccurate)
                 {
@@ -497,6 +502,7 @@ public partial class QuickWindow : Window
             Busy(false);RefreshSpeak();
             if (closing) Close();
         }
+        if(!closing&&needsSetup)await OpenRequiredSetup(source,target,false,true);
         if(!closing&&automaticSpeech&&voiceOutput!=null&&committed&&finalText!=null&&finalLanguage!=null&&SpeechService.ReadyFor(finalLanguage))
         {
             speakingResult=true;

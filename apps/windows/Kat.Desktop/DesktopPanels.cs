@@ -218,11 +218,13 @@ internal sealed class DesktopPanels : Window
         Start("Translation");
         Note(UiText.T("Verified local packages. Models remain on your device. Download transfers only model files, never translation text."));
         Note(UiText.T("Translation model"));
+        var indexState=IndexCapability.Status();
         var modelChoices=new List<RadioButton>();bool restoringModelChoice=false;
         foreach(var choice in Enum.GetValues<TranslationModelPreference>())
         {
             if(choice==TranslationModelPreference.Index9B&&!main.HasIndexRuntime)continue;
             var option=new RadioButton{Content=choice switch{TranslationModelPreference.Auto=>UiText.T("Auto"),TranslationModelPreference.VoxNexus=>"VoxNexus · 0.6B",_=>"Index-Translate 9B"},GroupName="TranslationModel",Margin=new Thickness(10,5,10,5),IsChecked=main.TranslationPreference==choice};
+            if(choice==TranslationModelPreference.Index9B)option.IsEnabled=indexState.available;
             AutomationProperties.SetAutomationId(option,"TranslationModel."+choice);modelChoices.Add(option);rows.Children.Add(option);
             option.Checked+=(_,_)=>{if(restoringModelChoice)return;if(!main.ChangeTranslationPreference(choice)){restoringModelChoice=true;try{foreach(var radio in modelChoices)radio.IsChecked=AutomationProperties.GetAutomationId(radio)=="TranslationModel."+main.TranslationPreference;}finally{restoringModelChoice=false;}Note(UiText.T("Could not save setting."));}};
         }
@@ -232,8 +234,8 @@ internal sealed class DesktopPanels : Window
         Note(UiText.T("VoxNexus requires the verified local package import."));
         if(main.HasIndexRuntime)
         {
-            PackageRow(ModelDownload.Index,"SettingsIndex","index");
-            var readiness=new TextBlock{Text=UiText.IndexReason(IndexCapability.Status().reason),Foreground=muted,Margin=new Thickness(10),TextWrapping=TextWrapping.Wrap};
+            if(indexState.available||File.Exists(IndexPackage.InstalledPath))PackageRow(ModelDownload.Index,"SettingsIndex","index",indexState.available);
+            var readiness=new TextBlock{Text=UiText.IndexReason(indexState.reason),Foreground=muted,Margin=new Thickness(10),TextWrapping=TextWrapping.Wrap};
             AutomationProperties.SetAutomationId(readiness,"IndexReadiness");rows.Children.Add(readiness);
 
         }
@@ -250,7 +252,8 @@ internal sealed class DesktopPanels : Window
         Start("Downloads");
         Note(UiText.T("Verified local packages. Download transfers only model files, never translation text."));
         ActionRow(UiText.T("Translation · VoxNexus Q4_0")+" ›","DownloadsVox",()=>{if(activeDownload==null)Navigate(Downloads,VoxModel);});
-        if(main.HasIndexRuntime)PackageRow(ModelDownload.Index,"DownloadIndex","index");
+        bool indexAvailable=IndexCapability.Status().available;
+        if(main.HasIndexRuntime&&(indexAvailable||File.Exists(IndexPackage.InstalledPath)))PackageRow(ModelDownload.Index,"DownloadIndex","index",indexAvailable);
         if(main.HasSpeechRuntime)PackageRow(ModelDownload.Whisper,"DownloadWhisper","voice");
         if(main.HasOcrRuntime){PackageRow(ModelDownload.Detector,"DownloadDetector","image");foreach(var model in ModelDownload.OcrRecognitionModels)PackageRow(model,"DownloadOCR."+Path.GetFileNameWithoutExtension(model.Path),"image");}
         ActionRow(UiText.T("Speech recognition")+" ›","DownloadsRecognition",()=>Navigate(Downloads,Recognition));
@@ -562,7 +565,9 @@ internal sealed class DesktopPanels : Window
         pair.Children.Add(primary);Grid.SetColumn(target,1);pair.Children.Add(target);rows.Children.Add(pair);
         var selectedList=new WrapPanel{Margin=new Thickness(9)};rows.Children.Add(selectedList);
         var add=new Button{Content=UiText.T("Add target language")};AutomationProperties.SetAutomationId(add,"SetupAddTarget");rows.Children.Add(add);
-        var index=new CheckBox{Content=UiText.T("More accurate translation")+" · Index9B",IsChecked=main.HasIndexRuntime&&(quickSetup?.Accurate??(localRequired&&main.AccuratePreference)),IsEnabled=main.HasIndexRuntime,Margin=new Thickness(8)};
+        var indexState=IndexCapability.Status();
+        if(main.HasIndexRuntime&&!indexState.available)Note(UiText.IndexReason(indexState.reason));
+        var index=new CheckBox{Content=UiText.T("More accurate translation")+" · Index9B",IsChecked=indexState.available&&(quickSetup?.Accurate??(localRequired&&main.AccuratePreference)),IsEnabled=indexState.available,Margin=new Thickness(8)};
         bool indexTouched=false;
         TranslationModelPreference SetupModelPreference()=>indexTouched?(index.IsChecked==true?TranslationModelPreference.Index9B:TranslationModelPreference.VoxNexus):main.TranslationPreference;
         var speech=new CheckBox{Content=UiText.T("Voice"),IsChecked=main.HasSpeechRuntime&&(quickSetup?.Voice??saved?.Speech??(!setupForCurrentPair||main.IsVoiceMode)),IsEnabled=main.HasSpeechRuntime,Margin=new Thickness(8)};
@@ -623,11 +628,11 @@ internal sealed class DesktopPanels : Window
             catch(OperationCanceledException){failure=UiText.T("Model import cancelled.");}
             catch(Exception){failure=UiText.T("Model import failed: use the exact Kat VoxNexus Q4_0 package.");}
             finally{activeDownload=null;importVox.IsEnabled=back.IsEnabled=primary.IsEnabled=target.IsEnabled=add.IsEnabled=twoWay.IsEnabled=autoVoice.IsEnabled=routePicker.IsEnabled=selectedList.IsEnabled=verify.IsEnabled=remember.IsEnabled=revoke.IsEnabled=true;
-                index.IsEnabled=main.HasIndexRuntime;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;}
+                index.IsEnabled=indexState.available;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;}
             if(IsVisible){Render();if(installed)await Work(false);else if(failure!=null)summary.Text=failure;}
         };
         ActionRow(UiText.T("Local model performance")+" ›","SetupVoxPerformance",()=>{if(activeDownload==null)Navigate(Setup,()=>VoxPerformance(targets.FirstOrDefault()?.Code??main.CurrentTargetCode));});
-        if(main.HasIndexRuntime)ActionRow(UiText.T("Benchmark Index9B locally")+" ›","SetupIndexPerformance",()=>{if(activeDownload==null)Navigate(Setup,IndexPerformance);});
+        if(indexState.available)ActionRow(UiText.T("Benchmark Index9B locally")+" ›","SetupIndexPerformance",()=>{if(activeDownload==null)Navigate(Setup,IndexPerformance);});
         if(quickSetup==null)ActionRow(UiText.T("Models and voices")+" ›","SetupManage",()=>{if(activeDownload==null)Navigate(Setup,Models);});
         void Render()
         {
@@ -658,9 +663,10 @@ internal sealed class DesktopPanels : Window
             summary.Text=string.Format(UiText.T("Missing or invalid: {0} · up to {1} MiB pinned downloads."),missing.Count,(bytes/1048576d).ToString("0.#"));
             if(missing.Any(x=>x.LocalInstall!=null))summary.Text+=" "+UiText.T("Local bundle available · verified on installation");
             if(missing.Any(x=>x.Download==null&&x.LocalInstall==null))summary.Text+=" "+UiText.T("VoxNexus requires the verified local package import.");
-            if(plan?.Requirements.Any(x=>x.Id=="index")==true&&localRequired&&!IndexCapability.Status().ready)summary.Text+=" "+UiText.T("Index requires a verified compatible model and benchmark.");
+            bool indexReady=plan?.Requirements.Any(x=>x.Id=="index")!=true||IndexCapability.Status().ready;
+            if(localRequired&&!indexReady)summary.Text+=" "+UiText.T("Index requires a verified compatible model and benchmark.");
             download.IsEnabled=verified&&missing.Any(x=>x.Download!=null);localInstall.IsEnabled=verified&&missing.Any(x=>x.LocalInstall!=null);localInstall.Visibility=localInstall.IsEnabled?Visibility.Visible:Visibility.Collapsed;
-            apply.IsEnabled=verified&&missing.Count==0&&plan?.Unsupported.Count==0&&(plan?.Requirements.Any(x=>x.Id=="index")!=true||IndexCapability.Status().ready);
+            apply.IsEnabled=verified&&missing.Count==0&&plan?.Unsupported.Count==0&&indexReady;
         }
         async Task Work(bool transfer,bool automatic=false,bool local=false)
         {
@@ -704,7 +710,7 @@ internal sealed class DesktopPanels : Window
             }
             catch(OperationCanceledException){summary.Text=UiText.T("Cancelled. Verified installed files retained; verify again.");}
             catch(Exception){summary.Text=UiText.T(local?"Local bundle verification or installation failed. Existing model retained.":"Download failed. Existing model retained. Check publisher access, storage and retry.");}
-            finally{monitor.Stop();transferView.Finish(pause);activeDownload=null;back.IsEnabled=primary.IsEnabled=target.IsEnabled=add.IsEnabled=twoWay.IsEnabled=autoVoice.IsEnabled=routePicker.IsEnabled=selectedList.IsEnabled=verify.IsEnabled=remember.IsEnabled=revoke.IsEnabled=importVox.IsEnabled=true;index.IsEnabled=main.HasIndexRuntime;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;if(verified)RefreshActions();}
+            finally{monitor.Stop();transferView.Finish(pause);activeDownload=null;back.IsEnabled=primary.IsEnabled=target.IsEnabled=add.IsEnabled=twoWay.IsEnabled=autoVoice.IsEnabled=routePicker.IsEnabled=selectedList.IsEnabled=verify.IsEnabled=remember.IsEnabled=revoke.IsEnabled=importVox.IsEnabled=true;index.IsEnabled=indexState.available;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;if(verified)RefreshActions();}
         }
         add.Click+=(_,_)=>{if(target.SelectedItem is Language l&&l.Code!=(primary.SelectedItem as Language)?.Code&&!targets.Any(x=>x.Code==l.Code)&&targets.Count<15){targets.Add(l);Render();}};
         primary.SelectionChanged+=(_,_)=>Render();
@@ -759,7 +765,7 @@ internal sealed class DesktopPanels : Window
         };
         return button;
     }
-    private void PackageRow(DownloadModel model,string id,string mode)
+    private void PackageRow(DownloadModel model,string id,string mode,bool allowInstall=true)
     {
         var row=new StackPanel{Margin=new Thickness(8,3,8,7)};
         row.Children.Add(new TextBlock{Text=model.Name+" · "+(model.Bytes/1048576d).ToString("0.#")+" MiB",Foreground=Brushes.White,TextWrapping=TextWrapping.Wrap});
@@ -783,7 +789,10 @@ internal sealed class DesktopPanels : Window
             catch(Exception){status.Text=UiText.T("Download failed. Existing model retained. Check publisher access, storage and retry.");}
             finally{transfer.Finish(pause);activeDownload=null;back.IsEnabled=true;download.IsEnabled=true;import.IsEnabled=true;cancel.IsEnabled=false;verify.IsEnabled=remove.IsEnabled=File.Exists(model.Path);main.RefreshModelPackages();}
         };
-        actions.Children.Add(download);actions.Children.Add(cancel);actions.Children.Add(import);actions.Children.Add(verify);actions.Children.Add(remove);row.Children.Add(actions);row.Children.Add(transfer.Element);rows.Children.Add(row);
+        if(allowInstall)actions.Children.Add(download);
+        actions.Children.Add(cancel);
+        if(allowInstall)actions.Children.Add(import);
+        actions.Children.Add(verify);actions.Children.Add(remove);row.Children.Add(actions);row.Children.Add(transfer.Element);rows.Children.Add(row);
     }
     private void Interface()
     {
