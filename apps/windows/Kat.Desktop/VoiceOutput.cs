@@ -44,7 +44,8 @@ internal sealed class VoiceOutput:IDisposable
             // Mac speed changes playback, not the synthesized words. Use the
             // same normal-rate PCM for native rate/pause and for opt-in archive.
             await speech.SpeakAsync(text,language,controlled!=null?1:Speed,async(audio,cancel)=>{
-                var wave=HistoryMedia.Speech(audio);
+                var wave=await Task.Run(()=>HistoryMedia.Speech(audio),cancel);
+                cancel.ThrowIfCancellationRequested();
                 if(controlled!=null){
                     var progress=new Progress<int>(_=>{if(active==token)Changed?.Invoke();});
                     var owned=new HistoryPlaybackControl(()=>((IProgress<int>)progress).Report(0),Array.IndexOf(Rates,Speed));control=owned;
@@ -57,7 +58,7 @@ internal sealed class VoiceOutput:IDisposable
             if(archive.Failed)return false;
             return await Task.Run(()=>LocalHistory.AttachSpeech(archiveId!.Value,text,language,archive.Finish,token.Token),token.Token);
         }
-        catch(OperationCanceledException){return true;}
+        catch(OperationCanceledException) when(token.IsCancellationRequested){return true;}
         finally{control=null;active=null;var done=ended;ended=null;done?.TrySetResult();Changed?.Invoke();}
     }
     // Current capture is kept in memory only. Explicit playback follows the
@@ -76,7 +77,7 @@ internal sealed class VoiceOutput:IDisposable
                 if(Speed!=1)throw new IOException("Selected playback rate unavailable.");
                 await playback(wave,token.Token);
             }
-        }catch(OperationCanceledException){}
+        }catch(OperationCanceledException) when(token.IsCancellationRequested){}
         finally{control=null;active=null;var done=ended;ended=null;done?.TrySetResult();Changed?.Invoke();}
     }
     private static async Task Play(byte[] wave,CancellationToken cancel)

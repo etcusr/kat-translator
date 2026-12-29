@@ -95,23 +95,40 @@ public sealed class SpeechService:IDisposable
             uint magic=BinaryPrimitives.ReadUInt32LittleEndian(result),count=BinaryPrimitives.ReadUInt32LittleEndian(result.AsSpan(4)),rate=BinaryPrimitives.ReadUInt32LittleEndian(result.AsSpan(8));
             if(magic!=Response||rate is <8000 or >48000||count==0||count>rate*120)
                 throw new InvalidDataException("Local voice output incomplete or invalid.");
-            var bytes=new byte[checked((int)count*4)];
-            await output.ReadExactlyAsync(bytes,deadline.Token);
-            var samples=new float[count];Buffer.BlockCopy(bytes,0,samples,0,bytes.Length);
-            if(samples.Any(x=>!float.IsFinite(x)||x< -1||x>1))throw new InvalidDataException("Invalid local voice samples.");
+            var samples=await ReadSamplesAsync(output,(int)count,deadline.Token);
             deadline.Token.ThrowIfCancellationRequested();return new(samples,(int)rate);
         }
         catch{StopWorker();token.ThrowIfCancellationRequested();throw;}
         finally{operation.Release();}
     }
+    // Keep only the final PCM and a small transfer buffer. A full-size
+    // temporary copy would cost another 22 MiB for a 120 s, 48 kHz response.
+    internal static async Task<float[]> ReadSamplesAsync(Stream output,int count,CancellationToken token)
+    {
+        int length=checked(count*sizeof(float));
+        byte[] buffer=new byte[Math.Min(length,64*1024)];
+        float[] samples=new float[count];
+        for(int offset=0;offset<length;offset+=buffer.Length)
+        {
+            token.ThrowIfCancellationRequested();
+            int size=Math.Min(buffer.Length,length-offset);
+            await output.ReadExactlyAsync(buffer.AsMemory(0,size),token);
+            Buffer.BlockCopy(buffer,0,samples,offset,size);
+        }
+        foreach(float sample in samples)
+            if(!float.IsFinite(sample)||sample is < -1 or >1)throw new InvalidDataException("Invalid local voice samples.");
+        return samples;
+    }
     // Actual Windows Supertonic long English regressions were independently
     // observed with two recognizers. The tested word-boundary 48-character cap
     // restores complete article content while starting speech sooner. Keep
     // other languages on their existing route pending equivalent validation.
-    internal static IEnumerable<string> Parts(string text,string language)
+    internal static IEnumerable<string> Parts(string text,string language,CancellationToken token=default)
     {
-        foreach(string value in Regex.Split(text,@"\r?\n+"))
+        token.ThrowIfCancellationRequested();
+        foreach(string value in Regex.Split(text,@"[\r\n\u0085\u2028\u2029]+"))
         {
+            token.ThrowIfCancellationRequested();
             string item=value.Trim();if(item.Length==0)continue;
             bool fits=item.Length<=750&&StrictUtf8.GetByteCount(item)<=8192;
             if(fits&&(language!="en"||item.Length<=48)){yield return item;continue;}
@@ -121,25 +138,55 @@ public sealed class SpeechService:IDisposable
             if(split==null&&fits){yield return item;continue;}
             if(split==null||language=="en"&&split.Value.left+split.Value.separator+split.Value.right!=item)
                 throw new InvalidDataException("Voice text segment is too long. Split it into shorter phrases.");
-            foreach(string part in Parts(split.Value.left,language))yield return part;
-            foreach(string part in Parts(split.Value.right,language))yield return part;
+            foreach(string part in Parts(split.Value.left,language,token))yield return part;
+            foreach(string part in Parts(split.Value.right,language,token))yield return part;
         }
     }
     public async Task SpeakAsync(string text,string language,double speed,Func<SpeechAudio,CancellationToken,Task> playback,CancellationToken token)
     {
+        token.ThrowIfCancellationRequested();
         if(!ReadyFor(language))throw new InvalidOperationException("Install the verified offline voice for this language.");
-        // All pieces are existing text; no omissions or truncation on failure.
-        if(text.Length>100_000||string.IsNullOrWhiteSpace(text))throw new InvalidDataException("No supported voice text.");
-        var parts=Parts(text,language).ToArray();
+        // Validate the entire text before starting the first phrase.
+        if(text.Length>100_000||string.IsNullOrWhiteSpace(text)||text.Contains('\0'))throw new InvalidDataException("No supported voice text.");
         await speakOperation.WaitAsync(token);
         try{
-            foreach(string part in parts)
-            {
-                token.ThrowIfCancellationRequested();
-                var audio=await SynthesizeAsync(part,language,speed,token);
-                token.ThrowIfCancellationRequested();await playback(audio,token);
-            }
+            var parts=await Task.Run(()=>Parts(text,language,token).ToArray(),token);
+            await PlayPartsAsync(parts,(part,ct)=>SynthesizeAsync(part,language,speed,ct),playback,token);
         }finally{speakOperation.Release();}
+    }
+
+    // One synthesis in flight at most, even while playback is paused. The
+    // playback callback stays on the caller's context for the desktop controls.
+    internal static async Task PlayPartsAsync(IReadOnlyList<string> parts,
+        Func<string,CancellationToken,Task<SpeechAudio>> synthesize,
+        Func<SpeechAudio,CancellationToken,Task> playback,CancellationToken token)
+    {
+        if(parts.Count==0)throw new InvalidDataException("No supported voice text.");
+        using var pending=CancellationTokenSource.CreateLinkedTokenSource(token);
+        Task<SpeechAudio> Begin(string part)=>Task.Run(()=>synthesize(part,pending.Token),pending.Token);
+        var audio=await Begin(parts[0]);
+        for(int i=0;i<parts.Count;i++)
+        {
+            token.ThrowIfCancellationRequested();
+            var playing=playback(audio,token);
+            if(i+1==parts.Count||playing.IsFaulted||playing.IsCanceled)
+            {
+                await playing;
+                token.ThrowIfCancellationRequested();
+                return;
+            }
+            var next=Begin(parts[i+1]);
+            try{await playing;token.ThrowIfCancellationRequested();}
+            catch
+            {
+                // A failed device must not leave the worker busy on the next
+                // phrase, or replace the original playback error with its own.
+                pending.Cancel();
+                try{await next;}catch{ /* observe any concurrent synthesis failure */ }
+                throw;
+            }
+            audio=await next;
+        }
     }
     public async Task UnloadAsync()
     {

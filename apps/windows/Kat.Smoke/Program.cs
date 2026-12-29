@@ -68,6 +68,7 @@ if(args.SequenceEqual(new[]{"--live-voice-test"})){await LiveVoiceAcceptance.Run
 if(args.Length==5&&args[0]=="--live-voice-native"){await LiveVoiceAcceptance.Native(args[1],args[2],args[3],args[4]);return;}
 if(args.SequenceEqual(new[]{"--recording-policy-test"})){await RecordingPolicyAcceptance.Run();return;}
 if(args.Length==2&&args[0]=="--recording-vad-test"){await RecordingPolicyAcceptance.ActualVad(args[1]);return;}
+if(args.SequenceEqual(new[]{"--speech-pipeline"})){await SpeechAcceptance.Pipeline();return;}
 if(args.Length==2&&args[0]=="--speech"){await SpeechAcceptance.Run(args[1]);return;}
 if(args.Length==2&&args[0]=="--speech-synthesis"){await SpeechAcceptance.Synthesize(args[1]);return;}
 if(args.Length==2&&args[0]=="--speech-long-check"){await SpeechAcceptance.LongCheck(args[1]);return;}
