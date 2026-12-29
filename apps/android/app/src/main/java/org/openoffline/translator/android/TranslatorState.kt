@@ -855,17 +855,21 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         if(source==to)return original
         val started=System.nanoTime()
         val result=StringBuilder()
+        val whole=original.trim()
         fun translatePiece(raw:String) {
             checkCancelled()
-            val part=raw.trim()
+            val part=if(raw===original)whole else raw.trim()
             if(part.isEmpty())return
             val offset=(System.nanoTime()-started)/1e9
-            val prepared=VoxSpokenClock.prepare(part,source,to,allowUnpunctuatedEnd=part==original.trim())
-            val input=VoxDecimalInput.prepare(prepared,source,to,completeInput=part==original.trim())
-            val committed=result.toString()
-            val separator=if(committed.isEmpty())"" else if('\n' in raw.takeWhile { it.isWhitespace() })"\n" else " "
-            val answer=if(provisional && progress!=null)runtime.translateProvisional(input,source,to) { prefix ->
-                if(cancelled.get() || closed.get())false else {progress(committed+separator+prefix);true}
+            val completeInput=part==whole
+            val prepared=VoxSpokenClock.prepare(part,source,to,allowUnpunctuatedEnd=completeInput)
+            val input=VoxDecimalInput.prepare(prepared,source,to,completeInput=completeInput)
+            val separator=if(result.isEmpty())"" else if('\n' in raw.takeWhile { it.isWhitespace() })"\n" else " "
+            val answer=if(provisional && progress!=null) {
+                val committed=result.toString()+separator
+                runtime.translateProvisional(input,source,to) { prefix ->
+                    if(cancelled.get() || closed.get())false else {progress(committed+prefix);true}
+                }
             } else runtime.translate(input,source,to)
             checkCancelled()
             if(answer==null) {
@@ -875,8 +879,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 return
             }
             if(result.isEmpty()) { if(reportFirstToken)publishFirstToken(offset+answer.firstSeconds) }
-            else result.append(if('\n' in raw.takeWhile { it.isWhitespace() })"\n" else " ")
-            val completeInput = part == original.trim()
+            else result.append(separator)
             val restored = VoxVietnameseStreet.restore(answer.text, part, source, to, completeInput = completeInput)
             val scaled = VoxChineseScale.restore(restored, part, source, to, completeInput = completeInput)
             result.append(VoxExactCount.restore(scaled, part, source, to, completeInput = completeInput))
