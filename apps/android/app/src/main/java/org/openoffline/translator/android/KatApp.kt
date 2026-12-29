@@ -122,13 +122,15 @@ internal fun shareFile(context:Context,file:File,mime:String) {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun KatApp(state:TranslatorState, openedWithText:Boolean, keyboardEntry:Boolean=false, onSharedClose:()->Unit={}, keepAwake:(Boolean)->Unit) {
+@Composable fun KatApp(state:TranslatorState, openedWithText:Boolean, keyboardEntry:Boolean=false, onSharedClose:()->Unit={},
+    editableSelection:String?=null, replaceSelection:()->Unit={}, keepAwake:(Boolean)->Unit) {
     val restored by state.packages.restored.collectAsState()
     val packageStates by state.packages.states.collectAsState()
     var sheet by rememberSaveable { mutableStateOf(if (keyboardEntry) "settings.keyboard" else "") }
     // A repeat check may release the current model. Keep the results interactive
     // and only warm up the final model once the user leaves the wizard.
-    LaunchedEffect(restored,packageStates,state.automaticLoad,state.memorySaving,state.preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
+    val preparationKey=state.preparationKey
+    LaunchedEffect(restored,packageStates,state.automaticLoad,state.memorySaving,preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
         // Let an Activity result (audio/photo picker, permission) finish first on
         // return; automatic warming must never consume the pending real request.
         if(sheet.isEmpty() && !state.busy) {
@@ -139,7 +141,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     // Existing foreground-service downloads keep running. Only a verified partial
     // left by an interrupted previously approved unmetered transfer can resume;
     // a new model, paused/cancelled transfer or metered network never starts here.
-    LaunchedEffect(restored,state.foregroundActive,state.preparationKey,state.busy,state.recording,state.probing,sheet) {
+    LaunchedEffect(restored,state.foregroundActive,preparationKey,state.busy,state.recording,state.probing,sheet) {
         if(restored && state.foregroundActive && sheet.isEmpty() && !state.busy && !state.recording) {
             while(state.hasApprovedResumableDownloads() && state.foregroundActive && !state.busy && !state.recording) {
                 state.tryResumeApprovedDownloads()
@@ -238,6 +240,9 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                             LanguageControls(state,::open)
                             TextPanel(state,true) { open("original") }
                             TextPanel(state,false,pronounce={open("pronunciation")}) { open("translation") }
+                            if(editableSelection != null && state.replacementFor(editableSelection) != null) {
+                                Pill(tr("Заменить выделение"),"text.replaceSelection",true,replaceSelection)
+                            }
                             if(state.planEnabled)Note(state.chatNotice ?: "ChatGPT")
                             PlaybackControls(state);ErrorText(state)
                         }

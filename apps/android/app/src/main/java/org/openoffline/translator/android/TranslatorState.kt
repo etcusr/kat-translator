@@ -376,6 +376,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private var translatingDraft=false
     var input:String get()=inputs[mode].orEmpty(); set(value) {
         if(mode=="text" && inputs[mode]!=value) {
+            if(playing && playbackKey?.startsWith("text:")==true)stopPlayback()
             if(translatingDraft && !cancelled.get()) {
                 cancel()
                 outputs["text"]=""
@@ -389,6 +390,15 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         inputs[mode]=value;translatedAudio.remove(mode);audioRevision++
         directions.remove(mode);retry=null
         if(mode=="voice")importedAudioRetry=null
+    }
+    /** Return only a completed translation of the exact selection supplied by the editor. */
+    internal fun replacementFor(selection: String): String? {
+        if (mode != "text" || busy || recording || provisionalTextPreview != null ||
+            directions["text"] == null || selection != input || output.isBlank()) return null
+        // Preserve the whitespace at both selection boundaries even if the model strips it.
+        val result = selection.takeWhile(Char::isWhitespace) + output.trim() + selection.takeLastWhile(Char::isWhitespace)
+        // Leave room for the activity result envelope. Copy remains available for a large text.
+        return result.takeIf { it.length * 2L + 1024 <= android.os.IBinder.getSuggestedMaxIpcSizeBytes() }
     }
     private val reviewOutput = mutableStateMapOf<String,String>()
     val checkAmounts get() = output.isNotBlank() && reviewOutput[mode] == output
