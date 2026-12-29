@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Kat.Core;
 using System.Buffers.Binary;
 using System.IO;
@@ -14,14 +15,39 @@ internal static class HistoryMedia
     {
         if(samples.Length is <1 or >RecordingSession.MaximumSamples)throw new InvalidDataException("Audio history bounds.");
         byte[] bytes=new byte[44+2*samples.Length];
-        "RIFF"u8.CopyTo(bytes);BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(4),bytes.Length-8);
-        "WAVEfmt "u8.CopyTo(bytes.AsSpan(8));BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(16),16);
-        BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(20),1);BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(22),1);
-        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(24),16000);BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(28),32000);
-        BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(32),2);BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(34),16);
-        "data"u8.CopyTo(bytes.AsSpan(36));BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(40),samples.Length*2);
-        for(int i=0;i<samples.Length;i++){if(!float.IsFinite(samples[i]))throw new InvalidDataException("Invalid PCM.");BinaryPrimitives.WriteInt16LittleEndian(bytes.AsSpan(44+i*2),(short)Math.Clamp(Math.Round(samples[i]*32768),short.MinValue,short.MaxValue));}
+        WriteSpeechHeader(bytes,16000);
+        EncodeInput(samples,bytes.AsSpan(44));
         return bytes;
+    }
+    private static void EncodeInput(ReadOnlySpan<float> samples,Span<byte> output)
+    {
+        for(int i=0;i<samples.Length;i++){
+            if(!float.IsFinite(samples[i]))throw new InvalidDataException("Invalid PCM.");
+            BinaryPrimitives.WriteInt16LittleEndian(output[(i*2)..],(short)Math.Clamp(Math.Round(samples[i]*32768),short.MinValue,short.MaxValue));
+        }
+    }
+
+    // Hash exactly what is written. Do not retain a second full recording
+    // while the window still owns the original float samples.
+    internal static HistoryPayload WriteAudio(Stream destination,float[] samples)
+    {
+        if(samples.Length is <1 or >RecordingSession.MaximumSamples)throw new InvalidDataException("Audio history bounds.");
+        int size=44+2*samples.Length;
+        var block=new byte[Math.Min(size,64*1024)];
+        using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        void Write(int count){
+            destination.Write(block,0,count);
+            hash.AppendData(block,0,count);
+        }
+        WriteSpeechHeader(block,16000,size);
+        Write(44);
+        for(int i=0;i<samples.Length;){
+            int count=Math.Min(block.Length/2,samples.Length-i);
+            EncodeInput(samples.AsSpan(i,count),block);
+            Write(2*count);
+            i+=count;
+        }
+        return new("wav",size,Convert.ToHexString(hash.GetHashAndReset()));
     }
     // Keep the native synthesis rate and the same exact PCM16 quantization
     // formerly used by VoiceOutput, not a resampled or newly synthesized copy.
@@ -39,14 +65,15 @@ internal static class HistoryMedia
         }
         return bytes;
     }
-    internal static void WriteSpeechHeader(byte[] bytes,int rate)
+    internal static void WriteSpeechHeader(byte[] bytes,int rate)=>WriteSpeechHeader(bytes,rate,bytes.Length);
+    private static void WriteSpeechHeader(byte[] bytes,int rate,int totalBytes)
     {
-        "RIFF"u8.CopyTo(bytes);BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(4),bytes.Length-8);
+        "RIFF"u8.CopyTo(bytes);BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(4),totalBytes-8);
         "WAVEfmt "u8.CopyTo(bytes.AsSpan(8));BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(16),16);
         BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(20),1);BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(22),1);
         BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(24),rate);BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(28),rate*2);
         BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(32),2);BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(34),16);
-        "data"u8.CopyTo(bytes.AsSpan(36));BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(40),bytes.Length-44);
+        "data"u8.CopyTo(bytes.AsSpan(36));BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(40),totalBytes-44);
     }
     internal static int ValidateSpeech(byte[] bytes)
     {
@@ -63,6 +90,28 @@ internal static class HistoryMedia
             throw new InvalidDataException("Invalid generated speech rate or duration.");
         return rate;
     }
+    internal static BitmapSource DecodeImage(byte[] bytes,bool thumbnail=false)
+    {
+        using var stream=new MemoryStream(bytes,writable:false);
+        var decoder=BitmapDecoder.Create(stream,BitmapCreateOptions.DelayCreation,BitmapCacheOption.None);
+        if(decoder is not PngBitmapDecoder||decoder.Frames.Count!=1)throw new InvalidDataException("Invalid retained PNG.");
+        var frame=decoder.Frames[0];
+        int w=frame.PixelWidth,h=frame.PixelHeight;
+        if(w<=0||h<=0||(long)w*h>OcrImage.MaximumPixels)throw new InvalidDataException("Image bounds.");
+        stream.Position=0;
+        var image=new BitmapImage();
+        image.BeginInit();
+        if(thumbnail){
+            // Constrain the longer axis, including very tall screenshots.
+            if(w*140L>=h*240L)image.DecodePixelWidth=Math.Min(w,240);
+            else image.DecodePixelHeight=Math.Min(h,140);
+        }
+        image.CacheOption=BitmapCacheOption.OnLoad;
+        image.StreamSource=stream;
+        image.EndInit();image.Freeze();
+        return image;
+    }
+
     internal static byte[] Image(OcrImage image)
     {
         image.Validate();

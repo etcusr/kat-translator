@@ -15,7 +15,7 @@ public partial class QuickWindow : Window
     private readonly WhisperRecognizer recognizer;
     private readonly TinyRecognizer? tiny;
     private readonly NemoRecognizer? nemo;
-    private readonly string recognition;
+    private string recognition;
     private readonly PlanConnection? plan;
     private TranslationAccess access;
     private bool approved;
@@ -35,7 +35,7 @@ public partial class QuickWindow : Window
     private readonly VoiceOutput? voiceOutput;
     private readonly int recordingLimitSeconds;
     private readonly Action<PipelineSnapshot>? reportPipeline;
-    private string? finalLanguage;
+    private string? finalLanguage,finalSourceChoice;
     private Guid? finalSpeechHistoryId;
     private bool lastOnline;
     private readonly bool hasSpeechRuntime;
@@ -48,6 +48,7 @@ public partial class QuickWindow : Window
     private readonly string? initialSourceCode,initialTargetCode;
     private readonly bool initialAutoCopy;
     private bool automaticSpeech;
+    private bool speakingResult;
     private readonly bool initialAutomaticSpeech;
     private readonly double? initialPositionX,initialPositionY;
     private readonly QuickPreferences preferences;
@@ -75,10 +76,11 @@ public partial class QuickWindow : Window
         startedWithSelection = !string.IsNullOrWhiteSpace(selected);
         preferences = QuickPreferences.Load(this.useIndex);
         InitializeComponent();
+        QuickShortcutHint.Text=this.shortcuts.Submit is {} submit?"Ctrl+V · "+submit:"Ctrl+V";
         holdRecording=new(this,QuickMic,()=>this.holdToRecord,()=>recording!=null,
             ()=>RecordClicked(QuickMic,new RoutedEventArgs()),()=>RecordClicked(QuickMic,new RoutedEventArgs()),()=>CancelClicked(QuickMic,new RoutedEventArgs()));
         automaticSpeech=preferences.AutomaticSpeech??true;initialAutomaticSpeech=automaticSpeech;
-        if(voiceOutput!=null){voiceOutput.Changed+=RefreshSpeak;Closed+=(_,_)=>{voiceOutput.Changed-=RefreshSpeak;voiceOutput.Stop();};}
+        if(voiceOutput!=null){voiceOutput.Changed+=RefreshSpeak;Closed+=(_,_)=>{voiceOutput.Changed-=RefreshSpeak;if(speakingResult)voiceOutput.Stop();};}
         var languages=broadLanguages?IndexLanguages.All:VoxPackage.Languages;
         QuickSourceLanguage.ItemsSource=TextLanguageDetector.Available?new[]{TextLanguageDetector.Automatic}.Concat(languages):languages;
         QuickTargetLanguage.ItemsSource=languages;
@@ -91,18 +93,19 @@ public partial class QuickWindow : Window
         QuickSourceText.Text = selected ?? "";
         QuickSourcePanel.IsExpanded = externalLaunch||!startedWithSelection;
         if(!QuickSourcePanel.IsExpanded)MinHeight=140;else MinHeight=300;
-        QuickSourcePanel.Expanded+=(_,_)=>{QuickFooter.Visibility=System.Windows.Visibility.Visible;MinHeight=300;};
-        QuickSourcePanel.Collapsed+=(_,_)=>{QuickFooter.Visibility=System.Windows.Visibility.Collapsed;MinHeight=140;};
+        QuickSourcePanel.Expanded+=(_,_)=>ShowEditor();
+        QuickSourcePanel.Collapsed+=(_,_)=>{QuickExpandSource.Visibility=Visibility.Visible;QuickFooter.Visibility=Visibility.Collapsed;MinHeight=140;};
+        QuickExpandSource.Visibility=QuickSourcePanel.IsExpanded?Visibility.Collapsed:Visibility.Visible;
         QuickFooter.Visibility=QuickSourcePanel.IsExpanded?Visibility.Visible:Visibility.Collapsed;
-        QuickSourceText.TextChanged+=(_,_)=>{QuickPlaceholder.Visibility=string.IsNullOrEmpty(QuickSourceText.Text)?Visibility.Visible:Visibility.Collapsed;QuickTranslate.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);};
+        QuickSourceText.TextChanged+=(_,_)=>{InvalidateResult();QuickPlaceholder.Visibility=string.IsNullOrEmpty(QuickSourceText.Text)?Visibility.Visible:Visibility.Collapsed;QuickTranslate.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);};
         QuickPlaceholder.Visibility=string.IsNullOrEmpty(QuickSourceText.Text)?Visibility.Visible:Visibility.Collapsed;
         QuickTranslate.IsEnabled=!string.IsNullOrWhiteSpace(QuickSourceText.Text);
         RefreshSpeak();
         UpdateMic(false);RefreshQuickAccess();
-        QuickTargetLanguage.SelectionChanged+=(_,_)=>UpdateMic(active!=null);
+        QuickTargetLanguage.SelectionChanged+=(_,_)=>{InvalidateResult(pairOnly:true);UpdateMic(active!=null);RefreshSpeak();};
         QuickTargetLanguage.UserSelected+=async(_,_)=>{if(!QuickSourcePanel.IsExpanded)await Run();};
         QuickSourceLanguage.UserSelected+=async(_,_)=>{if(!QuickSourcePanel.IsExpanded)await Run();};
-        QuickSourceLanguage.SelectionChanged+=(_,_)=>{UpdateMic(active!=null);QuickSwap.IsEnabled=active==null&&(QuickSourceLanguage.SelectedItem as Language)?.Code!="auto";};
+        QuickSourceLanguage.SelectionChanged+=(_,_)=>{InvalidateResult(pairOnly:true);UpdateMic(active!=null);QuickSwap.IsEnabled=active==null&&(QuickSourceLanguage.SelectedItem as Language)?.Code!="auto";};
         QuickSwap.IsEnabled=(QuickSourceLanguage.SelectedItem as Language)?.Code!="auto";
         initialWork=SystemParameters.WorkArea;
         positionX=QuickGeometry.Valid(preferences.PositionX)?preferences.PositionX:null;
@@ -123,6 +126,28 @@ public partial class QuickWindow : Window
             else if(startedWithSelection){QuickStatus.Text=UiText.T("Text opened. Review it and press Translate.");QuickSourceText.Focus();}
             else { QuickStatus.Text = this.access==TranslationAccess.Offline?UiText.T("Enter text to translate offline."):this.access==TranslationAccess.Automatic?UiText.T("Enter text · Auto (ChatGPT or offline)."):UiText.T("Enter text · Online (ChatGPT)."); QuickSourceText.Focus(); }
         };
+    }
+
+    private void ExpandSource(object sender,RoutedEventArgs e)
+    {
+        QuickSourcePanel.IsExpanded=true;
+        QuickSourceText.Focus();
+    }
+
+    private void ShowEditor()
+    {
+        QuickExpandSource.Visibility=Visibility.Collapsed;
+        QuickFooter.Visibility=Visibility.Visible;
+        QuickCancel.Visibility=active!=null?Visibility.Visible:Visibility.Collapsed;
+        MinHeight=300;
+        if(!startedWithSelection||WindowState!=WindowState.Normal)return;
+        // Make room for the original and the action row on the window's current
+        // monitor. Programmatic expansion must not overwrite the saved position.
+        var work=KatDialog.WorkArea(this);
+        double height=Math.Min(Math.Max(Height,initialSize.Height+148),Math.Max(MinHeight,work.Height-2*QuickGeometry.Inset));
+        double top=work.Top+QuickGeometry.Inset;
+        Top=Math.Clamp(Top,top,Math.Max(top,work.Bottom-QuickGeometry.Inset-height));
+        Height=height;
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -191,17 +216,42 @@ public partial class QuickWindow : Window
     private static Language Pick(IReadOnlyList<Language> languages,string? saved, Language? fallback, string code) =>
         languages.FirstOrDefault(l=>l.Code==saved)??languages.FirstOrDefault(l=>l.Code==fallback?.Code)??languages.First(l=>l.Code==code);
 
+    // Keep an unchanged result on cancellation or retry, but never restore it
+    // over a different draft. Recognition previews write the editor while busy.
+    private void InvalidateResult(bool pairOnly=false)
+    {
+        if(active!=null||finalText==null)return;
+        if(pairOnly&&finalSourceChoice==(QuickSourceLanguage.SelectedItem as Language)?.Code&&
+            finalLanguage==(QuickTargetLanguage.SelectedItem as Language)?.Code)return;
+        if(speakingResult)voiceOutput?.Stop();
+        finalText=finalSourceChoice=finalLanguage=null;finalSpeechHistoryId=null;
+        QuickResultText.Clear();QuickStatus.Text="";
+        QuickShare.IsEnabled=QuickCopy.IsEnabled=false;
+        QuickCopy.Visibility=QuickCopied.Visibility=Visibility.Collapsed;
+    }
+
+    internal void RefreshRecognitionChoice(string choice)
+    {
+        recognition=choice;
+        UpdateMic(active!=null);
+    }
+
     private void RefreshSpeak()
     {
-        QuickSpeak.IsEnabled=voiceOutput!=null&&(active==null||finalText!=null);
-        KatIcon.Set(QuickSpeak,automaticSpeech?"Speaker":"SpeakerOff",19);
-        QuickSpeak.Foreground=automaticSpeech?(System.Windows.Media.Brush)FindResource("Accent"):(System.Windows.Media.Brush)FindResource("Muted");
-        System.Windows.Automation.AutomationProperties.SetItemStatus(QuickSpeak,automaticSpeech?UiText.T("Enabled"):UiText.T("Disabled"));
+        var target=(QuickTargetLanguage.SelectedItem as Language)?.Code??"";
+        bool supported=voiceOutput!=null&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Supports(target);
+        bool ready=supported&&SpeechVoicePackage.Installed;
+        bool enabled=automaticSpeech&&ready;
+        QuickSpeak.IsEnabled=ready||speakingResult&&voiceOutput?.Playing==true;
+        KatIcon.Set(QuickSpeak,enabled?"Speaker":"SpeakerOff",19);
+        QuickSpeak.Foreground=(System.Windows.Media.Brush)FindResource(enabled?"Accent":"Muted");
+        QuickSpeak.ToolTip=UiText.T(!supported?"Offline voice unavailable":!ready?"Install verified offline voices in Settings":"Speak automatically");
+        System.Windows.Automation.AutomationProperties.SetItemStatus(QuickSpeak,enabled?UiText.T("Enabled"):UiText.T("Disabled"));
     }
     private void QuickSpeakClicked(object sender,RoutedEventArgs e)
     {
-        if(voiceOutput==null||active!=null&&finalText==null)return;
-        automaticSpeech=!automaticSpeech;if(!automaticSpeech)voiceOutput.Stop();RefreshSpeak();
+        if(voiceOutput==null||!QuickSpeak.IsEnabled)return;
+        automaticSpeech=!automaticSpeech;if(!automaticSpeech&&speakingResult)voiceOutput.Stop();RefreshSpeak();
     }
     private void QuickCloseClicked(object sender,RoutedEventArgs e)=>Close();
     private void Busy(bool busy)
@@ -210,7 +260,7 @@ public partial class QuickWindow : Window
         QuickSourceLanguage.IsEnabled = QuickTargetLanguage.IsEnabled = !busy;
         QuickSwap.IsEnabled=!busy&&(QuickSourceLanguage.SelectedItem as Language)?.Code!="auto";
         QuickSourceText.IsReadOnly = busy;
-        QuickAutoCopy.IsEnabled=!busy;QuickTranslate.IsEnabled=!busy&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);
+        QuickAutoCopy.IsEnabled=!busy;QuickTranslate.Visibility=busy?Visibility.Collapsed:Visibility.Visible;QuickTranslate.IsEnabled=!busy&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);
         QuickCancel.IsEnabled = busy;QuickCancel.Visibility=busy&&QuickSourcePanel.IsExpanded?Visibility.Visible:Visibility.Collapsed;if(busy)QuickCopied.Visibility=Visibility.Collapsed;
         RefreshQuickAccess();UpdateMic(busy);
         QuickCopy.IsEnabled = !busy && finalText is not null;QuickCopy.Visibility=QuickCopy.IsEnabled?Visibility.Visible:Visibility.Collapsed;QuickShare.IsEnabled=!busy&&NativeShare.Available&&finalText!=null;
@@ -232,14 +282,14 @@ public partial class QuickWindow : Window
         try{var file=new FileInfo(VoxPackage.InstalledPath);return file.Exists&&file.Length==VoxPackage.Bytes&&!file.Attributes.HasFlag(FileAttributes.ReparsePoint);}
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){return false;}
     }
-    private bool RemoteReady(){try{return remoteConnected();}catch(PlanException){return false;}}
     private async Task OpenRequiredSetup(Language from,Language to,bool voice,bool local){
+        if(!voice)QuickSourcePanel.IsExpanded=true;
         QuickStatus.Text=UiText.T("Open Quick setup in Kat to prepare the required models.");
         if(requestSetup==null||setupRunning)return;
         setupRunning=true;UpdateMic(true);QuickTranslate.IsEnabled=false;
         try{await requestSetup(new(from.Code,to.Code,voice,local&&Resolve(from.Code,to.Code,voice?speechUseIndex:useIndex)?.Backend==TranslationBackend.Index9B,local));}
         catch(Exception){QuickStatus.Text=UiText.T("Could not open Quick setup.");}
-        finally{setupRunning=false;UpdateMic(false);QuickTranslate.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);}
+        finally{setupRunning=false;UpdateMic(false);RefreshSpeak();QuickTranslate.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);}
     }
     private void UpdateMic(bool busy)
     {
@@ -277,12 +327,12 @@ public partial class QuickWindow : Window
         if (QuickSourceLanguage.SelectedItem is not Language source || QuickTargetLanguage.SelectedItem is not Language target ||
             (capture is null&&string.IsNullOrWhiteSpace(QuickSourceText.Text)))
         { recording=null;UpdateMic(false);QuickStatus.Text = UiText.T("Choose both languages and enter text."); return; }
-        if(requestAccess==TranslationAccess.Online&&!RemotePair(source.Code,target.Code)){QuickStatus.Text=UiText.T("Choose a supported online language pair.");return;}
+        if(requestAccess==TranslationAccess.Online&&!RemotePair(source.Code,target.Code)){QuickSourcePanel.IsExpanded=true;QuickStatus.Text=UiText.T("Choose a supported online language pair.");return;}
         if(requestAccess==TranslationAccess.Automatic&&!RemotePair(source.Code,target.Code))requestAccess=TranslationAccess.Offline;
-        bool localRequired=requestAccess==TranslationAccess.Offline||capture==null&&requestAccess==TranslationAccess.Automatic&&(!requestApproved||!RemoteReady());
-        if(localRequired&&Resolve(source.Code,target.Code,requestAccurate) is not {Ready:true}){
-            recording=null;UpdateMic(false);await OpenRequiredSetup(source,target,capture!=null,true);return;
+        if(capture!=null&&requestAccess==TranslationAccess.Offline&&Resolve(source.Code,target.Code,requestAccurate) is not {Ready:true}){
+            recording=null;UpdateMic(false);await OpenRequiredSetup(source,target,true,true);return;
         }
+        bool needsSetup=false;
         string original = QuickSourceText.Text;bool wasExpanded=QuickSourcePanel.IsExpanded;
         string? previous = finalText;bool previousOnline=lastOnline;bool committed=false;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
         var trace=new PipelineTrace();int ticket = ++generation;
@@ -317,7 +367,7 @@ public partial class QuickWindow : Window
                 }
                 void Preview(LiveVoiceResult draft)
                 {
-                    if(closing||active!=token||token.IsCancellationRequested)return;
+                    if(committed||closing||active!=token||token.IsCancellationRequested)return;
                     QuickSourcePanel.IsExpanded=true;QuickCancel.Visibility=Visibility.Visible;
                     QuickSourceText.Text=draft.Speech.Text;QuickSourceText.ScrollToEnd();
                     if(!string.IsNullOrEmpty(draft.Translation)){
@@ -361,6 +411,14 @@ public partial class QuickWindow : Window
             }
             string input=QuickSourceText.Text;
             var selectedSource=source;bool automatic=source.Code=="auto";
+            TranslationTextProbe probe=default;
+            if(capture==null){
+                bool detecting=automatic&&requestAccess!=TranslationAccess.Online;
+                if(detecting)QuickStatus.Text=UiText.T("Detecting language locally…");
+                using(detecting?trace.Measure("Language detection"):null)
+                    probe=await TranslationModelRouting.ProbeTextAsync(input,source,target,requestAccess,broadLanguages,token.Token);
+                requestAccess=probe.Access;
+            }
             void Draft(string? text,int version)=>Dispatcher.BeginInvoke((Action)(()=>{
                 if(generation==ticket&&active==token&&!token.IsCancellationRequested&&version==previewVersion){if(!string.IsNullOrWhiteSpace(text))trace.FirstOutput();QuickResultText.Text=text??"";}
             }));
@@ -369,18 +427,16 @@ public partial class QuickWindow : Window
                 source=selectedSource;
                 if(automatic)
                 {
-                    QuickStatus.Text=UiText.T("Detecting language locally…");
-                    using var detector=trace.Measure("Language detection");var detected=await TextLanguageDetector.DetectAsync(input,cancel,broadLanguages);
-                    if(detected==null)throw new InvalidDataException("Cannot confidently detect a supported source. Choose the source language manually.");
-                    source=detected;
+                    source=probe.LocalSource??throw new InvalidDataException("Cannot confidently detect a supported source. Choose the source language manually.");
                 }
+                if(probe.Passthrough){requestAccurate=false;backend=source.Code+" → "+target.Code;return input;}
                 if(completed?.Translation is { } translated)return translated;
                 return await TranslateLocal(input,source,target,cancel,false);
             }
             async Task<string> TranslateLocal(string text,Language from,Language to,CancellationToken cancel,bool live)
             {
                 var actual=Resolve(from.Code,to.Code,requestAccurate);
-                if(actual is not {Ready:true})throw new PlanException(PlanProblem.NoLocalModel);
+                if(actual is not {Ready:true}){needsSetup=capture==null;throw new PlanException(PlanProblem.NoLocalModel);}
                 requestAccurate=actual.Value.Backend==TranslationBackend.Index9B;
                 if(requestAccurate)
                 {
@@ -428,8 +484,14 @@ public partial class QuickWindow : Window
             if(actualSpeech!=null)QuickStatus.Text+=" · "+actualSpeech;
             if(automatic||automaticSpeechLanguage)QuickStatus.Text+=" · "+source.Code+" → "+target.Code;
             reportPipeline?.Invoke(trace.Complete("Quick",actualSpeech is null?backend:actualSpeech+" · "+backend,fellBack,input,result));
-            if(!LocalHistory.RecordResult(capture is null?"Text":"Voice",source.Code,target.Code,input,result,retainedPcm==null?null:()=>HistoryMedia.Audio(retainedPcm),out finalSpeechHistoryId))QuickStatus.Text+=UiText.T(" · History unavailable");
+            finalSourceChoice=(QuickSourceLanguage.SelectedItem as Language)?.Code;
             committed=true;
+            ++previewVersion;QuickCancel.IsEnabled=false;
+            var history=retainedPcm!=null
+                ?await LocalHistory.Store.RecordVoiceAsync(source.Code,target.Code,input,result,retainedPcm)
+                :await LocalHistory.Store.RecordTextAsync(source.Code,target.Code,input,result);
+            finalSpeechHistoryId=history.id;
+            if(!history.saved)QuickStatus.Text+=UiText.T(" · History unavailable");
         }
         catch (OperationCanceledException)
         {
@@ -459,14 +521,22 @@ public partial class QuickWindow : Window
         finally
         {
             if(capture!=null&&!committed){QuickSourceText.Text=original;QuickSourcePanel.IsExpanded=wasExpanded;}
+            // Show the editor and Translate immediately after a failed selection.
+            if(capture==null&&!committed&&!closing)QuickSourcePanel.IsExpanded=true;
             recording=null;holdRecording.Complete();
             if (active == token) { active = null; ++generation; }
             token.Dispose();
             Busy(false);RefreshSpeak();
             if (closing) Close();
         }
-        if(!closing&&automaticSpeech&&voiceOutput!=null&&committed&&finalText!=null&&finalLanguage!=null)
-        {try{if(!await voiceOutput.Toggle(finalText,finalLanguage,()=>index?.UnloadAsync()??Task.CompletedTask,finalSpeechHistoryId))QuickStatus.Text+=UiText.T(" · History unavailable");}catch(Exception){QuickStatus.Text=UiText.T("Local voice unavailable. Verify offline voices.");}}
+        if(!closing&&needsSetup)await OpenRequiredSetup(source,target,false,true);
+        if(!closing&&automaticSpeech&&voiceOutput!=null&&committed&&finalText!=null&&finalLanguage!=null&&SpeechService.ReadyFor(finalLanguage))
+        {
+            speakingResult=true;
+            try{if(!await voiceOutput.Toggle(finalText,finalLanguage,()=>index?.UnloadAsync()??Task.CompletedTask,finalSpeechHistoryId))QuickStatus.Text+=UiText.T(" · History unavailable");}
+            catch(Exception){QuickStatus.Text=UiText.T("Local voice unavailable. Verify offline voices.");}
+            finally{speakingResult=false;RefreshSpeak();}
+        }
     }
 
     private void CopyComplete()
@@ -475,11 +545,12 @@ public partial class QuickWindow : Window
         try { Clipboard.SetText(finalText); QuickCopied.Visibility=Visibility.Visible; QuickStatus.Text = UiText.T("Translation copied · ")+(lastOnline?UiText.T("Online"):UiText.T("Offline")); }
         catch (System.Runtime.InteropServices.COMException) { QuickStatus.Text = UiText.T("Clipboard busy. Try Copy again."); }
     }
-    private async void Swap(object sender, RoutedEventArgs e)
+    private void Swap(object sender, RoutedEventArgs e)
     {
         if (active is not null) return;
         object? from = QuickSourceLanguage.SelectedItem;
         if((from as Language)?.Code=="auto")return;
+        QuickSourcePanel.IsExpanded=true;
         QuickSourceLanguage.SelectedItem = QuickTargetLanguage.SelectedItem;
         QuickTargetLanguage.SelectedItem = from;
     }
@@ -496,18 +567,27 @@ public partial class QuickWindow : Window
     private void CopyClicked(object sender, RoutedEventArgs e) { if (active is null) CopyComplete(); }
     private async void SourceKeyDown(object sender, KeyEventArgs e)
     {
-        if(shortcuts.Matches(DesktopShortcutAction.Submit,e))
-        { e.Handled = true; await Run(); }
+        if(!shortcuts.Matches(DesktopShortcutAction.Submit,e))return;
+        e.Handled=true;
+        if(!e.IsRepeat&&QuickTranslate.IsEnabled)await Run();
     }
     private void WindowKeyDown(object sender, KeyEventArgs e)
     {
-        if(shortcuts.Matches(DesktopShortcutAction.Cancel,e)) { e.Handled = true; if(holdRecording.IsHolding)holdRecording.Abort();else Close(); }
+        if(!(holdRecording.IsHolding&&e.Key==Key.Escape)&&!shortcuts.Matches(DesktopShortcutAction.Cancel,e))return;
+        e.Handled=true;
+        if(e.IsRepeat||closing)return;
+        if(holdRecording.IsHolding)holdRecording.Abort();
+        else if(active==null)Close();
+        else if(QuickCancel.IsEnabled)CancelClicked(this,new RoutedEventArgs());
     }
     protected override void OnClosing(CancelEventArgs e)
     {
-        if (active is not null)
+        if (active is {} pending)
         {
-            closing = true; active.Cancel(); e.Cancel = true; return;
+            // Cancel may finish Run inline. In that case this very Close can
+            // finish; asking WPF to close again inside OnClosing would throw.
+            pending.Cancel();
+            if(active!=null){closing=true;e.Cancel=true;return;}
         }
         // Selected-text estimates and a system display clamp never overwrite
         // the last deliberate manual size. Native move/resize messages alone

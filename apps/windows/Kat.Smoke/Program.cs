@@ -44,20 +44,49 @@ if(args.SequenceEqual(new[]{"--setup-policy"})){
     var required=LanguageSetupPlan.Build("en",new[]{"ru"},false,false,true,false,"Whisper",true,true,true,true,true,true);
     if(required.Unsupported.Count!=0||required.Requirements.Any(x=>x.Id==OcrPackages.Russian.Id)||!required.Requirements.Any(x=>x.Id==OcrPackages.English.Id))
         throw new Exception("Current-mode OCR requested unrelated language download.");
-    Console.WriteLine("LANGUAGE_SETUP_POLICY_PASS exact unique model requirements, no v3 Auto, unsupported/runtime and import-only gates.");return;
+    SetupPlan VoicePair(bool reverse)=>LanguageSetupPlan.Build("zh",new[]{"en"},false,false,false,true,"Auto",
+        true,true,true,true,true,requiredCurrentPair:true,requiresTranslation:false,includeReverse:reverse);
+    if(VoicePair(false).Unsupported.Count!=0||!VoicePair(true).Unsupported.SequenceEqual(new[]{"TTS: zh"}))
+        throw new Exception("Two-way voice setup ignored the reverse output language.");
+    Console.WriteLine("LANGUAGE_SETUP_POLICY_PASS exact unique model requirements, two-way voice, no v3 Auto, unsupported/runtime and import-only gates.");return;
 }
 if(args.SequenceEqual(new[]{"--model-management"})){await Kat.Smoke.ModelManagementAcceptance.Run();return;}
+if(args.SequenceEqual(new[]{"--model-import"})){await ModelImportAcceptance.RunAsync();return;}
+if(args.SequenceEqual(new[]{"--model-import-timing"})){await ModelImportAcceptance.Timing();return;}
+if(args.SequenceEqual(new[]{"--audio-import"})){await AudioImportAcceptance.RunAsync();return;}
+if(args.Length==2&&args[0]=="--repeated-paragraphs"){await RepeatedParagraphAcceptance.Run(args[1]);return;}
 if(args.SequenceEqual(new[]{"--translation-model-routing"})){Kat.Smoke.TranslationModelRoutingAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--ocr-reading-order"})){OcrReadingOrderAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--voice-translation-access"})){await Kat.Smoke.VoiceTranslationAccessAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--overlay-palette"})){Kat.Smoke.OverlayPaletteAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--image-overlay-policy"})){ImageQualityAcceptance.Policy();return;}
 if(args.SequenceEqual(new[]{"--image-quality-compare"})){await ImageQualityAcceptance.Compare();return;}
+if(args.SequenceEqual(new[]{"--speech-overlap"})){Kat.Smoke.BoundaryAcceptance.Overlap();return;}
+if(args.SequenceEqual(new[]{"--worker-pcm"})){WorkerAudioAcceptance.Policy();return;}
+if(args.Length==2&&args[0]=="--worker-pcm-native"){await WorkerAudioAcceptance.Native(args[1]);return;}
+if(args.Length==3&&args[0]=="--whisper-timing"){
+    using var recognizer=new WhisperRecognizer();
+    var speech=await WaveInput.ReadAsync(args[2],CancellationToken.None);
+    await recognizer.PreloadAsync(args[1],CancellationToken.None);
+    for(int pass=0;pass<2;pass++){
+        var clock=System.Diagnostics.Stopwatch.StartNew();
+        var value=await recognizer.RecognizeAsync(args[1],speech,"ru",CancellationToken.None);
+        clock.Stop();
+        if(string.IsNullOrWhiteSpace(value))throw new InvalidDataException("Empty Whisper result.");
+        var digest=System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value));
+        Console.WriteLine($"WHISPER_TIMING cpus={Environment.ProcessorCount} pass={pass+1} samples={speech.Length} ms={clock.ElapsedMilliseconds} transcript_sha256={Convert.ToHexString(digest)}");
+    }
+    return;
+}
+if(args.Length==2&&args[0]=="--literal-text"){await Kat.Smoke.BoundaryAcceptance.LiteralText(args[1]);return;}
+if(args.SequenceEqual(new[]{"--lid-quality"})){await Kat.Smoke.BoundaryAcceptance.Detect();return;}
 if(args.SequenceEqual(new[]{"--auto-asr-policy"})){AutoSpeechAcceptance.Policy();return;}
 if(args.SequenceEqual(new[]{"--adaptive-asr-policy"})){AdaptiveSpeechAcceptance.Policy();return;}
 if(args.Length==2&&args[0]=="--adaptive-asr-fast"){await AdaptiveSpeechAcceptance.Actual(args[1]);return;}
 if(args.Length==2&&args[0]=="--adaptive-asr-full"){await AdaptiveSpeechAcceptance.Actual(args[1],true);return;}
 if(args.Length==2&&args[0]=="--auto-asr-route"){await AutoSpeechAcceptance.Route(args[1]);return;}
+if(args.Length==2&&args[0]=="--asr-compare-ru"){await AutoSpeechAcceptance.CompareRussian(args[1]);return;}
+if(args.Length==2&&args[0]=="--auto-asr-specialists"){await AutoSpeechAcceptance.PublicSubset(args[1],specialists:true);return;}
 if(args.Length==2&&args[0]=="--auto-asr-whisper"){await AutoSpeechAcceptance.PublicSubset(args[1]);return;}
 if(args.Length==2&&args[0]=="--auto-asr-tiny-qualification"){await AutoSpeechAcceptance.PublicSubset(args[1],true);return;}
 if(args.Length==3&&args[0]=="--asr-memory"){await AsrMemoryAcceptance.Run(args[1],args[2]);return;}
@@ -66,8 +95,9 @@ if(args.Length==4&&args[0] is "--nemo" or "--nemo-mini"){await NemoAcceptance.Ru
 if(args.Length==4&&args[0] is "--tiny" or "--tiny-mini" or "--tiny-long"){await TinyAcceptance.Run(args[1],args[2],args[3],args[0]=="--tiny-mini",args[0]=="--tiny");return;}
 if(args.SequenceEqual(new[]{"--live-voice-test"})){await LiveVoiceAcceptance.Run();return;}
 if(args.Length==5&&args[0]=="--live-voice-native"){await LiveVoiceAcceptance.Native(args[1],args[2],args[3],args[4]);return;}
-if(args.SequenceEqual(new[]{"--recording-policy-test"})){await RecordingPolicyAcceptance.Run();return;}
+if(args.SequenceEqual(new[]{"--recording-policy-test"})){WhisperRepairTests.Run();await RecordingPolicyAcceptance.Run();return;}
 if(args.Length==2&&args[0]=="--recording-vad-test"){await RecordingPolicyAcceptance.ActualVad(args[1]);return;}
+if(args.SequenceEqual(new[]{"--speech-pipeline"})){await SpeechAcceptance.Pipeline();return;}
 if(args.Length==2&&args[0]=="--speech"){await SpeechAcceptance.Run(args[1]);return;}
 if(args.Length==2&&args[0]=="--speech-synthesis"){await SpeechAcceptance.Synthesize(args[1]);return;}
 if(args.Length==2&&args[0]=="--speech-long-check"){await SpeechAcceptance.LongCheck(args[1]);return;}
@@ -78,6 +108,7 @@ if(args.SequenceEqual(new[]{"--index-route-self-test"})){await IndexAcceptance.R
 if(args.Length==2&&args[0]=="--index-mini"){await IndexAcceptance.Mini(args[1]);return;}
 if(args.Length==2&&args[0]=="--index-bench"){await IndexAcceptance.Bench(args[1]);return;}
 if(args.Length==3&&args[0]=="--index"){await IndexAcceptance.Run(args[1],args[2]);return;}
+if(args.SequenceEqual(new[]{"--stream-fragments"})){PlanProtocolAcceptance.Fragments();return;}
 if(args.SequenceEqual(new[]{"--plan-self-test"})){await PlanProtocolAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--download-self-test"})){await DownloadAcceptance.Run();return;}
 if(args.Length==2&&args[0]=="--detect-only")
@@ -113,6 +144,10 @@ try {
 } catch (OperationCanceledException) { }
 var recovered = await engine.TranslateAsync("Good morning.", "en", "ru", _ => {}, CancellationToken.None);
 if (!recovered.Any(c => c >= 'А' && c <= 'я')) throw new Exception("Reuse failed");
+string finalDraft="";
+var spaced=await engine.TranslateAsync("  Good morning.\r\n\r\n\tGood morning.\n","en","ru",x=>finalDraft=x,CancellationToken.None);
+if(finalDraft!=spaced||spaced!="  "+recovered+"\r\n\r\n\t"+recovered+"\n")
+    throw new Exception("Vox draft or output lost structural whitespace.");
 Console.WriteLine("PASS: verified weights, actual offline EN-RU stream, paragraphs, cancel, reuse.");
 
 if (args.Length == 3 && args[1] == "--ocr")

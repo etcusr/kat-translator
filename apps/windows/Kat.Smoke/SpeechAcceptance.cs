@@ -2,6 +2,114 @@ using Kat.Core;
 
 internal static class SpeechAcceptance
 {
+    internal static async Task Pipeline()
+    {
+        var timeout=TimeSpan.FromSeconds(10);
+        var parts=new[]{"first","second","third"};
+        if(!SpeechService.Parts("first\rsecond\u2028third","en").SequenceEqual(parts)||
+           !SpeechService.Parts("first\r\n\nsecond\u2029third","ru").SequenceEqual(parts))
+            throw new Exception("Paragraph boundaries changed.");
+        using var cancel=new CancellationTokenSource();
+        cancel.Cancel();
+        try{SpeechService.Parts("first","en",cancel.Token).ToArray();throw new Exception("Planning ignored cancellation.");}
+        catch(OperationCanceledException) when(cancel.IsCancellationRequested){}
+
+        // Transfer one complete block plus an uneven tail; retain exact finite PCM.
+        float[] source=new float[16387];source[0]=-1;source[16383]=.5f;source[16384]=-.25f;source[^1]=1;
+        byte[] bytes=new byte[source.Length*sizeof(float)];Buffer.BlockCopy(source,0,bytes,0,bytes.Length);
+        using var data=new MemoryStream(bytes);
+        var received=await SpeechService.ReadSamplesAsync(data,source.Length,default);
+        if(!source.SequenceEqual(received))throw new Exception("PCM copy changed samples.");
+        data.Position=0;
+        try{await SpeechService.ReadSamplesAsync(data,source.Length+1,default);throw new Exception("Truncated PCM accepted.");}
+        catch(EndOfStreamException){}
+        foreach(float invalid in new[]{float.NaN,float.PositiveInfinity,-1.01f,1.01f})
+        {
+            data.Position=0;BitConverter.TryWriteBytes(bytes.AsSpan(bytes.Length-4),invalid);
+            try{await SpeechService.ReadSamplesAsync(data,source.Length,default);throw new Exception("Invalid PCM accepted.");}
+            catch(InvalidDataException){}
+        }
+
+        static SpeechAudio Clip(int index)=>new(new[]{index/4f},16000);
+        var second=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        int generated=0,played=0;
+        await SpeechService.PlayPartsAsync(parts,(part,ct)=>{
+            int index=Interlocked.Increment(ref generated);
+            if(part!=parts[index-1]||index>Volatile.Read(ref played)+1)throw new Exception("Incorrect synthesis order or unbounded queue.");
+            if(index==2)second.TrySetResult();
+            return Task.FromResult(Clip(index));
+        },async (audio,ct)=>{
+            int index=Interlocked.Increment(ref played);
+            if(audio.Samples[0]!=index/4f)throw new Exception("Incorrect playback order.");
+            if(index==1)await second.Task.WaitAsync(timeout,ct);
+        },default);
+        if(generated!=3||played!=3)throw new Exception("Missing or repeated phrase.");
+
+        // A paused sink must never admit a third phrase. Both a user stop and
+        // a device failure must drain pending work before the caller can retry.
+        foreach(bool stop in new[]{true,false})
+        {
+            using var interrupted=new CancellationTokenSource();
+            var began=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var deviceFailure=new IOException("Synthetic playback failure.");
+            bool drained=false;
+            int delivered=0;
+            try
+            {
+                await SpeechService.PlayPartsAsync(parts,async (part,ct)=>{
+                    if(part=="first")return Clip(1);
+                    if(part!="second")throw new Exception("Queued too far ahead.");
+                    began.TrySetResult();
+                    try{await Task.Delay(Timeout.Infinite,ct);}finally{drained=true;}
+                    throw new Exception("Next synthesis was not cancelled.");
+                },async (_,ct)=>{
+                    delivered++;
+                    await began.Task.WaitAsync(timeout,ct);
+                    if(stop)interrupted.Cancel();else throw deviceFailure;
+                },interrupted.Token).WaitAsync(timeout);
+                throw new Exception("Playback interruption ignored.");
+            }
+            catch(OperationCanceledException) when(stop&&interrupted.IsCancellationRequested){}
+            catch(IOException error) when(!stop&&ReferenceEquals(error,deviceFailure)){}
+            if(!drained||delivered!=1)throw new Exception("Pending synthesis survived interruption.");
+        }
+        int prior=0;
+        try{
+            await SpeechService.PlayPartsAsync(parts,(part,ct)=>part=="first"?Task.FromResult(Clip(1)):
+                Task.FromException<SpeechAudio>(new InvalidDataException("Synthetic failure.")),
+                (_,_)=>{prior++;return Task.CompletedTask;},default);
+            throw new Exception("Synthesis failure ignored.");
+        }catch(InvalidDataException) when(prior==1){}
+        Console.WriteLine("SPEECH_PIPELINE_PASS paragraphs, exact PCM, invalid/truncated PCM, bounded overlap, ordering, stop, device and worker errors.");
+        if(SpeechService.ReadyFor("en"))await MeasureGap();
+        else Console.WriteLine("SPEECH_GAP_SKIP local runtime or voice package unavailable.");
+    }
+
+    private static async Task MeasureGap()
+    {
+        using var speech=new SpeechService();
+        string[] phrases={"The library is open.","Please bring your card."};
+        await speech.SynthesizeAsync(phrases[0],"en",1,default);
+        // Same warm worker and PCM duration. The sink simulates playing the
+        // first phrase in real time; no speakers, microphone or saved audio.
+        foreach(bool overlap in new[]{false,true,true,false})
+        {
+            int calls=0;
+            var gap=new System.Diagnostics.Stopwatch();
+            async Task Sink(SpeechAudio audio,CancellationToken ct)
+            {
+                if(++calls==1){
+                    await Task.Delay(TimeSpan.FromSeconds((double)audio.Samples.Length/audio.Rate),ct);
+                    gap.Start();
+                }else gap.Stop();
+            }
+            if(overlap)await speech.SpeakAsync(string.Join("\n",phrases),"en",1,Sink,default);
+            else foreach(string part in phrases)await Sink(await speech.SynthesizeAsync(part,"en",1,default),default);
+            if(calls!=2)throw new Exception("Unexpected gap probe callback count.");
+            Console.WriteLine($"SPEECH_GAP overlap={overlap} gap_ms={gap.Elapsed.TotalMilliseconds:F1}");
+        }
+    }
+
     internal static async Task Run(string archive)
     {
         if(!SpeechService.RuntimeAvailable)throw new Exception("Missing separate voice runtime.");

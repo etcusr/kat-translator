@@ -91,6 +91,84 @@ internal static class LiveVoiceAcceptance
         }
         var onset=await LiveVoice.CaptureAsync(session,Onset,Read,null,_=>{},CancellationToken.None);
         Check(onset.Result?.Speech.Text=="one one","Sub-frame onset after silence was discarded.");
+        // A 30-second silence timeout admits an entire 16-second chunk
+        // of background noise. It has no new speech, even after overlap.
+        async Task QuietGap(bool forced)
+        {
+            int calls=0;
+            Task<CapturedSpeech?> Gap()
+            {
+                if(forced)Feed(500,true);
+                else {Feed(80,true);Feed(16,false);}
+                Feed(forced?484:500,false);
+                Feed(80,true);Feed(16,false);
+                return Task.FromResult<CapturedSpeech?>(new(new float[((forced?984:596)+96)*512],false));
+            }
+            Task<DetectedSpeech?> Hear(float[] pcm,CancellationToken cancel)
+            {
+                calls++;
+                return Task.FromResult<DetectedSpeech?>(new(pcm.Length==500*512&&(!forced||calls>1)?"phantom":"again","en"));
+            }
+            var replay=await LiveVoice.CaptureAsync(session,Gap,Hear,null,_=>{},CancellationToken.None);
+            Check(calls==2&&replay.Result?.Speech.Text=="again again","A full Silero-negative chunk reached ASR or dropped a repeated phrase.");
+        }
+        await QuietGap(false);
+        await QuietGap(true);
+        // The 16 s limit fell exactly before a pause. The second "again"
+        // belongs to a different phrase, with no replayed speech in its PCM.
+        async Task PauseAfterCut(bool stopEarly)
+        {
+            int calls=0;
+            var phrases=new List<string>();
+            Task<CapturedSpeech?> Paused()
+            {
+                raw.Clear();
+                Feed(500,true);Feed(16,false);
+                if(stopEarly)Feed(24,true);
+                else {Feed(80,true);Feed(16,false);}
+                return Task.FromResult<CapturedSpeech?>(new(raw.ToArray(),false));
+            }
+            Task<DetectedSpeech?> Hear(float[] pcm,CancellationToken cancel)
+            {
+                if(++calls==2)
+                    Check(pcm[0]==500*512&&pcm.Length==(stopEarly?40:112)*512,"Previous phrase leaked across a pause.");
+                return Task.FromResult<DetectedSpeech?>(new("again","en"));
+            }
+            var replay=await LiveVoice.CaptureAsync(session,Paused,Hear,(s,c)=>{
+                phrases.Add(s.Text);return Task.FromResult("ещё");
+            },_=>{},CancellationToken.None);
+            Check(calls==2&&phrases.SequenceEqual(new[]{"again","again"})&&
+                replay.Result is {Speech.Text:"again again",Translation:"ещё ещё"},"Repeated word lost after forced cut and pause.");
+        }
+        await PauseAfterCut(false);
+        await PauseAfterCut(true);
+        async Task PartialAfterCut()
+        {
+            int calls=0;
+            Task<CapturedSpeech?> CaptureTail()
+            {
+                raw.Clear();Feed(500,true);Feed(16,false);raw.Add(.1f);
+                return Task.FromResult<CapturedSpeech?>(new(raw.ToArray(),false));
+            }
+            Task<DetectedSpeech?> HearTail(float[] pcm,CancellationToken cancel)
+            {
+                if(++calls==2)Check(pcm.Length==16*512+1&&pcm[0]==500*512,"Partial onset replayed old speech.");
+                return Task.FromResult<DetectedSpeech?>(new("again","en"));
+            }
+            var replay=await LiveVoice.CaptureAsync(session,CaptureTail,HearTail,null,_=>{},CancellationToken.None);
+            Check(calls==2&&replay.Result?.Speech.Text=="again again","Partial onset after forced cut lost.");
+        }
+        await PartialAfterCut();
+        int segment=0;
+        Task<CapturedSpeech?> EmptyMiddle()
+        {
+            raw.Clear();
+            Feed(500,true);Feed(484,true);Feed(48,true);
+            return Task.FromResult<CapturedSpeech?>(new(raw.ToArray(),false));
+        }
+        var separated=await LiveVoice.CaptureAsync(session,EmptyMiddle,(_,_)=>Task.FromResult<DetectedSpeech?>(
+            ++segment==2?null:new("again","en")),null,_=>{},CancellationToken.None);
+        Check(segment==3&&separated.Result?.Speech.Text=="again again","Live deduplication crossed an empty ASR result.");
         var failure=await LiveVoice.CaptureAsync(session,One,Read,null,_=>throw new IOException(),CancellationToken.None);
         Check(failure is {Audio:not null,Result:null},"A preview failure lost the recording.");
 
@@ -111,7 +189,7 @@ internal static class LiveVoiceAcceptance
             throw new Exception("Stop/Cancel race returned a result.");
         }catch(OperationCanceledException){}
         Check(exited,"Window could dispose models before cancellation finished.");
-        Console.WriteLine("LIVE_VOICE_PASS preview before Stop, queue overflow, intentional repeats, forced overlap, final PCM tail, silence, cancellation, Stop race, fallback.");
+        Console.WriteLine("LIVE_VOICE_PASS preview before Stop, queue overflow, intentional repeats, forced overlap, pause after cut, empty ASR, final PCM tail, silence, cancellation, Stop race, fallback.");
     }
 
     // Only the isolated fixture build may provision ASR packages. No capture

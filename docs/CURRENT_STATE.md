@@ -22,6 +22,18 @@
 
 **29 December 2026 · [Mac source changes](benchmarks/mac-quick-2026-12-29/README.ru.md).** Editing a draft in Quick Input hides the previous translation and copy indicator. Automatic translation can wait for language detection before loading a model. Kat also ignores late speech previews and keeps the first audio buffer after resuming. Index now uses the Finnish source language to help distinguish names from common nouns when translating into English. These changes are pending release.
 
+**29 December 2026 · Windows Direct Preview 0.1.3 (50).** The [ARM64 and x64 builds](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.3-50) reuse translations of repeated paragraphs within a request. The update feeds are signed. The installers have no Authenticode signature.
+
+**Models and setup.** Quick setup follows the selected pair, keeps edits across subpages and checks both playback directions. Model imports combine copying and source verification. Downloads support bounded recovery after partial transfers. Native-format PCM input uses small blocks. Optional Russian date repair skips ambiguous identifiers. [Verification](benchmarks/windows-transfer-2026-12-29/README.md).
+
+**Images and history.** JPEG orientation, reading order and overlay memory have been updated. History searches the full text and shows ten entries at a time. Text and image history writes run outside the UI thread. Auto and Offline skip inference for lists of numbers, links and email addresses. [Image, text and history checks](benchmarks/windows-images-2026-12-29/README.md).
+
+**Automatic selection.** Automatic source detection precedes local model selection. Index setup checks usable physical RAM. Alt+1 can show the original selection and cancel a request while keeping the draft. Recording and WAV storage run in the background. [Cases and checks](benchmarks/windows-routing-2026-12-29/README.md).
+
+**Translation and speech.** [The second round of checks](benchmarks/windows-quality-2026-12-29/README.md) covers automatic detection after links and timestamps, preservation of numbers during speech recognition and indentation in translations. Editing the source now clears obsolete copy and share actions.
+
+**Interface.** Fixed the [compact language picker](benchmarks/windows-interaction-2026-12-29/README.md), online draft line breaks and handling of long pauses. When available memory drops, Auto considers calibration results for the remaining recognizers. Local speech prepares the next phrase during playback.
+
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
 
 **29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.

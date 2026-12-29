@@ -7,7 +7,7 @@ public static class RecognitionRoute
     public static bool Supports(string choice,string language)=>language=="auto"?SupportsAutomaticLanguage(choice):choice=="Auto"?WhisperRecognizer.Supports(language):NemoPackages.Find(choice) is { } nemo?nemo.Languages.Contains(language):choice=="TinyASR"?TinyPackages.ForLanguage(language)!=null:choice=="Whisper"&&WhisperRecognizer.Supports(language);
     public static bool Ready(string choice,string language,WhisperRecognizer? whisper=null,TinyRecognizer? tiny=null,NemoRecognizer? worker=null)=>language=="auto"?ReadyAutomaticLanguage(choice,whisper):choice=="Auto"?Select(language,whisper,tiny,worker)!=null:NemoPackages.Find(choice) is { } nemo?NemoRecognizer.RuntimeAvailable&&nemo.Present&&nemo.Languages.Contains(language):
         choice=="TinyASR"?TinyRecognizer.RuntimeAvailable&&TinyPackages.ForLanguage(language,true)!=null:
-        choice=="Whisper"&&WhisperRecognizer.Supports(language)&&File.Exists(WhisperPackage.InstalledPath);
+        choice=="Whisper"&&WhisperRecognizer.Supports(language)&&WhisperReady();
     public static bool SupportsAutomaticLanguage(string choice)=>choice is "Auto" or "Whisper";
     public static bool ReadyAutomaticLanguage(string choice,WhisperRecognizer? whisper=null)
         =>SupportsAutomaticLanguage(choice)&&TextLanguageDetector.Available&&WhisperReady()&&
@@ -84,8 +84,7 @@ public static class RecognitionRoute
                 else if(AdaptiveRecognition.Compact() is { } compact)candidates.Add(new(id,TinyRecognizer.RuntimeAvailable,tiny?.LoadedId==compact.Id));
             }
             var profile=AdaptiveRecognition.Current(language);
-            if(profile!=null)candidates=candidates.Select(c=>profile.Scores.FirstOrDefault(x=>x.Id==c.Id) is {} measured&&!AdaptiveRecognition.Safe(measured)?c with{Ready=false}:c).ToList();
-            return AutoSpeechPolicy.Resolve(language,AutoSpeechPolicy.Current(),candidates,profile?.Winner);
+            return AdaptiveRecognition.Resolve(language,AutoSpeechPolicy.Current(),candidates,profile);
         }catch(IOException){return null;}catch(System.ComponentModel.Win32Exception){return null;}
     }
     public static async Task<string?> Run(string choice,WhisperRecognizer whisper,TinyRecognizer? tiny,float[] pcm,string language,CancellationToken token,NemoRecognizer? nemo=null,Action<AutoSpeechPolicy.Decision>? onDecision=null)

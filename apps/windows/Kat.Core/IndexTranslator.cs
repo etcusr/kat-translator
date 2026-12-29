@@ -1,6 +1,5 @@
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace Kat.Core;
 
@@ -112,7 +111,7 @@ public sealed class IndexTranslator:IDisposable
         try{if(context!=0){nint old=context;context=0;await Task.Run(()=>ot_mt_free(old));}}
         finally{operation.Release();}
     }
-    internal static bool Fits(int prompt,int source)=>prompt is >=1 and <=1536&&source>=0&&prompt+(source*3L+1)/2+64<=2048;
+    internal static bool Fits(int prompt,int source)=>prompt is >=1 and <=1536&&source>=0&&source<=prompt&&prompt+(source*3L+1)/2+64<=2048;
     public async Task<string> TranslateAsync(string input,string from,string to,Action<string> draft,CancellationToken token)
     {
         if(!IndexLanguages.Supports(from)||!IndexLanguages.Supports(to)||input.Contains('\0')||string.IsNullOrWhiteSpace(input)||input.Length>100_000)
@@ -123,41 +122,74 @@ public sealed class IndexTranslator:IDisposable
         {
             ObjectDisposedException.ThrowIf(disposed,this);if(context==0)throw new InvalidOperationException("Index not loaded.");
             if(from==to)return input;
-            var done=new StringBuilder();string prefix=Prefix(to);
-            foreach(string piece in Regex.Split(input,@"(\r?\n[\t ]*\r?\n(?:[\t ]*\r?\n)*)"))
-            {
-                token.ThrowIfCancellationRequested();
-                if(string.IsNullOrWhiteSpace(piece)){done.Append(piece);continue;}
-                await Piece(piece,prefix,done,draft,token);
-            }
-            token.ThrowIfCancellationRequested();return done.ToString();
+            // Keep native tokenization and recursive splitting off the WPF dispatcher.
+            return await Task.Run(()=>Translate(input,to,draft,token),token);
         }finally{operation.Release();}
     }
-    private async Task Piece(string text,string prefix,StringBuilder done,Action<string> draft,CancellationToken token)
+    // Pieces run sequentially. Native output is NUL-terminated on success,
+    // partial output always has an explicit length. Keep both buffers local
+    // to the request so a long document allocates them only once.
+    private sealed class DecodeBuffers
     {
-        token.ThrowIfCancellationRequested();
-        int prompt=ot_mt_count(context,prefix,text,Suffix),source=ot_mt_count(context,"",text,"");
-        if(prompt<0||source<0)throw new InvalidOperationException("Index tokenization failed.");
-        if(Fits(prompt,source))
-        {
-            string before=done.ToString();
-            var value=await Generate(text,prefix,partial=>draft(before+partial),token);
-            if(value.code==0){done.Append(value.text);return;}
-            if(value.code!=1)throw new InvalidOperationException("Index decoding failed.");
-        }
-        // Never reconstruct missing data, truncate output, or retry on a different
-        // engine. Natural split keeps source separator; unsplittable fails honestly.
-        var parts=VoxTranslator.Split(text)??throw new InvalidDataException("This Index segment exceeds model limits. Split into smaller phrases.");
-        await Piece(parts.left,prefix,done,draft,token);done.Append(parts.separator);
-        await Piece(parts.right,prefix,done,draft,token);
+        internal readonly byte[] Output=new byte[65536],Partial=new byte[65536];
     }
-    private async Task<(int code,string text,int tokens,double elapsed)> Generate(string text,string prefix,Action<string> draft,CancellationToken token)
+    private async Task<string> Translate(string input,string to,Action<string> draft,CancellationToken token)
+    {
+        var done=new StringBuilder();string prefix=Prefix(to);
+        DecodeBuffers? buffers=null;
+        // TranslationRuntime::prompt tokenizes these three fields separately.
+        // Count the fixed wrapper once and the source only once per preflight.
+        int wrapper=0;
+        var pieces=VoxTranslator.Paragraphs(input);
+        var repeats=RepeatedParagraphs.Plan(pieces);
+        foreach(string piece in pieces){
+            token.ThrowIfCancellationRequested();
+            if(repeats?.Append(piece,done)==true)continue;
+            int start=done.Length;
+            await Piece(piece);
+            repeats?.Remember(piece,done,start);
+        }
+        token.ThrowIfCancellationRequested();
+        string result=done.ToString();
+        // Short completions can finish between two polls. Also restore the
+        // last separator, which was deliberately kept out of the model.
+        draft(result);
+        token.ThrowIfCancellationRequested();
+        return result;
+
+        async Task Piece(string text)
+        {
+            token.ThrowIfCancellationRequested();
+            // A retry can isolate literal data from a longer paragraph.
+            if(VoxTranslator.Verbatim(text)){done.Append(text);return;}
+            if(wrapper==0)
+            {
+                wrapper=ot_mt_count(context,prefix,"",Suffix);
+                if(wrapper<=0)throw new InvalidOperationException("Index tokenization failed.");
+            }
+            int source=ot_mt_count(context,"",text,"");
+            if(source<0)throw new InvalidOperationException("Index tokenization failed.");
+            if(Fits(wrapper+source,source))
+            {
+                string before=done.ToString();
+                var value=await Generate(text,prefix,partial=>draft(before+partial),token,buffers??=new DecodeBuffers());
+                if(value.code==0){done.Append(value.text);return;}
+                if(value.code!=1)throw new InvalidOperationException("Index decoding failed.");
+            }
+            // Never reconstruct missing data, truncate output, or retry on a different engine.
+            var parts=VoxTranslator.Split(text)??throw new InvalidDataException("This Index segment exceeds model limits. Split into smaller phrases.");
+            await Piece(parts.left);
+            done.Append(VoxTranslator.OutputSeparator(parts.separator,to));
+            await Piece(parts.right);
+        }
+    }
+    private async Task<(int code,string text,int tokens,double elapsed)> Generate(string text,string prefix,Action<string> draft,CancellationToken token,DecodeBuffers buffers,bool benchmark=false)
     {
         nint flag=ot_mt_flag_create();if(flag==0)throw new InvalidOperationException("Index could not allocate cancellation flag.");
         try
         {
             using var cancel=token.Register(()=>ot_mt_flag_cancel(flag));
-            byte[] output=new byte[65536],partial=new byte[65536];
+            byte[] output=buffers.Output,partial=buffers.Partial;
             string? SafePartial()
             {
                 int count=ot_mt_partial(context,partial,(nuint)partial.Length);
@@ -188,7 +220,7 @@ public sealed class IndexTranslator:IDisposable
             int length=Array.IndexOf(output,(byte)0);if(length<=0)throw new InvalidDataException("Index returned no complete text.");
             string translated=StrictUtf8.GetString(output,0,length).Trim();
             if(string.IsNullOrEmpty(translated))throw new InvalidDataException("Index returned empty translation.");
-            int tokens=ot_mt_count(context,"",translated,"");
+            int tokens=benchmark?ot_mt_count(context,"",translated,""):0;
             return(0,translated,tokens,timer.Elapsed.TotalSeconds);
         }finally{ot_mt_flag_free(flag);}
     }
@@ -199,9 +231,10 @@ public sealed class IndexTranslator:IDisposable
         {
             if(context==0)throw new InvalidOperationException("Index not loaded.");
             const string probe="The library opens at nine every morning. Visitors may read books in a quiet room. A guided tour starts at eleven. Please bring the reservation number AB-407 and do not change the date. Tickets cost 12.50 euros.";
-            var first=await Generate("Good morning.",Prefix("ru"),_=>{},token);
+            var buffers=new DecodeBuffers();
+            var first=await Generate("Good morning.",Prefix("ru"),_=>{},token,buffers);
             if(first.code!=0)throw new InvalidOperationException("Index warmup failed.");
-            var result=await Generate(probe,Prefix("ru"),_=>{},token);
+            var result=await Generate(probe,Prefix("ru"),_=>{},token,buffers,benchmark:true);
             if(result.code!=0||result.tokens<=0||result.elapsed<=0||!result.text.Any(c=>c is >= '\u0400' and <= '\u04ff'))
                 throw new InvalidOperationException("Index benchmark failed.");
             return result.tokens/result.elapsed;

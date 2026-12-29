@@ -132,15 +132,18 @@ public static class OcrEngine
     {
         image.Validate();
         var recognizer=OcrPackages.ForLanguage(code) ?? throw new InvalidDataException("Unsupported explicit OCR source language.");
-        await operation.WaitAsync(token);
+        await operation.WaitAsync(token).ConfigureAwait(false);
         try {
-            // Set process-wide privacy gate before native loader / ORT env.
-            Environment.SetEnvironmentVariable("ORT_DISABLE_TELEMETRY","1",EnvironmentVariableTarget.Process);
-            if(Environment.GetEnvironmentVariable("ORT_DISABLE_TELEMETRY")!="1") throw new InvalidOperationException("OCR privacy gate failed.");
-            byte[] det=await ReadVerified(OcrPackages.Detector,token);
-            byte[] rec=await ReadVerified(recognizer,token);
-            var dictionary=await OcrPackages.Dictionary(code,token);
-            return await Task.Run(()=>Recognize(image,det,rec,dictionary,token),token);
+            // Keep verification (up to 84 MB), dictionary decoding and native
+            // model setup off WPF even when the file reads complete inline.
+            return await Task.Run(async ()=>{
+                Environment.SetEnvironmentVariable("ORT_DISABLE_TELEMETRY","1",EnvironmentVariableTarget.Process);
+                if(Environment.GetEnvironmentVariable("ORT_DISABLE_TELEMETRY")!="1")throw new InvalidOperationException("OCR privacy gate failed.");
+                byte[] det=await ReadVerified(OcrPackages.Detector,token);
+                byte[] rec=await ReadVerified(recognizer,token);
+                var dictionary=await OcrPackages.Dictionary(code,token);
+                return Recognize(image,det,rec,dictionary,token);
+            },token).ConfigureAwait(false);
         } finally {operation.Release();}
     }
 
@@ -151,6 +154,7 @@ public static class OcrEngine
         if(f.Length!=model.Bytes) throw new InvalidDataException("OCR model size mismatch.");
         byte[] data=new byte[checked((int)model.Bytes)];
         await f.ReadExactlyAsync(data,token);
+        token.ThrowIfCancellationRequested();
         if (!Convert.ToHexString(SHA256.HashData(data)).Equals(model.Sha256,StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("OCR model SHA mismatch.");
         return data;
@@ -174,7 +178,11 @@ public static class OcrEngine
         try {
             int height=ot_ocr_height(ctx);
             if(height<16 || height>96) throw new InvalidOperationException("OCR input height mismatch.");
-            List<OcrLine> lines=new();
+            List<OcrLine> lines=new(boxes.Count);
+            // The native runner consumes 3 * height * width values and
+            // returns the number of valid IDs. Scratch never crosses requests.
+            float[] line=[];
+            int[] ids=new int[4096];
             foreach(var b in boxes) {
                 token.ThrowIfCancellationRequested();
                 int left=Math.Clamp((int)(b.Left*image.Width),0,image.Width-1);
@@ -183,8 +191,7 @@ public static class OcrEngine
                 int bottom=Math.Clamp((int)Math.Ceiling(b.Bottom*image.Height),top+1,image.Height);
                 int scaled=Math.Clamp((int)Math.Ceiling(height*(double)(right-left)/(bottom-top)),1,4096);
                 int width=Math.Max(320,scaled);
-                float[] line=Tensor(image,left,top,right-left,bottom-top,scaled,height,width,false,token);
-                int[] ids=new int[4096];
+                line=Tensor(image,left,top,right-left,bottom-top,scaled,height,width,false,token,line);
                 int n=ot_ocr_run(ctx,line,width,ids,ids.Length,dictionary.Length);
                 token.ThrowIfCancellationRequested();
                 if(n<1 || n>ids.Length)throw new InvalidOperationException("Offline OCR inference failed.");
@@ -203,18 +210,19 @@ public static class OcrEngine
         } finally {ot_ocr_free(ctx);}
     }
 
-    private readonly record struct Box(float Left,float Top,float Right,float Bottom);
+    internal readonly record struct Box(float Left,float Top,float Right,float Bottom);
     // DB threshold, component score and padding from Android OcrDecoding.boxes.
-    private static List<Box> Boxes(float[] probability,int width,int height,CancellationToken token)
+    internal static List<Box> Boxes(float[] probability,int width,int height,CancellationToken token)
     {
         var seen=new bool[probability.Length]; var queue=new int[probability.Length];
-        var result=new List<Box>();
+        var components=new List<(int Left,int Top,int Bottom,Box Crop)>();
         for(int start=0;start<probability.Length;++start) {
             if((start&4095)==0)token.ThrowIfCancellationRequested();
-            if(seen[start] || probability[start]<.3f)continue;
+            if(seen[start] || !(probability[start]>=.3f))continue;
             int head=0,tail=1,x0=width,y0=height,x1=0,y1=0;
             double score=0; queue[0]=start; seen[start]=true;
             while(head<tail) {
+                if((head&4095)==0)token.ThrowIfCancellationRequested();
                 int i=queue[head++],x=i%width,y=i/width;
                 x0=Math.Min(x0,x);y0=Math.Min(y0,y);x1=Math.Max(x1,x);y1=Math.Max(y1,y);score+=probability[i];
                 void Add(int j) {if(!seen[j]&&probability[j]>=.3f){seen[j]=true;queue[tail++]=j;}}
@@ -222,33 +230,65 @@ public static class OcrEngine
             }
             if(tail<8||score/tail<.6||x1-x0<3||y1-y0<2)continue;
             float pad=Math.Max(2,(y1-y0)*.4f);
-            result.Add(new(Math.Max(0,(x0-pad)/width),Math.Max(0,(y0-pad)/height),
-                Math.Min(1,(x1+pad+1)/width),Math.Min(1,(y1+pad+1)/height)));
-            if(result.Count>256)throw new InvalidDataException("Image contains too many text regions. Crop smaller areas.");
+            components.Add((x0,y0,y1+1,new(Math.Max(0,(x0-pad)/width),Math.Max(0,(y0-pad)/height),
+                Math.Min(1,(x1+pad+1)/width),Math.Min(1,(y1+pad+1)/height))));
+            if(components.Count>256)throw new InvalidDataException("Image contains too many text regions. Crop smaller areas.");
         }
-        return result.OrderBy(x=>(int)(x.Top*height/12)).ThenBy(x=>x.Left).ToList();
+        // Compare unpadded detector components, not rounded crop coordinates.
+        // Require a common vertical band across the entire row, so a series
+        // of slightly shifted fragments cannot bridge two distinct lines.
+        var sorted=components.OrderBy(b=>b.Top).ThenBy(b=>b.Left).ToArray();
+        var byLeft=Comparer<(int Left,int Top,int Bottom,Box Crop)>.Create(static (a,b)=>
+            a.Left!=b.Left?a.Left.CompareTo(b.Left):a.Top.CompareTo(b.Top));
+        var result=new List<Box>(sorted.Length);
+        for(int start=0;start<sorted.Length;){
+            int end=start+1,bottom=sorted[start].Bottom,tallest=bottom-sorted[start].Top;
+            for(;end<sorted.Length;end++){
+                var next=sorted[end];
+                int commonBottom=Math.Min(bottom,next.Bottom);
+                int maxHeight=Math.Max(tallest,next.Bottom-next.Top);
+                if(2*(commonBottom-next.Top)<maxHeight)break;
+                bottom=commonBottom;tallest=maxHeight;
+            }
+            if(end-start>1)Array.Sort(sorted,start,end-start,byLeft);
+            for(int i=start;i<end;i++)result.Add(sorted[i].Crop);
+            start=end;
+        }
+        return result;
     }
 
     // Same BGR normalizations and right-hand zero tensor padding as Android.
     // Bilinear sampling uses crop-local bounds and compounds alpha against white.
-    private static float[] Tensor(OcrImage image,int left,int top,int sw,int sh,int scaledW,int h,int w,bool detector,CancellationToken token)
+    internal static float[] Tensor(OcrImage image,int left,int top,int sw,int sh,int scaledW,int h,int w,bool detector,CancellationToken token,float[]? scratch=null)
     {
-        float[] input=new float[3*h*w];
-        float[] means={.485f,.456f,.406f},stdev={.229f,.224f,.225f};
+        int length=3*h*w;
+        float[] input=scratch!=null&&scratch.Length>=length?scratch:new float[length];
+        byte[] pixels=image.Bgra;
+        ReadOnlySpan<float> means=[.485f,.456f,.406f],stdev=[.229f,.224f,.225f];
         for(int y=0;y<h;++y) {
             token.ThrowIfCancellationRequested();
+            // A narrower crop after a wide line must not inherit its pixels.
+            if(scaledW<w&&ReferenceEquals(input,scratch))
+                for(int c=0;c<3;c++)input.AsSpan((c*h+y)*w+scaledW,w-scaledW).Clear();
             double sy=Math.Clamp((y+.5)*sh/h-.5,0,sh-1)+top; int y0=(int)sy,y1=Math.Min(y0+1,top+sh-1);
             double fy=sy-y0;
+            int row=y0*image.Width*4,below=y1*image.Width*4;
             for(int x=0;x<scaledW;++x) {
                 double sx=Math.Clamp((x+.5)*sw/scaledW-.5,0,sw-1)+left;
                 int x0=(int)sx,x1=Math.Min(x0+1,left+sw-1); double fx=sx-x0;
+                int a=row+4*x0,b=row+4*x1,d=below+4*x0,e=below+4*x1;
+                // JPEGs and most screen captures are opaque. Test all four
+                // samples once, keeping the original operation order so even
+                // partly transparent PNG edges produce the same floats.
+                bool opaque=(pixels[a+3]&pixels[b+3]&pixels[d+3]&pixels[e+3])==255;
                 for(int c=0;c<3;++c) {
-                    double Pixel(int px,int py) {
-                        int at=(py*image.Width+px)*4;
-                        double a=image.Bgra[at+3]/255.0;
-                        return image.Bgra[at+c]*a+255*(1-a);
+                    static double White(byte[] data,int at,int channel){
+                        double alpha=data[at+3]/255.0;
+                        return data[at+channel]*alpha+255*(1-alpha);
                     }
-                    float value=(float)((Pixel(x0,y0)*(1-fx)+Pixel(x1,y0)*fx)*(1-fy)+(Pixel(x0,y1)*(1-fx)+Pixel(x1,y1)*fx)*fy);
+                    float value=opaque
+                        ?(float)((pixels[a+c]*(1-fx)+pixels[b+c]*fx)*(1-fy)+(pixels[d+c]*(1-fx)+pixels[e+c]*fx)*fy)
+                        :(float)((White(pixels,a,c)*(1-fx)+White(pixels,b,c)*fx)*(1-fy)+(White(pixels,d,c)*(1-fx)+White(pixels,e,c)*fx)*fy);
                     input[c*h*w+y*w+x]=detector?(value/255f-means[c])/stdev[c]:value/127.5f-1;
                 }
             }

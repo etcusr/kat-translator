@@ -55,28 +55,26 @@ public sealed class TinyRecognizer:IDisposable
             token.ThrowIfCancellationRequested();loaded=pack.Id;return started;
         }catch{Stop();token.ThrowIfCancellationRequested();throw;}
     }
-    internal static float[] Input(float[] samples,bool compactEnglish)
-    {
-        // Exact existing Android whole-file policy: 300 ms VAD lead-in and
-        // short compact-English tail, same existing audio only.
-        const int silence=4800;var pcm=new float[silence+samples.Length+(compactEnglish&&samples.Length<=30*16000?silence:0)];
-        samples.CopyTo(pcm,silence);return pcm;
-    }
     public async Task<string?> RecognizeAsync(TinyModelPack pack,float[] samples,string language,CancellationToken token)
     {
-        if(!pack.Languages.Contains(language)||samples.Length<=0||samples.Length>WaveInput.MaximumSamples||
-            samples.Any(x=>!float.IsFinite(x)||x< -1||x>1))throw new ArgumentException("Unsupported TinyASR language/audio.");
-        if(samples.All(x=>x==0)){token.ThrowIfCancellationRequested();return null;}
-        bool compact=pack.Slug=="en-ru-uk"&&language=="en";byte[] code=StrictUtf8.GetBytes(pack.Decoder(language));
-        float[] pcm=Input(samples,compact);byte[] raw=new byte[pcm.Length*4];Buffer.BlockCopy(pcm,0,raw,0,raw.Length);
-        await operation.WaitAsync(token);
+        await operation.WaitAsync(token).ConfigureAwait(false);
+        try{return await Task.Run(()=>RecognizeCore(pack,samples,language,token),token).ConfigureAwait(false);}
+        finally{operation.Release();}
+    }
+    private async Task<string?> RecognizeCore(TinyModelPack pack,float[] samples,string language,CancellationToken token)
+    {
+        if(!pack.Languages.Contains(language))throw new ArgumentException("Unsupported speech language.");
+        bool compact=pack.Slug=="en-ru-uk"&&language=="en";
+        var pcm=new RecognitionPcm(samples,token,tiny:true,compactEnglish:compact);
+        if(pcm.Silent)return null;
+        byte[] code=StrictUtf8.GetBytes(pack.Decoder(language));
         try{
             ObjectDisposedException.ThrowIf(disposed,this);
             using var timeout=CancellationTokenSource.CreateLinkedTokenSource(token);timeout.CancelAfter(TimeSpan.FromMinutes(3));
             var p=await Ensure(pack,timeout.Token);using var cancel=timeout.Token.Register(()=>Abort(p));
             var input=p.StandardInput.BaseStream;var output=p.StandardOutput.BaseStream;
-            await input.WriteAsync(Header(Request,(uint)code.Length,(uint)pcm.Length,compact?3u:4u),timeout.Token);
-            await input.WriteAsync(code,timeout.Token);await input.WriteAsync(raw,timeout.Token);await input.FlushAsync(timeout.Token);
+            await input.WriteAsync(Header(Request,(uint)code.Length,(uint)pcm.Count,compact?3u:4u),timeout.Token);
+            await input.WriteAsync(code,timeout.Token);pcm.Write(input,timeout.Token);await input.FlushAsync(timeout.Token);
             var text=new StringBuilder();int total=0;var h=new byte[8];
             while(true)
             {
@@ -97,14 +95,21 @@ public sealed class TinyRecognizer:IDisposable
             }
             timeout.Token.ThrowIfCancellationRequested();string result=text.ToString().Trim();return result.Length==0?null:result;
         }catch{Stop();token.ThrowIfCancellationRequested();throw;}
-        finally{operation.Release();}
     }
     internal async Task PreloadAsync(TinyModelPack pack,CancellationToken token)
     {
-        await operation.WaitAsync(token);
-        try{ObjectDisposedException.ThrowIf(disposed,this);await Ensure(pack,token);token.ThrowIfCancellationRequested();}
+        await operation.WaitAsync(token).ConfigureAwait(false);
+        try{
+            ObjectDisposedException.ThrowIf(disposed,this);
+            await Task.Run(()=>Ensure(pack,token),token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+        }finally{operation.Release();}
+    }
+    public async Task UnloadAsync()
+    {
+        await operation.WaitAsync().ConfigureAwait(false);
+        try{if(worker!=null)await Task.Run(Stop).ConfigureAwait(false);}
         finally{operation.Release();}
     }
-    public async Task UnloadAsync(){await operation.WaitAsync();try{Stop();}finally{operation.Release();}}
     public void Dispose(){operation.Wait();try{if(!disposed){disposed=true;Stop();}}finally{operation.Release();}}
 }

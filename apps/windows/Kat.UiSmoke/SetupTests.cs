@@ -1,0 +1,88 @@
+using Kat.Core;
+using Kat.Desktop;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+
+internal static partial class Program
+{
+    static void SetupInteractions(MainWindow main)
+    {
+        // Enter from Settings. This path is editable and never auto-starts a
+        // package check or download. No changes are applied to the workspace.
+        var window=new DesktopPanels(main,"Settings"){Width=380,Height=310,FontSize=20};
+        T Find<T>(string id) where T:FrameworkElement=>Descendants(window).OfType<T>()
+            .Single(e=>AutomationProperties.GetAutomationId(e)==id);
+        static Language Lang(string code)=>IndexLanguages.All.Single(l=>l.Code==code);
+        void Choose(LanguageSelect selector,string code)
+        {
+            selector.BringIntoView();Flush();
+            const BindingFlags flags=BindingFlags.NonPublic|BindingFlags.Instance;
+            typeof(LanguageSelect).GetMethod("OnClick",flags)!.Invoke(selector,null);Flush();
+            var popup=(Popup)typeof(LanguageSelect).GetField("picker",flags)!.GetValue(selector)!;
+            var search=Descendants(popup.Child).OfType<TextBox>().Single();
+            search.Text=code;Flush();
+            Press(search,System.Windows.Input.Key.Enter);
+            Check(!popup.IsOpen,"Setup picker did not close.");
+        }
+        try{
+            window.Show();Flush();
+            Click(Find<Button>("SettingsSetup"));Flush();
+            var source=Find<LanguageSelect>("SetupPrimary");
+            var target=Find<LanguageSelect>("SetupTarget");
+            var add=Find<LanguageSelect>("SetupAddTarget");
+            var apply=Find<Button>("SetupApply");
+            string[] Order()=>Descendants(window).OfType<Button>().Select(AutomationProperties.GetAutomationId)
+                .Where(id=>id.StartsWith("SetupRemove.")).Select(id=>id["SetupRemove.".Length..]).ToArray();
+            void Pair(string src,params string[] list)
+            {
+                Flush();
+                Check(Equals(source.SelectedItem,Lang(src))&&Equals(target.SelectedItem,Lang(list[0]))&&
+                    Order().SequenceEqual(list)&&!target.ItemsSource.Contains(Lang(src))&&
+                    !add.ItemsSource.Any(l=>l.Code==src||list.Contains(l.Code))&&!apply.IsEnabled,
+                    "Wrong setup pair, ordering or verification state: "+src+" / "+string.Join(",",Order()));
+            }
+            source.SelectedItem=Lang("en");target.SelectedItem=Lang("ru");Flush();
+            apply.IsEnabled=true;
+            Choose(target,"fr");Pair("en","fr");
+            Choose(add,"de");Pair("en","fr","de");
+            Choose(target,"de");Pair("en","de","fr");
+            Choose(source,"de");Pair("de","en","fr");
+            Click(Find<Button>("SetupRemove.en"));Pair("de","fr");
+            Check(!Find<Button>("SetupRemove.fr").IsEnabled,"Removed the only remaining target.");
+
+            var body=Descendants(window).OfType<ScrollViewer>().First();
+            var close=Find<Button>("PanelClose");
+            var consent=Find<CheckBox>("SetupRememberConsent");
+            consent.FontSize=22;Flush();
+            Check(body.ScrollableHeight>0&&target.TranslatePoint(new Point(),source).Y>=source.ActualHeight-1,
+                "Narrow setup selectors failed to stack.");
+            Check(consent.Content is TextBlock label&&label.ActualHeight>30&&label.ActualWidth<=consent.ActualWidth-21,
+                "Consent is clipped instead of wrapping.");
+            var center=close.TranslatePoint(new Point(close.ActualWidth/2,close.ActualHeight/2),window);
+            foreach(double part in new[]{0.0,0.25,0.5,0.75,1.0,0.0}){
+                var offset=body.ScrollableHeight*part;
+                body.ScrollToVerticalOffset(offset);Flush();
+                Check(Math.Abs(body.VerticalOffset-offset)<=1&&body.TranslatePoint(new Point(),window).Y>=center.Y+close.ActualHeight/2&&
+                    window.InputHitTest(center) is DependencyObject hit&&(hit==close||close.IsAncestorOf(hit)),
+                    "Scrolling setup obscured the header or missed requested offset.");
+                if(part==1){
+                    var end=Find<Button>("SetupManage");
+                    var bottom=end.TranslatePoint(new Point(0,end.ActualHeight),body).Y;
+                    Check(bottom<=body.ViewportHeight+1&&bottom>=end.ActualHeight,"Final setup action unreachable.");
+                }
+            }
+            body.ScrollToEnd();Flush();
+            double priorOffset=body.VerticalOffset;
+            Click(Find<Button>("SetupManage"));Flush();
+            Click(Find<Button>("PanelBack"));Pair("de","fr");
+            Check(ReferenceEquals(target,Find<LanguageSelect>("SetupTarget"))&&Math.Abs(body.VerticalOffset-priorOffset)<=1,
+                "Returning from package management lost the setup draft or scroll position.");
+            window.Width=740;Flush();
+            Check(Math.Abs(target.TranslatePoint(new Point(),source).Y)<1,"Wide setup did not restore the pair row.");
+            Console.WriteLine("SETUP_INTERACTIONS_PASS replace, add, promote, swap, remove, consent, six offsets, 380/740.");
+        }finally{window.Close();Flush();}
+    }
+}

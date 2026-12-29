@@ -8,6 +8,21 @@
   <SolidColorBrush x:Key="Muted" Color="#A9ACA6"/>
   <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="#22261F"/>
   <FontFamily x:Key="KatFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <Style x:Key="LanguageResults" TargetType="ItemsControl">
+   <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+   <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+   <Setter Property="VirtualizingPanel.CacheLength" Value="0.5"/>
+   <Setter Property="ItemsPanel"><Setter.Value>
+    <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+   </Setter.Value></Setter>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="ItemsControl">
+     <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <ItemsPresenter/>
+     </ScrollViewer>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
   <Style TargetType="Window"><Setter Property="FontFamily" Value="{StaticResource KatFont}"/><Setter Property="FontSize" Value="16"/></Style>
   <Style TargetType="Button">
    <Setter Property="FontFamily" Value="{StaticResource KatFont}"/><Setter Property="FontSize" Value="16"/><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Foreground" Value="#C9FA33"/><Setter Property="Background" Value="#202020"/><Setter Property="Padding" Value="14,8"/><Setter Property="Margin" Value="4"/><Setter Property="MinHeight" Value="36"/><Setter Property="BorderThickness" Value="0"/>
@@ -53,7 +68,7 @@
   </Style>
   <Style TargetType="CheckBox">
    <Setter Property="FontFamily" Value="{StaticResource KatFont}"/><Setter Property="FontSize" Value="16"/><Setter Property="Foreground" Value="#F2F4F0"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border x:Name="Box" Width="16" Height="16" CornerRadius="4" Background="#292929" BorderBrush="#777" BorderThickness="1" Margin="0,0,6,0"><TextBlock x:Name="Mark" Text="✓" Foreground="#171A10" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/></Border><ContentPresenter VerticalAlignment="Center"/></StackPanel><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="Background" Value="{StaticResource Accent}"/><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Mark" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".44"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#FFFFFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><DockPanel VerticalAlignment="Center"><Border x:Name="Box" VerticalAlignment="Center" Width="16" Height="16" CornerRadius="4" Background="#292929" BorderBrush="#777" BorderThickness="1" Margin="0,0,6,0"><TextBlock x:Name="Mark" Text="✓" Foreground="#171A10" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/></Border><ContentPresenter VerticalAlignment="Center"/></DockPanel><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="Background" Value="{StaticResource Accent}"/><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Mark" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".44"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#FFFFFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="RadioButton">
    <Setter Property="FontFamily" Value="{StaticResource KatFont}"/><Setter Property="FontSize" Value="16"/><Setter Property="Foreground" Value="#F2F4F0"/>

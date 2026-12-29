@@ -107,7 +107,9 @@ public partial class MainWindow : Window
     private bool updatingImageOrder;
     private bool automaticSourceRequested;
     private Language? lastExplicitSource;
-    private record ModeState(string Source,string Result,string? Final,string Label,string? FinalLanguage,Guid? SpeechHistoryId);
+    private record ResultSource(string Detected,string SelectedSource,string SelectedTarget);
+    private ResultSource? finalSource;
+    private record ModeState(string Source,string Result,string? Final,ResultSource? SourceInfo,string? FinalLanguage,Guid? SpeechHistoryId);
     private readonly Dictionary<int,ModeState> modeStates=new();
     private int ModeKey=>voiceMode?0:imageMode?2:1;
     private string? speakingField;
@@ -216,8 +218,14 @@ public partial class MainWindow : Window
         TargetLanguage.SelectionChanged+=(_,_)=>{UpdateLanguageLabels();UpdateDirection();RefreshVoiceOutput();if(!updatingAccuracy)UpdateAccuracy();};
         SourceLanguage.UserSelected+=(_,_)=>{ClearDirectionRetry();OfferSetupForSelection();};
         TargetLanguage.UserSelected+=(_,_)=>{ClearDirectionRetry();OfferSetupForSelection();};
-        SourceText.TextChanged+=(_,_)=>{UpdateCounts();RefreshWorkspace();RefreshPrimaryAction();};
-        ResultText.TextChanged+=(_,_)=>{UpdateCounts();RefreshWorkspace();};
+        SourceText.TextChanged+=(_,_)=>{
+            if(active==null&&!voiceMode&&!imageMode){
+                if(speakingField=="source")voiceOutput.Stop();
+                if(finalText!=null)InvalidateTextResult();
+            }
+            EditorChanged();
+        };
+        ResultText.TextChanged+=(_,_)=>EditorChanged();
         translationPreference=TranslationModelRouting.Restore(ReadPreference(TranslationPreferencePath),ReadPreference(AccuracyPreferencePath));
         lastExplicitSource=SourceLanguage.SelectedItem as Language;UpdateLanguageLabels();UpdateDirection();UpdateAccess();UpdateCounts();RefreshWorkspace();
         SetMode(hasSpeechRuntime);
@@ -264,9 +272,13 @@ public partial class MainWindow : Window
         catch(IOException){return null;}catch(UnauthorizedAccessException){return null;}
     }
     internal TranslationModelPreference TranslationPreference=>translationPreference;
-    internal TranslationModelAvailability TranslationAvailability=>new(
-        File.Exists(Path.Combine(AppContext.BaseDirectory,"KatVoxRuntime.dll")),HasIndexRuntime,
-        RequiredTranslationPresent(false),RequiredTranslationPresent(true));
+    internal TranslationModelAvailability TranslationAvailability=>Availability(IndexCapability.Status());
+    private TranslationModelAvailability Availability(IndexCapability.Readiness state)
+    {
+        var stamp=VoxStamp();
+        return new(File.Exists(Path.Combine(AppContext.BaseDirectory,"KatVoxRuntime.dll")),state.available,
+            stamp is {} f&&f.bytes==VoxPackage.Bytes&&stamp!=invalidVox,state.ready);
+    }
     internal TranslationModelDecision? ResolveTranslation(string source,string target,TranslationModelPreference? preference=null)=>
         TranslationModelRouting.Resolve(preference??translationPreference,source,target,TranslationAvailability);
     private TranslationModelDecision? CurrentTranslation=>ResolveTranslation(CurrentSourceCode,CurrentTargetCode);
@@ -316,13 +328,15 @@ public partial class MainWindow : Window
         try{
             ApplyLanguageScope();
             var state=IndexCapability.Status();
+            var available=Availability(state);
+            bool accurate=TranslationModelRouting.Resolve(translationPreference,CurrentSourceCode,CurrentTargetCode,available)?.Backend==TranslationBackend.Index9B;
             bool online=(voiceMode?voiceAccess:imageMode?imageAccess:textAccess)==TranslationAccess.Online;
-            MoreAccurate.IsEnabled=TranslationModelRouting.QualitySwitchEnabled(CurrentSourceCode,CurrentTargetCode,TranslationAvailability,online,active!=null);
+            MoreAccurate.IsEnabled=TranslationModelRouting.QualitySwitchEnabled(CurrentSourceCode,CurrentTargetCode,available,online,active!=null);
             MoreAccurate.IsChecked=accuratePreference;
             MoreAccurate.ToolTip=online?UiText.T("Index accuracy selection applies to local translation."):UiText.IndexReason(state.reason);
-            if(imageMode)RefreshOcrEngineLabel();
-            else if(voiceMode)RefreshSpeechEngineLabel();
-            else EngineLabel.Text=online?"ChatGPT":UseAccurate?"Index-Translate 9B · "+(index.ActiveBackend??IndexTranslator.BackendName):"VoxNexus · 0.6B · CPU";
+            if(imageMode)EngineLabel.Text=OcrEngineLabel(accurate);
+            else if(voiceMode)RefreshSpeechEngineLabel(accurate);
+            else EngineLabel.Text=online?"ChatGPT":accurate?"Index-Translate 9B · "+(index.ActiveBackend??IndexTranslator.BackendName):"VoxNexus · 0.6B · CPU";
         }finally{updatingAccuracy=false;}
     }
     internal bool CanVoxBenchmark=>!closing&&active==null&&quickWindow==null&&preview==null&&recording==null&&File.Exists(VoxPackage.InstalledPath);
@@ -412,7 +426,7 @@ public partial class MainWindow : Window
         TextTwoWay.Visibility=supported?Visibility.Visible:Visibility.Collapsed;
         UpdateLanguageCaptions();
     }
-    private void SaveDirectionPreference(){if(!updatingRuntimePrefs&&!ChangeRuntime(runtimePrefs with{TwoWay=TextTwoWay.IsChecked==true}))StatusText.Text=UiText.T("Could not save setting.");UpdateLanguageCaptions();}
+    private void SaveDirectionPreference(){if(!updatingRuntimePrefs&&!ChangeRuntime(runtimePrefs with{TwoWay=TextTwoWay.IsChecked==true}))StatusText.Text=UiText.T("Could not save setting.");UpdateLanguageCaptions();RefreshVoiceOutput();}
     private void UpdateLanguageCaptions(){
         bool both=TextTwoWay.Visibility==Visibility.Visible&&TextTwoWay.IsChecked==true;
         SourceLanguage.Caption=both?"":UiText.T("From");
@@ -422,9 +436,33 @@ public partial class MainWindow : Window
         if(code=="auto")return UiText.T("Auto");
         try{return System.Globalization.CultureInfo.GetCultureInfo(code).ThreeLetterISOLanguageName;}catch(System.Globalization.CultureNotFoundException){return code;}
     }
+    // A detected or reversed source belongs to the completed text, even
+    // when the selector still says Auto or shows the original direction.
+    private string OriginalLanguage=>finalSource?.Detected??CurrentSourceCode;
+    private void InvalidateTextResult()
+    {
+        ClearResult(this,new RoutedEventArgs());
+        StatusText.Text="";
+    }
     private void UpdateLanguageLabels(){
-        if(SourceLanguage.SelectedItem is Language from)SourceLabel.Text=LanguageCode(from.Code);
-        if(active==null&&TargetLanguage.SelectedItem is Language to)ResultLabel.Text=LanguageCode(to.Code);
+        if(active!=null)return;
+        if(!updatingAccuracy&&!voiceMode&&!imageMode&&finalSource is {} saved&&
+            (saved.SelectedSource!=CurrentSourceCode||saved.SelectedTarget!=CurrentTargetCode))
+            InvalidateTextResult();
+        SourceLabel.Text=LanguageCode(OriginalLanguage);
+        ResultLabel.Text=LanguageCode(finalLanguage??CurrentTargetCode);
+    }
+    private (bool hasSource,bool canSubmit,bool hasResult) editorState;
+    private void EditorChanged()
+    {
+        // Draft text changes many times a second. Only transitions between empty,
+        // whitespace and usable content affect layout and voice/share controls.
+        var next=(SourceText.Text.Length!=0,!string.IsNullOrWhiteSpace(SourceText.Text),ResultText.Text.Length!=0);
+        UpdateCounts();
+        if(next==editorState)return;
+        editorState=next;
+        RefreshWorkspace();
+        RefreshPrimaryAction();
     }
     private void UpdateCounts(){
         SourceCount.Text=UiText.T("Characters:")+" "+SourceText.Text.Length;
@@ -435,10 +473,13 @@ public partial class MainWindow : Window
     internal void RefreshVoiceOutput()
     {
         if(SpeakSourceButton==null||SpeakResultButton==null)return;
-        var source=(SourceLanguage.SelectedItem as Language)?.Code??"";
+        var source=OriginalLanguage;
         var target=(TargetLanguage.SelectedItem as Language)?.Code??"";
         AutoSpeak.Visibility=imageMode?Visibility.Collapsed:Visibility.Visible;
-        AutoSpeak.IsEnabled=active==null&&!imageMode&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Installed&&SpeechVoicePackage.Supports(target);
+        bool runtime=SpeechService.RuntimeAvailable;
+        bool canSpeakTarget=SpeechVoicePackage.Supports(target)||
+            TextTwoWay.IsEnabled&&TextTwoWay.IsChecked==true&&SpeechVoicePackage.Supports(CurrentSourceCode);
+        AutoSpeak.IsEnabled=active==null&&!imageMode&&runtime&&canSpeakTarget&&SpeechVoicePackage.Installed;
         bool originalPlaying=voiceOutput.Playing&&speakingField=="source",resultPlaying=voiceOutput.Playing&&speakingField=="target";
         if(OriginalPlaybackButton!=null){
             bool recorded=voiceOutput.Playing&&speakingField=="recording";
@@ -447,9 +488,13 @@ public partial class MainWindow : Window
             KatIcon.Set(OriginalPlaybackButton,recorded?"Stop":"Play",22);
             System.Windows.Automation.AutomationProperties.SetName(OriginalPlaybackButton,UiText.T(recorded?"Stop original recording":"Play original recording"));
         }
-        SpeakSourceButton.IsEnabled=originalPlaying||!voiceOutput.Playing&&active==null&&!string.IsNullOrWhiteSpace(SourceText.Text)&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Supports(source);
-        SpeakResultButton.IsEnabled=resultPlaying||!voiceOutput.Playing&&active==null&&finalText!=null&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Supports(finalLanguage??"");
+        SpeakSourceButton.IsEnabled=originalPlaying||!voiceOutput.Playing&&active==null&&!string.IsNullOrWhiteSpace(SourceText.Text)&&runtime&&SpeechVoicePackage.Supports(source);
+        SpeakResultButton.IsEnabled=resultPlaying||!voiceOutput.Playing&&active==null&&finalText!=null&&runtime&&SpeechVoicePackage.Supports(finalLanguage??"");
         KatIcon.Set(SpeakSourceButton,originalPlaying?"SpeakerOff":"Speaker",23);KatIcon.Set(SpeakResultButton,resultPlaying?"SpeakerOff":"Speaker",23);
+        SpeakSourceButton.ToolTip=UiText.T(originalPlaying?"Stop pronunciation":"Speak original locally");
+        SpeakResultButton.ToolTip=UiText.T(resultPlaying?"Stop pronunciation":"Speak complete translation locally");
+        System.Windows.Automation.AutomationProperties.SetName(SpeakSourceButton,SpeakSourceButton.ToolTip.ToString());
+        System.Windows.Automation.AutomationProperties.SetName(SpeakResultButton,UiText.T(resultPlaying?"Stop pronunciation":"Speak translation locally"));
         SpeakSourceButton.Visibility=voiceMode?Visibility.Collapsed:Visibility.Visible;
         SourceSizeButton.Visibility=voiceMode?Visibility.Collapsed:Visibility.Visible;
         var control=voiceOutput.Controls;
@@ -518,7 +563,7 @@ public partial class MainWindow : Window
         catch(Exception){StatusText.Text=UiText.T("Local voice unavailable. Verify the offline voice package or playback device.");}
         finally{speakingField=null;RefreshVoiceOutput();if(runtimePrefs.MemorySaving&&ModelsLoaded)await ReleaseModelsAsync(false);}
     }
-    private async void SpeakSource(object sender,RoutedEventArgs e)=>await PlayVoice(SourceText.Text,(SourceLanguage.SelectedItem as Language)?.Code,field:"source");
+    private async void SpeakSource(object sender,RoutedEventArgs e)=>await PlayVoice(SourceText.Text,OriginalLanguage,field:"source");
     private async void SpeakResult(object sender,RoutedEventArgs e){if(finalText!=null)await PlayVoice(finalText,finalLanguage,finalSpeechHistoryId);}
     private async void PlayOriginalAudio(object sender,RoutedEventArgs e)
     {
@@ -610,7 +655,7 @@ public partial class MainWindow : Window
     private void CopySource(object sender,RoutedEventArgs e){if(active==null&&!string.IsNullOrWhiteSpace(SourceText.Text))try{Clipboard.SetText(SourceText.Text);}catch(System.Runtime.InteropServices.COMException){StatusText.Text=UiText.T("Clipboard busy.");}}
     private void ShareSource(object sender,RoutedEventArgs e){if(active==null&&!NativeShare.Show(this,SourceText.Text))StatusText.Text=UiText.T("Windows sharing is unavailable. Use Copy instead.");}
     private void ShareResult(object sender,RoutedEventArgs e){if(active==null&&finalText!=null&&!NativeShare.Show(this,finalText))StatusText.Text=UiText.T("Windows sharing is unavailable. Use Copy instead.");}
-    private void ClearResult(object sender,RoutedEventArgs e){if(active==null){voiceOutput.Stop();if(imageMode){imageResult=null;inlineImage?.CancelWork();inlineImage=null;InlineImageHost.Content=null;}finalText=null;finalLanguage=null;finalSpeechHistoryId=null;ResultText.Clear();CopyButton.IsEnabled=false;}}
+    private void ClearResult(object sender,RoutedEventArgs e){if(active==null){if(speakingField!=null)voiceOutput.Stop();if(imageMode){imageResult=null;inlineImage?.CancelWork();inlineImage=null;InlineImageHost.Content=null;}finalText=null;finalSource=null;finalLanguage=null;finalSpeechHistoryId=null;ResultText.Clear();CopyButton.IsEnabled=false;UpdateLanguageLabels();}}
     internal bool HasSpeechRuntime=>hasSpeechRuntime;
     internal bool IsVoiceMode=>voiceMode;
     internal bool IsImageMode=>imageMode;
@@ -628,12 +673,12 @@ public partial class MainWindow : Window
     internal bool ApplySetupPair(string source,string target,bool accurate,bool preserveMode=false,bool modelChoiceChanged=false)
     {
         if(active!=null||closing||source==target)return false;
+        var list=HasIndexRuntime?IndexLanguages.All:VoxPackage.Languages;
+        if(list.All(x=>x.Code!=source)||list.All(x=>x.Code!=target))return false;
         var requested=modelChoiceChanged?(accurate?TranslationModelPreference.Index9B:TranslationModelPreference.VoxNexus):translationPreference;
         if(LocalTranslationRequired&&ResolveTranslation(source,target,requested) is not {Ready:true})return false;
         if(requested!=translationPreference&&!ChangeTranslationPreference(requested))return false;
         if(!preserveMode){textAccess=TranslationAccess.Offline;SetMode(false);}
-        var list=HasIndexRuntime?IndexLanguages.All:VoxPackage.Languages;
-        if(list.All(x=>x.Code!=source)||list.All(x=>x.Code!=target))return false;
         SourceLanguage.SelectedItem=list.Single(x=>x.Code==source);
         TargetLanguage.SelectedItem=list.Single(x=>x.Code==target);
         UpdateAccess();StatusText.Text=UiText.T("Offline setup language pair applied.");return true;
@@ -660,6 +705,8 @@ public partial class MainWindow : Window
         modal=true;
         try
         {
+            if(page=="Quick setup"&&quickSetup==null&&CurrentSourceCode=="auto")
+                quickSetup=new("auto",CurrentTargetCode,voiceMode,UseAccurate,LocalTranslationRequired);
             panel=new DesktopPanels(this,page,voiceLanguage:voiceLanguage,quickSetup:quickSetup);
             panel.ShowDialog();
         }
@@ -857,11 +904,6 @@ public partial class MainWindow : Window
         try{var file=new FileInfo(VoxPackage.InstalledPath);return file.Exists&&!file.Attributes.HasFlag(FileAttributes.ReparsePoint)?(file.Length,file.LastWriteTimeUtc):null;}
         catch(IOException){return null;}catch(UnauthorizedAccessException){return null;}
     }
-    private bool RequiredTranslationPresent(bool useIndex)
-    {
-        if(useIndex)return IndexCapability.Status().ready;
-        var stamp=VoxStamp();return stamp is {} f&&f.bytes==VoxPackage.Bytes&&stamp!=invalidVox;
-    }
     private async Task LoadVerifiedVoxCore(CancellationToken token)
     {
         var stamp=VoxStamp();
@@ -905,10 +947,7 @@ public partial class MainWindow : Window
             LocalTranslationRequired&&CurrentTranslation is not {Ready:true};
         if(missing)OpenPanel("Quick setup");
     }
-    private async void TranslateClicked(object sender,RoutedEventArgs e){
-        if(LocalTranslationRequired&&CurrentTranslation is not {Ready:true}){OpenPanel("Quick setup");return;}
-        await RunTranslation();
-    }
+    private async void TranslateClicked(object sender,RoutedEventArgs e)=>await RunTranslation();
     internal void StartAutomaticPreparation()
     {
         // Do not eager-load the large Index model or start a benchmark.
@@ -936,13 +975,13 @@ public partial class MainWindow : Window
     private async Task RunTranslation()
     {
         if(active!=null||quickWindow!=null||capturingQuickSelection||voiceMode||imageMode)return;
-        bool useIndex=UseAccurate;
-        if(LocalTranslationRequired&&CurrentTranslation is not {Ready:true}){OpenPanel("Quick setup");return;}
         if(SourceLanguage.SelectedItem is not Language selectedSource||TargetLanguage.SelectedItem is not Language selectedTarget||string.IsNullOrWhiteSpace(SourceText.Text))
         {StatusText.Text=UiText.T("Choose both languages and enter text.");return;}
         string original=SourceText.Text;var previous=finalText;bool committed=false;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
         bool automatic=selectedSource.Code=="auto";
         bool twoWay=TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled;
+        bool useIndex=false,passthrough=false,needsSetup=false;
+        TranslationTextProbe probe=default;
         var source=selectedSource;var target=selectedTarget;
         var access=textAccess==TranslationAccess.Automatic&&!CurrentRemotePair?TranslationAccess.Offline:textAccess;var trace=new PipelineTrace();int ticket=++generation;var timer=System.Diagnostics.Stopwatch.StartNew();
         var token=new CancellationTokenSource();active=token;Busy(true);
@@ -956,7 +995,11 @@ public partial class MainWindow : Window
             if(twoWay||(allowAutomatic&&automatic))
             {
                 StatusText.Text=UiText.T("Detecting language locally…");
-                using var detection=trace.Measure("Language detection");var detected=await TextLanguageDetector.DetectAsync(original,cancel,HasIndexRuntime);
+                var detected=probe.LocalSource;
+                if(twoWay){
+                    using var detection=trace.Measure("Language detection");
+                    detected=await TextLanguageDetector.DetectAsync(original,cancel,HasIndexRuntime);
+                }
                 if(detected==null||(twoWay&&detected.Code!=source.Code&&detected.Code!=target.Code))
                     throw new InvalidDataException("Cannot confidently detect a supported source. Choose the source language manually.");
                 if(automatic)source=detected;
@@ -966,9 +1009,17 @@ public partial class MainWindow : Window
         }
         async Task<string> Offline(CancellationToken cancel)
         {
+            if(probe.Passthrough){
+                cancel.ThrowIfCancellationRequested();
+                source=probe.LocalSource??selectedSource;
+                passthrough=true;return original;
+            }
             await ResolveLocal(true,cancel);
             var actual=ResolveTranslation(source.Code,target.Code);
-            if(actual is not {Ready:true})throw new PlanException(PlanProblem.NoLocalModel);
+            if(actual is not {Ready:true}){
+                needsSetup=true;useIndex=actual?.Backend==TranslationBackend.Index9B;
+                throw new PlanException(PlanProblem.NoLocalModel);
+            }
             useIndex=actual.Value.Backend==TranslationBackend.Index9B;
             if(useIndex)
             {
@@ -988,6 +1039,8 @@ public partial class MainWindow : Window
             if(!plan.Connected)throw new PlanException(PlanProblem.SignedOut);
             await ResolveLocal(false,cancel);
             if(!RemotePair(source.Code,target.Code))throw new PlanException(PlanProblem.Unavailable);
+            // The local Index preview preference must not hide online drafts.
+            useIndex=false;
             StatusText.Text=UiText.T("Translating with ChatGPT…");
             int version=++previewVersion;using var network=trace.Measure("Online request");online=await plan.TranslateTextAsync(original,source,target,d=>Draft(d,version),cancel);
             source=VoxPackage.Languages.Single(l=>l.Code==online.Language);
@@ -996,14 +1049,22 @@ public partial class MainWindow : Window
         try
         {
             token.Token.ThrowIfCancellationRequested();
-            var route=await PlanRouting.TextAsync(access,onlineApproved,Online,Offline,()=>{previewVersion++;trace.ResetFirst();fellBack=true;online=null;ResultText.Clear();StatusText.Text=UiText.T("ChatGPT unavailable · verified offline fallback…");},token.Token);
+            bool detecting=automatic&&access!=TranslationAccess.Online;
+            if(detecting)StatusText.Text=UiText.T("Detecting language locally…");
+            using(detecting?trace.Measure("Language detection"):null)
+                probe=await TranslationModelRouting.ProbeTextAsync(original,selectedSource,selectedTarget,access,HasIndexRuntime,token.Token,twoWay);
+            var route=await PlanRouting.TextAsync(probe.Access,onlineApproved,Online,Offline,()=>{previewVersion++;trace.ResetFirst();fellBack=true;online=null;ResultText.Clear();StatusText.Text=UiText.T("ChatGPT unavailable · verified offline fallback…");},token.Token);
             token.Token.ThrowIfCancellationRequested();finalText=route.result;finalLanguage=target.Code;ResultText.Text=route.result;
             SourceLabel.Text=LanguageCode(source.Code);ResultLabel.Text=LanguageCode(target.Code);
             if(route.online&&online!=null)
                 StatusText.Text=UiText.T("Translation: ")+$"{timer.Elapsed.TotalSeconds:F2} s · "+UiText.T("Online")+" · "+online.Model+(online.Low?" · fast":"")+$" · first {online.FirstTextSeconds:F2} s";
             else StatusText.Text=UiText.T("Translation: ")+$"{timer.Elapsed.TotalSeconds:F2} s · "+UiText.T("Offline")+(useIndex?" · Index9B "+index.ActiveBackend:"")+(fellBack?UiText.T(" · Auto fallback"):"")+(automatic||twoWay?" · "+source.Code+" → "+target.Code:"");
-            RememberPipeline(trace.Complete("Text",route.online&&online!=null?"ChatGPT · "+online.Model:useIndex?"Index9B · "+index.ActiveBackend:"VoxNexus",fellBack,original,route.result));
-            if(!LocalHistory.RecordResult("Text",source.Code,target.Code,original,route.result,null,out finalSpeechHistoryId))StatusText.Text+=UiText.T(" · History unavailable");
+            RememberPipeline(trace.Complete("Text",route.online&&online!=null?"ChatGPT · "+online.Model:passthrough?source.Code+" → "+target.Code:useIndex?"Index9B · "+index.ActiveBackend:"VoxNexus",fellBack,original,route.result));
+            ++previewVersion;CancelButton.IsEnabled=false;
+            var history=await LocalHistory.Store.RecordTextAsync(source.Code,target.Code,original,route.result);
+            finalSpeechHistoryId=history.id;
+            if(!history.saved)StatusText.Text+=UiText.T(" · History unavailable");
+            finalSource=new(source.Code,selectedSource.Code,selectedTarget.Code);
             committed=true;
         }
         catch(OperationCanceledException){finalText=previous;finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;ResultText.Text=previous??"";ResultLabel.Text=UiText.T("Translation");StatusText.Text=UiText.T("Translation cancelled.");}
@@ -1011,7 +1072,8 @@ public partial class MainWindow : Window
         catch(PlanException e){finalText=previous;finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;ResultText.Text=previous??"";ResultLabel.Text=UiText.T("Translation");StatusText.Text=UiText.T(e.Message);}
         catch(InvalidDataException e) when(e.Message.StartsWith("Cannot confidently",StringComparison.Ordinal)||e.Message.StartsWith("Index requires",StringComparison.Ordinal)){finalText=previous;finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;ResultText.Text=previous??"";ResultLabel.Text=UiText.T("Translation");StatusText.Text=UiText.T(e.Message);}
         catch(Exception){finalText=previous;finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;ResultText.Text=previous??"";ResultLabel.Text=UiText.T("Translation");StatusText.Text=UiText.T("Translation failed. Nothing partial was saved. Check models, languages and runtime.");if(invalidVox!=null&&invalidVox==VoxStamp())_=Dispatcher.BeginInvoke((Action)(()=>OpenPanel("Quick setup")));}
-        finally{Finish(token);}
+        finally{Finish(token);if(!closing)UpdateLanguageLabels();}
+        if(!closing&&needsSetup)OpenPanel("Quick setup",quickSetup:automatic||fellBack?new(source.Code,target.Code,false,useIndex,true):null);
         if(!closing&&voiceOutput.Automatic&&committed&&finalText!=null&&SpeechService.ReadyFor(finalLanguage??""))await PlayVoice(finalText,finalLanguage,finalSpeechHistoryId);
         if(runtimePrefs.MemorySaving&&ModelsLoaded)await ReleaseModelsAsync(false);
     }
@@ -1023,18 +1085,33 @@ public partial class MainWindow : Window
     {
         if (active is not null || quickWindow is not null || (voice && !hasSpeechRuntime) || (image && !hasOcrRuntime)) return;
         int old=ModeKey,next=voice?0:image?2:1;
+        ResultSource? restore=null;
         if(old!=next){
-            ClearDirectionRetry();modeStates[old]=new(SourceText.Text,ResultText.Text,finalText,ResultLabel.Text,finalLanguage,finalSpeechHistoryId);
+            voiceOutput.Stop();
+            ClearDirectionRetry();modeStates[old]=new(SourceText.Text,ResultText.Text,finalText,finalSource,finalLanguage,finalSpeechHistoryId);
             if(old!=2)automaticSourceRequested=(SourceLanguage.SelectedItem as Language)?.Code=="auto";
             voiceMode=voice;imageMode=image;
 
             var state=modeStates.GetValueOrDefault(next);
+            // Restoring another workspace is not an edit of the previous one.
+            finalText=null;finalSource=null;
             SourceText.Text=state?.Source??"";ResultText.Text=state?.Result??"";
-            finalText=state?.Final;finalLanguage=state?.FinalLanguage;finalSpeechHistoryId=state?.SpeechHistoryId;ResultLabel.Text=state?.Label??(TargetLanguage.SelectedItem as Language)?.Code??"Translation";
+            finalText=state?.Final;restore=state?.SourceInfo;finalLanguage=state?.FinalLanguage;finalSpeechHistoryId=state?.SpeechHistoryId;
         }else{voiceMode=voice;imageMode=image;}
-        CopyButton.IsEnabled=finalText!=null;RefreshWorkspace();UpdateDirection();UpdateAccess();
+        CopyButton.IsEnabled=finalText!=null;UpdateDirection();UpdateAccess();
         ApplyLanguageScope();
         if(next!=2&&old==2&&automaticSourceRequested&&sourceAllowsAuto)SourceLanguage.SelectedItem=TextLanguageDetector.Automatic;
+        // Selection changes during mode restoration are not new requests.
+        // Set the pair before attaching the saved result to the selectors.
+        if(restore!=null){
+            if(next==1&&SourceLanguage.ItemsSource.FirstOrDefault(l=>l.Code==restore.SelectedSource) is {} from&&
+                TargetLanguage.ItemsSource.FirstOrDefault(l=>l.Code==restore.SelectedTarget) is {} to){
+                SourceLanguage.SelectedItem=from;
+                TargetLanguage.SelectedItem=to;
+            }
+            finalSource=restore;
+        }
+        UpdateLanguageLabels();RefreshWorkspace();
         var accent = (System.Windows.Media.Brush)FindResource("Accent");
         var dark = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(20,23,13));
         foreach(var b in new[]{VoiceModeButton,TextModeButton,ImageModeButton}) {
@@ -1056,8 +1133,7 @@ public partial class MainWindow : Window
         TranslationAccess.Automatic=>UiText.T("Auto Image · local OCR, ChatGPT text when authorized; verified offline fallback."),
         TranslationAccess.Online=>UiText.T("Online Image · local OCR; recognized text only goes to ChatGPT."),
         _=>UiText.T("Choose an image. Processing stays local.")};
-    private string OcrEngineLabel=>"PP-OCRv5 · "+(OcrPackages.ForLanguage(CurrentSourceCode)?.Id["ppocr-v5-".Length..]??UiText.T("Unsupported OCR source"))+" · "+(imageAccess==TranslationAccess.Online?"ChatGPT":(imageAccess==TranslationAccess.Automatic?"ChatGPT / ":"")+(UseAccurate?"Index-Translate 9B":"VoxNexus")+" · CPU");
-    private void RefreshOcrEngineLabel()=>EngineLabel.Text=OcrEngineLabel;
+    private string OcrEngineLabel(bool accurate)=>"PP-OCRv5 · "+(OcrPackages.ForLanguage(CurrentSourceCode)?.Id["ppocr-v5-".Length..]??UiText.T("Unsupported OCR source"))+" · "+(imageAccess==TranslationAccess.Online?"ChatGPT":(imageAccess==TranslationAccess.Automatic?"ChatGPT / ":"")+(accurate?"Index-Translate 9B":"VoxNexus")+" · CPU");
     private async void ImportOcrModel(object sender,RoutedEventArgs e)
     {
         if(!imageMode||active is not null||quickWindow is not null||capturingQuickSelection)return;
@@ -1122,13 +1198,27 @@ public partial class MainWindow : Window
             finally{updatingImageOrder=false;}
         }
         if(active!=null||closing||imageAccess!=TranslationAccess.Offline||inlineImage?.IsBusy==true){Restore();return;}
+        // A fallback or an already correctly ordered table needs no new
+        // translation. Keep edits, the rendered image and the existing entry.
+        if(imageMode&&imageDirectionRetry==null&&inlineImage!=null&&imageResult is {} current&&
+           SourceLanguage.SelectedItem is Language from&&TargetLanguage.SelectedItem is Language to&&
+           current.UnchangedLayout(from.Code,to.Code,TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled,requested,out bool fallback)){
+            imageReadingOrder=requested;
+            inlineImage.ReadingOrderFallback=fallback;
+            return;
+        }
         if(inlineImage?.HasEdits==true&&KatDialog.Show(this,UiText.T("Change reading order and replace the edited translation?"),UiText.T("Reading order"),MessageBoxButton.YesNo)!=MessageBoxResult.Yes){Restore();return;}
+        var previousOrder=imageReadingOrder;
         imageReadingOrder=requested;
         // A newly acquired ambiguous image owns the pending choice; changing
         // order must not reprocess the previous completed image behind it.
         if(!imageMode||imageDirectionRetry!=null||imageResult is not {} snapshot)return;
-        if(!ImageReady(out var source,out var target))return;
-        await RunImage(source,target,_=>Task.FromResult(snapshot.Image));
+        if(ImageReady(out var source,out var target))
+            await RunImage(source,target,_=>Task.FromResult(snapshot.Image),reorder:snapshot);
+        if(ReferenceEquals(imageResult,snapshot)&&!closing){
+            imageReadingOrder=previousOrder;
+            Restore();
+        }
     }
 
     private async void ImportImage(object sender,RoutedEventArgs e)
@@ -1136,7 +1226,8 @@ public partial class MainWindow : Window
         if(!imageMode||!ImageReady(out var source,out var target))return;
         var picker=new OpenFileDialog{Filter="Local image (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp",Multiselect=false,CheckFileExists=true};
         if(picker.ShowDialog(this)!=true)return;
-        await RunImage(source,target,t=>Task.Run(()=>ImageInput.ReadLocal(picker.FileName),t));
+        string path=picker.FileName;
+        await RunImage(source,target,t=>Task.Run(()=>ImageInput.ReadLocal(path,t),t));
     }
     private void RegionClicked(object sender,RoutedEventArgs e)=>CaptureRegion();
     private async void CaptureRegion()
@@ -1160,26 +1251,38 @@ public partial class MainWindow : Window
         Activate();
         await RunImage(source,target,_=>Task.FromResult(capture));
     }
-    private async Task RunImage(Language source,Language target,Func<CancellationToken,Task<OcrImage>> acquire,bool forceDirection=false)
+    private async Task RunImage(Language source,Language target,Func<CancellationToken,Task<OcrImage>> acquire,bool forceDirection=false,ImageTranslationResult? reorder=null)
     {
         string original=SourceText.Text;string? previous=finalText;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
-        ImagePreviewSurface? completedSurface=null;var access=imageAccess==TranslationAccess.Automatic&&!RemotePair(source.Code,target.Code)?TranslationAccess.Offline:imageAccess;var trace=new PipelineTrace();bool accurate=UseAccurate;bool twoWay=!forceDirection&&TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled;ClearDirectionRetry();
+        ImagePreviewSurface? completedSurface=null;var access=imageAccess==TranslationAccess.Automatic&&!RemotePair(source.Code,target.Code)?TranslationAccess.Offline:imageAccess;var trace=new PipelineTrace();bool accurate=UseAccurate;bool twoWay=TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled;ClearDirectionRetry();
         int ticket=++generation;var token=new CancellationTokenSource();active=token;Busy(true);
         ResultText.Text="";ResultLabel.Text=UiText.T("Draft translation");StatusText.Text=UiText.T("Reading image…");
         try{
             token.Token.ThrowIfCancellationRequested();
             OcrImage image;using(trace.Measure("Read image"))image=await acquire(token.Token);
             token.Token.ThrowIfCancellationRequested();
-            StatusText.Text=UiText.T("Recognizing text locally…");
-            OcrDocument? document;using(trace.Measure("Local OCR"))document=await OcrEngine.RecognizeDocumentAsync(image,source.Code,token.Token);
-            token.Token.ThrowIfCancellationRequested();
-            if(twoWay){
+            var document=access==TranslationAccess.Offline?reorder?.ForReordering(image,source.Code,target.Code,twoWay):null;
+            bool reused=document!=null;
+            if(reused){
+                if(reorder!.Source!=source.Code)(source,target)=(target,source);
+            }else{
+                StatusText.Text=UiText.T("Recognizing text locally…");
+                using(trace.Measure("Local OCR"))document=await OcrEngine.RecognizeDocumentAsync(image,source.Code,token.Token);
+                token.Token.ThrowIfCancellationRequested();
+            }
+            if(twoWay&&!forceDirection&&!reused){
                 var detected=document==null?null:await TextLanguageDetector.DetectAsync(document.Text,token.Token,HasIndexRuntime);
                 if(detected?.Code!=source.Code){
                     var alternate=OcrPackages.ForLanguage(target.Code);
                     if(alternate!=null&&File.Exists(alternate.Path)){
-                        OcrDocument? other;using(trace.Measure("Local OCR direction retry"))other=await OcrEngine.RecognizeDocumentAsync(image,target.Code,token.Token);
-                        var otherLanguage=other==null?null:await TextLanguageDetector.DetectAsync(other.Text,token.Token,HasIndexRuntime);
+                        // Latin languages (and zh/ja) share model and dictionary.
+                        // Identical pixels would produce exactly the same document.
+                        var other=document;
+                        var otherLanguage=detected;
+                        if(alternate!=OcrPackages.ForLanguage(source.Code)){
+                            using(trace.Measure("Local OCR direction retry"))other=await OcrEngine.RecognizeDocumentAsync(image,target.Code,token.Token);
+                            otherLanguage=other==null?null:await TextLanguageDetector.DetectAsync(other.Text,token.Token,HasIndexRuntime);
+                        }
                         if(other!=null&&otherLanguage?.Code==target.Code){document=other;(source,target)=(target,source);}
                         else if(document==null&&other==null){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T("No text recognized. Nothing was translated.");return;}
                         else{RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;OfferImageDirection(image,source,target);return;}
@@ -1188,6 +1291,7 @@ public partial class MainWindow : Window
             }
             if(document is null){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T("No text recognized. Nothing was translated.");return;}
             var order=access==TranslationAccess.Offline?imageReadingOrder:OcrReadingOrder.Standard;
+            var originalDocument=document;
             var ordered=OcrReadingLayout.Apply(document,image.Width,image.Height,order);document=ordered.Document;
             bool readingOrderFallback=order!=ordered.Applied;
             string text=document.Text;SourceText.Text=text;StatusText.Text=UiText.T("Translating recognized text locally…");
@@ -1218,18 +1322,24 @@ public partial class MainWindow : Window
                 backend="ChatGPT · "+answer.Model;return answer.Translation;
             }
             var route=await ImageTextRoute.TranslateAsync(access,imageApproved,text,source,target,Remote,Local,()=>{++version;trace.ResetFirst();fallback=true;ResultText.Clear();StatusText.Text=UiText.T("ChatGPT unavailable · verified offline fallback…");},token.Token);
-            token.Token.ThrowIfCancellationRequested();string result=route.result;finalText=result;finalLanguage=target.Code;finalSpeechHistoryId=null;imageResult=new(image,document,source.Code,target.Code,result,accurate&&!route.online,backend,route.online,ReadingOrderFallback:readingOrderFallback);ResultText.Text=result;ResultLabel.Text=UiText.T("Translation");
+            token.Token.ThrowIfCancellationRequested();
+            ++version;CancelButton.IsEnabled=false;
+            string result=route.result;finalText=result;finalLanguage=target.Code;finalSpeechHistoryId=null;
+            imageResult=new(image,document,source.Code,target.Code,result,accurate&&!route.online,backend,route.online,ReadingOrderFallback:readingOrderFallback,OriginalDocument:originalDocument,TwoWay:twoWay);
+            ResultText.Text=result;ResultLabel.Text=UiText.T("Translation");
             StatusText.Text=(route.online?UiText.T("Image translation complete · Online"):UiText.T("Image translation complete · Offline"))+" · "+backend+(fallback?UiText.T(" · Auto fallback"):"");
             RememberPipeline(trace.Complete("Image",backend,fallback,text,result));
-            if(!LocalHistory.RecordImage(source.Code,target.Code,text,result,()=>HistoryMedia.Image(image),out var historyId))StatusText.Text+=UiText.T(" · History unavailable");
-            if(historyId.HasValue)imageResult=imageResult with{HistoryId=historyId};
+            var history=await LocalHistory.Store.RecordImageAsync(source.Code,target.Code,text,result,image);
+            if(!history.saved)StatusText.Text+=UiText.T(" · History unavailable");
+            if(history.id.HasValue)imageResult=imageResult with{HistoryId=history.id};
             ApplyInlineImage(imageResult);completedSurface=inlineImage;
+            finalSource=new(source.Code,CurrentSourceCode,CurrentTargetCode);
         }catch(OperationCanceledException){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T("Image translation cancelled.");}
         catch(IndexInitializationException e){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.IndexReason(e.Message);}
         catch(PlanException e){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T(e.Message);}
         catch(InvalidDataException e) when(e.Message.StartsWith("Index requires",StringComparison.Ordinal)){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T(e.Message);}
         catch(Exception){RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;StatusText.Text=UiText.T("Image translation failed. Nothing partial was saved.");}
-        finally{Finish(token);}
+        finally{Finish(token);if(!closing)UpdateLanguageLabels();}
         // The local explicitly requested image translation can prepare a bounded
         // aligned overlay; remote multi-region matching remains a separate explicit consent.
         if(!closing&&completedSurface!=null&&ReferenceEquals(completedSurface,inlineImage))await completedSurface.PrepareInitialOverlay();
@@ -1241,7 +1351,7 @@ public partial class MainWindow : Window
     {
         if(active!=null)return;
         ClearDirectionRetry();imageResult=null;inlineImage?.CancelWork();inlineImage=null;InlineImageHost.Content=null;
-        SourceText.Clear();finalText=null;finalLanguage=null;ResultText.Clear();RefreshWorkspace();
+        SourceText.Clear();finalText=null;finalLanguage=null;finalSource=null;ResultText.Clear();UpdateLanguageLabels();RefreshWorkspace();
     }
     private void ApplyInlineImage(ImageTranslationResult snapshot)
     {
@@ -1294,7 +1404,7 @@ public partial class MainWindow : Window
     private void PreviewImage(object sender,RoutedEventArgs e)
     {
         if(!imageMode||imageResult==null||active!=null||quickWindow!=null||preview!=null)return;
-        var snapshot=imageResult;
+        var snapshot=imageResult with{ReadingOrderFallback=inlineImage?.ReadingOrderFallback??imageResult.ReadingOrderFallback};
         preview=new ImagePreview(this,snapshot,t=>BuildImageOverlay(snapshot,t));
         try{preview.ShowDialog();}finally{preview=null;}
     }
@@ -1329,8 +1439,7 @@ public partial class MainWindow : Window
         finally { Finish(token); }
     }
 
-    private string SpeechEngineLabel=>(CurrentSourceCode=="auto"?AutomaticSpeechLanguageLabel:runtimePrefs.Recognition=="Auto"?AutoSpeechStatus:NemoPackages.Find(runtimePrefs.Recognition) is { } pack?pack.Title:runtimePrefs.Recognition=="TinyASR"?"TinyASR v10":"Whisper large-v3 turbo Q8")+" · "+(voiceAccess==TranslationAccess.Online?"ChatGPT":(UseAccurate?"Index9B":"VoxNexus"))+" · CPU";
-    private void RefreshSpeechEngineLabel()=>EngineLabel.Text=SpeechEngineLabel;
+    private void RefreshSpeechEngineLabel(bool? accurate=null)=>EngineLabel.Text=(CurrentSourceCode=="auto"?AutomaticSpeechLanguageLabel:runtimePrefs.Recognition=="Auto"?AutoSpeechStatus:NemoPackages.Find(runtimePrefs.Recognition) is { } pack?pack.Title:runtimePrefs.Recognition=="TinyASR"?"TinyASR v10":"Whisper large-v3 turbo Q8")+" · "+(voiceAccess==TranslationAccess.Online?"ChatGPT":((accurate??UseAccurate)?"Index9B":"VoxNexus"))+" · CPU";
     private bool VoiceReady(out Language source, out Language target)
     {
         source = null!; target = null!;
@@ -1412,7 +1521,7 @@ public partial class MainWindow : Window
             LiveVoiceResult? completed=null;
             void Preview(LiveVoiceResult draft)
             {
-                if(closing||active!=token||token.IsCancellationRequested)return;
+                if(committed||closing||active!=token||token.IsCancellationRequested)return;
                 originalExpanded=true;
                 SourceLabel.Text=LanguageCode(draft.Speech.Language);
                 SourceText.Text=draft.Speech.Text;SourceText.ScrollToEnd();
@@ -1507,8 +1616,14 @@ public partial class MainWindow : Window
             StatusText.Text+=" · "+actualSpeech+" · "+backend+(automaticLanguage?" · "+source.Code+" → "+target.Code:"");
             RememberPipeline(trace.Complete("Voice",actualSpeech+" · "+backend,false,transcript,result));
             originalAudio=captured.Samples;originalExpanded=true;RefreshWorkspace();
-            if(!LocalHistory.RecordResult("Voice",source.Code,target.Code,transcript,result,()=>HistoryMedia.Audio(captured.Samples),out finalSpeechHistoryId))StatusText.Text+=UiText.T(" · History unavailable");
+            finalSource=new(source.Code,CurrentSourceCode,CurrentTargetCode);
+            // A completed result is final. Invalidate queued partials before
+            // yielding the dispatcher for optional WAV encoding and disk I/O.
+            ++version;CancelButton.IsEnabled=false;
             committed=true;
+            var history=await LocalHistory.Store.RecordVoiceAsync(source.Code,target.Code,transcript,result,captured.Samples);
+            finalSpeechHistoryId=history.id;
+            if(!history.saved)StatusText.Text+=UiText.T(" · History unavailable");
         } catch (OperationCanceledException) {
             RestorePrevious(); StatusText.Text = UiText.T("Voice translation cancelled.");
         } catch (AutoSpeechUnavailableException) {
@@ -1539,8 +1654,10 @@ public partial class MainWindow : Window
         lastModelUse=DateTime.UtcNow;
         if (active == token) { active = null; ++generation; }
         token.Dispose();
-        Busy(false);RefreshVoiceOutput();RefreshWorkspace();RefreshPrimaryAction();UpdateStatusPresentation();
-        if (closing) Close();
+        Busy(false);RefreshWorkspace();RefreshPrimaryAction();UpdateStatusPresentation();
+        // A cancelled operation can resume inline in OnClosing. Let the
+        // original close request return before asking WPF to close again.
+        if(closing)_=Dispatcher.BeginInvoke((Action)Close);
     }
     private void SetRecordingIcon(bool recordingActive){
         RecordButton.Content=KatIcon.Create(recordingActive?"Stop":"Mic",43);
@@ -1549,7 +1666,7 @@ public partial class MainWindow : Window
     private void RefreshPrimaryAction(){
         if(TranslateButton==null)return;
         TranslateButton.Content=UiText.T("Translate");
-        TranslateButton.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(SourceText.Text);
+        TranslateButton.IsEnabled=active==null&&quickWindow==null&&!string.IsNullOrWhiteSpace(SourceText.Text);
         RefreshActionSpacing();
     }
     private void RefreshActionSpacing(){
@@ -1564,7 +1681,8 @@ public partial class MainWindow : Window
             status==ImageAccessStatus||status.StartsWith(UiText.T("Translation: "),StringComparison.Ordinal)||
             status.StartsWith(UiText.T("Voice file translation complete"),StringComparison.Ordinal)||status.StartsWith(UiText.T("Voice recording translation complete"),StringComparison.Ordinal)||
             status.StartsWith(UiText.T("Image translation complete"),StringComparison.Ordinal);
-        bool visible=active!=null||LocalHistory.Options.Diagnostics||!routine;
+        bool visible=active!=null||LocalHistory.Options.Diagnostics||!routine||
+            status.Contains(UiText.T(" · History unavailable"),StringComparison.Ordinal);
         StatusText.Opacity=visible?1:0;StatusText.Height=visible?double.NaN:0;
         if(StatusPanel!=null)StatusPanel.Margin=visible?new Thickness(0,8,0,0):new Thickness(0);
     }
@@ -1577,14 +1695,19 @@ public partial class MainWindow : Window
         CancelButton.IsEnabled=false;RecordButton.IsEnabled=false;StatusText.Text=UiText.T("Cancelling…");
         token.Cancel();
     }
-    private void ClearSource(object sender, RoutedEventArgs e) { if (active == null){ClearDirectionRetry();if(voiceMode){voiceOutput.Stop();originalAudio=null;}SourceText.Clear();RefreshWorkspace();} }
+    private void ClearSource(object sender, RoutedEventArgs e) { if (active == null){ClearDirectionRetry();if(voiceMode||speakingField=="source")voiceOutput.Stop();if(voiceMode)originalAudio=null;SourceText.Clear();RefreshWorkspace();} }
     private void CopyResult(object sender, RoutedEventArgs e)
     {
         if (active != null || finalText is null) return;
         try { Clipboard.SetText(finalText); StatusText.Text = UiText.T("Translation copied."); }
         catch (System.Runtime.InteropServices.COMException) { StatusText.Text = UiText.T("Clipboard busy. Try Copy again."); }
     }
-    private void SourceKeyDown(object sender,KeyEventArgs e){if(!voiceMode&&!imageMode&&hotkeys.Matches(DesktopShortcutAction.Submit,e)){e.Handled=true;TranslateClicked(TranslateButton,new RoutedEventArgs());}}
+    private void SourceKeyDown(object sender,KeyEventArgs e)
+    {
+        if(voiceMode||imageMode||!hotkeys.Matches(DesktopShortcutAction.Submit,e))return;
+        e.Handled=true;
+        if(!e.IsRepeat&&!closing&&TranslateButton.IsEnabled)TranslateClicked(TranslateButton,new RoutedEventArgs());
+    }
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
@@ -1669,10 +1792,14 @@ public partial class MainWindow : Window
     private async void HandleShortcutKey(object sender,KeyEventArgs e)
     {
         if(e.Handled||closing||modal||quickWindow!=null)return;
-        if(hotkeys.Matches(DesktopShortcutAction.Cancel,e)&&active!=null){e.Handled=true;CancelClicked(this,new RoutedEventArgs());return;}
+        if(hotkeys.Matches(DesktopShortcutAction.Cancel,e)&&active!=null){
+            e.Handled=true;
+            if(!e.IsRepeat&&CancelButton.IsEnabled)CancelClicked(this,new RoutedEventArgs());
+            return;
+        }
         if(!imageMode||active!=null)return;
-        if(hotkeys.Matches(DesktopShortcutAction.ImageOpen,e)){e.Handled=true;ImportImage(this,new RoutedEventArgs());}
-        else if(hotkeys.Matches(DesktopShortcutAction.ImagePaste,e)&&inlineImage?.EditingText!=true){e.Handled=true;await PasteImage();}
+        if(hotkeys.Matches(DesktopShortcutAction.ImageOpen,e)){e.Handled=true;if(!e.IsRepeat)ImportImage(this,new RoutedEventArgs());}
+        else if(hotkeys.Matches(DesktopShortcutAction.ImagePaste,e)&&inlineImage?.EditingText!=true){e.Handled=true;if(!e.IsRepeat)await PasteImage();}
     }
     private async void PasteImageClicked(object sender,RoutedEventArgs e)=>await PasteImage();
     private async Task PasteImage()
@@ -1717,14 +1844,15 @@ public partial class MainWindow : Window
         if (quickWindow is not null) { quickWindow.Activate(); return; }
         QuickWindow? popup=null;
         popup = new QuickWindow(engine, recognizer, hasSpeechRuntime, selected,
-            SourceLanguage.SelectedItem as Language, TargetLanguage.SelectedItem as Language,makeRecording:()=>new RecordingSession(runtimePrefs.RecordingLimitSeconds,runtimePrefs.RecordingSilenceSeconds),plan:plan,access:voiceMode?voiceAccess:imageMode?imageAccess:textAccess,approved:onlineApproved,index:index,useIndex:UseAccurate,voiceOutput:voiceOutput,indexLoader:indexLoader,recordingLimitSeconds:runtimePrefs.RecordingLimitSeconds,tiny:tinyRecognizer,recognition:runtimePrefs.Recognition,nemo:nemoRecognizer,reportPipeline:RememberPipeline,holdToRecord:runtimePrefs.HoldToRecord,externalLaunch:externalLaunch,shortcuts:hotkeys,voiceAccess:voiceAccess,voiceApproved:voiceApproved,requestSetup:request=>OpenQuickSetup(popup!,request),voiceUseIndex:accuratePreference,translationPreference:translationPreference,translationResolver:(s,t)=>ResolveTranslation(s,t));
+            SourceLanguage.SelectedItem as Language, TargetLanguage.SelectedItem as Language,makeRecording:()=>new RecordingSession(runtimePrefs.RecordingLimitSeconds,runtimePrefs.RecordingSilenceSeconds),plan:plan,access:textAccess,approved:onlineApproved,index:index,useIndex:UseAccurate,voiceOutput:voiceOutput,indexLoader:indexLoader,recordingLimitSeconds:runtimePrefs.RecordingLimitSeconds,tiny:tinyRecognizer,recognition:runtimePrefs.Recognition,nemo:nemoRecognizer,reportPipeline:RememberPipeline,holdToRecord:runtimePrefs.HoldToRecord,externalLaunch:externalLaunch,shortcuts:hotkeys,voiceAccess:voiceAccess,voiceApproved:voiceApproved,requestSetup:request=>OpenQuickSetup(popup!,request),voiceUseIndex:accuratePreference,translationPreference:translationPreference,translationResolver:(s,t)=>ResolveTranslation(s,t));
         quickWindow = popup;
         ModelButton.IsEnabled = TranslateButton.IsEnabled = false;
         popup.Closed += (_, _) =>
         {
             if (ReferenceEquals(quickWindow, popup)) quickWindow = null;
             lastModelUse=DateTime.UtcNow;
-            ModelButton.IsEnabled = TranslateButton.IsEnabled = active is null;
+            ModelButton.IsEnabled = active is null;
+            RefreshPrimaryAction();
             if (closing) Dispatcher.BeginInvoke((Action)Close);
         };
         popup.Show();
@@ -1742,9 +1870,17 @@ public partial class MainWindow : Window
             ShowKatWindow();
             new DesktopPanels(this,request.Source=="auto"&&request.Voice&&!RecognitionRoute.ReadyAutomaticLanguage(runtimePrefs.Recognition,recognizer)?"Speech recognition":"Quick setup",quickSetup:request).ShowDialog();
         }finally{
-            modal=false;if(!closing&&ReferenceEquals(quickWindow,popup)){popup.Show();popup.Activate();}
+            modal=false;if(!closing&&ReferenceEquals(quickWindow,popup)){popup.RefreshRecognitionChoice(runtimePrefs.Recognition);popup.Show();popup.Activate();}
             RefreshVoiceOutput();UpdateAccuracy();
         }
+    }
+    private bool waitingForImage;
+    private async Task CloseAfterImage(ImagePreviewSurface surface)
+    {
+        waitingForImage=true;
+        await surface.StopAsync();
+        // Stop may complete inline during the first close request.
+        await Dispatcher.InvokeAsync(()=>{waitingForImage=false;Close();});
     }
     protected override void OnClosing(CancelEventArgs e)
     {
@@ -1754,6 +1890,11 @@ public partial class MainWindow : Window
             closing = true; e.Cancel = true; quickWindow.Close(); return;
         }
         if (active != null) { closing = true; active.Cancel(); e.Cancel = true; return; }
+        if(inlineImage is {IsBusy:true} surface){
+            closing=true;e.Cancel=true;
+            if(!waitingForImage)_=CloseAfterImage(surface);
+            return;
+        }
         if(IsVoxWarming){closing=true;CancelVoxWarmup();e.Cancel=true;return;}
         closing = true;
         idleTimer.Stop();updateTimer.Stop();Updates.Cancel();

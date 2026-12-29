@@ -2,15 +2,29 @@
 
 **English** · [Русский](README.ru.md)
 
-[Download Kat](https://etcusr.github.io/kat-translator/?language=en#download) · [Release 0.1.2 (49) and checksums](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.2-49)
+[Download Kat](https://etcusr.github.io/kat-translator/?language=en#download) · [Release 0.1.3 (50) and checksums](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.3-50)
 
 ## Install
 
 1. Check **Settings → System → About → System type**. Use **x64** for a 64-bit Intel or AMD PC, or **ARM64** for an Arm PC. The installer requires Windows build 19041 or newer. We tested on Windows 11 Arm, including x64 under emulation. Physical x64 PCs, microphones and speakers still need testing.
-2. Download the matching EXE from the official site. In PowerShell, run `Get-FileHash .\kat-translator-0.1.2-49-x64-setup.exe` with your file name and compare the result with SHA256SUMS on the release page. **These installers have no Windows code signature.** Windows may report an unknown publisher or block installation. Leave system protections enabled. Kat does not require developer certificates.
+2. Download the matching EXE from the official site. In PowerShell, run `Get-FileHash .\kat-translator-0.1.3-50-x64-setup.exe` with your file name and compare the result with SHA256SUMS on the release page. **These installers have no Windows code signature.** Windows may report an unknown publisher or block installation. Leave system protections enabled. Kat does not require developer certificates.
 3. Run Setup for your Windows user. The .NET runtime is included. Choose your languages in Kat. For offline translation, download Index in the model settings or import an authorized copy of VoxNexus MT 0.6B Q4_0. Kat checks the file size and SHA-256. The installer contains neither translation model. Download the speech, voice or image models you need before going offline.
 
 **Live voice translation.** Click the microphone in the main or quick window. In local mode, Kat adds to the transcript and translation while you speak. Stop recording to finish the text. Online translation starts after you stop. [How it works](../../docs/benchmarks/desktop-live-dictation-2026-12-28/README.md).
+
+**Keyboard shortcuts.** In the Alt+1 window, open the language picker and type a code such as `ru` or a language name. Enter selects an exact code or the only match. The footer shows your configured translate shortcut. If a voice is unavailable, hover over the speaker icon for details. [Windows tests](../../docs/benchmarks/windows-interaction-2026-12-29/README.md).
+
+Offline translation reuses completed identical paragraphs within one request and keeps spacing and indentation between them.
+
+**Quick setup.** The target selector changes the first pair immediately. Use **Add target language** for extra languages. Returning from model management keeps the draft. An interrupted model download can resume twice during the same session. Local imports still check the staged files before replacing the installed copy. [Windows checks](../../docs/benchmarks/windows-transfer-2026-12-29/README.md).
+
+**Images and history.** Kat reads the camera orientation of local JPEGs. In offline image mode, try Table or Columns to change the reading order. An unconfirmed structure falls back to the ordinary order. If the lines stay in the same order, your edits are preserved. In History, search the full original or translation, including text beyond the preview. The arrows move through ten results at a time.
+
+In the main window and Alt+1, an exact language code or an unambiguous full name works with Enter. Offline and Auto preserve standalone numbers, web links and email addresses without invoking translation. [Test cases](../../docs/benchmarks/windows-images-2026-12-29/README.md).
+
+**Alt+1 and models.** Use the expand button in the compact window to edit the selected text. Esc during translation cancels the request and keeps the draft. Press Esc again after cancellation to close the window. With automatic source detection, Kat checks the actual pair before offering local setup. Index requires at least 11.5 GiB of usable RAM and a passing benchmark. [Details](../../docs/benchmarks/windows-routing-2026-12-29/README.md).
+
+**Text and speech.** After a failed translation of selected text, Alt+1 shows the editor and lets you retry. Changing the input or language pair clears the old text result. When a two-way translation reverses direction, the speaker uses the actual source language. [Windows quality checks](../../docs/benchmarks/windows-quality-2026-12-29/README.md).
 
 ## Updates and data
 

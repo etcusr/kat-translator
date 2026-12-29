@@ -234,6 +234,20 @@ Overall component map. Current versions and limitations: [CURRENT_STATE](CURRENT
 | Android native | `apps/android/inference/src/main/cpp` | JNI, CMake, scoped Mali optimizations |
 | Shared catalog | `assets/catalogs` | URL/revision/size/SHA, manifests, notices and platform capabilities |
 
+## Windows text and voice
+
+`TranslationModelRouting.ProbeTextAsync` gives both windows one detection result for local routing and setup. Explicit Online keeps server-side detection. `IndexCapability` separates hardware eligibility, benchmark qualification and headroom at load time. Each backend profile is read once per check.
+
+On Windows, `VoxPackage` hashes the source as it copies to a private file, then verifies the on-disk bytes. `NemoModelPack` verifies the whole staged directory. `ModelDownload` can resume an interrupted body at a written offset, with a strong ETag when available. It checks the response range, exact EOF and pinned digest before replacement. `WaveInput` and `AudioFileInput` share a RIFF reader. The mono PCM16 16 kHz path converts 8 KiB blocks on a worker. [Checks](benchmarks/windows-transfer-2026-12-29/README.md).
+
+Windows `ImageInput` normalizes JPEG orientation once. `OcrEngine` groups unpadded detector components and reuses the line tensor within one recognition job. `ImageTranslationResult` retains the raw order for local layout changes on the same image and language pair. `HistoryFileStore` streams the JSON archive and commits text, audio and image entries on a worker under its existing mutex. `DesktopPanels` discards stale searches and media loads when the page changes. [Checks](benchmarks/windows-images-2026-12-29/README.md).
+
+`RecordingPackets` passes only the filled buffer range to Silero and clears buffers on return to the pool. `RecognitionPcm` writes at most 64 KiB at a time to TinyASR and NeMo. With input recording retention enabled, `HistoryFileStore.RecordVoiceAsync` writes a WAV header and PCM16 to a temporary file while computing the digest, then renames it. [Checks](benchmarks/windows-routing-2026-12-29/README.md).
+
+The main and Alt+1 windows in `apps/windows/Kat.Desktop` keep the selected pair and the direction of a completed translation separate. `Kat.Core/TextLanguageDetector.cs` samples the original for fastText. VoxNexus and Index share paragraph, literal data and split rules in `VoxTranslator.cs`. Online translation uses `PlanWire.Paragraphs` for line layout and validates the final block count before accepting a result.
+
+`LiveVoice`, `LongRecordingRecognition` and `NemoRecognizer` share `RecordingTranscript`. A forced audio cut allows deduplication against the immediately preceding clip only. Pauses and empty recognitions end that overlap. [Windows checks and limitations](benchmarks/windows-quality-2026-12-29/README.md).
+
 ## Contracts that must be preserved
 
 - OPUS Tiny, Big and direction packages are retired. Saved OPUS selections return to Auto. On launch Kat removes installed OPUS packages and unfinished downloads. History, other models, audio and original import archives are preserved. An unsupported pair never enables network translation.

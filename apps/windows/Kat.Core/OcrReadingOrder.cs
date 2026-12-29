@@ -9,8 +9,8 @@ public enum OcrReadingOrder { Standard, Table, Columns }
 /// document on ambiguous geometry, overlapping regions or unsupported script.
 public static class OcrReadingLayout
 {
-    private sealed record Box(OcrLine Line,double X,double Y,double W,double H)
-    {internal double Right=>X+W;internal double Bottom=>Y+H;internal double Center=>Y+H/2;}
+    private sealed record Box(OcrLine Line,double X,double Y,double Right,double Bottom)
+    {internal double W=>Right-X;internal double H=>Bottom-Y;internal double Center=>Y+H/2;}
     private static double Median(IEnumerable<double> values){
         var v=values.Order().ToArray();return v.Length%2==0?(v[v.Length/2-1]+v[v.Length/2])/2:v[v.Length/2];
     }
@@ -20,7 +20,9 @@ public static class OcrReadingLayout
     public static (OcrDocument Document,OcrReadingOrder Applied) Apply(OcrDocument document,int width,int height,OcrReadingOrder order){
         var input=document.Lines;if(order==OcrReadingOrder.Standard||width<=0||height<=0||input.Count is <6 or >256)return(document,OcrReadingOrder.Standard);
         if(input.Any(b=>b.Left<0||b.Top<0||b.Right>width||b.Bottom>height||b.Right<=b.Left||b.Bottom<=b.Top||string.IsNullOrWhiteSpace(b.Text)||b.Text.EnumerateRunes().Any(Unsupported)))return(document,OcrReadingOrder.Standard);
-        var boxes=input.Select(b=>new Box(b,b.Left/(double)width,b.Top/(double)height,(b.Right-b.Left)/(double)width,(b.Bottom-b.Top)/(double)height)).ToArray();
+        // Normalize absolute edges directly. Adding normalized offsets can
+        // make two touching rows appear to overlap by one rounding unit.
+        var boxes=input.Select(b=>new Box(b,b.Left/(double)width,b.Top/(double)height,b.Right/(double)width,b.Bottom/(double)height)).ToArray();
         Box[]? structured=order switch{OcrReadingOrder.Table=>ShortGridRows(boxes)??Table(boxes),OcrReadingOrder.Columns=>Columns(boxes),_=>null};
         if(structured==null||structured.Length!=boxes.Length||structured.Distinct().Count()!=boxes.Length||!boxes.ToHashSet().SetEquals(structured))return(document,OcrReadingOrder.Standard);
         return (new OcrDocument(structured.Select(b=>b.Line).ToArray()),order);

@@ -18,10 +18,34 @@ internal static class AdaptiveSpeechAcceptance
         Need(AdaptiveRecognition.Choose(new[]{Score(a,0,100),Score(b,0,10)},a,new Dictionary<string,double>{{a,.03},{b,.07}})==a,"Broad floor ignored.");
         Need(AdaptiveRecognition.Choose(new[]{Score(a,0,1) with{Completed=4}},a,empty)==null,"Incomplete promoted.");
         Need(AdaptiveRecognition.Edits(AdaptiveRecognition.Tokens("Don't. НЕ"),AdaptiveRecognition.Tokens("DON’T не"))==0,"Common normalization.");
+        Need(AdaptiveRecognition.Edits([],["слово"])==1&&AdaptiveRecognition.Edits(["a","b","c"],["a","d"])==2&&
+            AdaptiveRecognition.Edits(["a","d"],["a","b","c"])==2,"Asymmetric edit distance.");
+        var shortText=Enumerable.Repeat("x",1000).ToArray();
+        var longText=Enumerable.Repeat("x",5000).ToArray();
+        long start=GC.GetAllocatedBytesForCurrentThread();
+        int edits=AdaptiveRecognition.Edits(shortText,longText);
+        long allocated=GC.GetAllocatedBytesForCurrentThread()-start;
+        Need(edits==4000&&allocated<16384&&AdaptiveRecognition.Edits(longText,shortText)==5000,"Calibration size limits or scratch buffers.");
+        Console.WriteLine($"EDIT_DISTANCE_PASS allocated_bytes={allocated}");
         var device=new AutoSpeechPolicy.Device(16UL<<30,8UL<<30,8UL<<30,true);
         AutoSpeechPolicy.Candidate[] models=[new(a,true,false),new(b,true,false),new("Whisper",true,false)];
         Need(AutoSpeechPolicy.Resolve("en",device,models,b) is {Backend:"TinyASR",Calibrated:true,Fallback:false},"Measured route not honored.");
         Need(AutoSpeechPolicy.Resolve("en",device,models.Where(x=>x.Id!=b),b) is {Backend:AutoSpeechPolicy.English,Fallback:true,Calibrated:false},"Missing measured candidate fallback.");
+        // A full calibration prefers Whisper. Below its cold-start
+        // reserve both other models fit. Use their measured quality
+        // instead of falling back to the first model in the catalog.
+        const string ru=AutoSpeechPolicy.Russian,w=AutoSpeechPolicy.Whisper;
+        AutoSpeechPolicy.Candidate[] russian=[new(ru,true,false),new(w,true,false),new(b,true,false)];
+        var profile=new AdaptiveRecognition.Profile("test",w,[Score(ru,12,100),Score(w,1,100),Score(b,3,100)]);
+        var tight=device with{Available=1UL<<30};
+        Need(AdaptiveRecognition.Resolve("ru",device,russian,profile) is {Backend:w,Fallback:false,Calibrated:true},"Measured winner changed without memory pressure.");
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian,profile) is {Backend:AutoSpeechPolicy.Compact,Fallback:true,Calibrated:true},"Measured fallback quality lost under RAM pressure.");
+        Need(AdaptiveRecognition.Resolve("ru",device with{Commit=1UL<<30},russian,profile)?.Backend==b,"Commit pressure ignored.");
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian.Select(x=>x.Id==w?x with{Loaded=true}:x),profile)?.Backend==w,"Loaded reserve ignored.");
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian,null)?.Backend==ru,"Unmeasured baseline changed.");
+        var failed=profile with{Scores=[Score(ru,12,100),Score(w,1,100),Score(b,0,10,critical:1)]};
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian,failed)?.Backend==ru,"Failed calibration candidate used as fallback.");
+        Need(!AdaptiveRecognition.Safe(Score(ru,0,-1))&&!AdaptiveRecognition.Safe(Score(ru,0,100) with{TailMs=90}),"Invalid measured timing accepted for fallback.");
         Need(!AdaptiveRecognition.Supports("uk")&&!AdaptiveRecognition.Supports("de"),"Unqualified route admitted.");
         Need(AdaptiveRecognition.QualifiedPrior(a)&&AdaptiveRecognition.QualifiedPrior(b)&&AdaptiveRecognition.QualifiedPrior(AutoSpeechPolicy.Russian)&&AdaptiveRecognition.QualifiedPrior(AutoSpeechPolicy.Whisper)&&!AdaptiveRecognition.QualifiedPrior("parakeet-v3-int8-20261214"),"Qualified model pins.");
         Need(AdaptiveRecognition.IdleCpuAllowed(new AdaptiveRecognition.CpuSample(10,20),new AdaptiveRecognition.CpuSample(60,100))&&!AdaptiveRecognition.IdleCpuAllowed(new AdaptiveRecognition.CpuSample(10,20),new AdaptiveRecognition.CpuSample(20,100))&&

@@ -31,11 +31,14 @@ public static class AdaptiveRecognition
     public static int Edits(string[] a,string[] b)
     {
         if(a.Length>1000||b.Length>5000)return Math.Max(a.Length,b.Length);
-        int[] row=Enumerable.Range(0,b.Length+1).ToArray();
+        if(a.Length==0||b.Length==0)return Math.Max(a.Length,b.Length);
+        if(b.Length>a.Length)(a,b)=(b,a);
+        int[] row=new int[b.Length+1],next=new int[b.Length+1];
+        for(int j=0;j<row.Length;j++)row[j]=j;
         for(int i=0;i<a.Length;i++){
-            int[] next=new int[b.Length+1];next[0]=i+1;
+            next[0]=i+1;
             for(int j=0;j<b.Length;j++)next[j+1]=Math.Min(Math.Min(next[j]+1,row[j+1]+1),row[j]+(a[i]==b[j]?0:1));
-            row=next;
+            (row,next)=(next,row);
         }return row[^1];
     }
     static double Error(Score s)=>(double)s.Errors/s.Words;
@@ -43,10 +46,11 @@ public static class AdaptiveRecognition
     static bool Slower(long a,long b,long delta)=>a>=2*Math.Max(1L,b)&&a-b>=delta;
     static bool Material(Score slow,Score fast)=>Slower(slow.WarmMs,fast.WarmMs,150)||Slower(slow.WarmMs+slow.ColdMs,fast.WarmMs+fast.ColdMs,500);
     static bool Extreme(Score slow,Score fast)=>Slower(slow.WarmMs,fast.WarmMs,1000)||Slower(slow.WarmMs+slow.ColdMs,fast.WarmMs+fast.ColdMs,3000);
-    public static bool Safe(Score s)=>s.Critical==0&&s.Expected==5&&s.Completed==s.Expected&&s.Words>0&&s.Errors>=0&&Error(s)<=.20;
+    public static bool Safe(Score s)=>s.Critical==0&&s.Expected==5&&s.Completed==s.Expected&&s.Words>0&&s.Errors>=0&&Error(s)<=.20&&
+        s.WarmMs is >=0 and <=45000&&s.ColdMs is >=0 and <=45000&&s.TailMs>=s.WarmMs&&s.TailMs<=45000&&double.IsFinite(s.Rtf)&&s.Rtf>=0&&s.PeakWorkingBytes>=0;
     public static string? Choose(IEnumerable<Score> scores,string? baseline,IReadOnlyDictionary<string,double> broad)
     {
-        var safe=scores.Where(s=>Safe(s)&&s.WarmMs is >=0 and <=45000&&s.ColdMs is >=0 and <=45000&&s.TailMs>=s.WarmMs&&s.TailMs<=45000&&double.IsFinite(s.Rtf)&&s.Rtf>=0).ToArray();
+        var safe=scores.Where(Safe).ToArray();
         if(safe.Length==0)return null;
         double Quality(Score s)=>Math.Max(Error(s),broad.GetValueOrDefault(s.Id,0));
         var order=safe.OrderBy(Cost).ThenBy(Quality).ThenBy(s=>s.Id==baseline?0:1).ThenBy(s=>s.Id,StringComparer.Ordinal).ToArray();
@@ -56,14 +60,30 @@ public static class AdaptiveRecognition
             return gap<=1e-9||(Cost(s)<Cost(best)&&!Material(s,best)&&((gap<=.020000001&&Material(best,s))||(gap<=.050000001&&Extreme(best,s))));
         }).Id;
     }
-    static IReadOnlyDictionary<string,double> Broad(Plan plan)
+    static IReadOnlyDictionary<string,double> Broad(string language)
     {
         // Exact same 13 public cases re-scored with common NFKC tokens:
         // EN Tiny 10/143, v2 4/143, Whisper 5/143;
         // RU Tiny 3/163, Giga 8/163, Whisper 2/163. All negative controls retained.
-        var values=plan.Language=="en"?new Dictionary<string,double>{{AutoSpeechPolicy.English,4d/143},{AutoSpeechPolicy.Whisper,5d/143},{AutoSpeechPolicy.Compact,10d/143}}:
-            new(){{AutoSpeechPolicy.Russian,8d/163},{AutoSpeechPolicy.Whisper,2d/163},{AutoSpeechPolicy.Compact,3d/163}};
-        return values.Where(k=>plan.Candidates.Any(c=>c.Id==k.Key)).ToDictionary(k=>k.Key,k=>k.Value);
+        return language=="en"?new Dictionary<string,double>{{AutoSpeechPolicy.English,4d/143},{AutoSpeechPolicy.Whisper,5d/143},{AutoSpeechPolicy.Compact,10d/143}}:
+            new Dictionary<string,double>{{AutoSpeechPolicy.Russian,8d/163},{AutoSpeechPolicy.Whisper,2d/163},{AutoSpeechPolicy.Compact,3d/163}};
+    }
+
+    internal static AutoSpeechPolicy.Decision? Resolve(string language,AutoSpeechPolicy.Device device,
+        IEnumerable<AutoSpeechPolicy.Candidate> candidates,Profile? profile)
+    {
+        if(profile==null)return AutoSpeechPolicy.Resolve(language,device,candidates);
+        var prior=AutoSpeechPolicy.Candidates(language);
+        var eligible=candidates.Where(c=>c.Ready&&prior.Contains(c.Id)&&AutoSpeechPolicy.Admitted(c.Id,device,c.Loaded)&&
+            !profile.Scores.Any(s=>s.Id==c.Id&&!Safe(s))).ToArray();
+        var route=AutoSpeechPolicy.Resolve(language,device,eligible,profile.Winner);
+        if(route is not {Fallback:true}||profile.Winner==null||eligible.Length<2)return route;
+        // A full calibration can still compare the runners-up when its
+        // winner no longer fits. Preserve the prior for unmeasured models.
+        var scores=profile.Scores.Where(s=>eligible.Any(c=>c.Id==s.Id)).ToArray();
+        if(scores.Length!=eligible.Length)return route;
+        var winner=Choose(scores,prior[0],Broad(language));
+        return winner==null?route:new AutoSpeechPolicy.Decision(winner,true,true);
     }
     internal static bool QualifiedPrior(string id)=>id switch{
         AutoSpeechPolicy.English=>NemoPackages.Find(id) is {} e&&Hash(string.Join('|',e.Files.Select(x=>x.Sha256)))==EnglishPin,
@@ -104,21 +124,24 @@ public static class AdaptiveRecognition
             return new(language,Hash(signature),includeWhisper,rows.ToArray());
         }catch(IOException){return null;}catch(UnauthorizedAccessException){return null;}
     }
-    static string CachePath(Plan plan)=>Path.Combine(VoxPackage.StorageRoot,"asr-calibration-"+plan.Language+(plan.IncludeWhisper?"-all":"-fast")+".json");
+    static string CachePath(string language,bool includeWhisper)=>Path.Combine(VoxPackage.StorageRoot,"asr-calibration-"+language+(includeWhisper?"-all":"-fast")+".json");
     static bool Valid(Profile p,Plan plan)=>p.Key==plan.Key&&p.Scores!=null&&p.Scores.Length==plan.Candidates.Length&&p.Scores.All(s=>s!=null&&s.Expected==5&&s.Completed==5&&s.Words>0&&s.Errors>=0&&s.Critical>=0&&s.Critical<=5&&s.PeakWorkingBytes>=0)&&
         p.Scores.Select(x=>x.Id).Order().SequenceEqual(plan.Candidates.Select(x=>x.Id).Order())&&
-        p.Winner==Choose(p.Scores,plan.Candidates[0].Id,Broad(plan));
+        p.Winner==Choose(p.Scores,plan.Candidates[0].Id,Broad(plan.Language));
     static Profile? Read(Plan plan)
     {
         try{
-            var f=new FileInfo(CachePath(plan));if(!f.Exists||f.Length>16384||f.Attributes.HasFlag(FileAttributes.ReparsePoint))return null;
+            var f=new FileInfo(CachePath(plan.Language,plan.IncludeWhisper));if(!f.Exists||f.Length>16384||f.Attributes.HasFlag(FileAttributes.ReparsePoint))return null;
             var p=JsonSerializer.Deserialize<Profile>(File.ReadAllText(f.FullName));return p!=null&&Valid(p,plan)?p:null;
         }catch(IOException){return null;}catch(UnauthorizedAccessException){return null;}catch(JsonException){return null;}
     }
     public static Profile? Current(string language)
     {
-        if(BuildPlan(language,true) is {} all&&Read(all) is {} full)return full;
-        return BuildPlan(language,false) is {} fast?Read(fast):null;
+        if(!Supports(language))return null;
+        // Selection runs on every live phrase and on UI refresh. Without a
+        // profile, there is no need to enumerate and stamp all model files.
+        if(File.Exists(CachePath(language,true))&&BuildPlan(language,true) is {} all&&Read(all) is {} full)return full;
+        return File.Exists(CachePath(language,false))&&BuildPlan(language,false) is {} fast?Read(fast):null;
     }
     public static bool CanRun(string language,bool force=false)=>BuildPlan(language,force) is {} plan&&plan.Candidates.All(c=>AutoSpeechPolicy.Admitted(c.Id,AutoSpeechPolicy.Current()))&&(force||Current(language)==null);
     [StructLayout(LayoutKind.Sequential)] struct PowerStatus{public byte AC,BatteryFlag,Percent,Saver;public uint Seconds,Full;}
@@ -138,7 +161,7 @@ public static class AdaptiveRecognition
     static void Save(Plan plan,Profile profile,CancellationToken cancel)
     {
         if(!Valid(profile,plan)||BuildPlan(plan.Language,plan.IncludeWhisper)?.Key!=plan.Key)throw new IOException("Calibration identity changed.");
-        string file=CachePath(plan);Directory.CreateDirectory(VoxPackage.StorageRoot);
+        string file=CachePath(plan.Language,plan.IncludeWhisper);Directory.CreateDirectory(VoxPackage.StorageRoot);
         if(File.Exists(file)&&File.GetAttributes(file).HasFlag(FileAttributes.ReparsePoint))throw new IOException("Linked calibration cache.");
         string temp=file+"."+Guid.NewGuid().ToString("N")+".part";
         try{File.WriteAllBytes(temp,JsonSerializer.SerializeToUtf8Bytes(profile));cancel.ThrowIfCancellationRequested();File.Move(temp,file,true);}
@@ -225,6 +248,6 @@ public static class AdaptiveRecognition
             }finally{await w.UnloadAsync();await t.UnloadAsync();await n.UnloadAsync();}
         }
         token.ThrowIfCancellationRequested();
-        return new Profile(plan.Key,Choose(scores,plan.Candidates[0].Id,Broad(plan)),scores.ToArray());
+        return new Profile(plan.Key,Choose(scores,plan.Candidates[0].Id,Broad(plan.Language)),scores.ToArray());
     }
 }

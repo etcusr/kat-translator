@@ -3,8 +3,96 @@ using System.Text.RegularExpressions;
 
 internal static class IndexAcceptance
 {
+    private static void TranslationBoundaries()
+    {
+        static (string left,string separator,string right) Split(string input)
+        {
+            var split=VoxTranslator.Split(input)??throw new Exception("Missing translation boundary");
+            if(split.left+split.separator+split.right!=input||string.IsNullOrWhiteSpace(split.left)||string.IsNullOrWhiteSpace(split.right))
+                throw new Exception("Lossy translation boundary");
+            return split;
+        }
+        foreach(string space in new[]{" ","\u00a0","\u2009","\u202f"})
+        {
+            var split=Split($"Pay 12{space}345 USD");
+            if(split.left.EndsWith("12")||VoxTranslator.Split($"12{space}345{space}678,90")!=null)
+                throw new Exception("Split a grouped number");
+        }
+        Split(string.Join(" ",Enumerable.Range(1900,200)));
+        Split(string.Join(" ",Enumerable.Repeat("1 2 3 4 5",200)));
+        Split("123\t456");
+        foreach(string value in new[]{"− 12 345,67 ₽","$ 19.99","USD 123.45","300 kg","5\u202fкВт·ч",
+            "50 %","№ 42","9 °C","９ ％","80\u00a0km/h","20\u2009EUR"})
+        {
+            if(VoxTranslator.Split(value)!=null)
+                throw new Exception($"Separated amount or unit: {value}");
+            var split=Split($"Please keep {value} together");
+            if(!split.left.Contains(value)&&!split.right.Contains(value))
+                throw new Exception($"Separated amount inside a sentence: {value}");
+            if(!SpeechService.Parts($"Please check the following value {value} before placing another order","en")
+                .Any(part=>part.Contains(value)))
+                throw new Exception($"Separated amount in speech: {value}");
+        }
+        if(Split("1 € 2 €").left!="1 €"||Split("USD 1 USD 2").left!="USD 1"||
+           Split("$ 12 345 $ 1").left!="$ 12 345")
+            throw new Exception("Mixed adjacent currency amounts.");
+        Split("99\tkg");
+        Split("USD\n123");
+        Split("42 minutes");
+        if(Split("She said “Wait.” Then we walked back home.").left!="She said “Wait.”"||
+           Split("First line\r\nSecond line follows.").separator!="\r\n"||
+           Split("पहला वाक्य।दूसरा वाक्य।").left!="पहला वाक्य।"||
+           Split("「一つ目です。」次の文章です。").left!="「一つ目です。」"||
+           VoxTranslator.Split("😁12.50😀")!=null)
+            throw new Exception("Natural sentence boundary mismatch");
+        foreach(var (input,expected) in new[]{
+            ("本当？！次の話","本当？！"),("「どうしたの！？」大丈夫？","「どうしたの！？」"),
+            ("《你好！》请进","《你好！》"),("朝に出発し、夕方に着く","朝に出発し、"),
+            ("请在六月前完成，之后通知我们","请在六月前完成，"),
+            ("买了１２，３４５件，明天送到","买了１２，３４５件，")})
+            if(Split(input).left!=expected)throw new Exception("Misplaced CJK punctuation: "+input);
+        foreach(var (input,protectedName) in new[]{
+            ("Please visit Dr. Smith today.","Dr. Smith"),("Call Mrs. Robinson tomorrow.","Mrs. Robinson"),
+            ("Доклад читает А. С. Петров в среду.","А. С. Петров"),("See the U.S. Embassy today.","U.S. Embassy")})
+        {
+            var pair=Split(input);
+            if(!pair.left.Contains(protectedName)&&!pair.right.Contains(protectedName))
+                throw new Exception("Split abbreviation from name: "+input);
+        }
+        if(VoxTranslator.Split("１２，３４５")!=null||VoxTranslator.Split("AB12345678901234567")!=null)
+            throw new Exception("Split an indivisible identifier or number");
+        var cjk=Split("第一句。第二句。");
+        if(cjk.separator!=""||VoxTranslator.OutputSeparator(cjk.separator,"ru")!=" "||
+           VoxTranslator.OutputSeparator(cjk.separator,"en")!=" "||VoxTranslator.OutputSeparator(cjk.separator,"zh")!=""||
+           VoxTranslator.OutputSeparator(cjk.separator,"ja")!=""||VoxTranslator.OutputSeparator("\r\n","zh")!="\r\n"||
+           VoxTranslator.OutputSeparator(Split("第一句。  第二句。").separator,"en")!="  ")
+            throw new Exception("Translated sentence join mismatch");
+        foreach(string gap in new[]{"\r\n\r\n","\r\r","\n\t\n\n","\n\u00a0\n","\u2029","\u2028\u2028"})
+            if(!VoxTranslator.Paragraphs("one"+gap+"two").SequenceEqual(new[]{"one",gap,"two"}))
+                throw new Exception("Lost structural paragraph separator");
+        if(!VoxTranslator.Paragraphs("one\r\ntwo").SequenceEqual(new[]{"one\r\ntwo"}))
+            throw new Exception("A single CRLF must not split a paragraph");
+        const string contacts="https://example.org/invoice?a=2\r\nbill+b@example.org\t00042";
+        foreach(string value in new[]{"09:15","−12.50%","  \n","https://example.org/x?a=1","name+1@example.org","✅",contacts})
+            if(!VoxTranslator.Verbatim(value))throw new Exception("Standalone data entered inference.");
+        foreach(string value in new[]{"https://example.org。请继续","name@example.org is my address","𠀀","$5 today","12 кг","1.2.3-beta",contacts+"\nPay now"})
+            if(VoxTranslator.Verbatim(value))throw new Exception("Prose bypassed translation.");
+        string url="https://example.org/"+string.Concat(Enumerable.Repeat("AB-12",500));
+        var retry=Split("Pay today. "+url);
+        if(retry.right!=url||!VoxTranslator.Verbatim(retry.right)||VoxTranslator.Verbatim(retry.left))
+            throw new Exception("Long URL retry lost a literal address or skipped prose.");
+        string[] indented={"\t ","one","  \r\n\r\n\t","two","\n"};
+        if(!VoxTranslator.Paragraphs(string.Concat(indented)).SequenceEqual(indented))
+            throw new Exception("Paragraph indentation or final line break sent to the model");
+        foreach(string value in new[]{"one\n  two","\n\t \r\n","a\u2029\tb\u2029\u2029c","\t👨‍👧‍👦\n\n  か\u3099  "})
+            if(string.Concat(VoxTranslator.Paragraphs(value))!=value)throw new Exception("Paragraph plan changed source text");
+        if(!IndexTranslator.Fits(814,780)||IndexTranslator.Fits(815,781)||IndexTranslator.Fits(42,43))
+            throw new Exception("Index token budget mismatch");
+        Console.WriteLine("PASS: shared Vox/Index paragraph, number, multilingual split, target spacing and token budget checks.");
+    }
     internal static async Task RouteTest()
     {
+        TranslationBoundaries();
         const ulong GiB=1073741824;
         string fast=IndexTranslator.OptimizedBackend,portable=IndexTranslator.PortableBackend;
         string[] both={fast,portable};
@@ -104,6 +192,10 @@ internal static class IndexAcceptance
             }
         }
         var previous=await engine.TranslateAsync("Good morning.","en","ru",_=>{},CancellationToken.None);
+        string finalDraft="";
+        string spaced=await engine.TranslateAsync("  Good morning.\r\n\r\n−12.50%\n\n\tGood morning.\n","en","ru",value=>finalDraft=value,CancellationToken.None);
+        if(finalDraft!=spaced||spaced!="  "+previous+"\r\n\r\n−12.50%\n\n\t"+previous+"\n")
+            throw new Exception("Index changed indentation or paragraph text during buffer reuse.");
         using var cancel=new CancellationTokenSource();
         try
         {
