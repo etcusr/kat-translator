@@ -619,6 +619,24 @@ final class MacRuntimeTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: installed), bytes)
     }
 
+    @MainActor func testFirstAutomaticRouteSurvivesRelaunchWithoutOverridingManualSelection() throws {
+        let suite = "kat.auto.route." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        typealias Catalog = PackageDownloadCoordinator
+        XCTAssertTrue(Catalog.automaticTranslationEnabled(in: defaults))
+        Catalog.persistTranslation(.voxNexus, automatic: true, in: defaults)
+        XCTAssertTrue(Catalog.automaticTranslationEnabled(in: defaults))
+        XCTAssertEqual(defaults.string(forKey: "selectedTranslationModel"), TranslationModel.voxNexus.rawValue)
+        Catalog.persistTranslation(.index9B, automatic: true, in: defaults)
+        XCTAssertTrue(Catalog.automaticTranslationEnabled(in: defaults))
+        defaults.set(false, forKey: AutoTranslation.preferenceKey)
+        Catalog.persistTranslation(.index9B, automatic: false, in: defaults)
+        XCTAssertFalse(Catalog.automaticTranslationEnabled(in: defaults))
+        defaults.removeObject(forKey: AutoTranslation.preferenceKey)
+        XCTAssertFalse(Catalog.automaticTranslationEnabled(in: defaults), "Keep explicit selections from older versions")
+    }
+
     @MainActor func testAutoRoutingPublishesOnlyWhenModelChanges() throws {
         let packages = PackageDownloadCoordinator.shared
         let defaults = UserDefaults.standard

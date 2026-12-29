@@ -91,8 +91,11 @@ import OfflineCore
         #endif
     }
     /// Auto follows the language pair and installed models.
-    @Published private(set) var autoTranslation: Bool = UserDefaults.standard.boolPreference(AutoTranslation.preferenceKey,
-        fallback: UserDefaults.standard.string(forKey: "selectedTranslationModel") == nil)
+    static func automaticTranslationEnabled(in defaults: UserDefaults) -> Bool {
+        defaults.boolPreference(AutoTranslation.preferenceKey,
+            fallback: defaults.string(forKey: "selectedTranslationModel") == nil)
+    }
+    @Published private(set) var autoTranslation: Bool = PackageDownloadCoordinator.automaticTranslationEnabled(in: .standard)
     func setAutoTranslation(_ value: Bool) { autoTranslation = value; UserDefaults.standard.set(value, forKey: AutoTranslation.preferenceKey) }
     var strongDevice: Bool { DeviceProbe.saved?.strong ?? false }
     var autoPrefersVox: Bool { CompactPack.voxAvailable }
@@ -155,7 +158,15 @@ import OfflineCore
     func selectTranslation(_ model: TranslationModel) {
         guard TranslationModel.selectable.contains(model) else { return }
         selectedTranslation = model
-        UserDefaults.standard.set(model.rawValue, forKey: "selectedTranslationModel")
+        Self.persistTranslation(model, automatic: autoTranslation, in: .standard)
+    }
+    static func persistTranslation(_ model: TranslationModel, automatic: Bool, in defaults: UserDefaults) {
+        // On first launch Auto is implicit. Saving the routed model without
+        // its mode would make the next launch treat it as a manual choice.
+        if automatic && defaults.object(forKey: AutoTranslation.preferenceKey) == nil {
+            defaults.set(true, forKey: AutoTranslation.preferenceKey)
+        }
+        defaults.set(model.rawValue, forKey: "selectedTranslationModel")
     }
     let russianVoice = ModelDownloader(model: ModelCatalog.russianVoice)
     let englishVoice = ModelDownloader(model: ModelCatalog.englishVoice)

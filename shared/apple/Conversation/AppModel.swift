@@ -704,6 +704,12 @@ import OfflineCore
     /// Auto: switch to the best installed model for the current pair and this device; the
     /// preference stays Auto, only the loaded engine changes.
     func applyAutoTranslation() async {
+        #if os(macOS)
+        // A delayed language-change observer must not unload the pipeline
+        // and cancel a pending selection or quick request. The active input
+        // resolves its own model from the actual language pair.
+        guard !externalOperation else { return }
+        #endif
         guard packages.autoTranslation, packages.restored, !(inputMode == .voice && onlineVoice) else { return }
         let resolved = pairTranslation
         guard !usingCamera, resolved != packages.selectedTranslation else { return }

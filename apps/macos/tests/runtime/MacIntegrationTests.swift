@@ -1106,14 +1106,34 @@ import SwiftUI
         let model = AppModel(session: pipeline)
         let defaults = UserDefaults.standard
         let saved = model.languages
-        defer { model.integration.cancel(); model.languages = saved }
-        await model.packages.restore()
+        let packages = model.packages
+        let oldAuto = packages.autoTranslation
+        let oldSelection = packages.selectedTranslation
+        let oldKeys = ["selectedTranslationModel", AutoTranslation.preferenceKey].map { ($0, defaults.object(forKey: $0)) }
+        defer {
+            model.integration.cancel()
+            model.languages = saved
+            packages.selectTranslation(oldSelection)
+            packages.setAutoTranslation(oldAuto)
+            for (name, value) in oldKeys { defaults.set(value, forKey: name) }
+        }
+        await packages.restore()
+        // The test also runs on a Mac with no downloaded Index weights.
+        packages.setAutoTranslation(true)
+        packages.selectTranslation(.index9B)
         await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:], translationModel: .index9B), memorySaving: false)
         let pair = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: false)
         model.languages = pair
         model.integration.accept("Добрый день.")
         XCTAssertEqual(model.languages, pair)
         XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
+        XCTAssertTrue(model.pairTranslationReady)
+        XCTAssertEqual(model.pairTranslation, .voxNexus)
+        // A queued language observer may run between accepting and presenting.
+        // Unloading the session here used to cancel the pending input.
+        await model.applyAutoTranslation()
+        XCTAssertTrue(model.integration.working)
+        XCTAssertTrue(model.externalOperation)
         model.integration.activateRequestedText()
         for _ in 0..<200 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
         XCTAssertFalse(model.integration.working)

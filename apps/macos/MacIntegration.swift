@@ -751,10 +751,13 @@ extension AudioRecorder: MacQuickAudioCapture {
             guard model.pairTranslationReady, model.packages.accepts(model.pairTranslation) else {
                 message = L10n.text("Сначала скачайте модель перевода в разделе «Модели»."); return
             }
-            if !model.session.isReady { await model.load(resultMode: .text) }
-            guard !Task.isCancelled, !model.isShuttingDown else { return }
-            if model.session.isReady { await model.translateText(source) }
-            else { message = model.session.textFields.error ?? L10n.text("Не удалось подготовить перевод.") }
+            // Use the same on-demand loading path as typing in the main
+            // editor. With automatic detection the target alone is not enough
+            // to choose between the bundled model and Index.
+            await model.translateText(source)
+            if !Task.isCancelled, !model.isShuttingDown, !model.session.isReady {
+                message = model.message ?? model.session.textFields.error ?? L10n.text("Не удалось подготовить перевод.")
+            }
         }
     }
     func cancel() {
