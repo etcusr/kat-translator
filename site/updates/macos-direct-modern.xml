@@ -6,17 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://etcusr.github.io/kat-translator/</link>
     <sparkle:bundleIdentifier>org.openoffline.translator.mac</sparkle:bundleIdentifier>
     <item>
-      <title>1.6.6</title>
-      <sparkle:version>141</sparkle:version>
-      <sparkle:shortVersionString>1.6.6</sparkle:shortVersionString>
+      <title>1.6.7</title>
+      <sparkle:version>142</sparkle:version>
+      <sparkle:shortVersionString>1.6.7</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-      <pubDate>Tue, 29 Dec 2026 12:22:13 GMT</pubDate>
-      <description>Kat translator 1.6.6 (141) · macOS Direct&lt;br/&gt;&lt;br/&gt;В «Быстрой настройке» списки языков и моделей больше не перекрывают кнопки при прокрутке. В истории можно искать по оригиналу и переводу. Отключённое сочетание клавиш можно вернуть отдельно. При переводе выделенного текста сохраняются отступы, а при озвучке точнее обрабатываются паузы.&lt;br/&gt;&lt;br/&gt;Quick Setup now keeps the language and model lists clear of the buttons while you scroll. Search History in both the original text and the translation. Restore a single keyboard shortcut without changing the others. Kat also preserves indentation when translating selected text and handles pauses more reliably during speech playback.&lt;br/&gt;&lt;br/&gt;Если установлена сборка 137 или 138, закройте настройки Kat перед нажатием Install and Relaunch.&lt;br/&gt;If you have build 137 or 138, close Kat Settings before clicking Install and Relaunch.&lt;br/&gt;</description>
-      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.6/Kat-translator-1.6.6-build141-mac-arm64.zip" sparkle:edSignature="PJeaHFiY276r7emtdopsCwxe2l1IJxHoHazqE2iw7u80fWKzA9vPw03+CLjVbzuXZlMiz0/1Db73fxryhbVMCw==" length="633764142" type="application/octet-stream"></enclosure>
+      <pubDate>Tue, 29 Dec 2026 14:41:12 GMT</pubDate>
+      <description>Kat translator 1.6.7 (142) · macOS Direct&lt;br/&gt;&lt;br/&gt;Нажмите ⌥2 и выделите область экрана. Перевод появится поверх снимка. Нажмите «Сравнить», чтобы увидеть оригинал рядом. Кнопка копирования и ⇧⌘C копируют готовую картинку или текст в зависимости от выбранного режима.&lt;br/&gt;&lt;br/&gt;Для ⌥1 в Telegram добавлен резервный способ получить выделенный текст через команду «Скопировать». Kat восстанавливает прежнее содержимое буфера обмена, если за это время вы ничего не скопировали. Украинский снова доступен с Index 9B и онлайн. Если он пропал из сохранённой пары, выберите его заново.&lt;br/&gt;&lt;br/&gt;В «Быстрой настройке» можно выбрать и сохранить основной язык без загрузки моделей. Смена пары и автоопределение больше не сбивают этот выбор. Kat лучше определяет язык надписей заглавными буквами на изображениях. При офлайн-переводе с Index 9B соседние подписи помогают точнее передать смысл.&lt;br/&gt;&lt;br/&gt;Press ⌥2 and select an area of the screen. The translation appears directly on the image. Choose Compare to see the original alongside it. The Copy button and ⇧⌘C copy the translated image or the text, depending on the current view.&lt;br/&gt;&lt;br/&gt;When Telegram does not expose a selection to ⌥1, Kat can use its Copy command and restore the previous clipboard if it has not changed again. Ukrainian is available again with Index 9B and online. If it disappeared from your saved pair, select it once more.&lt;br/&gt;&lt;br/&gt;In Quick setup, choose and save your main language without downloading models. Changing the language pair or using automatic detection keeps your choice. Kat now detects the language of uppercase image captions more reliably. Index 9B can use nearby captions for context when translating offline.&lt;br/&gt;&lt;br/&gt;Если установлена сборка 137 или 138, закройте настройки Kat перед нажатием Install and Relaunch.&lt;br/&gt;If you have build 137 or 138, close Kat Settings before clicking Install and Relaunch.&lt;br/&gt;</description>
+      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.7/Kat-translator-1.6.7-build142-mac-arm64.zip" sparkle:edSignature="BgY50EV1PI5EpyWumkcjFmEV8JhR24mgwrrRPEn3vpsWENsL5Zoa8mXKyuFrb8tL5rm7DoHBDochByseWQehDw==" length="633805992" type="application/octet-stream"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: VQzDmQJfOJ2QJLEh7O7M1EqZTuNgbNeOyLiMqflCEvDVrrXlKsT1X+bAzIMW+a9jc0xwWicLhK+0WhaJQYFqAg==
-length: 2544
+edSignature: 40LjVwXK+Czo0HEueIW+0bdhRxqI02PeLtZ/oIZEEDFEMWaa0JsQiveyjLz5gyc920BtzKZiAp5FAyhZSeLQCQ==
+length: 4025
 -->
