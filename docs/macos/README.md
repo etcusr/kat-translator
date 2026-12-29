@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**Editing in the next build.** Press ⌥1 again with no selection to return to an unfinished Quick Input draft while the window is still open. Closing the window discards the draft. In language search, press Return to select a language code, an exact name or the only matching entry. In the main window, editing the original clears the previous result. Clear Translation keeps your original text.
+
 **Clipboard and keyboard in the next build.** If you copy something while Kat is translating or taking dictation, the new clipboard content stays in place. Use Copy in the quick window to copy the translation manually. Escape and Enter go to the input method first while you are composing text. Holding Escape after leaving the language picker keeps the quick window open.
 
 **Quick Input in the next build.** After editing the source, press Enter again to translate it. Editing hides the previous result and checkmark and leaves the clipboard unchanged. Holding Enter submits only once. The window grows to show a longer result unless you saved a size by resizing it yourself. When translating selected text, Kat uses the main window’s two-way pair unless you saved separate quick-window languages. An empty editor still defaults to automatic source detection.
