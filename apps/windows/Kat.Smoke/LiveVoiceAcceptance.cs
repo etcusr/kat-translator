@@ -91,6 +91,29 @@ internal static class LiveVoiceAcceptance
         }
         var onset=await LiveVoice.CaptureAsync(session,Onset,Read,null,_=>{},CancellationToken.None);
         Check(onset.Result?.Speech.Text=="one one","Sub-frame onset after silence was discarded.");
+        // A 30-second silence timeout admits an entire 16-second chunk
+        // of background noise. It has no new speech, even after overlap.
+        async Task QuietGap(bool forced)
+        {
+            int calls=0;
+            Task<CapturedSpeech?> Gap()
+            {
+                if(forced)Feed(500,true);
+                else {Feed(80,true);Feed(16,false);}
+                Feed(forced?484:500,false);
+                Feed(80,true);Feed(16,false);
+                return Task.FromResult<CapturedSpeech?>(new(new float[((forced?984:596)+96)*512],false));
+            }
+            Task<DetectedSpeech?> Hear(float[] pcm,CancellationToken cancel)
+            {
+                calls++;
+                return Task.FromResult<DetectedSpeech?>(new(pcm.Length==500*512&&(!forced||calls>1)?"phantom":"again","en"));
+            }
+            var replay=await LiveVoice.CaptureAsync(session,Gap,Hear,null,_=>{},CancellationToken.None);
+            Check(calls==2&&replay.Result?.Speech.Text=="again again","A full Silero-negative chunk reached ASR or dropped a repeated phrase.");
+        }
+        await QuietGap(false);
+        await QuietGap(true);
         var failure=await LiveVoice.CaptureAsync(session,One,Read,null,_=>throw new IOException(),CancellationToken.None);
         Check(failure is {Audio:not null,Result:null},"A preview failure lost the recording.");
 

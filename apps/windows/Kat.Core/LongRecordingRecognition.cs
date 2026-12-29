@@ -35,12 +35,11 @@ public static class LongRecordingRecognition
     public static async Task<string?> Run(CapturedSpeech audio,Func<float[],CancellationToken,Task<string?>> recognize,CancellationToken cancel)
     {
         var slices=Partition(audio.Samples.Length,audio.QuietBoundaries);
-        if(slices.Count==1)return await recognize(audio.Samples,cancel);
         string text="";
         foreach(var part in slices)
         {
             cancel.ThrowIfCancellationRequested();
-            var chunk=audio.Samples.AsSpan(part.Start,part.End-part.Start).ToArray();
+            var chunk=slices.Count==1?audio.Samples:audio.Samples.AsSpan(part.Start,part.End-part.Start).ToArray();
             string? next=await recognize(chunk,cancel);
             cancel.ThrowIfCancellationRequested();
             if(string.IsNullOrWhiteSpace(next))continue;

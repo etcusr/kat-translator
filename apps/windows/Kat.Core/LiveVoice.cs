@@ -20,7 +20,7 @@ public static class LiveVoice
     private sealed class Planner
     {
         private readonly float[] buffer=new float[Maximum];
-        private int start,count,quiet;
+        private int start,count,quiet,fresh;
         private bool voiced,overlap;
         internal readonly Channel<(Cut Cut,float[] Samples)> Ready=Channel.CreateBounded<(Cut,float[])>(
             new BoundedChannelOptions(2){SingleReader=true,SingleWriter=true});
@@ -34,9 +34,15 @@ public static class LiveVoice
             int pauseFrames=count>=ShortPauseAfter?6:16;
             if(count<Maximum&&(!voiced||count<Minimum||quiet<pauseFrames))return;
             bool forced=quiet<6;
-            var cut=new Cut(start,start+count,overlap);
-            if(Deferred.Count!=0||!Ready.Writer.TryWrite((cut,buffer[..count])))Deferred.Add(cut);
-            int keep=forced?Overlap:0;
+            fresh=start+count;
+            if(voiced){
+                var cut=new Cut(start,fresh,overlap);
+                if(Deferred.Count!=0||!Ready.Writer.TryWrite((cut,buffer[..count])))Deferred.Add(cut);
+            }
+            // With a long silence timeout, a full chunk can contain no
+            // new speech at all. Retain the onset for the next chunk but
+            // never decode the background or deduplicate across this gap.
+            int keep=forced||!voiced?Overlap:0;
             if(keep!=0&&Deferred.Count==0)Array.Copy(buffer,count-keep,buffer,0,keep);
             start+=count-keep;
             count=keep;
@@ -51,7 +57,6 @@ public static class LiveVoice
             // WASAPI can end mid-frame. A short onset after a quiet spell
             // may not have reached Silero's speech threshold yet.
             if(start+count>samples.Length)throw new InvalidDataException("Captured speech changed length.");
-            int fresh=start+(overlap?Overlap:0);
             if(fresh<samples.Length&&(voiced||!audio.SilenceStopped&&samples.AsSpan(fresh).ContainsAnyExcept(0f)))
                 Deferred.Add(new(start,samples.Length,overlap));
         }

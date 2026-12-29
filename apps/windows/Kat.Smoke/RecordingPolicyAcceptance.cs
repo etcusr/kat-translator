@@ -51,6 +51,23 @@ internal static class RecordingPolicyAcceptance
         var clip=new CapturedSpeech(new float[125*rate],false,QuietBoundaries:new[]{110*rate});int calls=0;
         var joined=await LongRecordingRecognition.Run(clip,(data,t)=>Task.FromResult<string?>(++calls==1?"one repeated":"repeated two"),CancellationToken.None);
         if(calls!=2||joined!="one repeated repeated two")throw new Exception("Intentional repeated words lost at quiet boundary.");
+        var shortClip=new CapturedSpeech(new float[rate],false);
+        using var late=new CancellationTokenSource();
+        int reads=0;
+        Task<string?> Late(float[] data,CancellationToken cancel)
+        {
+            reads++;late.Cancel();
+            return Task.FromResult<string?>("late");
+        }
+        for(int i=0;i<2;i++){
+            try{await LongRecordingRecognition.Run(shortClip,Late,late.Token);throw new Exception("Short ASR accepted a cancelled result.");}
+            catch(OperationCanceledException) when(late.IsCancellationRequested){}
+        }
+        if(reads!=1)throw new Exception("Cancelled short ASR started inference.");
+        try{
+            await LongRecordingRecognition.Run(shortClip,(_,_)=>Task.FromResult<string?>(new string('a',100001)),CancellationToken.None);
+            throw new Exception("Short ASR skipped the transcript limit.");
+        }catch(InvalidDataException){}
         const string original="Поезд прибудет 22.18.16 октября.";
         if(WhisperDateTimeRepair.NeedsRetry(original,"ru")||WhisperDateTimeRepair.NeedsRetry(original,"en",true)||
             !WhisperDateTimeRepair.NeedsRetry(original,"ru",true)||

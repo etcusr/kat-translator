@@ -22,6 +22,21 @@ internal static class AdaptiveSpeechAcceptance
         AutoSpeechPolicy.Candidate[] models=[new(a,true,false),new(b,true,false),new("Whisper",true,false)];
         Need(AutoSpeechPolicy.Resolve("en",device,models,b) is {Backend:"TinyASR",Calibrated:true,Fallback:false},"Measured route not honored.");
         Need(AutoSpeechPolicy.Resolve("en",device,models.Where(x=>x.Id!=b),b) is {Backend:AutoSpeechPolicy.English,Fallback:true,Calibrated:false},"Missing measured candidate fallback.");
+        // A full calibration prefers Whisper. Below its cold-start
+        // reserve both other models fit. Use their measured quality
+        // instead of falling back to the first model in the catalog.
+        const string ru=AutoSpeechPolicy.Russian,w=AutoSpeechPolicy.Whisper;
+        AutoSpeechPolicy.Candidate[] russian=[new(ru,true,false),new(w,true,false),new(b,true,false)];
+        var profile=new AdaptiveRecognition.Profile("test",w,[Score(ru,12,100),Score(w,1,100),Score(b,3,100)]);
+        var tight=device with{Available=1UL<<30};
+        Need(AdaptiveRecognition.Resolve("ru",device,russian,profile) is {Backend:w,Fallback:false,Calibrated:true},"Measured winner changed without memory pressure.");
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian,profile) is {Backend:AutoSpeechPolicy.Compact,Fallback:true,Calibrated:true},"Measured fallback quality lost under RAM pressure.");
+        Need(AdaptiveRecognition.Resolve("ru",device with{Commit=1UL<<30},russian,profile)?.Backend==b,"Commit pressure ignored.");
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian.Select(x=>x.Id==w?x with{Loaded=true}:x),profile)?.Backend==w,"Loaded reserve ignored.");
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian,null)?.Backend==ru,"Unmeasured baseline changed.");
+        var failed=profile with{Scores=[Score(ru,12,100),Score(w,1,100),Score(b,0,10,critical:1)]};
+        Need(AdaptiveRecognition.Resolve("ru",tight,russian,failed)?.Backend==ru,"Failed calibration candidate used as fallback.");
+        Need(!AdaptiveRecognition.Safe(Score(ru,0,-1))&&!AdaptiveRecognition.Safe(Score(ru,0,100) with{TailMs=90}),"Invalid measured timing accepted for fallback.");
         Need(!AdaptiveRecognition.Supports("uk")&&!AdaptiveRecognition.Supports("de"),"Unqualified route admitted.");
         Need(AdaptiveRecognition.QualifiedPrior(a)&&AdaptiveRecognition.QualifiedPrior(b)&&AdaptiveRecognition.QualifiedPrior(AutoSpeechPolicy.Russian)&&AdaptiveRecognition.QualifiedPrior(AutoSpeechPolicy.Whisper)&&!AdaptiveRecognition.QualifiedPrior("parakeet-v3-int8-20261214"),"Qualified model pins.");
         Need(AdaptiveRecognition.IdleCpuAllowed(new AdaptiveRecognition.CpuSample(10,20),new AdaptiveRecognition.CpuSample(60,100))&&!AdaptiveRecognition.IdleCpuAllowed(new AdaptiveRecognition.CpuSample(10,20),new AdaptiveRecognition.CpuSample(20,100))&&
