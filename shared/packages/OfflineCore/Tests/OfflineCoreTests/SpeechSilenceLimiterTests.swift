@@ -59,6 +59,42 @@ final class SpeechSilenceLimiterTests: XCTestCase {
         let source = [Float](repeating: 0.004, count: 2000) + [Float](repeating: 0, count: 600) + [Float](repeating: 0.1, count: 1000)
         XCTAssertEqual(SpeechSilenceLimiter.compact(SpeechPCM(samples: source, sampleRate: 1000)).samples, source)
     }
+    func testNoOpSpeechPassesKeepTheBufferAndAllSamples() throws {
+        let input = SpeechPCM(samples: [Float](repeating: 0.2, count: 44100), sampleRate: 22050)
+        let output = try SpeechLoudness.normalizeValidated(SpeechSilenceLimiter.compact(input))
+        input.samples.withUnsafeBufferPointer { a in
+            output.samples.withUnsafeBufferPointer { b in XCTAssertEqual(a.baseAddress, b.baseAddress) }
+        }
+        XCTAssertEqual(output.samples, input.samples)
+    }
+
+    func testMultipleCutsKeepBothEdgesOfQuietRunsAndAnUnalignedTail() {
+        let pause = [Float](repeating: 0, count: 2020)
+        var a = pause, b = pause
+        a[499] = 0.001
+        b[b.count - 500] = -0.001
+        let burst = [Float](repeating: 0.3, count: 20)
+        let tail: [Float] = [0.1, 0.2, -0.3]
+        let pcm = SpeechPCM(samples: burst + a + burst + b + tail, sampleRate: 1000)
+        let output = SpeechSilenceLimiter.compact(pcm).samples
+        XCTAssertEqual(output.count, 2043)
+        XCTAssertEqual(output[519], 0.001)
+        XCTAssertEqual(output[1540], -0.001)
+        XCTAssertEqual(Array(output.suffix(3)), tail)
+    }
+
+    @MainActor func testInvalidAudioBetweenLongPausesAndInvalidRateAreRejected() async throws {
+        let pause = [Float](repeating: 0, count: 3000)
+        for pcm in [SpeechPCM(samples: pause + [.nan] + pause, sampleRate: 1000),
+                    SpeechPCM(samples: [0.4], sampleRate: 192_001),
+                    SpeechPCM(samples: [0.4], sampleRate: Int.max)] {
+            let backend = SentenceSpeechRecorder(pcm: pcm)
+            let producer = try SpeechPreparation(text: "Hello", speech: backend)
+            do { _ = try await producer.next(); XCTFail("Invalid speech reached playback") }
+            catch PipelineError.invalidAudio {}
+        }
+    }
+
     func testEdgePaddingIsBoundedForConsecutiveFragments() {
         let source = [Float](repeating: 0, count: 2000) + [Float](repeating: 0.2, count: 1000) + [Float](repeating: 0, count: 2000)
         XCTAssertEqual(SpeechSilenceLimiter.compact(SpeechPCM(samples: source, sampleRate: 1000)).samples.count, 1160)
@@ -67,10 +103,12 @@ final class SpeechSilenceLimiterTests: XCTestCase {
 
 private actor SentenceSpeechRecorder: SpeechSynthesisBackend {
     private(set) var texts: [String] = []
+    private let pcm: SpeechPCM
+    init(pcm: SpeechPCM = SpeechPCM(samples: [0.2, 0.1], sampleRate: 22050)) { self.pcm = pcm }
     func load(directory: URL, language: SpeechLanguage) async throws {}
     func synthesize(text: String) async throws -> SpeechPCM {
         texts.append(text)
-        return SpeechPCM(samples: [0.2, 0.1], sampleRate: 22050)
+        return pcm
     }
     nonisolated func cancel() {}
     func unload() async {}

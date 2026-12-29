@@ -49,6 +49,18 @@ import AVFoundation
         XCTAssertEqual(captured.samples, input, "ASR samples must remain untouched")
     }
 
+    func testPartialLastBufferContainsOnlyTheNewSamples() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let cache = VoiceRecordingCache(root: root)
+        let head = (0..<32000).map { sin(Float($0) * 0.2) * 0.4 }
+        let tail = [Float](repeating: 0, count: 5291)
+        try await cache.replace(with: CapturedAudio(samples: head + tail))
+        let decoded = try AudioFileImport.read(XCTUnwrap(cache.url))
+        XCTAssertEqual(decoded.durationSeconds, Double(head.count + tail.count) / 16000, accuracy: 0.1)
+        XCTAssertLessThan(try XCTUnwrap(decoded.samples.suffix(2500).map(abs).max()), 0.01)
+    }
+
     func testPrivateRecordingLevelProbe() async throws {
         let env = ProcessInfo.processInfo.environment
         guard let input = env["KAT_RECORDING_LEVEL_INPUT"], let output = env["KAT_RECORDING_LEVEL_OUTPUT"] else {

@@ -39,16 +39,39 @@ final class SpeechLoudnessTests: XCTestCase {
             XCTAssertEqual(gain, padded, accuracy: gain * 0.01)
         }
     }
-    func testRecordingLeavesSilenceNoiseFloorAndLoudInputAlone() {
+    func testRecordingLeavesSilenceNoiseFloorAndLoudInputAlone() throws {
         for value: Float in [0, 0.0001, 0.0009, 0.3] {
-            XCTAssertNil(SpeechLoudness.recordingGain(for: [Float](repeating: value, count: 32000), sampleRate: 16000))
+            XCTAssertNil(try SpeechLoudness.recordingGain(for: [Float](repeating: value, count: 32000), sampleRate: 16000))
         }
         var nearSilent = [Float](repeating: 0.0001, count: 32000)
         nearSilent[100] = 0.9
-        XCTAssertNil(SpeechLoudness.recordingGain(for: nearSilent, sampleRate: 16000))
-        XCTAssertNil(SpeechLoudness.recordingGain(for: [.nan], sampleRate: 16000))
-        XCTAssertNil(SpeechLoudness.recordingGain(for: [.infinity], sampleRate: 16000))
-        XCTAssertNil(SpeechLoudness.recordingGain(for: [0.1], sampleRate: 0))
+        XCTAssertNil(try SpeechLoudness.recordingGain(for: nearSilent, sampleRate: 16000))
+        XCTAssertThrowsError(try SpeechLoudness.recordingGain(for: [.nan], sampleRate: 16000))
+        XCTAssertThrowsError(try SpeechLoudness.recordingGain(for: [.infinity], sampleRate: 16000))
+        XCTAssertThrowsError(try SpeechLoudness.recordingGain(for: [0.1], sampleRate: 0))
     }
 
+    func testRecordingGainRequiresAFullHundredMillisecondsAboveFloor() throws {
+        for count in [1281, 1599, 1600] {
+            let input = [Float](repeating: 0.02, count: count)
+            let gain = try SpeechLoudness.recordingGain(for: input, sampleRate: 16_000)
+            XCTAssertEqual(gain != nil, count == 1600)
+        }
+        let sound = [Float](repeating: 0.02, count: 1280)
+        let silence = [Float](repeating: 0, count: 16_000)
+        XCTAssertNil(try SpeechLoudness.recordingGain(for: sound + silence + [0.01], sampleRate: 16_000))
+    }
+
+    func testUnityGainStillLimitsPeaksAndRejectsLateNonFiniteData() throws {
+        var samples = [Float](repeating: 0.3, count: 3200)
+        samples.append(-0.99)
+        let result = try SpeechLoudness.normalizeValidated(SpeechPCM(samples: samples, sampleRate: 16000))
+        XCTAssertEqual(result.samples.first, 0.3)
+        XCTAssertGreaterThanOrEqual(try XCTUnwrap(result.samples.last), -0.89)
+        for value in [Float.nan, .infinity, -.infinity] {
+            let bad = samples + [value]
+            XCTAssertThrowsError(try SpeechLoudness.normalizeValidated(SpeechPCM(samples: bad, sampleRate: 16000)))
+            XCTAssertThrowsError(try SpeechLoudness.recordingGain(for: bad, sampleRate: 16000))
+        }
+    }
 }

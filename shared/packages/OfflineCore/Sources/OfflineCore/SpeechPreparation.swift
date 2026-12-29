@@ -81,10 +81,15 @@ struct PreparedSpeech: Sendable {
                 let split = try TextSegments.bisect(parts[index], preferSentences: preferSentences); parts.replaceSubrange(index...index, with: [split.0, split.1]); continue
             }
             try Task.checkCancellation()
-            guard pcm.sampleRate > 0, !pcm.samples.isEmpty, pcm.samples.allSatisfy(\.isFinite), pcm.samples.count <= pcm.sampleRate * 60 else { throw PipelineError.invalidAudio }
-            index += 1
-            let compact = await Task.detached(priority: .userInitiated) { SpeechLoudness.normalize(SpeechSilenceLimiter.compact(pcm)) }.value
+            guard (1...192_000).contains(pcm.sampleRate),
+                  !pcm.samples.isEmpty, pcm.samples.count <= pcm.sampleRate * 60 else { throw PipelineError.invalidAudio }
+            // Invalid samples cannot belong to a quiet run. Validate the retained
+            // signal while computing loudness, off the main actor.
+            let compact = try await Task.detached(priority: .userInitiated) {
+                try SpeechLoudness.normalizeValidated(SpeechSilenceLimiter.compact(pcm))
+            }.value
             try Task.checkCancellation()
+            index += 1
             return PreparedSpeech(text: text, pcm: compact, synthesisSeconds: ProcessInfo.processInfo.systemUptime - start,
                 removedSilenceSeconds: Double(pcm.samples.count - compact.samples.count) / Double(pcm.sampleRate))
         }
