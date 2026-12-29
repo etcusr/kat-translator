@@ -1,6 +1,57 @@
 import XCTest
 @testable import OfflineCore
 final class SpeechSilenceLimiterTests: XCTestCase {
+    @MainActor func testFittingWordsUseTheFullBudgetBeforeSplitting() async throws {
+        for (prefix, token, suffix) in [
+            ("  ", String(repeating: "9", count: 90), " today."),
+            ("I ", String(repeating: "a", count: 86), " next week."),
+            (" ", "https://example.net/path?x=1&y=", " today.")
+        ] {
+            for bySentence in [false, true] {
+                let backend = SentenceSpeechRecorder()
+                let producer = try SpeechPreparation(text: prefix + token + suffix, speech: backend, startWithSentence: bySentence)
+                while try await producer.next() != nil {}
+                let spoken = await backend.texts
+                XCTAssertTrue(try XCTUnwrap(spoken.first).contains(token))
+                XCTAssertTrue(spoken.allSatisfy { !$0.isEmpty })
+                XCTAssertEqual(spoken.joined(separator: " "), (prefix + token + suffix).trimmingCharacters(in: .whitespaces))
+            }
+        }
+    }
+
+    @MainActor func testLongSpeechDoesNotCutAtHostnameOrTitleDots() async throws {
+        for (text, intact) in [
+            ("Please ask our support department at https://example.com/support/today before moving forward with your reservation.", "https://example.com/support/today"),
+            ("Your appointment with our local specialist Dr. Smith is already scheduled for tomorrow evening at the clinic.", "Dr. Smith"),
+            ("Пожалуйста, не меняйте адрес www.kat.example.com в этой заявке до следующего платежа за проживание в отеле.", "www.kat.example.com")
+        ] {
+            let backend = SentenceSpeechRecorder()
+            let producer = try SpeechPreparation(text: text, speech: backend)
+            var spoken: [String] = []
+            while let part = try await producer.next() { spoken.append(part.text) }
+            XCTAssertTrue(spoken.contains { $0.contains(intact) }, intact)
+            XCTAssertEqual(spoken.joined(separator: " "), text)
+            XCTAssertLessThanOrEqual(try XCTUnwrap(spoken.first).count, 90)
+        }
+    }
+
+    @MainActor func testSpeechTailAndBackendRetriesStayInOrder() async throws {
+        let token = "換乘車站🚆と料金123.45円を確認してください。"
+        let text = String(repeating: token, count: 40) + "完了。"
+        for limit in [180, 43] {
+            let backend = SentenceSpeechRecorder(limit: limit)
+            let producer = try SpeechPreparation(text: text, speech: backend)
+            var spoken: [String] = []
+            while let part = try await producer.next() { spoken.append(part.text) }
+            let accepted = await backend.texts
+            XCTAssertEqual(accepted, spoken)
+            XCTAssertEqual(spoken.joined(), text)
+            XCTAssertLessThanOrEqual(try XCTUnwrap(spoken.first).count, 90)
+            XCTAssertTrue(spoken.allSatisfy { !$0.isEmpty && $0.count <= limit })
+            XCTAssertEqual(spoken.reduce(0) { $0 + $1.components(separatedBy: "123.45").count - 1 }, 40)
+        }
+    }
+
     @MainActor func testSupertonicOpeningKeepsTextAndAvoidsShortAndUnevenFragments() async throws {
         for text in ["Please do not cancel my order. I will pick it up tomorrow.",
                      "Пожалуйста, не отменяйте мой заказ. Я заберу его завтра.",
@@ -82,8 +133,11 @@ final class SpeechSilenceLimiterTests: XCTestCase {
 
 private actor SentenceSpeechRecorder: SpeechSynthesisBackend {
     private(set) var texts: [String] = []
+    let limit: Int
+    init(limit: Int = 180) { self.limit = limit }
     func load(directory: URL, language: SpeechLanguage) async throws {}
     func synthesize(text: String) async throws -> SpeechPCM {
+        guard text.count <= limit else { throw PipelineError.tooLong }
         texts.append(text)
         return SpeechPCM(samples: [0.2, 0.1], sampleRate: 22050)
     }
