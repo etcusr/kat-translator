@@ -2,6 +2,48 @@ package org.openoffline.translator.inference
 import org.junit.Assert.*
 import org.junit.Test
 class SpeechStreamTest {
+    @Test fun partialAndBlockedWritesResumeFromTheUnconsumedSuffix() {
+        for (gain in listOf(null, 3.0)) {
+            val source = FloatArray(4099) { (it % 249 - 120) / 350f }
+            val original = source.copyOf()
+            val actual = FloatArray(source.size)
+            var copied = 0
+            var calls = 0
+            var firstBuffer: FloatArray? = null
+            writeSpeechBlocks(source, gain, { false }) { block, offset, length ->
+                if (firstBuffer == null) firstBuffer = block
+                assertSame(firstBuffer, block)
+                if (gain == null) assertSame(source, block)
+                else {
+                    assertNotSame(source, block)
+                    assertEquals(copied % 2048, offset)
+                }
+                val accepted = if (++calls % 3 == 0) 0 else minOf(length, 311)
+                block.copyInto(actual, copied, offset, offset + accepted)
+                copied += accepted
+                accepted
+            }
+            assertEquals(source.size, copied)
+            assertArrayEquals(original, source, 0f)
+            val expected = if (gain == null) original else FloatArray(original.size) {
+                SpeechLoudness.adjusted(original[it], gain)
+            }
+            assertArrayEquals(expected, actual, 0f)
+        }
+    }
+
+    @Test fun interruptedAndFailedWritesDoNotRetryPendingOutput() {
+        val samples = FloatArray(4096) { .1f }
+        var calls = 0
+        writeSpeechBlocks(samples, 2.0, { calls > 0 }) { _, _, _ -> calls++; 0 }
+        assertEquals(1, calls)
+        for (invalid in listOf(-1, 2049)) {
+            assertThrows(IllegalStateException::class.java) {
+                writeSpeechBlocks(samples, null, { false }) { _, _, _ -> invalid }
+            }
+        }
+    }
+
     @Test fun silentLeadInDoesNotDisableNormalizationOfAllFollowingSpeech() {
         val stream=StreamingSpeechLoudness()
         val silence=FloatArray(16000)

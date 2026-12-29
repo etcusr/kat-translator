@@ -4,10 +4,38 @@ import android.content.Context
 import android.media.*
 import java.io.File
 import java.io.FileOutputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.math.round
 
 /** Metrics describe frames handed to/drained by AudioTrack, not an acoustic recording. */
 data class SpeechPlaybackMetrics(val written:Long,val played:Long,val firstWriteNanos:Long,val completed:Boolean,val underruns:Int,val drainUnderruns:Int,val failure:String?)
+
+/** An AudioTrack non-blocking write can consume only part of the current window.
+ * Keep the adjusted suffix until it has all been accepted. The writer handles backoff. */
+internal inline fun writeSpeechBlocks(
+    samples: FloatArray, gain: Double?, stopped: () -> Boolean,
+    write: (FloatArray, Int, Int) -> Int
+) {
+    val capacity = 2048
+    val output = if (gain == null) samples else FloatArray(minOf(capacity, samples.size))
+    var start = 0
+    while (start < samples.size && !stopped()) {
+        val length = minOf(capacity, samples.size - start)
+        if (gain != null) {
+            for (i in 0 until length) output[i] = SpeechLoudness.adjusted(samples[start + i], gain)
+        }
+        var offset = if (gain == null) start else 0
+        val end = offset + length
+        while (offset < end && !stopped()) {
+            val count = write(output, offset, end - offset)
+            check(count in 0..(end - offset)) { "AudioTrack write failed: $count" }
+            offset += count
+        }
+        start += length
+    }
+}
 
 /** One AudioTrack and one producer queue per utterance; late callbacks cannot restart a stopped session. */
 class SpeechPlayer(context:Context?=null):AutoCloseable {
@@ -63,24 +91,22 @@ class SpeechPlayer(context:Context?=null):AutoCloseable {
                     input.drain { chunk ->
                         // Recording replay has one complete chunk. Estimate gain on this worker,
                         // then normalize bounded windows without copying the whole recording.
-                        val gain=if(normalizeRecording)SpeechLoudness.recordingGain(chunk,sampleRate) else null
+                        val gain=if(normalizeRecording)SpeechLoudness.recordingGain(chunk,sampleRate,input.stopped::get) else null
+                        if(input.stopped.get())return@drain
                         appliedGain=gain ?: 1.0
-                        val adjusted=if(gain!=null)FloatArray(2048) else null
-                        var offset=0
-                        while(!input.stopped.get() && offset<chunk.size) {
-                            if(session.paused) { Thread.sleep(20);continue }
-                            val length=minOf(2048,chunk.size-offset)
-                            if(adjusted!=null)for(i in 0 until length)adjusted[i]=SpeechLoudness.adjusted(chunk[offset+i],gain!!)
-                            val count=created.write(adjusted ?: chunk,if(adjusted==null)offset else 0,length,AudioTrack.WRITE_NON_BLOCKING)
-                            check(count>=0) { "AudioTrack write failed: $count" }
-                            if(count==0)Thread.sleep(5) else {
-                                offset+=count;session.written+=count
+                        writeSpeechBlocks(chunk, gain, { input.stopped.get() }) { pcm, offset, length ->
+                            if(session.paused) { Thread.sleep(20);return@writeSpeechBlocks 0 }
+                            val count=created.write(pcm,offset,length,AudioTrack.WRITE_NON_BLOCKING)
+                            if(count==0)Thread.sleep(5)
+                            if(count>0) {
+                                session.written+=count
                                 if(!started)synchronized(session) {
                                     created.setStartThresholdInFrames(minOf(1024,count))
                                     if(!session.paused)created.play()
                                     started=true;session.firstWriteNanos=System.nanoTime()
                                 }
                             }
+                            count
                         }
                     }
                     // Exclude AudioTrack asking for more PCM after the complete utterance ended.
@@ -131,12 +157,27 @@ class SpeechPlayer(context:Context?=null):AutoCloseable {
             val gain=if(normalizeVolume)SpeechLoudness.recordingGain(audio.samples,audio.sampleRate) else null
             require(audio.samples.size <= (Int.MAX_VALUE-44)/2)
             FileOutputStream(file).use{out->
-                fun str(s:String){out.write(s.toByteArray(Charsets.US_ASCII))}
-                fun word(n:Int){out.write(n and 255);out.write((n ushr 8) and 255)}
-                fun int(n:Int){word(n and 65535);word(n ushr 16)}
-                str("RIFF");int(36+audio.samples.size*2);str("WAVEfmt ");int(16);word(1);word(1);int(audio.sampleRate);int(audio.sampleRate*2);word(2);word(16);str("data");int(audio.samples.size*2)
-                val buffer=ByteArray(8192);var offset=0
-                for(v in audio.samples){val adjusted=if(gain!=null)SpeechLoudness.adjusted(v,gain) else v;val n=(adjusted.coerceIn(-1f,1f)*32767).toInt();buffer[offset++]=(n and 255).toByte();buffer[offset++]=(n ushr 8).toByte();if(offset==buffer.size){out.write(buffer);offset=0}}
+                // Batch the header with PCM, including for very short recordings.
+                val buffer=ByteArray(8192)
+                val size=audio.samples.size*2
+                val header=ByteBuffer.wrap(buffer).order(ByteOrder.LITTLE_ENDIAN).apply {
+                    put("RIFF".toByteArray(Charsets.US_ASCII))
+                    putInt(36+size)
+                    put("WAVEfmt ".toByteArray(Charsets.US_ASCII))
+                    putInt(16);putShort(1);putShort(1)
+                    putInt(audio.sampleRate);putInt(audio.sampleRate*2)
+                    putShort(2);putShort(16)
+                    put("data".toByteArray(Charsets.US_ASCII));putInt(size)
+                }
+                var offset=header.position()
+                for(v in audio.samples) {
+                    val adjusted=if(gain!=null)SpeechLoudness.adjusted(v,gain) else v
+                    // Imported PCM16 uses sample / 32768. Preserve both signs and the quietest values.
+                    val n=round(adjusted*32768f).toInt().coerceIn(-32768,32767)
+                    buffer[offset++]=n.toByte()
+                    buffer[offset++]=(n shr 8).toByte()
+                    if(offset==buffer.size) { out.write(buffer);offset=0 }
+                }
                 if(offset>0)out.write(buffer,0,offset)
             }
         }

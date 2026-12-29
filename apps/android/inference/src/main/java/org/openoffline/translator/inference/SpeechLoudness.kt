@@ -19,12 +19,17 @@ object SpeechLoudness {
         return if (cut <= 0) audio else SpeechAudio(samples.copyOfRange(cut, samples.size), audio.sampleRate)
     }
 
-    fun gain(samples: FloatArray, sampleRate: Int, maximumGain:Double=4.0): Double? {
+    fun gain(samples: FloatArray, sampleRate: Int, maximumGain:Double=4.0): Double? =
+        gain(samples, sampleRate, maximumGain) { false }
+
+    private inline fun gain(samples: FloatArray, sampleRate: Int, maximumGain: Double, stopped: () -> Boolean): Double? {
         if(sampleRate<=0 || samples.isEmpty())return null
         val window=maxOf(1,sampleRate/50)
         var energy=0.0;var active=0
         var start=0
         while(start<samples.size) {
+            // The UI can stop playback during analysis of a long imported recording.
+            if(stopped())return null
             val end=minOf(samples.size,start+window)
             var sum=0.0
             for(i in start until end)sum+=samples[i].toDouble()*samples[i].toDouble()
@@ -40,7 +45,9 @@ object SpeechLoudness {
      * for the entire utterance, exclude silence, and retain the same soft peak limit.
      * Already normalized history does not pass the limiter again at unity gain. */
     fun recordingGain(samples:FloatArray,sampleRate:Int):Double? =
-        gain(samples,sampleRate,32.0)?.takeIf { it>1.01 }
+        recordingGain(samples, sampleRate) { false }
+    internal fun recordingGain(samples: FloatArray, sampleRate: Int, stopped: () -> Boolean): Double? =
+        gain(samples,sampleRate,32.0,stopped)?.takeIf { it>1.01 }
     fun normalizeRecording(audio:SpeechAudio):SpeechAudio {
         val gain=recordingGain(audio.samples,audio.sampleRate) ?: return audio
         return SpeechAudio(FloatArray(audio.samples.size) { adjusted(audio.samples[it],gain) },audio.sampleRate)
