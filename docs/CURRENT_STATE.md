@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**29 December 2026 · Android 0.8.3 (43) release candidate.** Auto now chooses the offline model from the detected language. Editing a draft or clearing its result cancels the pending translation. Language search recognizes regional tags. The keyboard considers the script of pasted text, preserves paragraphs and flags conflicting amounts and times. With enough free memory, it keeps TinyASR and VoxNexus loaded between phrases in a single dictation. In short windows, Quick setup actions scroll with the form. History can search both sides of each entry. Offline Camera reuses repeated labels, and imported audio keeps its timing across decoder packets. Editable selections can receive a confirmed translation. Shared files survive opening another Kat window. Online translations are parsed as data arrives. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
+**29 December 2026 · [Android 0.8.3 (43)](publication/android-0.8.3-2026-12-29.md).** Auto now chooses the offline model from the detected language. Editing a draft or clearing its result cancels the pending translation. Language search recognizes regional tags. The keyboard considers the script of pasted text, preserves paragraphs and flags conflicting amounts and times. With enough free memory, it keeps TinyASR and VoxNexus loaded between phrases in a single dictation. In short windows, Quick setup actions scroll with the form. History can search both sides of each entry. Offline Camera reuses repeated labels, and imported audio keeps its timing across decoder packets. Editable selections can receive a confirmed translation. Shared files survive opening another Kat window. Online translations are parsed as data arrives. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
 
 **29 December 2026 · Windows Direct Preview 0.1.3 (50).** The [ARM64 and x64 builds](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.3-50) reuse translations of repeated paragraphs within a request. The update feeds are signed. The installers have no Authenticode signature.
 
@@ -22,7 +22,7 @@
 
 **29 December 2026 · [Windows Direct Preview 0.1.2 (49)](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.2-49).** Open the main window or press Alt+1 with no text selected. The transcript and offline translation grow as you speak. The update from 48 to 49 was tested on Windows 11 ARM64 and under x64 emulation. The installers have no Windows code signature.
 
-**In development · [Translation during dictation](benchmarks/live-dictation-2026-12-28/README.md).** The Android keyboard and Kat-chat on iPhone translate phrases while recording. This change follows Android 0.8.2 (42) and iOS 1.6.5 (154).
+[Translation during dictation](benchmarks/live-dictation-2026-12-28/README.md) is available on the Android 0.8.3 (43) keyboard. The report also includes Kat-chat tests on iPhone.
 
 **28 December 2026 · [iOS 1.6.5 (154)](publication/ios-1.6.5-2026-12-28.md).** Submitted on 28 December at 19:47 UTC for automatic release after approval. Kat-chat and Kat-RU accept up to ten minutes of dictation. Kat-chat shows the original and translation in separate rows. In Quick Setup the Wi-Fi switch scrolls with the form. To build with all five signed shortcuts, set `KAT_CHAT_SHORTCUT=1 KAT_SYSTEM_TRANSLATION=1` when generating the project.
 
@@ -464,7 +464,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.8.2 / code42**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2). |
+| Android | **0.8.3 / code43**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3). |
 | iPhone | **1.6.4 / build145**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), Ready for Distribution on 28 December. |
 | Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |

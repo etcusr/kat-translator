@@ -4,7 +4,8 @@
 
 
 - [Адаптивный выбор моделей Auto — единое решение для платформ](AUTO_MODEL_SELECTION.ru.md) · 25 декабря 2026
-**Подготовка текущего выпуска:** [1.6.0 Apple / 0.7.0 Android](publication/kat-1.6.0-2026-12-23.ru.md).
+- [Android 0.8.3 (43)](publication/android-0.8.3-2026-12-29.ru.md) · Клавиатура переводит фразы во время диктовки. Готовым переводом можно заменить выделение в редакторе. В коротком окне кнопки быстрой настройки прокручиваются вместе с формой.
+- [Apple 1.6.0 / Android 0.7.0](publication/kat-1.6.0-2026-12-23.ru.md) · 23.12.2026
 
 - Озвучка своим голосом на M1 Max ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) · OmniVoice, Chatterbox, Supertonic 3 и Piper · 21 декабря 2026
 - [Новые сборки Kat 1.5.0 для App Review](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md) · iOS 90, Mac 97 · 20 декабря 2026
@@ -16,7 +17,7 @@
 - Android 0.5.1 (25) · [Русский ↔ вьетнамский на Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.ru.md) · VoxNexus, TinyASR, GigaAM, Whisper
 - Русский ↔ вьетнамский на Pixel 9 Pro ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) · 25 ситуаций в поездке и 50 синтетических записей · 16 декабря 2026
 - [Android 0.5.0 и кандидаты Apple 1.4.0](publication/kat-2026-12-16.ru.md) · 16 декабря 2026
-- Android 0.6.1 (29) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+- Android 0.8.3 (43) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
 [Незавершённые проверки и дальнейшие шаги](open-experiments-2026-12-16.ru.md) · 16.12.2026
 

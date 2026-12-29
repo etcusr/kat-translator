@@ -2,7 +2,7 @@
 
 [English](README.md) | **Русский**
 
-[Скачать 0.8.2 (42) для Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2) · [Установка](../../docs/android/INSTALL.ru.md) · [Документация Android](../../docs/android/README.ru.md)
+[Скачать 0.8.3 (43) для Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3) · [Установка](../../docs/android/INSTALL.ru.md) · [Документация Android](../../docs/android/README.ru.md)
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](../../docs/benchmarks/thai-voices-2026-12-20/integration.ru.md).
 

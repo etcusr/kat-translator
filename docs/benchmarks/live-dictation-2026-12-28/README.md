@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-In development for the next update. iOS 1.6.5 (154) and Android 0.8.2 (42) translate after you stop.
+The Android keyboard supports translation during dictation from [0.8.3 (43)](../../publication/android-0.8.3-2026-12-29.md). At the time of this test, the published iOS 1.6.5 (154) and Android 0.8.2 (42) builds translated after Stop.
 
 ## How to use it
 

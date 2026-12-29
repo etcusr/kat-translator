@@ -2,9 +2,9 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.8.2 (42)](https://github.com/etcusr/kat-translator/releases/download/android-v0.8.2/kat-translator-0.8.2-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2)
+[Download Kat 0.8.3 (43)](https://github.com/etcusr/kat-translator/releases/download/android-v0.8.3/kat-translator-0.8.3-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3)
 
-In **Settings → Kat keyboard**, enable the keyboard in Android and select it for typing. Tap the gear to choose layouts, a dictation language and a translation pair. Swipe the space bar to switch layouts or hold it to open the list. After dictating, tap Stop and select the original or translated text to insert it. For typed text, tap the translation icon and review the result before replacing your draft. You can record up to ten minutes with the keyboard. The experimental Fluid Speech Pro model has a 30-second limit when selected manually.
+In **Settings → Kat keyboard**, enable the keyboard in Android and select it for typing. Tap the gear to choose layouts, a dictation language and a translation pair. Swipe the space bar to switch layouts or hold it to open the list. After dictating, tap Stop and select the original or translated text to insert it. For typed text, tap the translation icon and review the result before replacing your draft. You can record up to ten minutes with the keyboard. Translations appear phrase by phrase before you stop. Kat gives Fluid Speech Pro sections shorter than 30 seconds.
 
 Install the APK over the previous official app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
@@ -28,7 +28,7 @@ Auto can fall back to a local model for text and images. Online requests send th
 
 SHA-256
 
-`43e33159fede193bc8b6a2f440960dc881ad3d9c5603429433348848e4a70820`
+`b0a6c8525ad30bd34025becad8561a99d995b9d03293170c4f6f3ede133d8b6b`
 
 ## Building on Apple Silicon
 
