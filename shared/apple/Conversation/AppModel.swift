@@ -1221,7 +1221,7 @@ import OfflineCore
     }
     #endif
 
-    /// Online text can be the very first action, with only a voice installed.
+    /// Reading the original or speaking an online result needs only a voice.
     private func prepareTextVoice(resultMode: ConversationMode = .text) async {
         if !session.isReady {
             let files = PipelineFiles(asr: nil, translation: nil, voices: packages.selectedVoiceDirectories,
@@ -1237,12 +1237,19 @@ import OfflineCore
         guard !usingCamera, !session.isBusy, !recorder.isRecording, !recorder.starting, !finishing, !importingAudio else { return }
         interactionID += 1; let id = interactionID
         history.stopPlayback(); voicePreview.stop(); message = nil
+        #if os(iOS)
+        // A cold replay needs neither a translator nor a microphone.
+        // readAloud picks the actual tab after voice-only preparation.
+        // Translate upgrades the session if a local model is needed.
+        await prepareTextVoice()
+        #else
         if chatAccount.router.enabled {
             await prepareTextVoice()
         } else {
             if !session.isReady { await load(resultMode: .text) }
             await refreshVoiceFiles()
         }
+        #endif
         guard id == interactionID, !usingCamera, session.isReady, !Task.isCancelled else { return }
         await history.applyRecordingSettings()
         guard id == interactionID, !usingCamera, !Task.isCancelled else { return }

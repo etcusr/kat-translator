@@ -2979,6 +2979,35 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertFalse(allCalls.contains("MT"))
         XCTAssertEqual(pipeline.samples.count, 1)
     }
+    func testColdReadAloudNeedsOnlyVoiceAndAllowsLaterLocalTranslation() async {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let voice = PipelineFiles(asr: nil, translation: nil, voices: [.russian: URL(fileURLWithPath: "/ru")])
+        await pipeline.prepare(voice, memorySaving: false, resultMode: .text)
+        await pipeline.readAloud("Привет", language: .russian, mode: .text, archiveOriginal: true)
+        let read = await calls.items
+        XCTAssertEqual(read, ["loadTTS:ru", "TTS:Привет", "play"])
+        XCTAssertTrue(pipeline.preparedForOnlineVoice)
+        await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+        XCTAssertFalse(pipeline.preparedForOnlineVoice)
+        await pipeline.run(audio: nil, text: "Не добавляйте сахар", source: .russian, target: .english,
+                           speakResult: false, inputMode: "text", thermal: "nominal", resultMode: .text)
+        XCTAssertEqual(pipeline.textFields.translatedText, "Do not add sugar")
+    }
+
+    func testRepeatedParagraphsReuseOnlyExactIndependentTranslations() async throws {
+        let mt = TestMT(Calls())
+        let source = "Первая строка.\nВторая.\n\nПервая строка.\nВторая."
+        let expected = "Do not add sugar\nDo not add sugar\n\nDo not add sugar\nDo not add sugar"
+        for _ in 0..<2 {
+            let result = try await mt.translateParagraphs(text: source, source: .russian, target: .english,
+                                                          progress: { _ in }, partial: { _ in })
+            XCTAssertEqual(result.text, expected)
+        }
+        let inputs = await mt.translatedInputs
+        XCTAssertEqual(inputs, [source, "Первая строка.", "Вторая.", source, "Первая строка.", "Вторая."])
+    }
+
     func testOriginalCanBeReadBeforeAnyTranslation() async {
         let calls = Calls()
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))

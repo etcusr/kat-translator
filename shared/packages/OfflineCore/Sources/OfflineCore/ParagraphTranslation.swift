@@ -245,9 +245,10 @@ public extension TranslationBackend {
         }
         // Whole-document inference first: the model sees antecedents and
         // context. Only repeat per paragraph if structure cannot be recovered.
+        let totalCharacters = text.count
         let wholeProgress: @Sendable (TranslationProgress) -> Void = { update in
-            progress(.init(completedCharacters: min(text.count / 2, update.completedCharacters / 2),
-                totalCharacters: text.count, completedParts: 0, totalParts: plan.parts.count, revision: 0))
+            progress(.init(completedCharacters: min(totalCharacters / 2, update.completedCharacters / 2),
+                totalCharacters: totalCharacters, completedParts: 0, totalParts: plan.parts.count, revision: 0))
         }
         let whole: TranslationResult
         if provisional {
@@ -258,23 +259,34 @@ public extension TranslationBackend {
         try Task.checkCancellation()
         guard !whole.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
         if let restored = plan.contextual(whole.text) {
-            progress(.init(completedCharacters: text.count, totalCharacters: text.count,
+            progress(.init(completedCharacters: totalCharacters, totalCharacters: totalCharacters,
                 completedParts: plan.parts.count, totalParts: plan.parts.count, revision: 0))
             partial(restored)
             return .init(text: restored, firstTokenSeconds: whole.firstTokenSeconds,
                          processingSeconds: whole.processingSeconds, fragments: whole.fragments)
         }
+        // Fallback paragraphs have no cross-paragraph context. Reuse an
+        // exact repeat within this request only, preserving every separator.
         var results: [String] = []
+        results.reserveCapacity(plan.parts.count)
+        var translated: [String: Int] = [:]
         var elapsed = whole.processingSeconds, fragments = whole.fragments, characters = 0
         for (index, part) in plan.parts.enumerated() {
             try Task.checkCancellation()
-            let result = try await translate(text: part, source: source, target: target, progress: { _ in }, partial: { _ in })
-            try Task.checkCancellation()
-            guard !result.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
-            results.append(result.text); elapsed += result.processingSeconds; fragments += result.fragments
+            if let previous = translated[part], part.utf8.elementsEqual(plan.parts[previous].utf8) {
+                results.append(results[previous])
+            } else {
+                let result = try await translate(text: part, source: source, target: target, progress: { _ in }, partial: { _ in })
+                try Task.checkCancellation()
+                guard !result.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
+                translated[part] = index
+                results.append(result.text)
+                elapsed += result.processingSeconds
+                fragments += result.fragments
+            }
             characters += part.count
-            progress(.init(completedCharacters: index == plan.parts.count - 1 ? text.count : text.count / 2 + characters / 2,
-                totalCharacters: text.count, completedParts: index + 1, totalParts: plan.parts.count, revision: 0))
+            progress(.init(completedCharacters: index == plan.parts.count - 1 ? totalCharacters : totalCharacters / 2 + characters / 2,
+                totalCharacters: totalCharacters, completedParts: index + 1, totalParts: plan.parts.count, revision: 0))
         }
         let restored = plan.align(whole.text, anchors: results) ?? plan.join(results)
         partial(restored)

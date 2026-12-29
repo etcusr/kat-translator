@@ -174,7 +174,8 @@ public actor VoxTranslationBackend: TranslationBackend {
                                partial: @escaping @Sendable (String) -> Void, provisional: Bool) async throws -> TranslationResult {
         guard let context else { throw PipelineError.modelLoad }
         guard TranslationModel.voxNexus.supports(source: source, target: target) else { throw PipelineError.modelLanguageUnavailable }
-        guard !text.utf8.contains(0), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.utf8.contains(0), !trimmed.isEmpty else {
             throw PipelineError.unsupportedText
         }
         if source == target { return .init(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1) }
@@ -188,10 +189,11 @@ public actor VoxTranslationBackend: TranslationBackend {
             try Task.checkCancellation()
             guard ticket == interruption.ticket() else { throw CancellationError() }
             let raw = piece.trimmingCharacters(in: .whitespacesAndNewlines)
+            let completeInput = raw == trimmed
             let timeNormalized = VoxSpokenClock.prepare(raw, source: source, target: target,
-                allowUnpunctuatedEnd: raw == text.trimmingCharacters(in: .whitespacesAndNewlines))
+                allowUnpunctuatedEnd: completeInput)
             let decimalNormalized = VoxDecimalInput.prepare(timeNormalized, source: source, target: target,
-                completeInput: raw == text.trimmingCharacters(in: .whitespacesAndNewlines))
+                completeInput: completeInput)
             let input = VoxThaiInput.prepare(decimalNormalized, source: source, target: target)
             if input.isEmpty { work.completeCurrent(); progress(work.progress); continue }
             var output: UnsafeMutablePointer<CChar>?
@@ -228,7 +230,6 @@ public actor VoxTranslationBackend: TranslationBackend {
                   !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
             if first == nil { first = offset + seconds }
             if !result.isEmpty { result += piece.prefix(while: \.isWhitespace).contains("\n") ? "\n\n" : " " }
-            let completeInput = raw == text.trimmingCharacters(in: .whitespacesAndNewlines)
             let restored = VoxVietnameseStreet.restore(answer, original: raw, source: source, target: target,
                 completeInput: completeInput)
             let scaled = VoxChineseScale.restore(restored, original: raw, source: source, target: target,
