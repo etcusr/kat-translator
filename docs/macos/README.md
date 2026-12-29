@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**Clipboard and keyboard in the next build.** If you copy something while Kat is translating or taking dictation, the new clipboard content stays in place. Use Copy in the quick window to copy the translation manually. Escape and Enter go to the input method first while you are composing text. Holding Escape after leaving the language picker keeps the quick window open.
+
 **Quick Input in the next build.** After editing the source, press Enter again to translate it. Editing hides the previous result and checkmark and leaves the clipboard unchanged. Holding Enter submits only once. The window grows to show a longer result unless you saved a size by resizing it yourself. When translating selected text, Kat uses the main window’s two-way pair unless you saved separate quick-window languages. An empty editor still defaults to automatic source detection.
 
 **macOS Direct 1.6.5 (140)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.5/Kat-translator-1.6.5-build140-mac-arm64.zip) · [Checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.5) · Apple Silicon, macOS 27+

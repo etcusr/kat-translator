@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · [Mac follow-up checks](benchmarks/mac-performance-2026-12-29/README.ru.md).** The next Mac build avoids creating download records for unused models. The first automatic model selection survives a relaunch. Quick Input keeps newer clipboard content. Long texts keep signed amounts and times together when they fit in a chunk. Dictation takes the remaining duration into account when recording stops.
+
 **29 December 2026 · [Mac source changes](benchmarks/mac-quick-2026-12-29/README.ru.md).** Editing a draft in Quick Input hides the previous translation and copy indicator. Automatic translation can wait for language detection before loading a model. Kat also ignores late speech previews and keeps the first audio buffer after resuming. Index now uses the Finnish source language to help distinguish names from common nouns when translating into English. These changes are pending release.
 
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
