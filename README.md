@@ -4,26 +4,34 @@
 
 Kat translates speech, text and words in photos. Download your languages and voices before a trip to translate without an internet connection.
 
-**[Get Kat](https://etcusr.github.io/kat-translator/?language=en#download)** · [▶ Mac shortcuts and dictation · 14s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-en.mp4) · [▶ Train trip · 16s](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-en.mp4) · [▶ Keyboard · 8s](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4)
+**[Get Kat](https://etcusr.github.io/kat-translator/?language=en#download)** · [▶ Mac shortcuts and dictation · 18s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-en.mp4?v=2) · [▶ Train trip · 16s](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-en.mp4) · [▶ Keyboard · 8s](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4)
+
+**Dictate a chat reply** · [▶ Mac · 11s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-chat-en.mp4) · [▶ Android · 9s](https://etcusr.github.io/kat-translator/assets/readme/kat-android-dictation-en.mp4)
 
 <p align="center">
-<a href="site/assets/readme/en-before.png"><img src="site/assets/readme/en-photo.png" width="33%" alt="A train departure board in Kat’s camera view on Android"></a><a href="https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/assets/readme/en-keyboard.png"><img src="site/assets/readme/en-keyboard.gif" width="33%" alt="Kat keyboard translating an English reply into Russian and replacing the draft in a demo chat"></picture></a><a href="site/assets/readme/en-apple.png"><img src="site/assets/readme/en-iphone.png" width="33%" alt="Setting up screen translation on iPhone"></a>
+<a href="site/assets/readme/en-text.png"><img src="site/assets/readme/en-text-screen.png" width="33%" alt="Android translating a question about the nearest metro station into Russian"></a><a href="site/assets/readme/en-chat.png"><img src="site/assets/readme/en-keyboard.png" width="33%" alt="Kat keyboard showing a draft and its translation before replacement"></a><a href="site/assets/tour/iphone-en-voice.webp"><img src="site/assets/readme/en-voice-screen.png" width="33%" alt="iPhone showing a spoken question about the platform and its Spanish translation"></a>
+</p>
+
+<p align="center">
+<a href="site/assets/readme/en-mac-image.png"><img src="site/assets/readme/en-mac-image-screen.png" width="54%" alt="Kat for Mac displaying library opening hours alongside their Russian translation"></a><a href="site/assets/readme/en-mac.png"><img src="site/assets/readme/en-mac-voice-screen.png" width="45%" alt="Dictated text and its translation in Quick Input on Mac"></a>
+</p>
+
+<p align="center">
+<a href="site/assets/readme/en-windows.png"><img src="site/assets/readme/en-win-main-screen.png" width="49%" alt="Train information and its translation in the main window on Windows"></a><a href="site/assets/readme/en-quick.png"><img src="site/assets/readme/en-win-quick-screen.png" width="49%" alt="Quick Input on Windows translating a question about train tickets"></a>
+</p>
+
+<p align="center">
+<a href="site/assets/readme/en-after.png"><img src="site/assets/readme/en-camera-result-screen.png" width="33%" alt="Android camera view with the airport train sign translated into Russian"></a><a href="site/assets/readme/en-keys.png"><img src="site/assets/readme/en-keys-screen.png" width="33%" alt="Translated reply in the message field with the Kat keyboard open on Android"></a><a href="site/assets/tour/iphone-en-text.webp"><img src="site/assets/readme/en-iphone-text-screen.png" width="33%" alt="A message about a meeting translated in text mode on iPhone"></a>
 </p>
 
 <details>
-<summary>Full-size screenshots · Android, iPhone, Mac, Windows</summary>
-
-[Original photo](site/assets/readme/en-before.png) · [Translated photo](site/assets/readme/en-after.png) · [Chat reply](site/assets/readme/en-chat.png) · [Screen translation on iPhone](site/assets/readme/en-apple.png)
+<summary>Two iPad screenshots and demo details</summary>
 
 <p align="center">
-<a href="site/assets/readme/en-windows.png"><img src="site/assets/readme/en-windows.png" width="56%" alt="Offline text translation in the main Kat window on Windows"></a> <a href="site/assets/readme/en-quick.png"><img src="site/assets/readme/en-quick.png" width="41%" alt="Quick Input on Windows translating a question about train tickets"></a>
+<a href="site/assets/tour/ipad-en-voice.webp"><img src="site/assets/tour/ipad-en-voice.webp" width="42%" alt="Transcription and translation on iPad"></a><a href="site/assets/tour/ipad-en-text.webp"><img src="site/assets/tour/ipad-en-text.webp" width="42%" alt="Original and translated text on iPad"></a>
 </p>
 
-<p align="center">
-<a href="site/assets/readme/en-mac.png"><img src="site/assets/readme/en-mac.png" width="66%" alt="Mac Quick Input after dictation and translation"></a>
-</p>
-
-Pauses are shortened. The Mac walkthrough illustrates the shortcuts and uses a speech sample for dictation. [How we made the demos](docs/publication/readme-media-2026-12-29.md)
+Shortcuts and dictation are animated using examples translated by Kat. [How we made the demos](docs/publication/readme-media-2026-12-29.md)
 
 </details>
 
