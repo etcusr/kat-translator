@@ -2,6 +2,18 @@ import XCTest
 @testable import OfflineCore
 
 final class RussianSpeechTextTests: XCTestCase {
+    func testOrdinalContextRespectsHorizontalSpacingButNeverCrossesLines() {
+        for space in [" ", "\t", "\u{00A0}", "\u{2009}", "\u{202F}"] {
+            XCTAssertEqual(RussianSpeechText.expandOrdinals("В\(space)2026\u{2011}м\(space)году"),
+                           "В\(space)две тысячи двадцать шестом\(space)году")
+            XCTAssertEqual(RussianSpeechText.expandOrdinals("На 1-й\(space)улице"), "На первой\(space)улице")
+            XCTAssertEqual(RussianSpeechText.expandOrdinals("3-е\(space)марта"), "третье\(space)марта")
+        }
+        for text in ["В\n2026-м году", "На 1-й\r\nулице", "3-е\u{2028}марта"] {
+            XCTAssertEqual(RussianSpeechText.expandOrdinals(text), text)
+        }
+    }
+
     func testTypographicHyphensAndIdentifierBoundaries() {
         XCTAssertEqual(RussianSpeechText.expandOrdinals("С 15\u{2011}го на 16\u{2010}е октября, в 2026\u{2011}м году."),
                        "С пятнадцатого на шестнадцатое октября, в две тысячи двадцать шестом году.")

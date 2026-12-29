@@ -2,6 +2,26 @@ import XCTest
 @testable import OfflineCore
 
 final class EnglishSpeechTextTests: XCTestCase {
+    func testSpacedAmountsAndClockSuffixesStayOnTheOriginalVoice() {
+        for space in [" ", "  ", "\t", "\u{00A0}", "\u{2009}", "\u{202F}"] {
+            for sentence in [
+                "Pay $1\(space)200 dollars.",
+                "Pay USD 1\(space)200 dollars and 50 cents.",
+                "Pay $1\(space)200 cents.",
+                "Meet at 7:05\(space)PM.",
+                "Meet at 7:05\(space)a.m",
+                "Meet at 7:05\(space)p.\(space)m.",
+                "Meet at 7:05\(space)pm, not at 8:00."
+            ] {
+                XCTAssertNil(EnglishSpeechText.prepareForPocket(sentence), sentence)
+            }
+        }
+        XCTAssertNil(EnglishSpeechText.prepareForPocket("Pay –$10."))
+        XCTAssertNil(EnglishSpeechText.prepareForPocket("Pay — 20 dollars."))
+        XCTAssertEqual(EnglishSpeechText.prepareForPocket("Meet at 7:05 promptly."), "Meet at seven oh five promptly.")
+        XCTAssertEqual(EnglishSpeechText.prepareForPocket("Meet at 7:05 and pay $12."), "Meet at seven oh five and pay twelve dollars.")
+    }
+
     func testSupportedFormsPreserveMeaning() {
         let cases: [(String,String)] = [
             ("The train leaves at 18:45, not at 18:15.", "The train leaves at eighteen forty-five, not at eighteen fifteen."),

@@ -113,7 +113,7 @@ public enum RussianSpeechText {
 
     private static func resolve(_ form: Form, number: Int, before: Substring, after: Substring) -> Form? {
         // Do not infer agreement across punctuation, intervening adjectives, or a newline.
-        let following = after.drop(while: { $0 == " " || $0 == "\t" })
+        let following = after.drop(while: { $0.isWhitespace && !$0.isNewline })
         let nextWord = String(following.prefix(while: \.isLetter)).lowercased()
         switch form {
         case .ambiguousY:
@@ -122,7 +122,7 @@ public enum RussianSpeechText {
             return nil
         case .ambiguousM:
             guard !nextWord.isEmpty, !["и", "или", "а", "но"].contains(nextWord) else { return nil }
-            let previous = before.reversed().drop(while: { $0 == " " || $0 == "\t" })
+            let previous = before.reversed().drop(while: { $0.isWhitespace && !$0.isNewline })
             let preposition = String(previous.prefix(while: \.isLetter).reversed()).lowercased()
             if ["в", "во", "на", "о", "об", "обо", "при"].contains(preposition) { return .prepositional }
             if ["перед", "пред", "над", "под", "за", "с", "со", "между"].contains(preposition) { return .instrumental }
@@ -156,17 +156,22 @@ public enum RussianSpeechText {
             prefix.append(rest / 10 * 10); last = rest % 10
         }
         guard let stem = stems[last] else { return nil }
-        let cardinals = (thousands > 0 ? [cardinal(thousands)] : []) + prefix.map(cardinal)
-        guard !cardinals.contains(nil) else { return nil }
-        return (cardinals.compactMap { $0 } + [stem + ending(form, soft: last == 3, stressed: stressed.contains(last))]).joined(separator: " ")
+        if thousands > 0 { prefix.insert(thousands, at: 0) }
+        let cardinals = prefix.compactMap { cardinalPrefixes[$0] }
+        guard cardinals.count == prefix.count else { return nil }
+        return (cardinals + [stem + ending(form, soft: last == 3, stressed: stressed.contains(last))]).joined(separator: " ")
     }
 
-    private static func cardinal(_ value: Int) -> String? {
-        let formatter = NumberFormatter(); formatter.locale = Locale(identifier: "ru"); formatter.numberStyle = .spellOut
-        guard var words = formatter.string(from: NSNumber(value: value)) else { return nil }
-        if words.hasPrefix("одна тысяча") { words = String(words.dropFirst(5)) }
-        return words.unicodeScalars.contains(where: CharacterSet.decimalDigits.contains) ? nil : words
-    }
+    // Only the last component declines. These are all possible fixed prefixes
+    // of an ordinal below 10,000, so no per-component ICU formatter is needed.
+    private static let cardinalPrefixes: [Int: String] = [
+        20: "двадцать", 30: "тридцать", 40: "сорок", 50: "пятьдесят", 60: "шестьдесят",
+        70: "семьдесят", 80: "восемьдесят", 90: "девяносто",
+        100: "сто", 200: "двести", 300: "триста", 400: "четыреста", 500: "пятьсот",
+        600: "шестьсот", 700: "семьсот", 800: "восемьсот", 900: "девятьсот",
+        1000: "тысяча", 2000: "две тысячи", 3000: "три тысячи", 4000: "четыре тысячи",
+        5000: "пять тысяч", 6000: "шесть тысяч", 7000: "семь тысяч", 8000: "восемь тысяч", 9000: "девять тысяч"
+    ]
 
     private static func ending(_ form: Form, soft: Bool, stressed: Bool) -> String {
         if soft {

@@ -19,9 +19,14 @@ public enum EnglishSpeechText {
         guard original.range(of: #"(?<![\p{L}\p{N}_])[A-HJ-Z](?![\p{L}\p{N}_])|(?i:\b(?:valve|pump|part|room|unit|model|port|section|type|terminal|channel|group|phase|label)\s+[a-z]\b)"#, options: .regularExpression) == nil
         else { return nil }
 
+        // A grouped amount such as "$1 200 dollars" must not become two
+        // independently expanded amounts. Include thin and no-break spaces.
+        guard original.range(of: #"[0-9]\h+[0-9]|[\u2010-\u2015]\h*(?:\$|USD\h|[0-9])"#, options: .regularExpression) == nil
+        else { return nil }
+
         var text = original
         // Explicit named-month dates only; do not guess slash dates or years.
-        guard let dates = replacing(text, pattern: #"(?i)(?<![\p{L}\p{N}_:/.-])(January|February|March|April|May|June|July|August|September|October|November|December) ([1-9]|[12][0-9]|3[01]), (20[0-9]{2})(?![\p{L}\p{N}_:/-]|\.[0-9])"#, transform: { g in
+        guard let dates = replacing(text, regex: datesPattern, transform: { g in
             guard let month = months.firstIndex(where: { $0.lowercased() == g[1].lowercased() }),
                   let day = Int(g[2]), let year = Int(g[3]), valid(day: day, month: month + 1, year: year)
             else { return nil }
@@ -31,7 +36,7 @@ public enum EnglishSpeechText {
 
         // Dollar signs specify dollars but not necessarily USD. Read USD
         // explicitly only when the source explicitly contains that code.
-        guard let currency = replacing(text, pattern: #"(?<![\p{L}\p{N}_.,:/+\-\$])(\$|USD )(0|[1-9][0-9]{0,5})(?:\.([0-9]{2}))?(?![\p{L}\p{N}_:/+\-$]|[.,][0-9])"#, transform: { g in
+        guard let currency = replacing(text, regex: currencyPattern, transform: { g in
             guard let whole = Int(g[2]), let cents = Int(g[3].isEmpty ? "0" : g[3]) else { return nil }
             let unit = g[1] == "USD " ? " US dollar" : " dollar"
             return cardinal(whole) + unit + (whole == 1 ? "" : "s") +
@@ -40,20 +45,17 @@ public enum EnglishSpeechText {
         text = currency
 
         // Explicit currency units, not arbitrary integer identifiers.
-        guard let quantities = replacing(text, pattern: #"(?i)(?<![\p{L}\p{N}_.,:/+\-$])(0|[1-9][0-9]{0,5}) (dollars?|cents?)(?![\p{L}\p{N}_/-])"#, transform: { g in
+        guard let quantities = replacing(text, regex: quantitiesPattern, transform: { g in
             guard let value = Int(g[1]) else { return nil }
             return cardinal(value) + " " + g[2]
         }) else { return nil }
         text = quantities
 
         // Clock only in explicit "at HH:MM" context. Never invent AM/PM.
-        // Seconds, ranges and numeric timezone offsets are unsupported.
-        guard let clocks = replacing(text, pattern: #"(?i)(?<![\p{L}\p{N}_])at ([0-9]{1,2}):([0-9]{2})(?: (am|pm))?(?![\p{L}\p{N}_:/+\-]|\.[0-9]|\s+[ap]\.m\.)"#, transform: { g in
+        // Pocket can lose AM/PM. Reject the entire clock before replacing it,
+        // including dotted suffixes and non-breaking spaces from copied text.
+        guard let clocks = replacing(text, regex: clocksPattern, transform: { g in
             guard let hour = Int(g[1]), let minute = Int(g[2]), (1...23).contains(hour), minute <= 59 else { return nil }
-            let meridiem = g[3].lowercased()
-            // The Pocket 2M audible proxy did not preserve AM/PM reliably.
-            // Keep the original fragment on the existing voice until validated.
-            guard meridiem.isEmpty else { return nil }
             let minuteText = minute == 0 ? (hour >= 13 ? " hundred" : " o'clock")
                 : minute < 10 ? " oh " + cardinal(minute) : " " + cardinal(minute)
             return String(g[0].prefix(3)) + cardinal(hour) + minuteText
@@ -67,6 +69,11 @@ public enum EnglishSpeechText {
               text.utf16.count <= 8192 else { return nil }
         return text
     }
+
+    private static let datesPattern = try? NSRegularExpression(pattern: #"(?i)(?<![\p{L}\p{N}_:/.-])(January|February|March|April|May|June|July|August|September|October|November|December) ([1-9]|[12][0-9]|3[01]), (20[0-9]{2})(?![\p{L}\p{N}_:/-]|\.[0-9])"#)
+    private static let currencyPattern = try? NSRegularExpression(pattern: #"(?<![\p{L}\p{N}_.,:/+\-\$])(\$|USD )(0|[1-9][0-9]{0,5})(?:\.([0-9]{2}))?(?![\p{L}\p{N}_:/+\-$]|[.,][0-9])"#)
+    private static let quantitiesPattern = try? NSRegularExpression(pattern: #"(?i)(?<![\p{L}\p{N}_.,:/+\-$])(0|[1-9][0-9]{0,5}) (dollars?|cents?)(?![\p{L}\p{N}_/-])"#)
+    private static let clocksPattern = try? NSRegularExpression(pattern: #"(?i)(?<![\p{L}\p{N}_])at ([0-9]{1,2}):([0-9]{2})(?![\p{L}\p{N}_:/+\-]|\.[0-9]|\h+[ap]\.?\h*m\b)"#)
 
     private static let months = ["January","February","March","April","May","June","July","August","September","October","November","December"]
     private static let small = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"]
@@ -95,11 +102,13 @@ public enum EnglishSpeechText {
         let days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
         return (1...days[month - 1]).contains(day)
     }
-    private static func replacing(_ text: String, pattern: String, transform: ([String]) -> String?) -> String? {
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return nil }
+    private static func replacing(_ text: String, regex: NSRegularExpression?, transform: ([String]) -> String?) -> String? {
+        guard let regex else { return nil }
+        let matches = regex.matches(in: text, range: NSRange(text.startIndex..., in: text))
+        guard !matches.isEmpty else { return text }
         let source = text as NSString
         let result = NSMutableString(string: text)
-        for match in regex.matches(in: text, range: NSRange(location: 0, length: source.length)).reversed() {
+        for match in matches.reversed() {
             let groups = (0..<match.numberOfRanges).map { i in
                 let range = match.range(at: i)
                 return range.location == NSNotFound ? "" : source.substring(with: range)
