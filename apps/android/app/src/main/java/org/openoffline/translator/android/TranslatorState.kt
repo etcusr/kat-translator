@@ -450,7 +450,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         "index" -> modelFile.isFile
         else -> false
     }
-    val installed get()=if(translationModel==AUTO_TRANSLATION)listOf("vox","index").any(::modelInstalled) else modelInstalled(translationModel)
+    val installed get()=if(translationModel==AUTO_TRANSLATION)modelInstalled("vox") || modelInstalled("index") else modelInstalled(translationModel)
     /** Device class from the memory probe. */
     var deviceClass by mutableStateOf(prefs.getString("deviceClass",null)); private set
     var deviceBandwidth by mutableStateOf(prefs.getFloat("deviceBandwidthGbps",0f)); private set
@@ -462,13 +462,17 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             prefs.getString("probeKey",null)==probeKey && prefs.getString("deviceClass",null)=="strong" &&
             deviceBandwidth>0 && deviceGpuGbps>0 && deviceProjectionGflops>0 &&
             deviceEstimate9B>=STRONG_TOKENS_PER_SECOND && totalMemory>=11_500_000_000L
-    internal val qualitySwitch get()=TranslationQualitySwitch.resolve(
-        probePassed=accuracyProbePassed,indexSelected=translationModel=="index",
-        indexReady=packages.restored.value && modelInstalled("index") &&
-            packages.installedPath(PackageCatalog.INDEX_ID)!=null &&
-            TranslationLanguages.canUseOffline(pairSource,target),
-        compactReady=packages.restored.value && modelInstalled("vox") && TranslationLanguages.canPrepareVox(pairSource,target),
-        online=planMode==PlanMode.ONLINE,busy=busy || recording || chatBusy || probing)
+    internal val qualitySwitch get(): TranslationQualitySwitch {
+        // Package lookups perform filesystem checks. A hidden or disabled switch needs none.
+        val passed=accuracyProbePassed
+        val online=planMode==PlanMode.ONLINE
+        val blocked=busy || recording || chatBusy || probing
+        val eligible=passed && !online && !blocked && packages.restored.value &&
+            TranslationLanguages.canPrepareVox(pairSource,target) && TranslationLanguages.canUseOffline(pairSource,target)
+        val indexReady=eligible && modelInstalled("index") && packages.installedPath(PackageCatalog.INDEX_ID)!=null
+        return TranslationQualitySwitch.resolve(passed,translationModel=="index",indexReady,
+            compactReady=indexReady && modelInstalled("vox"),online=online,busy=blocked)
+    }
     fun changeTranslationAccuracy(enabled:Boolean) {
         val option=qualitySwitch
         if(!option.enabled || enabled==option.checked)return
@@ -1181,17 +1185,18 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         automaticPreparationAttemptKey=preparationKey;automaticLoadAttempted=true
         releaseRuntimeCaches(releaseTranslation)
     }
-    private fun retainMediaModels():Boolean {
-        val info=ActivityManager.MemoryInfo()
-        getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
-        return MediaCachePolicy.retain(info.totalMem,info.availMem,info.threshold,memorySaving || info.lowMemory)
+    private fun memoryInfo()=ActivityManager.MemoryInfo().also {
+        getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(it)
     }
+    private fun retainMediaModels(info:ActivityManager.MemoryInfo=memoryInfo()) =
+        MediaCachePolicy.retain(info.totalMem,info.availMem,info.threshold,memorySaving || info.lowMemory)
     // Android 14+ no longer delivers RUNNING_LOW/onLowMemory; also sample idle headroom.
     private val memoryTicker=object:Runnable { override fun run() {
         if(closed.get())return
-        if(!busy && !recording && !previewProcessing && !retainMediaModels()) {
-            val info=ActivityManager.MemoryInfo();getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
-            if(!recognitionReady || info.lowMemory || info.availMem<info.threshold*2)trimMemory(releaseTranslation=info.lowMemory || info.availMem<info.threshold*2)
+        if(!busy && !recording && !previewProcessing) {
+            val info=memoryInfo()
+            val pressure=info.lowMemory || info.availMem<info.threshold*2
+            if(pressure || (!retainMediaModels(info) && !recognitionReady))trimMemory(releaseTranslation=pressure)
         }
         main.postDelayed(this,15_000)
     } }
