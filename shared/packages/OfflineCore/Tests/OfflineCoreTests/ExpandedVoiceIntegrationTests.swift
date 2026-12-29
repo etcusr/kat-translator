@@ -1,3 +1,4 @@
+import CryptoKit
 import XCTest
 @testable import OfflineCore
 final class ExpandedVoiceIntegrationTests: XCTestCase {
@@ -23,12 +24,31 @@ final class ExpandedVoiceIntegrationTests: XCTestCase {
     func testRealMMSPreviewTextSurvivesNativeAlphabetValidation() throws {
         guard ProcessInfo.processInfo.environment["OT_TTS_FIXTURES"] == "1" else { throw XCTSkip("Downloaded voice fixtures are opt-in") }
         let voices = try JSONDecoder().decode([VoicePackageDefinition].self, from: Data(contentsOf: root.appendingPathComponent("assets/catalogs/additional-voices.json")))
-        let report = try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("docs/benchmarks/tts-round2/results.json"))) as! [[String: Any]]
+        // The preparation script writes one local report per language.
+        // The published repository intentionally does not contain transcripts.
+        struct Sample: Decodable {
+            let id, language, status, text: String
+            let missingLetters: [String]
+            let parts: [VoicePackagePart]
+        }
+        let reports = ProcessInfo.processInfo.environment["OT_TTS_REPORTS"].map { URL(fileURLWithPath: $0) }
+            ?? root.appendingPathComponent(".build/tts-round2")
         for voice in voices where voice.kind == .files && voice.id.hasPrefix("mms-tts-") {
             let code = voice.id.replacingOccurrences(of: "mms-tts-", with: "").replacingOccurrences(of: "-onnx", with: "")
-            let tokens = try String(contentsOf: root.appendingPathComponent("model-store/downloads/tts-round2/mms-" + code + "/tokens.txt"), encoding: .utf8)
-            let text = report.first { $0["id"] as? String == voice.id }!["text"] as! String
-            XCTAssertNoThrow(try MMSSpeechText.prepare(text, tokens: tokens, language: voice.language), voice.id)
+            let report = reports.appendingPathComponent(voice.language + "-result.json")
+            let sample = try JSONDecoder().decode(Sample.self, from: Data(contentsOf: report))
+            XCTAssertEqual(sample.id, voice.id)
+            XCTAssertEqual(sample.language, voice.language)
+            XCTAssertEqual(sample.parts, voice.parts, voice.id)
+            XCTAssertEqual(sample.status, "ok", voice.id)
+            XCTAssertTrue(sample.missingLetters.isEmpty, voice.id)
+            XCTAssertFalse(sample.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, voice.id)
+            let file = root.appendingPathComponent("model-store/downloads/tts-round2/mms-" + code + "/tokens.txt")
+            let data = try Data(contentsOf: file)
+            let part = try XCTUnwrap(voice.parts.first { $0.path == "tokens.txt" })
+            XCTAssertEqual(SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined(), part.sha256, voice.id)
+            let tokens = try XCTUnwrap(String(data: data, encoding: .utf8))
+            XCTAssertNoThrow(try MMSSpeechText.prepare(sample.text, tokens: tokens, language: voice.language), voice.id)
         }
     }
 }
