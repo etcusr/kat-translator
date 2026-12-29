@@ -31,6 +31,7 @@ enum RecognitionPreference: CaseIterable {{
     case automatic, whisper, ultra, tinyASR, psy2Metal, psy2Split
 }}
 enum TranslationModel {{ case index9B, voxNexus }}
+enum ModelDescriptor {{ enum turbo {{ static let id = "whisper" }} }}
 enum TinySpeech {{ static var available = true }}
 typealias LanguageSelection = Model.Selection
 enum RecognitionCatalog {{
@@ -42,6 +43,13 @@ enum RecognitionCatalog {{
     }}
 }}
 struct LanguageSetup {{
+    static let omnilingualID = "meta"
+    var automaticLanguage = false
+    var checked = Set<String>()
+    mutating func reuseInstalledRecognition(_ installed: Set<String>, requested: RecognitionPreference) {{
+        precondition(recognition && requested == .automatic && TinySpeech.available)
+        checked = installed
+    }}
     struct Lang {{ var whisperCode: String? = "ru" }}
     var recognition = true
     var twoWay: Bool?
@@ -54,7 +62,8 @@ struct LanguageSetup {{
 }}
 struct DefaultsFixture {{
     static let standard = DefaultsFixture()
-    func boolPreference(_ key: String, fallback: Bool) -> Bool {{ fallback }}
+    static var flags = [String:Bool]()
+    func boolPreference(_ key: String, fallback: Bool) -> Bool {{ Self.flags[key] ?? fallback }}
     func string(forKey key: String) -> String? {{ key == "translationSource" ? "de" : "ja" }}
 }}
 struct Packages {{
@@ -72,11 +81,14 @@ struct Packages {{
     var recognition = Recognition()
     struct Whisper {{ var installedURL: String? }}
     var whisper = Whisper()
+    struct Batch {{ var ids = Set<String>() }}
+    var currentBatch = Batch()
 {method(setup, 'private func useCompact')}
+{method(setup, 'private func reuseInstalledRecognition').replace("#if os(iOS)", "#if TEST_IOS")}
 {method(setup, 'func recognitionPlan')}
 {method(setup, 'func effectiveRecognition(for')}
 {method(setup, 'var effectiveRecognition: RecognitionPreference')}
-{method(setup, 'var activeDownloadSetup').replace("UserDefaults", "DefaultsFixture")}
+{method(setup, 'var activeDownloadSetup').replace("UserDefaults", "DefaultsFixture").replace("#if os(iOS)", "#if TEST_IOS")}
 }}
 struct Model {{
     struct Router {{ var access: TranslationAccess }}
@@ -120,6 +132,17 @@ for (quality, available) in [(true,true), (true,false), (false,true), (false,fal
                     let active = noVoice.activeDownloadSetup
                     precondition(active.recognitionRoute == expected && !active.recognition)
                     precondition(active.targetIDs == ["en", "de", "ja"] && active.twoWay == true)
+                    var ready = packages
+                    ready.whisper.installedURL = "installed"
+                    ready.omnilingualDirectory = "installed"
+                    ready.recognition.compactDirectories["latin"] = "installed"
+                    #if TEST_IOS
+                    let check: Set<String> = available && choice == .automatic ? ["whisper", "meta", "latin"] : []
+                    #else
+                    let check = Set<String>()
+                    #endif
+                    precondition(ready.recognitionPlan(LanguageSetup(), requested: choice).checked == check)
+                    precondition(ready.activeDownloadSetup.checked == check)
                     let lookup = Picker(app: model).recognitionLookup()
                     for installed in [RecognitionPreference.automatic, .tinyASR] {{
                         let candidate = LanguageSelection(candidateReady: installed)
@@ -173,6 +196,17 @@ for (quality, available) in [(true,true), (true,false), (false,true), (false,fal
         }}
     }}
 }}
+DefaultsFixture.flags = ["automaticLanguage": true]
+var detection = Packages(requestedRecognition: .automatic, selectedTranslation: .voxNexus)
+#if TEST_IOS
+precondition(detection.activeDownloadSetup.automaticLanguage)
+DefaultsFixture.flags["downloadAllPending"] = true
+precondition(!detection.activeDownloadSetup.automaticLanguage)
+detection.currentBatch.ids.insert("whisper")
+precondition(detection.activeDownloadSetup.automaticLanguage)
+#else
+precondition(!detection.activeDownloadSetup.automaticLanguage)
+#endif
 """
 
 

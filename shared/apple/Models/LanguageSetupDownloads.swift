@@ -38,10 +38,21 @@ extension PackageDownloadCoordinator {
         TinySpeech.available && (!prefersWhisper || setup.languages.contains { $0.whisperCode == nil })
     }
 
+    private func reuseInstalledRecognition(_ setup: inout LanguageSetup, requested: RecognitionPreference) {
+        #if os(iOS)
+        guard setup.recognition, requested == .automatic, TinySpeech.available else { return }
+        var installed = Set(recognition.directories.keys)
+        if whisper.installedURL != nil { installed.insert(ModelDescriptor.turbo.id) }
+        if omnilingualDirectory != nil { installed.insert(LanguageSetup.omnilingualID) }
+        setup.reuseInstalledRecognition(installed, requested: requested)
+        #endif
+    }
+
     func recognitionPlan(_ setup: LanguageSetup, requested: RecognitionPreference) -> LanguageSetup {
         var result = setup
         if requested == .automatic { result.recognitionRoute = useCompact(setup) ? .tinyASR : .automatic }
         else { result.recognitionRoute = requested == .tinyASR && !TinySpeech.available ? .automatic : requested }
+        reuseInstalledRecognition(&result, requested: requested)
         return result
     }
 
@@ -153,6 +164,14 @@ extension PackageDownloadCoordinator {
         setup.recognitionRoute = effectiveRecognition
         setup.twoWay = UserDefaults.standard.boolPreference("twoWayTranslation", fallback: true)
         setup.targetIDs += [UserDefaults.standard.string(forKey: "translationSource"), UserDefaults.standard.string(forKey: "translationTarget")].compactMap { $0 }
+        #if os(iOS)
+        // Never add a new Whisper transfer when resuming an older batch.
+        let defaults = UserDefaults.standard
+        setup.automaticLanguage = defaults.boolPreference("automaticLanguage", fallback: false) &&
+            (!defaults.boolPreference("downloadAllPending", fallback: false) ||
+             currentBatch.ids.contains(ModelDescriptor.turbo.id) || whisper.installedURL != nil)
+        #endif
+        reuseInstalledRecognition(&setup, requested: requestedRecognition)
         return setup
     }
 }

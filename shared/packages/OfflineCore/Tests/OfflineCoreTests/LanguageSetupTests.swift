@@ -2,6 +2,65 @@ import XCTest
 @testable import OfflineCore
 
 final class LanguageSetupTests: XCTestCase {
+    func testAutoReusesOnlyCompleteInstalledProfilesAcrossTheWholeSetup() {
+        var plan = LanguageSetup(primaryID: "en", targetIDs: ["de", "es", "de"])
+        plan.twoWay = true
+        let compact: Set<String> = [TinyASRPack.latin.id, TinyASRPack.west.id]
+        let whisper = ModelDescriptor.turbo.id
+        plan.reuseInstalledRecognition([TinyASRPack.latin.id], requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .automatic)
+        plan.reuseInstalledRecognition(compact, requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .tinyASR)
+        XCTAssertEqual(plan.recognitionIDs(installed: compact), compact)
+        let both = compact.union([whisper])
+        plan.reuseInstalledRecognition(both, requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .tinyASR)
+        plan.reuseInstalledRecognition([whisper, TinyASRPack.japanese.id], requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .automatic)
+        plan.reuseInstalledRecognition(both, requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .automatic)
+        for choice in RecognitionPreference.allCases where choice != .automatic {
+            plan.recognitionRoute = choice
+            plan.reuseInstalledRecognition(choice == .tinyASR ? [whisper] : compact, requested: choice)
+            XCTAssertEqual(plan.recognitionRoute, choice)
+        }
+        plan.recognitionRoute = .automatic
+        plan.recognition = false
+        plan.reuseInstalledRecognition(compact, requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .automatic)
+        XCTAssertTrue(plan.recognitionIDs.isEmpty)
+    }
+
+    func testAutoPreservesCompactOnlyLanguagesAndTwoMicrophones() {
+        let classic: Set<String> = [ModelDescriptor.turbo.id, LanguageSetup.omnilingualID]
+        var plan = LanguageSetup(primaryID: "ru", targetIDs: ["ky"])
+        plan.recognitionRoute = .tinyASR
+        plan.twoWay = true
+        plan.reuseInstalledRecognition(classic, requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .tinyASR)
+        plan.twoWay = false
+        plan.targetIDs = ["sr-Latn"]
+        plan.reuseInstalledRecognition(classic, requested: .automatic)
+        XCTAssertEqual(plan.recognitionRoute, .tinyASR)
+    }
+
+    func testDetectionRequiresTheRuntimeRecognizerWithoutPersistingTheActiveMode() throws {
+        var plan = LanguageSetup()
+        plan.recognitionRoute = .tinyASR
+        plan.automaticLanguage = true
+        XCTAssertEqual(plan.recognitionIDs, [TinyASRPack.east.id, ModelDescriptor.turbo.id])
+        let restored = try JSONDecoder().decode(LanguageSetup.self, from: JSONEncoder().encode(plan))
+        XCTAssertFalse(restored.automaticLanguage)
+        XCTAssertEqual(restored.recognitionIDs, [TinyASRPack.east.id])
+        plan.recognitionRoute = .ultra
+        XCTAssertEqual(plan.recognitionIDs, [RecognitionCatalog.ultraID])
+        plan.recognitionRoute = .psy2Metal
+        XCTAssertTrue(plan.recognitionIDs.isEmpty)
+        plan.recognition = false
+        plan.recognitionRoute = .automatic
+        XCTAssertTrue(plan.recognitionIDs.isEmpty)
+    }
+
     func testDownloadPlanHonorsExplicitMicrophoneAcrossMultipleLanguages() throws {
         var plan = LanguageSetup(primaryID: "ru", targetIDs: ["en", "ja", "ky", "sr-Latn", "en"])
         plan.recognitionRoute = .ultra

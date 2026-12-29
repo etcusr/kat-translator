@@ -16,6 +16,8 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
         case primaryID, targetIDs, recognition, speech, compactRecognition, twoWay
     }
     private var manualRecognition: RecognitionPreference?
+    /// Only the active pair can require detection. The setup editor resets it.
+    public var automaticLanguage = false
     public var recognitionRoute: RecognitionPreference {
         get { manualRecognition ?? (compactRecognition == true ? .tinyASR : .automatic) }
         set {
@@ -45,11 +47,37 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
         return .index9B
     }
     public var recognitionIDs: Set<String> { recognitionIDs(installed: []) }
+    /// When both profiles work, preserve the device recommendation. Only a
+    /// complete installed alternative may supersede it in automatic mode.
+    public mutating func reuseInstalledRecognition(_ installed: Set<String>, requested: RecognitionPreference) {
+        guard recognition, requested == .automatic, !installed.isEmpty,
+              !recognitionIDs(installed: installed).isSubset(of: installed) else { return }
+        var alternative = self
+        alternative.recognitionRoute = recognitionRoute == .tinyASR ? .automatic : .tinyASR
+        let ids = alternative.recognitionIDs(installed: installed)
+        guard !ids.isEmpty, ids.isSubset(of: installed), alternative.missingRecognition.isEmpty else { return }
+        // Whisper and Meta may cover two individual languages without
+        // supporting a dialog between them. Keep both compact microphones.
+        if alternative.recognitionRoute == .automatic, twoWay == true,
+           directions.contains(where: { source, target in
+               guard let pair = LanguagePair(source, target) else { return false }
+               return pair.hasTwoMicrophones && !pair.canDetectVoice
+           }) { return }
+        recognitionRoute = alternative.recognitionRoute
+    }
+
     public func recognitionIDs(installed: Set<String>) -> Set<String> {
         guard recognition else { return [] }
         let route = recognitionRoute
         let packs = route == .tinyASR ? TinyASRPack.packs(for: languages, installed: installed) : []
         var ids = Set(packs.map(\.id))
+        if automaticLanguage {
+            switch RecognitionCatalog.package(for: nil, preference: route) {
+            case .whisper: ids.insert(ModelDescriptor.turbo.id)
+            case .ultra: ids.insert(RecognitionCatalog.ultraID)
+            default: break
+            }
+        }
         for language in languages where !packs.contains(where: { $0.languages.contains(language) }) {
             switch RecognitionCatalog.package(for: language, preference: route) {
             case .whisper: ids.insert(ModelDescriptor.turbo.id)
