@@ -29,10 +29,15 @@ object VoxSpokenAmount {
         if(!((lang=="en" && partner=="ru") || (lang=="ru" && partner=="en")))return text
         val markers=units.getValue(lang).findAll(text).take(65).toList()
         if(markers.isEmpty() || markers.size>64)return text
-        val vocab=if(lang=="en")englishWords else russianWords
-        val f=formatter(lang)
+        // Only a word separated from its unit by a supported gap can be a
+        // spelled amount. Avoid constructing ICU parsers for digit-only prices.
+        var parser:RuleBasedNumberFormat?=null
         var changed=text
         for(marker in markers.asReversed()) {
+            var last=marker.range.first-1
+            while(last>=0 && text[last].isWhitespace())last--
+            if(last<0 || text[last].isDigit())continue
+            val vocab=if(lang=="en")englishWords else russianWords
             val from=maxOf(0,marker.range.first-160)
             val prefix=text.substring(from,marker.range.first)
             val tokens=words.findAll(prefix).toList()
@@ -60,6 +65,7 @@ object VoxSpokenAmount {
             val initial=original.lowercase(Locale.ROOT)
             val parseText=if(lang=="ru" && (initial=="тысяча" || initial.startsWith("тысяча "))) "одна $original" else original
             val pos=ParsePosition(0)
+            val f=parser ?: formatter(lang).also { parser=it }
             val number=f.parse(parseText,pos) ?: continue
             val n=number.toLong()
             if(pos.index!=parseText.length || n !in 1L..9_999_999L || number.toDouble()!=n.toDouble() ||

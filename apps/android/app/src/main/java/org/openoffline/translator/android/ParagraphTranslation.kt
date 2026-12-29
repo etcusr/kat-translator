@@ -50,6 +50,29 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
         return true
     }
 
+    /** A simple list has no other digits that could be mistaken for a boundary. */
+    private fun listItem(text: String, index: Int, punctuation: Char): Boolean {
+        val prefix = (index + 1).toString() + punctuation
+        if(!text.startsWith(prefix) || text.getOrNull(prefix.length)?.isWhitespace() != true) return false
+        val body = text.substring(prefix.length)
+        return body.any(Char::isLetter) && body.none(Char::isDigit) && !newline.containsMatchIn(body)
+    }
+
+    /** Restore list breaks only when the entire sequence survives, in order. */
+    private fun numberedListGroups(whole: String): List<String>? {
+        val target = whole.trim()
+        val punctuation = target.getOrNull(1)?.takeIf { it == ')' || it == '.' } ?: return null
+        val starts = listNumber.findAll(target).take(parts.size + 1).map { it.range.first }.toList()
+        if(starts.size != parts.size || starts.first() != 0) return null
+        val groups = starts.mapIndexed { i, start ->
+            if(start > 0 && !target[start-1].isWhitespace()) return null
+            val item = target.substring(start, starts.getOrNull(i+1) ?: target.length).trimEnd()
+            if(!listItem(item, i, punctuation)) return null
+            item
+        }
+        return checkedGroups(groups, target.length)
+    }
+
     /** Recover repeated numbered headings without translating the parts again.
      * Require unique labels and numbers in order, and a preceding sentence ending. */
     private fun numberedHeadingGroups(whole: String): List<String>? {
@@ -89,8 +112,11 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
             if(ends[i]>=end || target.substring(ends[i],end).isBlank()) return null
             target.substring(starts[i],end)
         }
+        return checkedGroups(groups, target.length)
+    }
+
+    private fun checkedGroups(groups: List<String>, targetTotal: Int): List<String>? {
         val sourceTotal = parts.sumOf(String::length)
-        val targetTotal = target.length
         if(parts.zip(groups).any { (a,b) ->
             (b.trim().length.toDouble()/targetTotal)/(a.length.toDouble()/sourceTotal) !in 0.25..4.0
         } || !markersMatch(groups)) return null
@@ -99,6 +125,15 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
 
     /** Preserve the whole contextual translation as-is except for hard breaks. */
     fun contextual(whole: String, from: String, to: String): String? {
+        // Check these anchors even when the line count matches: a repeated
+        // number and a missing number can otherwise cancel each other out.
+        if(parts.size in 3..64 && parts.first().startsWith('1')) {
+            val punctuation = parts.first().getOrNull(1)
+            if((punctuation == ')' || punctuation == '.') &&
+                parts.indices.all { listItem(parts[it], it, punctuation) }) {
+                return numberedListGroups(whole)?.let(::join)
+            }
+        }
         of(whole)?.takeIf { it.parts.size == parts.size }?.let { return if(markersMatch(it.parts)) join(it.parts) else numberedHeadingGroups(whole)?.let(::join) }
         numberedHeadingGroups(whole)?.let { return join(it) }
         val counts = parts.map { maxOf(1, sentences(it, from).size) }
@@ -108,13 +143,7 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
         val groups = counts.map { count ->
             targets.subList(offset, offset + count).joinToString("").also { offset += count }
         }
-        val sourceTotal = parts.sumOf(String::length).coerceAtLeast(1)
-        val targetTotal = whole.length.coerceAtLeast(1)
-        if(parts.zip(groups).any { (input, output) ->
-            val ratio = (output.trim().length.toDouble() / targetTotal) / (input.length.toDouble() / sourceTotal)
-            ratio !in 0.25..4.0
-        }) return null
-        return if(markersMatch(groups)) join(groups) else null
+        return checkedGroups(groups, whole.length)?.let(::join)
     }
 
     /** Partition intact whole-document output using paragraph-only anchor translations. */
@@ -177,6 +206,7 @@ internal class ParagraphTranslation private constructor(val parts: List<String>,
     }
 
     companion object {
+        private val listNumber = Regex("""\p{Nd}+""")
         private val markerPattern = Regex("""(?<![\p{L}\p{N}])[A-Z]{1,6}[0-9]*(?![\p{L}\p{N}])|(?<![0-9])[0-9]+(?:[.,][0-9]+)?(?![0-9])""")
         private val newline = Regex("\\r\\n|[\\n\\r\\u000B\\u000C\\u0085\\u2028\\u2029]")
         fun of(text: String): ParagraphTranslation? {
