@@ -12,7 +12,7 @@ object RussianSpeechText {
         FEMININE, FEMININE_ACCUSATIVE, FEMININE_OBLIQUE, PLURAL, PLURAL_GENITIVE, PLURAL_INSTRUMENTAL,
         AMBIGUOUS_Y, AMBIGUOUS_M, AMBIGUOUS_E
     }
-    private val endings = listOf(
+    private val endings = mapOf(
         "ыми" to Form.PLURAL_INSTRUMENTAL, "ими" to Form.PLURAL_INSTRUMENTAL, "ми" to Form.PLURAL_INSTRUMENTAL,
         "ого" to Form.GENITIVE, "его" to Form.GENITIVE, "го" to Form.GENITIVE,
         "ому" to Form.DATIVE, "ему" to Form.DATIVE, "му" to Form.DATIVE,
@@ -33,7 +33,11 @@ object RussianSpeechText {
         700 to "семисот", 800 to "восьмисот", 900 to "девятисот"
     )
     private val stressed = setOf(2, 6, 7, 8, 40)
-    private val pattern = Regex("(?<![0-9.,])([0-9]{1,4})-(" + endings.joinToString("|") { it.first } + ")(?![А-Яа-яЁё0-9])")
+    // Include typographic and non-breaking hyphens, but leave identifiers and fractions alone.
+    private val pattern = Regex(
+        "(?<![\\p{L}\\p{M}\\p{Nd}_.,])([0-9]{1,4})[-\u2010\u2011](" +
+            endings.keys.joinToString("|") + ")(?![\\p{L}\\p{M}\\p{Nd}_])"
+    )
 
     // Bounded vocabulary, identical to Apple: suffix-only guesses misclassify words such as "линии".
     private val masculineNouns = setOf(
@@ -56,22 +60,23 @@ object RussianSpeechText {
         "сентября", "октября", "ноября", "декабря"
     )
 
-    fun expandOrdinals(text: String): String {
-        val result = StringBuilder(text)
-        for (match in pattern.findAll(text).toList().reversed()) {
-            val number = match.groupValues[1].toIntOrNull() ?: continue
-            val candidate = endings.firstOrNull { it.first == match.groupValues[2] }?.second ?: continue
-            val form = resolve(candidate, number, text.substring(0, match.range.first), text.substring(match.range.last + 1)) ?: continue
-            val words = ordinal(number, form) ?: continue
-            result.replace(match.range.first, match.range.last + 1, words)
-        }
-        return result.toString()
+    fun expandOrdinals(text: String): String = pattern.replace(text) { match ->
+        val number = match.groupValues[1].toInt()
+        val candidate = endings.getValue(match.groupValues[2])
+        val form = resolve(candidate, number, text, match.range)
+        if (form == null) match.value else ordinal(number, form) ?: match.value
     }
 
-    private fun resolve(form: Form, number: Int, before: String, after: String): Form? {
+    private fun Char.isGap() = this == '\t' || category == CharCategory.SPACE_SEPARATOR
+
+    private fun resolve(form: Form, number: Int, text: String, range: IntRange): Form? {
+        if (form != Form.AMBIGUOUS_Y && form != Form.AMBIGUOUS_M && form != Form.AMBIGUOUS_E) return form
         // Do not infer agreement across punctuation, intervening adjectives, or a newline.
-        val following = after.dropWhile { it == ' ' || it == '\t' }
-        val nextWord = following.takeWhile { it.isLetter() }.lowercase()
+        var start = range.last + 1
+        while (start < text.length && text[start].isGap()) start++
+        var end = start
+        while (end < text.length && text[end].isLetter()) end++
+        val nextWord = text.substring(start, end).lowercase()
         return when (form) {
             Form.AMBIGUOUS_Y -> when {
                 nextWord in feminineObliqueNouns -> Form.FEMININE_OBLIQUE
@@ -80,7 +85,11 @@ object RussianSpeechText {
             }
             Form.AMBIGUOUS_M -> {
                 if (nextWord.isEmpty() || nextWord in setOf("и", "или", "а", "но")) return null
-                val preposition = before.dropLastWhile { it == ' ' || it == '\t' }.takeLastWhile { it.isLetter() }.lowercase()
+                var previousEnd = range.first
+                while (previousEnd > 0 && text[previousEnd - 1].isGap()) previousEnd--
+                var previousStart = previousEnd
+                while (previousStart > 0 && text[previousStart - 1].isLetter()) previousStart--
+                val preposition = text.substring(previousStart, previousEnd).lowercase()
                 when (preposition) {
                     "в", "во", "на", "о", "об", "обо", "при" -> Form.PREPOSITIONAL
                     "перед", "пред", "над", "под", "за", "с", "со", "между" -> Form.INSTRUMENTAL
@@ -93,7 +102,7 @@ object RussianSpeechText {
                 number !in 1..31 -> null
                 nextWord in months -> Form.NEUTER
                 // Conventional day-of-month reading of bare "16-е", including "17-е, а не 16-е".
-                following.isEmpty() || following.first() in ".,;:!?" -> Form.NEUTER
+                start == text.length || text[start] in ".,;:!?" -> Form.NEUTER
                 else -> null
             }
             else -> form

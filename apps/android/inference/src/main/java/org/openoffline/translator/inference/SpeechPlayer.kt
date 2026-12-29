@@ -60,8 +60,7 @@ class SpeechPlayer(context:Context?=null):AutoCloseable {
             worker=Thread({
                 try {
                     var started=false
-                    while(!input.stopped.get()) {
-                        val chunk=input.take() ?: break
+                    input.drain { chunk ->
                         // Recording replay has one complete chunk. Estimate gain on this worker,
                         // then normalize bounded windows without copying the whole recording.
                         val gain=if(normalizeRecording)SpeechLoudness.recordingGain(chunk,sampleRate) else null
@@ -93,7 +92,7 @@ class SpeechPlayer(context:Context?=null):AutoCloseable {
                     }
                     session.completed=!input.stopped.get() && session.written>0 && session.played==session.written
                     session.drainUnderruns=created.underrunCount-session.underruns
-                } catch(_:InterruptedException) {} catch(e:Exception) { session.failure=e.message }
+                } catch(_:InterruptedException) {} catch(e:Exception) { session.failure=e.message ?: e.javaClass.simpleName }
                 finally { session.active=false;session.paused=false;release(session) }
             },"kat-speech-play").also { it.start() }
             return input

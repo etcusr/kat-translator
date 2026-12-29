@@ -2,6 +2,43 @@ package org.openoffline.translator.inference
 import org.junit.Assert.*
 import org.junit.Test
 class SpeechStreamTest {
+    @Test fun failedWriterReleasesTheQueueAndRejectsLateSynthesis() {
+        val stream=SpeechStream()
+        stream.offer(floatArrayOf(.1f))
+        stream.offer(floatArrayOf(.2f))
+        val failure=IllegalStateException("Output unavailable")
+        val thrown=assertThrows(IllegalStateException::class.java) {
+            stream.drain { throw failure }
+        }
+        assertSame(failure,thrown)
+        assertTrue(stream.stopped.get())
+        assertFalse(stream.offer(floatArrayOf(.3f)))
+        assertNull(stream.take())
+    }
+
+    @Test fun normalDrainDoesNotReportCancellation() {
+        val stream=SpeechStream()
+        stream.offer(floatArrayOf(.1f))
+        stream.offer(floatArrayOf(.2f))
+        stream.finish()
+        val output=mutableListOf<Float>()
+        stream.drain { output+=it.single() }
+        assertEquals(listOf(.1f,.2f),output)
+        assertFalse(stream.stopped.get())
+    }
+
+    @Test fun openingPcmMatchesFullNormalizationWithoutChangingTheSynthesisBuffer() {
+        for(size in listOf(128,12800,48000)) {
+            val original=FloatArray(size) { if(it%2==0).06f else -.05f }
+            val input=SpeechAudio(original.copyOf(),16000)
+            val stream=StreamingSpeechLoudness()
+            val output=requireNotNull(stream.accept(input) ?: stream.finish())
+            assertArrayEquals(original,input.samples,0f)
+            assertArrayEquals(SpeechLoudness.normalize(input).samples,output.samples,0f)
+            assertNull(stream.finish())
+        }
+    }
+
     @Test fun orderedDrainNeverReplaysAndRejectsLateFragments() {
         val q=SpeechStream();q.offer(floatArrayOf(1f,2f));q.offer(floatArrayOf(3f));q.finish()
         assertArrayEquals(floatArrayOf(1f,2f),q.take(),0f);assertArrayEquals(floatArrayOf(3f),q.take(),0f)

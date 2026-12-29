@@ -5,6 +5,15 @@ import org.junit.Test
 
 /** Same cases as OfflineCore RussianSpeechTextTests on Apple. */
 class RussianSpeechTextTest {
+    @Test fun handlesTypographicHyphensAndSpacingWithoutReadingAcrossLinesOrInsideIds() {
+        assertEquals(
+            "На\u00a0третьем\u202fэтаже, второй этаж, шестнадцатое октября.",
+            RussianSpeechText.expandOrdinals("На\u00a03\u2011м\u202fэтаже, 2\u2010й этаж, 16\u2011е октября.")
+        )
+        val untouched = "А15-го, 15-гоX, ID_3-ю, 3-я_строка, 5-й\nэтаж, в\n3-м классе"
+        assertEquals(untouched, RussianSpeechText.expandOrdinals(untouched))
+    }
+
     @Test fun expandsKnownForms() {
         val cases = listOf(
             "Измените дату приезда с 15-го на 16-е октября." to "Измените дату приезда с пятнадцатого на шестнадцатое октября.",

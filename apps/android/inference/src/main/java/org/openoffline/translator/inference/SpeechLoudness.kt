@@ -20,7 +20,7 @@ object SpeechLoudness {
     }
 
     fun gain(samples: FloatArray, sampleRate: Int, maximumGain:Double=4.0): Double? {
-        if(sampleRate<=0 || samples.isEmpty() || samples.any { !it.isFinite() })return null
+        if(sampleRate<=0 || samples.isEmpty())return null
         val window=maxOf(1,sampleRate/50)
         var energy=0.0;var active=0
         var start=0
@@ -28,6 +28,8 @@ object SpeechLoudness {
             val end=minOf(samples.size,start+window)
             var sum=0.0
             for(i in start until end)sum+=samples[i].toDouble()*samples[i].toDouble()
+            // A non-finite sample also makes its window's energy non-finite.
+            if(!sum.isFinite())return null
             if(sum/(end-start)>0.000025) { energy+=sum;active+=end-start }
             start=end
         }

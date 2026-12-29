@@ -43,6 +43,10 @@ class SpeechLoudnessTest {
         assertEquals(.5f,SpeechLoudness.adjusted(.5f,1.0),0f)
         assertEquals(1.0,SpeechLoudness.gain(FloatArray(320) { .5f },16000)!!,0f.toDouble())
         assertNull(SpeechLoudness.gain(floatArrayOf(Float.NaN),16000))
+        // A bad partial window must invalidate the full recording, even after valid speech.
+        for(invalid in listOf(Float.NaN,Float.POSITIVE_INFINITY,Float.NEGATIVE_INFINITY)) {
+            assertNull(SpeechLoudness.gain(FloatArray(320) { .02f } + invalid,16000))
+        }
         assertNull(SpeechLoudness.gain(floatArrayOf(.1f),0))
     }
     @Test fun sharedQuietRecordingReachesSpeechTargetWithoutChangingOriginalOrDuration() {

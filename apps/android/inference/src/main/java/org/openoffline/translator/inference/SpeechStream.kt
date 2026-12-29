@@ -27,6 +27,15 @@ class SpeechStream {
         if(next===end) { queue.offer(end);return null }
         return next.takeUnless { stopped.get() }
     }
+    /** A failed output has no consumer left. Drop queued PCM and reject further synthesis. */
+    internal inline fun drain(write:(FloatArray)->Unit) {
+        try {
+            while(true)write(take() ?: return)
+        } catch(failure:Throwable) {
+            stop()
+            throw failure
+        }
+    }
 }
 
 /** Estimate one gain from at least 0.8 s, or the whole utterance if shorter.
@@ -48,8 +57,11 @@ class StreamingSpeechLoudness {
     }
     fun finish():SpeechAudio? { if(finished)return null;finished=true;return if(count>0)flush() else null }
     private fun flush():SpeechAudio {
-        val samples=FloatArray(count);var offset=0
-        pending.forEach { it.copyInto(samples,offset);offset+=it.size }
+        // A complete first sentence usually arrives in one buffer. Gain analysis is read-only.
+        val samples=pending.singleOrNull() ?: FloatArray(count).also { joined ->
+            var offset=0
+            pending.forEach { it.copyInto(joined,offset);offset+=it.size }
+        }
         pending.clear();count=0
         gain=SpeechLoudness.gain(samples,sampleRate);ready=true
         return normalize(samples)
