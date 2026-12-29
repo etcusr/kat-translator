@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**In the next Mac build.** Type a word in History to search both the original and the translation. A preview shows the matching passage even when it occurs near the end. Expand a row to read it in full. Copy still uses the entire field. If a filter hides the playing row, pause and stop stay next to the search field. Recognition packages show when a paused download can resume and when verification is in progress.
+**In the next Mac build.** Type a word in History to search both the original and the translation. A preview shows the matching passage even when it occurs near the end. Expand a row to read it in full. Copy still uses the entire field. If a filter hides the playing row, pause and stop stay next to the search field. Recognition packages show when a paused download can resume and when verification is in progress. In Quick Setup, scroll the languages and models between the mode selector and the download controls. In short windows, scroll to the end of the form to reach the Wi-Fi setting and buttons.
 
 **Editing in the next build.** Press ⌥1 again with no selection to return to an unfinished Quick Input draft while the window is still open. Closing the window discards the draft. In language search, press Return to select a language code, an exact name or the only matching entry. In the main window, editing the original clears the previous result. Clear Translation keeps your original text.
 

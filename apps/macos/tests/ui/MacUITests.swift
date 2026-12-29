@@ -174,25 +174,37 @@ final class MacUITests: XCTestCase {
     @MainActor func testLanguageSetupAlignsLineStartsAndActions() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-ApplePersistenceIgnoreState", "YES", "-appInterfaceLanguage", "ru"]
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-ApplePersistenceIgnoreState", "YES", "-appInterfaceLanguage", "ru",
+                               "-chatGPTTranslationMode", "offline"]
         app.launch(); defer { app.terminate() }
-        let models = app.buttons.matching(NSPredicate(format: "label IN %@", ["Модели", "Models"])).firstMatch
-        XCTAssertTrue(models.waitForExistence(timeout: 60)); models.click()
-        XCTAssertTrue(app.buttons["models.languageSetup"].waitForExistence(timeout: 10))
-        app.buttons["models.languageSetup"].click()
+        let settings = app.buttons["settings.open"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 60)); settings.click()
+        let setup = app.buttons["settings.setup"]
+        XCTAssertTrue(setup.waitForExistence(timeout: 10)); setup.click()
         XCTAssertTrue(app.textFields["setup.search.targets"].waitForExistence(timeout: 30))
         let panel = app.sheets.containing(.textField, identifier: "setup.search.targets").firstMatch
         let done = app.buttons["setup.done"], download = app.buttons["setup.download"]
         if done.exists { XCTAssertEqual(done.frame.width, download.frame.width, accuracy: 1, "Download and Done widths differ") }
+        let viewport = app.scrollViews["setup.scroll"]
+        XCTAssertTrue(viewport.waitForExistence(timeout: 5))
+        let close = app.buttons["setup.close"]
+        let wifi = app.checkBoxes["setup.automaticRequiredWiFi"]
+        XCTAssertTrue(wifi.waitForExistence(timeout: 5))
+        let fixedFooter = !viewport.descendants(matching: .any)["setup.automaticRequiredWiFi"].exists
+        let card = app.groups["setup.panel.models"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        let initialPosition = card.frame.minY
         var problems = Set<String>()
         for step in 0..<4 {
-            problems.formUnion(misalignedLineStarts(in: panel, screen: "setup"))
+            XCTAssertGreaterThanOrEqual(viewport.frame.minY, close.frame.maxY - 1)
+            if fixedFooter { XCTAssertLessThanOrEqual(viewport.frame.maxY, wifi.frame.minY + 1) }
+            problems.formUnion(misalignedLineStarts(in: viewport, screen: "setup"))
             let shot = XCTAttachment(screenshot: panel.screenshot()); shot.name = "mac-setup-\(step)"; shot.lifetime = .keepAlways; add(shot)
-            panel.scroll(byDeltaX: 0, deltaY: -300)
+            viewport.scroll(byDeltaX: 0, deltaY: -300)
         }
         // Sizes in the models card sit at its right text edge (LabeledContent once put them next to the names).
         // macOS exposes the card as a group (iOS: an other element).
-        let card = app.groups["setup.panel.models"]
+        XCTAssertLessThan(card.frame.minY, initialPosition - 20, "The outer form must actually scroll")
         // Queried app-wide: on macOS the card container does not expose its texts as children.
         let sizes = app.staticTexts.matching(identifier: "setup.size")
         for size in sizes.allElementsBoundByIndex where card.exists {
