@@ -25,6 +25,21 @@ internal static class Program
     static void Flush()=>Dispatcher.CurrentDispatcher.Invoke(()=>{}, DispatcherPriority.ApplicationIdle);
     static void Check(bool success,string message){if(!success)throw new Exception(message);}
     static void Click(Button b)=>b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    static void Press(FrameworkElement element,Key key,bool repeat=false)
+    {
+        var e=new KeyEventArgs(Keyboard.PrimaryDevice,PresentationSource.FromVisual(element)!,0,key)
+            {RoutedEvent=Keyboard.PreviewKeyDownEvent};
+        // WPF normally marks repeats in KeyboardDevice before routing the key.
+        if(repeat){
+            const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+            if(typeof(KeyEventArgs).GetMethod("SetRepeat",flags) is {} mark)mark.Invoke(e,[true]);
+            else typeof(KeyEventArgs).GetField("_repeat",flags)?.SetValue(e,true);
+            if(!e.IsRepeat)throw new Exception("Could not synthesize WPF key repeat.");
+        }
+        element.RaiseEvent(e);
+        Check(e.Handled,"Shortcut was not handled: "+key);
+        Flush();
+    }
     static int VisibleRows(FrameworkElement panel)=>Descendants(panel).OfType<Button>().Count(b=>
         AutomationProperties.GetAutomationId(b).StartsWith("LanguageChoice.",StringComparison.Ordinal)
         &&b.TranslatePoint(new Point(0,b.ActualHeight/2),panel).Y is double y && y>=0 && y<panel.ActualHeight);
@@ -196,6 +211,57 @@ internal static class Program
         Console.WriteLine($"QUICK_ROUTE_PASS remote={remoteCalls} setup={requests.Count}");
     }
 
+    static void QuickKeys(VoxTranslator engine,WhisperRecognizer recognizer)
+    {
+        int calls=0,cancels=0;
+        var popup=new QuickWindow(engine,recognizer,false,"Selected text",null,null,externalLaunch:true,
+            shortcuts:HotkeyPreferences.Defaults,access:TranslationAccess.Online,approved:true,remoteConnected:()=>true,
+            remoteTranslate:(text,from,to,draft,cancel)=>{
+                calls++;
+                var wait=new TaskCompletionSource<PlanTextResult>();
+                cancel.Register(()=>{cancels++;wait.TrySetCanceled(cancel);});
+                return wait.Task;
+            });
+        popup.Show();Flush();
+        popup.QuickAutoCopy.IsChecked=false;
+        popup.QuickSourceLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="en");
+        popup.QuickTargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="ru");
+        popup.QuickSourcePanel.IsExpanded=false;
+        var work=SystemParameters.WorkArea;
+        popup.Height=235;popup.Top=work.Bottom-240;Flush();
+        var expand=popup.FindName("QuickExpandSource") as Button;
+        Check(expand?.IsVisible==true,"No way to access the selected original.");
+        Click(expand!);Flush();
+        Check(popup.QuickSourceText.IsVisible&&popup.QuickSourceText.Text=="Selected text"&&
+            popup.QuickTranslate.IsVisible&&popup.Top+popup.ActualHeight<=work.Bottom+1&&calls==0,
+            "Expanding the selected original changed it, translated it or hid controls below the screen.");
+        Press(popup.QuickSourceText,Key.Enter,true);
+        Check(calls==0,"A repeated Enter submitted text.");
+        Press(popup.QuickSourceText,Key.Enter);
+        Check(calls==1&&popup.QuickCancel.IsVisible,"Enter did not start a single request.");
+        Press(popup.QuickSourceText,Key.Escape);
+        Check(cancels==1&&popup.IsVisible&&popup.QuickTranslate.IsEnabled&&popup.QuickSourceText.Text=="Selected text",
+            "Escape closed the active quick draft instead of cancelling.");
+        Press(popup.QuickSourceText,Key.Escape,true);
+        Check(popup.IsVisible,"Held Escape closed the recovered draft.");
+        Press(popup.QuickSourceText,Key.Enter);
+        popup.Close();Flush();
+        Check(calls==2&&cancels==2&&!popup.IsVisible,"Quick close did not finish its pending request.");
+        Console.WriteLine("QUICK_KEYS_PASS original, bottom edge, Enter, Escape, held keys.");
+    }
+
+    static void CloseDuringWork(MainWindow window)
+    {
+        // Drive the same inline continuation that can run inside Cancel().
+        const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+        var field=window.GetType().GetField("active",flags)!;
+        using var token=new CancellationTokenSource();
+        field.SetValue(window,token);
+        token.Token.Register(()=>typeof(MainWindow).GetMethod("Finish",flags)!.Invoke(window,[token]));
+        window.Close();Flush();
+        Check(token.IsCancellationRequested&&!window.IsVisible,"Window did not close after cancellation.");
+    }
+
     static void RecordingHistory()
     {
         var root=Directory.CreateTempSubdirectory("kat-history-test-");
@@ -240,6 +306,20 @@ internal static class Program
         Click(main.TextModeButton);
         main.SourceText.Text="   ";
         Check(!main.TranslateButton.IsEnabled,"Whitespace accepted.");
+        // Bypass real model setup even if a regression invokes the disabled
+        // action. The empty-input guard precedes any provider call.
+        const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+        var access=typeof(MainWindow).GetField("textAccess",flags)!;
+        var keysField=typeof(MainWindow).GetField("hotkeys",flags)!;
+        var savedKeys=keysField.GetValue(main);
+        var savedAccess=access.GetValue(main);
+        keysField.SetValue(main,HotkeyPreferences.Defaults);
+        access.SetValue(main,TranslationAccess.Online);
+        var before=main.CurrentStatus;
+        Press(main.SourceText,Key.Enter);
+        Check(main.CurrentStatus==before,"Enter invoked a disabled translation.");
+        access.SetValue(main,savedAccess);
+        keysField.SetValue(main,savedKeys);
         main.SourceText.Text="one";
         Check(main.TranslateButton.IsEnabled,"Submit did not recover.");
         main.SourceText.AppendText(" two");
@@ -260,9 +340,11 @@ internal static class Program
         Check(popup.QuickTranslate.IsEnabled,"Quick text disabled.");
         popup.QuickSourceText.Clear();
         Check(!popup.QuickTranslate.IsEnabled,"Quick text accepted empty input.");
-        popup.Close();
+        Press(popup.QuickSourceText,Key.Escape);
+        Check(!popup.IsVisible,"Escape did not close the idle window.");
         QuickRetry(engine,recognizer);
         TextRouting(engine,recognizer);
+        QuickKeys(engine,recognizer);
         // Inspect before showing the sheet. No automatic verification or
         // authorized transfers are started in this test.
         var setup=new DesktopPanels(main,"Quick setup",quickSetup:new("auto","en",false,false,true));
@@ -273,7 +355,8 @@ internal static class Program
         LanguageSelect Selector(string id)=>pickers.Single(p=>AutomationProperties.GetAutomationId(p)==id);
         Check(Selector("SetupPrimary").SelectedItem is Language{Code:"auto"}&&
             Selector("SetupTarget").SelectedItem is Language{Code:"en"},"Quick setup changed Auto → English.");
-        setup.Close();main.Close();Flush();
+        setup.Close();CloseDuringWork(main);
+        Console.WriteLine("CLOSE_PASS inline cancellation in both windows.");
         Console.WriteLine("EDITORS_PASS main, quick, character count, empty input, shortcut and missing voice.");
     }
 

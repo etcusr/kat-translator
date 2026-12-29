@@ -1615,7 +1615,9 @@ public partial class MainWindow : Window
         if (active == token) { active = null; ++generation; }
         token.Dispose();
         Busy(false);RefreshWorkspace();RefreshPrimaryAction();UpdateStatusPresentation();
-        if (closing) Close();
+        // A cancelled operation can resume inline in OnClosing. Let the
+        // original close request return before asking WPF to close again.
+        if(closing)_=Dispatcher.BeginInvoke((Action)Close);
     }
     private void SetRecordingIcon(bool recordingActive){
         RecordButton.Content=KatIcon.Create(recordingActive?"Stop":"Mic",43);
@@ -1659,7 +1661,12 @@ public partial class MainWindow : Window
         try { Clipboard.SetText(finalText); StatusText.Text = UiText.T("Translation copied."); }
         catch (System.Runtime.InteropServices.COMException) { StatusText.Text = UiText.T("Clipboard busy. Try Copy again."); }
     }
-    private void SourceKeyDown(object sender,KeyEventArgs e){if(!voiceMode&&!imageMode&&hotkeys.Matches(DesktopShortcutAction.Submit,e)){e.Handled=true;TranslateClicked(TranslateButton,new RoutedEventArgs());}}
+    private void SourceKeyDown(object sender,KeyEventArgs e)
+    {
+        if(voiceMode||imageMode||!hotkeys.Matches(DesktopShortcutAction.Submit,e))return;
+        e.Handled=true;
+        if(!e.IsRepeat&&!closing&&TranslateButton.IsEnabled)TranslateClicked(TranslateButton,new RoutedEventArgs());
+    }
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
@@ -1744,10 +1751,14 @@ public partial class MainWindow : Window
     private async void HandleShortcutKey(object sender,KeyEventArgs e)
     {
         if(e.Handled||closing||modal||quickWindow!=null)return;
-        if(hotkeys.Matches(DesktopShortcutAction.Cancel,e)&&active!=null){e.Handled=true;CancelClicked(this,new RoutedEventArgs());return;}
+        if(hotkeys.Matches(DesktopShortcutAction.Cancel,e)&&active!=null){
+            e.Handled=true;
+            if(!e.IsRepeat&&CancelButton.IsEnabled)CancelClicked(this,new RoutedEventArgs());
+            return;
+        }
         if(!imageMode||active!=null)return;
-        if(hotkeys.Matches(DesktopShortcutAction.ImageOpen,e)){e.Handled=true;ImportImage(this,new RoutedEventArgs());}
-        else if(hotkeys.Matches(DesktopShortcutAction.ImagePaste,e)&&inlineImage?.EditingText!=true){e.Handled=true;await PasteImage();}
+        if(hotkeys.Matches(DesktopShortcutAction.ImageOpen,e)){e.Handled=true;if(!e.IsRepeat)ImportImage(this,new RoutedEventArgs());}
+        else if(hotkeys.Matches(DesktopShortcutAction.ImagePaste,e)&&inlineImage?.EditingText!=true){e.Handled=true;if(!e.IsRepeat)await PasteImage();}
     }
     private async void PasteImageClicked(object sender,RoutedEventArgs e)=>await PasteImage();
     private async Task PasteImage()

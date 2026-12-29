@@ -93,8 +93,9 @@ public partial class QuickWindow : Window
         QuickSourceText.Text = selected ?? "";
         QuickSourcePanel.IsExpanded = externalLaunch||!startedWithSelection;
         if(!QuickSourcePanel.IsExpanded)MinHeight=140;else MinHeight=300;
-        QuickSourcePanel.Expanded+=(_,_)=>{QuickFooter.Visibility=System.Windows.Visibility.Visible;MinHeight=300;};
-        QuickSourcePanel.Collapsed+=(_,_)=>{QuickFooter.Visibility=System.Windows.Visibility.Collapsed;MinHeight=140;};
+        QuickSourcePanel.Expanded+=(_,_)=>ShowEditor();
+        QuickSourcePanel.Collapsed+=(_,_)=>{QuickExpandSource.Visibility=Visibility.Visible;QuickFooter.Visibility=Visibility.Collapsed;MinHeight=140;};
+        QuickExpandSource.Visibility=QuickSourcePanel.IsExpanded?Visibility.Collapsed:Visibility.Visible;
         QuickFooter.Visibility=QuickSourcePanel.IsExpanded?Visibility.Visible:Visibility.Collapsed;
         QuickSourceText.TextChanged+=(_,_)=>{InvalidateResult();QuickPlaceholder.Visibility=string.IsNullOrEmpty(QuickSourceText.Text)?Visibility.Visible:Visibility.Collapsed;QuickTranslate.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);};
         QuickPlaceholder.Visibility=string.IsNullOrEmpty(QuickSourceText.Text)?Visibility.Visible:Visibility.Collapsed;
@@ -125,6 +126,28 @@ public partial class QuickWindow : Window
             else if(startedWithSelection){QuickStatus.Text=UiText.T("Text opened. Review it and press Translate.");QuickSourceText.Focus();}
             else { QuickStatus.Text = this.access==TranslationAccess.Offline?UiText.T("Enter text to translate offline."):this.access==TranslationAccess.Automatic?UiText.T("Enter text · Auto (ChatGPT or offline)."):UiText.T("Enter text · Online (ChatGPT)."); QuickSourceText.Focus(); }
         };
+    }
+
+    private void ExpandSource(object sender,RoutedEventArgs e)
+    {
+        QuickSourcePanel.IsExpanded=true;
+        QuickSourceText.Focus();
+    }
+
+    private void ShowEditor()
+    {
+        QuickExpandSource.Visibility=Visibility.Collapsed;
+        QuickFooter.Visibility=Visibility.Visible;
+        QuickCancel.Visibility=active!=null?Visibility.Visible:Visibility.Collapsed;
+        MinHeight=300;
+        if(!startedWithSelection||WindowState!=WindowState.Normal)return;
+        // Make room for the original and the action row on the window's current
+        // monitor. Programmatic expansion must not overwrite the saved position.
+        var work=KatDialog.WorkArea(this);
+        double height=Math.Min(Math.Max(Height,initialSize.Height+148),Math.Max(MinHeight,work.Height-2*QuickGeometry.Inset));
+        double top=work.Top+QuickGeometry.Inset;
+        Top=Math.Clamp(Top,top,Math.Max(top,work.Bottom-QuickGeometry.Inset-height));
+        Height=height;
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -499,8 +522,7 @@ public partial class QuickWindow : Window
         finally
         {
             if(capture!=null&&!committed){QuickSourceText.Text=original;QuickSourcePanel.IsExpanded=wasExpanded;}
-            // The compact selection view has no expand button. Expose both
-            // the editor and Translate when the selected text needs a retry.
+            // Show the editor and Translate immediately after a failed selection.
             if(capture==null&&!committed&&!closing)QuickSourcePanel.IsExpanded=true;
             recording=null;holdRecording.Complete();
             if (active == token) { active = null; ++generation; }
@@ -546,18 +568,27 @@ public partial class QuickWindow : Window
     private void CopyClicked(object sender, RoutedEventArgs e) { if (active is null) CopyComplete(); }
     private async void SourceKeyDown(object sender, KeyEventArgs e)
     {
-        if(shortcuts.Matches(DesktopShortcutAction.Submit,e))
-        { e.Handled = true; await Run(); }
+        if(!shortcuts.Matches(DesktopShortcutAction.Submit,e))return;
+        e.Handled=true;
+        if(!e.IsRepeat&&QuickTranslate.IsEnabled)await Run();
     }
     private void WindowKeyDown(object sender, KeyEventArgs e)
     {
-        if(shortcuts.Matches(DesktopShortcutAction.Cancel,e)) { e.Handled = true; if(holdRecording.IsHolding)holdRecording.Abort();else Close(); }
+        if(!(holdRecording.IsHolding&&e.Key==Key.Escape)&&!shortcuts.Matches(DesktopShortcutAction.Cancel,e))return;
+        e.Handled=true;
+        if(e.IsRepeat||closing)return;
+        if(holdRecording.IsHolding)holdRecording.Abort();
+        else if(active==null)Close();
+        else if(QuickCancel.IsEnabled)CancelClicked(this,new RoutedEventArgs());
     }
     protected override void OnClosing(CancelEventArgs e)
     {
-        if (active is not null)
+        if (active is {} pending)
         {
-            closing = true; active.Cancel(); e.Cancel = true; return;
+            // Cancel may finish Run inline. In that case this very Close can
+            // finish; asking WPF to close again inside OnClosing would throw.
+            pending.Cancel();
+            if(active!=null){closing=true;e.Cancel=true;return;}
         }
         // Selected-text estimates and a system display clamp never overwrite
         // the last deliberate manual size. Native move/resize messages alone

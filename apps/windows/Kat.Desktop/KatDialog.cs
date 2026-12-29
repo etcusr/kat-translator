@@ -102,7 +102,7 @@ internal sealed class KatDialog : Window
     }
     private void FocusSafeAction(){if(initialFocus&&IsActive){initialFocus=false;safeButton.Focus();}}
 
-    private static Size WorkArea(Window? owner)
+    internal static Rect WorkArea(Window? owner)
     {
         if(owner!=null){
             var source=PresentationSource.FromVisual(owner);
@@ -112,11 +112,11 @@ internal sealed class KatDialog : Window
                 if(GetMonitorInfo(MonitorFromWindow(handle,2),ref info)){
                     var transform=source.CompositionTarget.TransformFromDevice;
                     var rect=Rect.Transform(new Rect(info.Work.Left,info.Work.Top,info.Work.Right-info.Work.Left,info.Work.Bottom-info.Work.Top),transform);
-                    return rect.Size;
+                    return rect;
                 }
             }
         }
-        return SystemParameters.WorkArea.Size;
+        return SystemParameters.WorkArea;
     }
     [StructLayout(LayoutKind.Sequential)] private struct NativeRect{public int Left,Top,Right,Bottom;}
     [StructLayout(LayoutKind.Sequential)] private struct MonitorInfo{public int Size;public NativeRect Monitor,Work;public uint Flags;}

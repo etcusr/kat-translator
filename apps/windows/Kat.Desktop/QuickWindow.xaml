@@ -10,6 +10,7 @@
   </Grid.RowDefinitions>
   <DockPanel Grid.Row="0">
    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+    <Button x:Name="QuickExpandSource" Visibility="Collapsed" Style="{StaticResource IconAction}" AutomationProperties.Name="{local:L 'Expand original'}" ToolTip="{local:L 'Expand original'}" Click="ExpandSource"><local:KatIcon Kind="Expand" Size="19"/></Button>
     <Button x:Name="QuickSpeak" ToolTipService.ShowOnDisabled="True" Style="{StaticResource IconAction}" AutomationProperties.Name="{local:L 'Speak automatically'}" ToolTip="{local:L 'Speak automatically'}" Click="QuickSpeakClicked"><local:KatIcon Kind="Speaker" Size="19"/></Button>
     <local:KatIcon x:Name="QuickCopied" Kind="Check" Size="19" Foreground="{StaticResource Accent}" Visibility="Collapsed" VerticalAlignment="Center"/>
     <Button x:Name="QuickCopy" Style="{StaticResource IconAction}" AutomationProperties.Name="{local:L 'Copy'}" ToolTip="{local:L 'Copy'}" Visibility="Collapsed" Click="CopyClicked"><local:KatIcon Kind="Copy" Size="19"/></Button>
