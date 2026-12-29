@@ -172,6 +172,7 @@ extension AudioRecorder: MacQuickAudioCapture {
     }
     private func beginSelection(_ target: MacSelectionTarget, invokedFromKat: Bool, reopenGuide: Bool = false) {
         let app = target.app
+        let point = !invokedFromKat && MacSelectedText.isTelegram(target.bundleID) ? CGEvent(source: nil)?.location : nil
         let allowPrompt = MacSelectionAccess.canPrompt && !requestedThisRun.contains(target.bundleID)
         let guideAllowed = reopenGuide || (allowPrompt && !invokedFromKat &&
             !UserDefaults.standard.bool(forKey: MacSelectionAccess.guideShownKey))
@@ -225,7 +226,7 @@ extension AudioRecorder: MacQuickAudioCapture {
             }
             guard !Task.isCancelled else { return }
             self?.finishSelectionGuide()
-            let text: String?
+            var text: String?
             if result == .ready {
                 // Some web views populate their focused element after the first AX request.
                 // Keep the task cancellable until the last read finishes.
@@ -235,8 +236,13 @@ extension AudioRecorder: MacQuickAudioCapture {
                         let active = NSWorkspace.shared.frontmostApplication
                         return active == app || (invokedFromKat && active?.processIdentifier == ProcessInfo.processInfo.processIdentifier)
                     },
-                    read: { MacSelectedText.read(from: app) }
+                    read: { MacSelectedText.read(from: app, hitPoint: point) }
                 )
+                // A custom message view may implement Copy without exposing a
+                // selected AX range. Only the original foreground client is eligible.
+                if text == nil, !invokedFromKat, MacSelectedText.isTelegram(target.bundleID) {
+                    text = await MacSelectedText.copyTelegramSelection(in: target)
+                }
             } else {
                 text = nil
             }
@@ -1078,7 +1084,8 @@ extension AudioRecorder: MacQuickAudioCapture {
     }
 }
 
-/// Only the foreground selection is eligible. Never fall back to the clipboard.
+/// Only the foreground selection is eligible. A pre-existing clipboard
+/// value must never be treated as selected text.
 @MainActor enum MacSelectedText {
     static func resolve(isCurrent: () -> Bool, read: () -> String?,
                         wait: (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) async -> String? {
@@ -1160,26 +1167,145 @@ extension AudioRecorder: MacQuickAudioCapture {
         return node(window, kAXFocusedUIElementAttribute)
     }
 
-    static func read(from app: NSRunningApplication) -> String? {
+    static func isTelegram(_ bundle: String) -> Bool {
+        ["ru.keepcoder.telegram", "com.tdesktop.telegram", "org.telegram.telegram"].contains(bundle.lowercased())
+    }
+
+    static func read(from app: NSRunningApplication, hitPoint: CGPoint? = nil) -> String? {
         guard !app.isTerminated, !IsSecureEventInputEnabled() else { return nil }
         let pid = app.processIdentifier
         let root = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(root, 0.15)
-        guard var element = focused(root) else { trace("no-focus"); return nil }
+        let focus = focused(root)
+        if let focus, attribute(focus, kAXSubroleAttribute) as? String == kAXSecureTextFieldSubrole { return nil }
         let deadline = ContinuousClock.now.advanced(by: .milliseconds(200))
-        for _ in 0..<12 {
-            guard !app.isTerminated, !IsSecureEventInputEnabled(), belongs(element, to: pid) else { return nil }
-            AXUIElementSetMessagingTimeout(element, 0.1)
-            let role = attribute(element, kAXRoleAttribute) as? String
-            if attribute(element, kAXSubroleAttribute) as? String == kAXSecureTextFieldSubrole { return nil }
-            if role == "AXWebArea" { trace("web-focus") }
-            if let text = selection(element, deadline: deadline) { trace("selection"); return text }
-            guard ContinuousClock.now < deadline, role != kAXWindowRole, role != kAXApplicationRole,
-                  let parent = node(element, kAXParentAttribute), !CFEqual(parent, element) else { break }
-            element = parent
+        func selectedAncestor(_ start: AXUIElement) -> String? {
+            var element = start
+            for _ in 0..<12 {
+                guard !app.isTerminated, !IsSecureEventInputEnabled(), belongs(element, to: pid) else { return nil }
+                AXUIElementSetMessagingTimeout(element, 0.1)
+                let role = attribute(element, kAXRoleAttribute) as? String
+                guard attribute(element, kAXSubroleAttribute) as? String != kAXSecureTextFieldSubrole else { return nil }
+                if role == "AXWebArea" { trace("web-focus") }
+                if let text = selection(element, deadline: deadline) { trace("selection"); return text }
+                guard ContinuousClock.now < deadline, role != kAXWindowRole, role != kAXApplicationRole,
+                      let parent = node(element, kAXParentAttribute), !CFEqual(parent, element) else { break }
+                element = parent
+            }
+            return nil
         }
-        trace("empty")
+        if let focus, let text = selectedAncestor(focus) { return text }
+        // A chat can leave keyboard focus on the composer. Hit-test only the
+        // original window, and still ask solely for selected text/ranges.
+        if let point = hitPoint, ContinuousClock.now < deadline,
+           let window = node(root, kAXFocusedWindowAttribute), belongs(window, to: pid) {
+            var hit: AXUIElement?
+            if AXUIElementCopyElementAtPosition(root, Float(point.x), Float(point.y), &hit) == .success,
+               let hit, belongs(hit, to: pid), let owner = node(hit, kAXWindowAttribute), CFEqual(owner, window),
+               let text = selectedAncestor(hit) { return text }
+        }
+        trace(focus == nil ? "no-focus" : "empty")
         return nil
+    }
+
+    /// Use the source application's enabled Command-C menu item. Never
+    /// synthesize global input or activate another app to fetch a selection.
+    static func copyTelegramSelection(in target: MacSelectionTarget) async -> String? {
+        guard isTelegram(target.bundleID), !MacSelectionAccess.usesSelectionService,
+              !Task.isCancelled, target.isCurrent, NSWorkspace.shared.frontmostApplication == target.app,
+              !IsSecureEventInputEnabled(), target.check(prompt: false) else { return nil }
+        let pid = target.app.processIdentifier
+        let root = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(root, 0.1)
+        guard let window = node(root, kAXFocusedWindowAttribute), belongs(window, to: pid),
+              let bar = node(root, kAXMenuBarAttribute), belongs(bar, to: pid) else { return nil }
+        let focus = focused(root)
+        func current() -> Bool {
+            guard target.isCurrent, !IsSecureEventInputEnabled(),
+                  NSWorkspace.shared.frontmostApplication == target.app,
+                  let active = node(root, kAXFocusedWindowAttribute), CFEqual(window, active) else { return false }
+            if let focus {
+                guard belongs(focus, to: pid), let now = focused(root), CFEqual(focus, now),
+                      attribute(focus, kAXSubroleAttribute) as? String != kAXSecureTextFieldSubrole else { return false }
+            }
+            return true
+        }
+        guard current() else { return nil }
+        let until = ContinuousClock.now.advanced(by: .milliseconds(350))
+        func children(_ item: AXUIElement) -> [AXUIElement] {
+            guard ContinuousClock.now < until, belongs(item, to: pid) else { return [] }
+            AXUIElementSetMessagingTimeout(item, 0.08)
+            var refs: CFArray?
+            guard AXUIElementCopyAttributeValues(item, kAXChildrenAttribute as CFString, 0, 80, &refs) == .success else { return [] }
+            return refs as? [AXUIElement] ?? []
+        }
+        for top in children(bar).dropFirst(2).prefix(6) {
+            guard let menu = children(top).first else { continue }
+            for item in children(menu) {
+                guard ContinuousClock.now < until, belongs(item, to: pid) else { return nil }
+                AXUIElementSetMessagingTimeout(item, 0.08)
+                let key = attribute(item, kAXMenuItemCmdCharAttribute) as? String
+                guard key?.lowercased() == "c" || (attribute(item, kAXMenuItemCmdVirtualKeyAttribute) as? Int) == kVK_ANSI_C,
+                      attribute(item, kAXMenuItemCmdModifiersAttribute) as? Int == 0,
+                      attribute(item, kAXEnabledAttribute) as? Bool == true else { continue }
+                guard current(), target.check(prompt: false) else { return nil }
+                return await temporarySelection(on: .general, current: current) {
+                    AXUIElementPerformAction(item, kAXPressAction as CFString) == .success
+                }
+            }
+        }
+        return nil
+    }
+
+    // Snapshot every representation or do nothing. Never take ownership of
+    // concealed, transient or promised items. Only an observed fresh copy
+    // from this bounded request can reach the translator.
+    static func temporarySelection(on board: NSPasteboard, current: () -> Bool, copy: () -> Bool) async -> String? {
+        let version = board.changeCount
+        guard current(), !Task.isCancelled else { return nil }
+        var previous: [NSPasteboardItem] = []
+        var remaining = 64 * 1024 * 1024
+        guard let items = board.pasteboardItems, let types = board.types,
+              items.count <= 64, !items.isEmpty || types.isEmpty else { return nil }
+        for item in items {
+            let saved = NSPasteboardItem()
+            guard !item.types.isEmpty, !item.types.contains(where: {
+                let name = $0.rawValue.lowercased()
+                return $0 == .fileURL || name.contains("concealed") || name.contains("transient") || name.contains("promise")
+            }) else { return nil }
+            for type in item.types {
+                guard let data = item.data(forType: type), data.count <= remaining,
+                      saved.setData(data, forType: type) else { return nil }
+                remaining -= data.count
+            }
+            previous.append(saved)
+        }
+        let previousText = previous.first?.string(forType: .string)
+        guard !Task.isCancelled, current(), board.changeCount == version, copy() else { return nil }
+        for _ in 0..<18 where board.changeCount == version {
+            // Complete the transaction even if the shortcut is cancelled.
+            await withCheckedContinuation { resume in
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.015) { resume.resume() }
+            }
+        }
+        let copied = board.changeCount
+        guard copied == version &+ 1, current(), let copiedTypes = board.types,
+              !copiedTypes.contains(.fileURL) else { return nil }
+        let sourceType = NSPasteboard.PasteboardType("org.nspasteboard.source")
+        if copiedTypes.contains(sourceType) {
+            guard let source = board.string(forType: sourceType), isTelegram(source) else { return nil }
+        }
+        let result = nonblank(board.string(forType: .string))
+        guard current(), board.changeCount == copied else { return nil }
+        let cleared = board.clearContents()
+        guard board.changeCount == cleared else { return nil }
+        if !previous.isEmpty, !board.writeObjects(previous) {
+            if let previousText, board.changeCount == cleared {
+                board.setString(previousText, forType: .string)
+            }
+            return nil
+        }
+        return Task.isCancelled ? nil : result
     }
 
     static func matchesService(_ title: String, declarations: [[String: Any]]) -> Bool {

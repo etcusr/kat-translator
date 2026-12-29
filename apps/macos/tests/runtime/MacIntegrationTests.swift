@@ -636,6 +636,81 @@ import SwiftUI
         XCTAssertNil(stale)
     }
 
+    func testTelegramFreshSelectionRestoresEveryRepresentation() async throws {
+        XCTAssertTrue(MacSelectedText.isTelegram("ru.keepcoder.Telegram"))
+        XCTAssertTrue(MacSelectedText.isTelegram("com.tdesktop.Telegram"))
+        XCTAssertFalse(MacSelectedText.isTelegram("com.tdesktop.Telegram.other"))
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        let custom = NSPasteboard.PasteboardType("app.kattranslator.test-format")
+        let first = NSPasteboardItem(), second = NSPasteboardItem()
+        XCTAssertTrue(first.setData(Data([8, 1, 2]), forType: custom))
+        XCTAssertTrue(first.setString("Before", forType: .string))
+        XCTAssertTrue(second.setString("Second", forType: .string))
+        XCTAssertTrue(board.writeObjects([first, second]))
+        let selected = "Дякую за допомогу"
+        let text = await MacSelectedText.temporarySelection(on: board, current: { true }) {
+            board.clearContents()
+            return board.setString(selected, forType: .string)
+        }
+        XCTAssertEqual(text, selected)
+        let items = try XCTUnwrap(board.pasteboardItems)
+        XCTAssertEqual(items.count, 2)
+        XCTAssertEqual(items.first?.data(forType: custom), Data([8, 1, 2]))
+        XCTAssertEqual(items.first?.string(forType: .string), "Before")
+        XCTAssertEqual(items.last?.string(forType: .string), "Second")
+    }
+
+    func testTelegramNeverUsesStaleSelectionOrOverwritesANewerCopy() async {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        board.clearContents()
+        board.setString("Old clipboard", forType: .string)
+        let revision = board.changeCount
+        let absent = await MacSelectedText.temporarySelection(on: board, current: { true }) { true }
+        XCTAssertNil(absent)
+        XCTAssertEqual(board.changeCount, revision)
+        let lost = await MacSelectedText.temporarySelection(on: board, current: { false }) {
+            XCTFail("Do not press Copy after a focus change"); return false
+        }
+        XCTAssertNil(lost)
+        let raced = await MacSelectedText.temporarySelection(on: board, current: { true }) {
+            board.clearContents(); board.setString("Selection", forType: .string)
+            board.clearContents(); return board.setString("Newer copy", forType: .string)
+        }
+        XCTAssertNil(raced)
+        XCTAssertEqual(board.string(forType: .string), "Newer copy")
+        board.clearContents()
+        board.setData(Data(), forType: .init("org.nspasteboard.ConcealedType"))
+        let protected = await MacSelectedText.temporarySelection(on: board, current: { true }) {
+            XCTFail("Do not replace a concealed pasteboard"); return false
+        }
+        XCTAssertNil(protected)
+    }
+
+    func testTelegramCancelledOrForeignUpdateIsNotTranslated() async {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        board.clearContents()
+        board.setString("Before", forType: .string)
+        let cancelled = await Task { @MainActor in
+            await MacSelectedText.temporarySelection(on: board, current: { true }) {
+                board.clearContents()
+                withUnsafeCurrentTask { $0?.cancel() }
+                return board.setString("Selection", forType: .string)
+            }
+        }.value
+        XCTAssertNil(cancelled)
+        XCTAssertEqual(board.string(forType: .string), "Before")
+        let foreign = await MacSelectedText.temporarySelection(on: board, current: { true }) {
+            board.clearContents()
+            board.setString("unrelated.app", forType: .init("org.nspasteboard.source"))
+            return board.setString("External", forType: .string)
+        }
+        XCTAssertNil(foreign)
+        XCTAssertEqual(board.string(forType: .string), "External")
+    }
+
     func testSelectionReadsOnlyNonblankPlainOrAttributedText() {
         XCTAssertEqual(MacSelectedText.nonblank("the station"), "the station")
         XCTAssertEqual(MacSelectedText.nonblank(NSAttributedString(string: "К вокзалу")), "К вокзалу")

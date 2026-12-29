@@ -30,12 +30,13 @@ final class MLXPartialReporter {
 }
 enum MLXTranslationPlan {
     // The target-only template can treat Finnish sentence-initial nouns
-    // as names. Use the same source-aware prompt for budgeting and decoding.
+    // as names or echo Ukrainian input when Russian is requested.
+    // Use the same source-aware prompt for budgeting and decoding.
     static func request(_ text: String, source: SpeechLanguage, target: SpeechLanguage)
         -> (prefix: String, text: String, suffix: String) {
         let model = TranslationModel.index9B
-        if source == .lang_fi, target == .english {
-            return ("<|im_start|>user\nTranslate the following text from Finnish into English. Choose word meanings according to context. Output only the translation, without explanations.\n\n",
+        if (source == .lang_fi && target == .english) || (source == .lang_uk && target == .russian) {
+            return ("<|im_start|>user\nTranslate the following text from \(source.englishName) into \(target.englishName). Choose word meanings according to context. Output only the translation, without explanations.\n\n",
                     text, model.suffix)
         }
         return model.request(text: text, source: source, target: target)
