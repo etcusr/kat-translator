@@ -10,7 +10,7 @@ enum TranslationNumberBoundary {
             return CharacterSet.decimalDigits.contains(scalar)
         }
         guard let left = before.last, let right = after.first else { return false }
-        let separators = ".,:/-–٫٬'’\u{a0}\u{202f}\u{2009}"
+        let separators = ".,:/-‑–٫٬'’\u{a0}\u{202f}\u{2009}"
         if digit(left) {
             return digit(right) || (separators.contains(right) && digit(after.dropFirst().first))
         }
@@ -101,14 +101,39 @@ public enum TranslationChunks {
     }
 }
 
-/// Joins translated pieces with the boundary the source had between them: a paragraph, a line or a space.
-/// Long texts are split for the model budget; joining every piece with a space lost all paragraphs.
+/// Shared by translation and dictation. Inspect the *output* characters,
+/// since languages on opposite sides of a translation use different spacing.
+enum SegmentSpacing {
+    static func attaches(_ last: Character, _ first: Character) -> Bool {
+        if ".,!?…:;،؛؟。，、！？：；»›".contains(first) || "«‹¿¡".contains(last) ||
+            first.unicodeScalars.first?.properties.generalCategory == .closePunctuation ||
+            last.unicodeScalars.first?.properties.generalCategory == .openPunctuation {
+            return true
+        }
+        // Keep Chinese and Japanese words, dates and counters intact without
+        // joining ordinary Korean words or isolated Latin identifiers.
+        if isHanOrKana(first) || first.isNumber || "「『【（〈《".contains(first) {
+            return isHanOrKana(last) || "。，、！？：；」』】）〉》".contains(last) ||
+                (last.isNumber && isHanOrKana(first))
+        }
+        return false
+    }
+
+    private static func isHanOrKana(_ character: Character) -> Bool {
+        guard let scalar = character.unicodeScalars.first else { return false }
+        return scalar.properties.isIdeographic || (0x3040...0x30FF).contains(scalar.value) ||
+            (0xFF66...0xFF9F).contains(scalar.value)
+    }
+}
+
+/// Retain source line breaks and numeric boundaries. Choose word spacing
+/// once the first character of the next translated piece is available.
 public struct TranslationJoiner: Sendable {
     public private(set) var text = ""
     private var pendingWhitespace = ""
     private var sourceTail = ""
     public init() {}
-    /// The separator that will precede the translation of `piece`.
+    /// The source separator, before seeing any generated text for this piece.
     public func separator(before piece: String) -> String {
         guard !text.isEmpty else { return "" }
         let newlines = (pendingWhitespace + piece.prefix(while: \.isWhitespace)).filter(\.isNewline).count
@@ -117,10 +142,26 @@ public struct TranslationJoiner: Sendable {
         // Never insert a new space into it, even in a streamed preview.
         if pendingWhitespace.isEmpty, piece.first?.isWhitespace == false,
            TranslationNumberBoundary.inside(sourceTail, piece) { return "" }
+        // A very small retry can isolate a single separator. Preserve
+        // adjacency to the digit on the left until the next piece arrives.
+        if pendingWhitespace.isEmpty, sourceTail.last?.isNumber == true,
+           let first = piece.first, "/٫٬".contains(first), piece.dropFirst().isEmpty { return "" }
         return " "
     }
+    private static func resolved(_ separator: String, after completed: String, before translation: String) -> String {
+        guard separator == " ", let last = completed.last, let first = translation.first else { return separator }
+        return SegmentSpacing.attaches(last, first) ? "" : separator
+    }
+
+    /// The stream and final result must agree even if the model revises its prefix.
+    public static func preview(_ translation: String, after completed: String, separator: String) -> String {
+        guard !completed.isEmpty else { return translation }
+        return completed + resolved(separator, after: completed, before: translation) + translation
+    }
+
     public mutating func append(_ translation: String, for piece: String) {
-        text += separator(before: piece) + translation
+        let boundary = Self.resolved(separator(before: piece), after: text, before: translation)
+        text += boundary + translation
         sourceTail = String((sourceTail + piece.suffix(2)).suffix(2))
         pendingWhitespace = String(piece.reversed().prefix(while: \.isWhitespace).reversed())
     }

@@ -48,6 +48,78 @@ final class TranslationChunkBoundaryTests: XCTestCase {
         XCTAssertEqual(joiner.text, id + "\n\n\n\n\n42 17")
     }
 
+    func testPreviewAndFinalUseTranslatedCharactersForSpacing() {
+        for (left, right, expected) in [
+            ("第一句。", "下一句。", "第一句。下一句。"),
+            ("駅に", "着きました。", "駅に着きました。"),
+            ("着いた。", "「本当？」", "着いた。「本当？」"),
+            ("「行きます。」", "午後3時です。", "「行きます。」午後3時です。"),
+            ("预约", "12点。", "预约12点。"),
+            ("到着は12", "時です。", "到着は12時です。"),
+            ("Hello", ", world!", "Hello, world!"),
+            ("تسافر", "؟", "تسافر؟"),
+            ("Он сказал «", "привет»", "Он сказал «привет»"),
+            ("Встреча (завтра", ")", "Встреча (завтра)"),
+            ("가격", "확인", "가격 확인"),
+            ("I paid", "12 euros.", "I paid 12 euros."),
+            ("12", "34", "12 34"),
+            ("产品", "Model A", "产品 Model A")
+        ] {
+            var joiner = TranslationJoiner()
+            joiner.append(left, for: "First. ")
+            let preview = TranslationJoiner.preview(right, after: joiner.text, separator: joiner.separator(before: "Next."))
+            joiner.append(right, for: "Next.")
+            XCTAssertEqual(preview, expected)
+            XCTAssertEqual(joiner.text, expected)
+        }
+
+        // Source punctuation is not a reliable signal for target word spacing.
+        var joiner = TranslationJoiner()
+        joiner.append("First.", for: "第一句。")
+        joiner.append("Next.", for: "下一句。")
+        XCTAssertEqual(joiner.text, "First. Next.")
+    }
+
+    func testOverflowRetryKeepsHardBreaksInPreviewAndFinal() throws {
+        for separator in ["\n", "\n\n", "\r\n\r\n"] {
+            var work = TranslationWork(pieces: ["第一句" + separator + "第二句。"])
+            try work.splitCurrent()
+            var joiner = TranslationJoiner()
+            while let source = work.current {
+                let output = source.trimmingCharacters(in: .whitespacesAndNewlines)
+                let preview = TranslationJoiner.preview(output, after: joiner.text, separator: joiner.separator(before: source))
+                joiner.append(output, for: source)
+                XCTAssertEqual(preview, joiner.text)
+                work.completeCurrent()
+            }
+            XCTAssertEqual(joiner.text, "第一句" + String(repeating: "\n", count: separator.count) + "第二句。")
+        }
+    }
+
+    func testRetryBesideSpaceKeepsWordsAndRepeatedNumbersIntact() throws {
+        for text in ["Price: 42", "Сумма: 42", "Prêté: 42", "123 123 123", "12\n12\n12"] {
+            var joiner = TranslationJoiner()
+            for piece in try TextSegments.split(text, fits: { $0.count <= 6 }) {
+                let output = piece.trimmingCharacters(in: .whitespacesAndNewlines)
+                if output.isEmpty { joiner.skip(piece) } else { joiner.append(output, for: piece) }
+            }
+            XCTAssertEqual(joiner.text, text)
+        }
+    }
+
+    func testIsolatedNumericSeparatorBetweenSingleDigitRetries() {
+        for input in ["12/34", "١٢٫٣٤", "١٢٬٣٤٥"] {
+            var joiner = TranslationJoiner()
+            for glyph in input {
+                let piece = String(glyph)
+                let preview = TranslationJoiner.preview(piece, after: joiner.text, separator: joiner.separator(before: piece))
+                joiner.append(piece, for: piece)
+                XCTAssertEqual(preview, joiner.text)
+            }
+            XCTAssertEqual(joiner.text, input)
+        }
+    }
+
     func testShortNumericContextFallsBackToOuterEdges() throws {
         let input = "X123.45Y"
         let parts = try TextSegments.split(input) { $0.count <= 6 }

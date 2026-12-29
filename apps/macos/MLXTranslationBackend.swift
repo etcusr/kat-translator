@@ -1,6 +1,6 @@
 import Foundation
 import OfflineCore
-private final class MLXTranslationFlag: @unchecked Sendable {
+final class MLXTranslationFlag: @unchecked Sendable {
     let pointer: UnsafeMutableRawPointer
     init() throws { guard let p = kat_mlx_flag_create() else { throw PipelineError.modelLoad }; pointer = p }
     private let lock = NSLock()
@@ -20,7 +20,7 @@ final class MLXPartialReporter {
     }
     func receive(_ text: String) {
         lastPiece = text
-        report(completed.isEmpty ? text : completed + separator + text)
+        report(TranslationJoiner.preview(text, after: completed, separator: separator))
     }
     func finish(_ text: String) {
         // MLX generally streams the final tokens before returning. Only fill a

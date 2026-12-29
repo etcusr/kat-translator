@@ -44,6 +44,38 @@ final class MacMLXIntegrationTests: XCTestCase {
         XCTAssertEqual(probe.values, ["Hello.", "Hello.\n\nWorld", "Hello.\n\nWorld!", "Hello.\n\nWorld! Again."])
     }
 
+    func testStreamingChunkUsesTargetSpacingAndPreservesHardBreaks() {
+        let probe = MLXPartialProbe()
+        let next = MLXPartialReporter(completed: "駅です。", report: { probe.receive($0) })
+        next.receive("次")
+        next.finish("次は上海です。")
+        let paragraph = MLXPartialReporter(completed: "到达了。", separator: "\n\n", report: { probe.receive($0) })
+        paragraph.finish("请下车。")
+        XCTAssertEqual(probe.values, ["駅です。次", "駅です。次は上海です。", "到达了。\n\n请下车。"])
+    }
+
+    func testVoxOverflowRetainsOneLineBreakInStreamAndResult() async throws {
+        guard ProcessInfo.processInfo.environment["KAT_AUTO_ROUTING_INTEGRATION"] == "1" else {
+            throw XCTSkip("Opt-in bundled VoxNexus model")
+        }
+        let engine = VoxTranslationBackend()
+        try await engine.load(modelURL: try XCTUnwrap(CompactPack.bundledVoxURL))
+        // Two equally long records exceed the pinned encoder's token budget.
+        // The middle split falls between the period and a single line break.
+        let source = (1...2).map { line in
+            (1...14).map { "Train \(line)0\($0) leaves the station at 12:45 and arrives in Moscow at 16:30." }
+                .joined(separator: " ")
+        }.joined(separator: "\n")
+        let probe = MLXPartialProbe()
+        let result = try await engine.translateProvisional(text: source, source: .english, target: .chinese,
+            progress: { _ in }, partial: { probe.receive($0) })
+        await engine.unload()
+        XCTAssertGreaterThan(result.fragments, 1)
+        XCTAssertEqual(result.text.filter(\.isNewline).count, 1)
+        XCTAssertEqual(result.text.split(whereSeparator: \.isNewline).count, 2)
+        XCTAssertEqual(probe.values.last, result.text)
+    }
+
     func testPreflightReusesOnlyUnchangedSourceTokens() throws {
         for input in ["Hello.", "  Hello.\n"] {
             var sources: [String] = [], prompts = 0
@@ -110,16 +142,17 @@ final class MacMLXIntegrationTests: XCTestCase {
         let count = kat_mlx_count(engine, request.prefix, request.text, request.suffix)
         XCTAssertGreaterThan(count, 0) // Synthetic fixture replaces private input.
         func run(_ text: String, capacity: Int = 65536, precancel: Bool = false, during: Bool = false) -> (Int32, String) {
-            let flag = kat_mlx_flag_create()!
-            defer { kat_mlx_flag_free(flag) }
-            if precancel { kat_mlx_flag_cancel(flag) }
+            let flag = try! MLXTranslationFlag()
+            if precancel { flag.cancel() }
             let timer = DispatchGroup()
             if during {
                 timer.enter()
-                DispatchQueue.global().asyncAfter(deadline: .now()+0.05) { kat_mlx_flag_cancel(flag); timer.leave() }
+                DispatchQueue.global().asyncAfter(deadline: .now()+0.05) { flag.cancel(); timer.leave() }
             }
             var out = [CChar](repeating: 0, count: capacity); var first = -1.0
-            let code = kat_mlx_run(engine, request.prefix, text, request.suffix, flag, &out, out.count, &first)
+            let code = withExtendedLifetime(flag) {
+                kat_mlx_run(engine, request.prefix, text, request.suffix, flag.pointer, &out, out.count, &first)
+            }
             timer.wait()
             if code != 0 { XCTAssertEqual(first, -1) }
             return (code, String(cString: out))

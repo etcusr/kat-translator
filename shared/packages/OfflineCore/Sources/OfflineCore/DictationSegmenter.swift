@@ -91,24 +91,8 @@ public enum DictationSegmenter {
         let right = text.drop(while: \.isWhitespace)
         guard let last = left.last else { return String(right) }
         guard let first = right.first else { return String(left) }
-        if ".,!?…:;،؛؟。，、！？：；»›".contains(first) || "«‹¿¡".contains(last) ||
-            first.unicodeScalars.first?.properties.generalCategory == .closePunctuation ||
-            last.unicodeScalars.first?.properties.generalCategory == .openPunctuation {
-            return String(left) + right
-        }
-        // A forced boundary can fall inside a Chinese or Japanese word,
-        // date or counter. Do not remove ordinary Korean or Latin spacing.
-        if (isHanOrKana(first) && (isHanOrKana(last) || last.isNumber || "。，、！？：；".contains(last))) ||
-            (isHanOrKana(last) && first.isNumber) {
-            return String(left) + right
-        }
+        if SegmentSpacing.attaches(last, first) { return String(left) + right }
         let sentence = afterPause && last.isLetter && first.isLetter && first.isUppercase
         return String(left) + (sentence ? ". " : " ") + right
-    }
-
-    private static func isHanOrKana(_ character: Character) -> Bool {
-        guard let scalar = character.unicodeScalars.first else { return false }
-        return scalar.properties.isIdeographic || (0x3040...0x30FF).contains(scalar.value) ||
-            (0xFF66...0xFF9F).contains(scalar.value)
     }
 }

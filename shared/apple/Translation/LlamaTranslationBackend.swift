@@ -102,7 +102,11 @@ final class LlamaTranslationBackend: TranslationBackend, @unchecked Sendable {
                         TranslationMemoryTrace.record("translate.start", model: self.model)
                         let request = whole?.request ?? self.model.request(text: input, source: source, target: target)
                         let done = joiner.text, separator = joiner.separator(before: part)
-                        let watcher = partial.map { report in PartialWatcher(context: context) { report(done.isEmpty ? $0 : done + separator + $0) } }
+                        let watcher = partial.map { report in
+                            PartialWatcher(context: context) {
+                                report(TranslationJoiner.preview($0, after: done, separator: separator))
+                            }
+                        }
                         let code = ot_mt_run(context, request.prefix, request.text, request.suffix, flag.pointer, &output, output.count, &tokenSeconds)
                         watcher?.stop()
                         TranslationMemoryTrace.record("translate.complete", model: self.model, seconds: ProcessInfo.processInfo.systemUptime - callStart, code: code)
