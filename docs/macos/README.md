@@ -2,7 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-**Main language in the development build.** Open Settings → Quick setup, select a language and click “Save main language”. In Online mode, expand “Your main language” to search. You can save the choice without downloading models or changing the active pair. The next picture in “To primary language” uses the saved choice. To translate a Spanish caption offline, select Auto → Russian or Spanish ↔ Russian in Image.
+**Screen translation in Direct 1.6.7.** Press ⌥2 and select an area. Kat shows the translation on the image first. Choose Compare to see the original alongside it or Text to read the translation separately. The Copy button and ⇧⌘C copy the translated image at its original resolution in both image views and the translated text in Text view. Each new capture starts with the translated image.
+
+**Selecting text in Telegram.** Select part of a message and press ⌥1 while Telegram is active. If macOS cannot provide the selection directly, Direct can use Telegram’s own Copy command. Kat restores the previous clipboard when it can be saved and no newer copy has replaced it. If no selection is available, Quick Input opens. Use Index 9B or online translation for Ukrainian. Select the pair again if an older version cleared it.
+
+**Main language in Direct 1.6.7.** Open Settings → Quick setup, select a language and click “Save main language”. In Online mode, expand “Your main language” to search. You can save the choice without downloading models or changing the active pair. The next picture in “To primary language” uses the saved choice. To translate a Spanish caption offline, select Auto → Russian or Spanish ↔ Russian in Image.
 
 **Quick Setup in 1.6.6.** Scroll through languages and models below the title. In a short window, scroll to the end of the form to reach the Wi-Fi and download controls. The close button stays at the top.
 

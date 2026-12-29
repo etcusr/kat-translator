@@ -2,6 +2,10 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**Telegram selection on Mac.** Direct checks the focused element and selected text under the pointer in the same Telegram window. If these yield no text, ⌥1 looks for the source app’s enabled ⌘C command. Kat checks the process, window and focus, excludes secure input and snapshots clipboard representations in memory. Concealed, transient or promised items, files and snapshots over 64 MiB block this path. Only a fresh string after a single change of clipboard revision is eligible. A newer copy prevents restoration over it. Store continues to use Services.
+
+**Ukrainian.** The Apple catalog and saved pairs accept uk. Offline translation uses Index 9B. For Ukrainian to Russian, MLX includes the source language in both token budgeting and generation.
+
 **Primary language in Quick setup.** Apple platforms read the saved `LanguageSetup.primaryID`. Only an absent or invalid profile uses `Locale.preferredLanguages`. Saving just the primary language preserves the active pair and the saved package options. Promoting a target swaps it with the old primary. Android stores `setup.primary` separately from additional languages and projects a temporary `forPairDownload` scope. Windows uses `SetupSelectionStore` for Settings. A package prompt has no writable profile.
 
 **Offline image language on Apple platforms.** Mac images, iOS camera frames and the screen shortcut use `ImageTextLayout.language`. If at least six uppercase letters account for two thirds or more of the letters, the detector works on a lowercase copy. The original OCR text remains available for editing and export. Two-way requests still reject a third language. Standard paragraph grouping can join closely spaced, centred uppercase lines with comparable heights. Structured tables and columns keep their own order.
@@ -262,8 +266,8 @@ The main and Alt+1 windows in `apps/windows/Kat.Desktop` keep the selected pair 
 
 - OPUS Tiny, Big and direction packages are retired. Saved OPUS selections return to Auto. On launch Kat removes installed OPUS packages and unfinished downloads. History, other models, audio and original import archives are preserved. An unsupported pair never enables network translation.
 - Index uses a 2048 window / 1536 input; the preflight reserves room for the answer. Do not bring back the cancelled experiments with neighbouring context/window settings. Splitting the whole text into sentences can hurt both speed and meaning.
-- Kat offers VoxNexus (31 languages, when bundled) and Index 9B (149 languages on Apple and 150 on Android). Auto recommends VoxNexus on every device when both languages are covered and the build includes it. Other offline pairs use Index 9B. Auto can keep using an installed Index when VoxNexus is missing. Manually selecting Index keeps it in use.
-- ChatGPT text translation offers 150 languages and variants on Apple and 151 on Android. Balinese is online only. Ukrainian remains available on Android. Choose online mode explicitly and sign in to use it without downloading a translation model. Speech recognition, OCR and playback have separate coverage.
+- Kat offers VoxNexus (31 languages, when bundled) and Index 9B (150 languages on Apple and Android). Auto recommends VoxNexus on every device when both languages are covered and the build includes it. Other offline pairs use Index 9B. Auto can keep using an installed Index when VoxNexus is missing. Manually selecting Index keeps it in use.
+- ChatGPT text translation offers 151 languages and variants on Apple and Android. Balinese is online only. Ukrainian is available in both modes. Choose online mode explicitly and sign in to use it without downloading a translation model. Speech recognition, OCR and playback have separate coverage.
 - Cancellation must reach native code and must not publish a stale result; a new request after cancellation must work. Unloading must not race with inference. Check the answer limit and the preservation of the full source audio separately.
 - MT preparation and memory are controlled by the autoload/memory-saving settings. Do not confuse load time, ASR, translation, TTS, recording and playback.
 - A finished translation must be saved regardless of TTS. Replaying audio does not require another MT pass; the original recording and synthesized speech are different entities.
