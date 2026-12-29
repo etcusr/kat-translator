@@ -356,6 +356,7 @@ internal static partial class Program
         main.Show();Flush();
         HistoryBrowserTests.Run(main);
         ImageInputTests.Run(main);
+        RegionOverlay(main);
         main.StatusText.Text=UiText.T("Image translation complete · Offline")+" · VoxNexus"+UiText.T(" · History unavailable");
         Flush();
         Check(main.StatusText.Opacity>0&&main.StatusText.Height!=0,"Lost image history warning.");

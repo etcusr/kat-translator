@@ -23,7 +23,7 @@ public static class OcrPackages
     public static readonly OcrModel Thai=new("ppocr-v5-thai",7873480,"2b6e56b1872200349e227574c25aeb0e0f9af9b8356e9ff5f75ac543a535669a");
     public static IReadOnlyList<OcrModel> RecognitionModels {get;}=Array.AsReadOnly(new[]{English,Russian,Latin,Chinese,Korean,Thai});
     public static OcrModel? ForLanguage(string code) => code switch {
-        "en"=>English,"ru"=>Russian,
+        "en"=>English,"ru" or "uk"=>Russian,
         "cs" or "de" or "es" or "fr" or "id" or "it" or "ms" or "nl" or "pl" or "pt" or "tl" or "tr"=>Latin,
         "zh" or "ja"=>Chinese,"ko"=>Korean,"th"=>Thai,_=>null
     };

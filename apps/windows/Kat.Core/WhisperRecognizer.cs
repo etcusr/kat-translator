@@ -34,8 +34,8 @@ public sealed class WhisperRecognizer : IDisposable
     private static extern int kat_whisper_run_auto(nint context, [In] float[] pcm, int count,
         int threads, Abort callback, nint user, out nint result, out nint detected);
 
-    // Currently shared Vox codes supported by Whisper's verified Windows route.
-    public static bool Supports(string language) => VoxPackage.Supports(language);
+    // The multilingual recognizer can serve an Index-only translation pair.
+    public static bool Supports(string language) => language=="uk"||VoxPackage.Supports(language);
 
     public async Task<string?> RecognizeAsync(string model,float[] samples,string language,CancellationToken token)
         =>(await RecognizeCore(model,samples,language,token))?.Text;

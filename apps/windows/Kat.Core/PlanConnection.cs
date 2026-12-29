@@ -244,7 +244,7 @@ public static class ImageTextRoute
     {
         if(string.IsNullOrWhiteSpace(recognized))throw new ArgumentException("Recognized text required.");
         return PlanRouting.TextAsync(access,approved,t=>{
-            if(!VoxPackage.Supports(source.Code)||!VoxPackage.Supports(target.Code))throw new PlanException(PlanProblem.Unavailable);
+            if(!PlanLanguages.Supports(source.Code)||!PlanLanguages.Supports(target.Code))throw new PlanException(PlanProblem.Unavailable);
             return network(recognized,source,target,t);
         },offline,fallback,token);
     }

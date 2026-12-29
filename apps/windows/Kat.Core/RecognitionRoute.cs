@@ -54,7 +54,7 @@ public static class RecognitionRoute
         }
         Task<string> Translate(DetectedSpeech speech,CancellationToken cancel)
         {
-            var from=source.Code=="auto"?VoxPackage.Languages.Single(l=>l.Code==speech.Language):source;
+            var from=source.Code=="auto"?PlanLanguages.All.Single(l=>l.Code==speech.Language):source;
             var to=target;
             if(twoWay&&speech.Language==target.Code)(from,to)=(target,source);
             return local(speech.Text,from,to,cancel);

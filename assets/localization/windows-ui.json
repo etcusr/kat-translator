@@ -2134,11 +2134,6 @@
     "es": "Falló la búsqueda o descarga de la actualización. Kat sigue disponible sin conexión.",
     "tr": "Güncelleme kontrolü veya indirmesi başarısız. Kat çevrimdışı kullanılabilir."
   },
-  "Share image…": {
-    "ru": "Поделиться изображением…",
-    "es": "Compartir imagen…",
-    "tr": "Görüntüyü paylaş…"
-  },
   "Windows image sharing is unavailable. Use Save instead.": {
     "ru": "Поделиться изображением через Windows не удалось. Используйте «Сохранить».",
     "es": "No se puede compartir la imagen en Windows. Usa Guardar.",
@@ -3538,5 +3533,35 @@
     "ru": "У Windows Direct Preview нет сертификата подписи кода Windows. Kat проверяет подпись обновления отдельно. Проверки Windows остаются в силе. Модели, настройки и история сохранятся.",
     "es": "Windows Direct Preview no tiene certificado de firma de código de Windows. Kat verifica la actualización por separado. Windows mantiene sus controles de seguridad. Se conservan los modelos, los ajustes y el historial.",
     "tr": "Windows Direct Preview için Windows kod imzalama sertifikası yoktur. Kat güncellemeyi ayrıca doğrular. Windows güvenlik denetimleri geçerlidir. Modeller, ayarlar ve geçmiş korunur."
+  },
+  "Compare": {
+    "ru": "Сравнить",
+    "es": "Comparar",
+    "tr": "Karşılaştır"
+  },
+  "Compare with original": {
+    "ru": "Сравнить с оригиналом",
+    "es": "Comparar con el original",
+    "tr": "Orijinaliyle karşılaştır"
+  },
+  "Translation only": {
+    "ru": "Только перевод",
+    "es": "Solo traducción",
+    "tr": "Yalnızca çeviri"
+  },
+  "Copy translated image": {
+    "ru": "Скопировать картинку с переводом",
+    "es": "Copiar imagen traducida",
+    "tr": "Çevrilmiş görseli kopyala"
+  },
+  "Translated image copied.": {
+    "ru": "Картинка с переводом скопирована.",
+    "es": "Se copió la imagen traducida.",
+    "tr": "Çevrilmiş görsel kopyalandı."
+  },
+  "Could not copy to the clipboard.": {
+    "ru": "Не удалось скопировать в буфер обмена.",
+    "es": "No se pudo copiar al portapapeles.",
+    "tr": "Panoya kopyalanamadı."
   }
 }
