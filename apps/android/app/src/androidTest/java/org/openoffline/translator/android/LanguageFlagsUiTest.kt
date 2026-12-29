@@ -139,6 +139,7 @@ class LanguageFlagsUiTest {
 
     @Test fun pickerSwapAutoAndSetupKeepNamesAndFlags() {
         ready()
+        val saved = ui.runOnIdle { state().languageSetup }
         visible("language.source").performClick()
         visible("language.search").performTextReplacement("English")
         hideSearchKeyboard()
@@ -171,19 +172,25 @@ class LanguageFlagsUiTest {
 
         ui.onNodeWithTag("toolbar.settings").performClick()
         ui.onNodeWithTag("settings.open.setup").performScrollTo().performClick()
+        ui.runOnIdle { assertEquals(saved, state().languageSetup) }
         visible("setup.search.primary").performTextReplacement("English")
         hideSearchKeyboard()
         ui.onNodeWithTag("setup.primary.en").performScrollTo().assertIsDisplayed()
         flag("setup.primary.en.flag","🇬🇧",true)
-        ui.onNodeWithTag("setup.primary.en").performClick()
-        visible("setup.search.targets").performTextReplacement("Spanish")
+        if (saved.primaryId == "en") ui.onNodeWithTag("setup.primary.en").assertIsNotEnabled()
+        else ui.onNodeWithTag("setup.primary.en").performClick()
+        val target = if ("es" !in saved.primaryIds) "es" else TranslationLanguages.choices(false)
+            .first { it.id != "en" && it.id !in saved.primaryIds && languageFlagSymbol(it.id) != "◎" }.id
+        val targetTag = "setup.target.$target"
+        visible("setup.search.targets").performTextReplacement(target)
         hideSearchKeyboard()
-        ui.onNodeWithTag("setup.target.es").performScrollTo().assertIsDisplayed()
-        flag("setup.target.es.flag","🇪🇸",true)
-        ui.onNodeWithTag("setup.target.es").performClick()
-        flag("setup.target.es.flag","🇪🇸",true)
+        ui.onNodeWithTag(targetTag).performScrollTo().assertIsDisplayed()
+        flag("$targetTag.flag",languageFlagSymbol(target),true)
+        ui.onNodeWithTag(targetTag).performClick()
+        flag("$targetTag.flag",languageFlagSymbol(target),true)
         // Close draft without triggering any downloads.
         ui.onNodeWithTag("sheet.close").performClick()
+        ui.runOnIdle { assertEquals(saved, state().languageSetup) }
         inst.sendStatus(0,android.os.Bundle().apply { putString("stream","\nLANGUAGE_FLAGS_PICKER_AUTO_SETUP_PASS\n") })
     }
 }

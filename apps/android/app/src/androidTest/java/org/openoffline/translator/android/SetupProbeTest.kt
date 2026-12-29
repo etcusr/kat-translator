@@ -30,6 +30,85 @@ class SetupProbeTest {
             .forEach { assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(it)) }
     }
 
+    /** A disposable English AOSP profile with only bundled models, past first launch. */
+    @Test fun explicitPrimarySurvivesRelaunchAutoAndMissingPair() {
+        assumeTrue(context.packageName.endsWith(".acceptance") && Build.HARDWARE == "ranchu" &&
+            InstrumentationRegistry.getArguments().getString("setupPrimary") == "1")
+        val prefs = context.getSharedPreferences("kat", 0)
+        val keys = listOf("setup.primary", "setup.extraPrimaries", "setup.targets", "setup.recognition", "setup.speech")
+        check(prefs.getBoolean("setup.completed", false) && keys.none { prefs.contains(it) })
+        assertEquals(DownloadNetworkState.OFFLINE, DownloadAccess.networkState(context))
+        fun launch(block: (TranslatorState) -> Unit) {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                lateinit var state: TranslatorState
+                scenario.onActivity { state = ViewModelProvider(it)[TranslatorState::class.java] }
+                ui.waitUntil(60_000) { state.packages.restored.value && !state.probing && !state.busy }
+                ui.runOnIdle { state.mode = "text" }
+                block(state)
+            }
+        }
+        fun openSetup(expected: String) {
+            ui.onNodeWithTag("toolbar.settings").performClick()
+            ui.onNodeWithTag("settings.open.setup").performScrollTo().performClick()
+            ui.onNodeWithTag("setup.main").performScrollTo().assertTextContains(expected)
+        }
+        try {
+            launch { state ->
+                ui.runOnIdle {
+                    assertEquals("en", state.languageSetup.primaryId)
+                    assertEquals(listOf("ru"), state.languageSetup.targetIds)
+                }
+                openSetup("English")
+                ui.onNodeWithTag("setup.main").performClick()
+                ui.onNodeWithTag("setup.main.search").performScrollTo().performClick().performTextReplacement("ru")
+                ui.waitUntil(5_000) { ui.onNodeWithTag("setup.main.ru").isDisplayed() }
+                ui.onNodeWithTag("setup.main.ru").performClick()
+                ui.waitUntil(5_000) { ui.onNodeWithTag("setup.save").isDisplayed() }
+                assertFalse(prefs.contains("setup.primary"))
+                ui.onNodeWithTag("setup.save").assertIsEnabled().performClick()
+                ui.onNodeWithTag("sheet.close").performClick()
+                ui.runOnIdle {
+                    assertEquals("ru", state.languageSetup.primaryId)
+                    assertEquals(listOf("en"), state.languageSetup.targetIds)
+                    assertEquals(state.languageSetup, readLanguageSetup(prefs))
+                    assertEquals("ru" to "en", state.source to state.target)
+                    assertFalse(state.packages.states.value.values.any { it.busy })
+                    state.chooseLanguage("auto", true)
+                    state.chooseLanguage("fi", false)
+                }
+            }
+            launch { state ->
+                ui.runOnIdle {
+                    assertEquals("auto" to "fi", state.source to state.target)
+                    assertEquals("ru", state.languageSetup.primaryId)
+                }
+                openSetup("Russian")
+                ui.onNodeWithTag("sheet.back").performClick()
+                ui.onNodeWithTag("sheet.close").performClick()
+                ui.runOnIdle {
+                    assertEquals("auto" to "fi", state.source to state.target)
+                    state.chooseLanguage("es", true)
+                    assertNull(state.resolvedPairModel)
+                }
+                ui.onNodeWithTag("text.translate").assertIsEnabled().performClick()
+                ui.onNodeWithTag("setup.main").performScrollTo().assertTextContains("Russian")
+                ui.onNodeWithTag("sheet.close").performClick()
+                ui.runOnIdle {
+                    assertEquals("es" to "fi", state.source to state.target)
+                    assertEquals("ru", readLanguageSetup(prefs).primaryId)
+                    assertEquals(listOf("en"), state.languageSetup.targetIds)
+                    assertFalse(state.packages.states.value.values.any { it.busy })
+                }
+            }
+            assertNoGrants()
+            inst.sendStatus(0, Bundle().apply { putString("stream", "\nKAT_PRIMARY_SAVED_OFFLINE_PASS\n") })
+        } finally {
+            val editor = prefs.edit()
+            keys.forEach { editor.remove(it) }
+            check(editor.commit())
+        }
+    }
+
     @Test fun retryKeepsDraftAndLaterAllowsOfflineText() {
         assumeTrue(context.packageName.endsWith(".acceptance") && Build.HARDWARE == "ranchu" &&
             InstrumentationRegistry.getArguments().getString("setupProbe") == "1")

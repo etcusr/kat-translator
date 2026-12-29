@@ -1,5 +1,6 @@
 using Kat.Core;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
@@ -29,6 +30,8 @@ internal sealed class DesktopPanels : Window
     private readonly VoiceSamplePlayback voiceSample;
     private readonly string? initialVoiceLanguage;
     private readonly bool setupForCurrentPair;
+    // A package prompt belongs to the active request. Only Settings can edit the profile.
+    internal SetupSelectionStore? SetupProfile { get; }
     private readonly QuickSetupRequest? quickSetup;
     private Action? refreshVoiceSample;
     private readonly List<Action> historyAudioControls=new();
@@ -37,9 +40,11 @@ internal sealed class DesktopPanels : Window
     private readonly Stack<Action> pages=new();
     private Func<bool>? beforeLeave;
     private readonly Brush muted=new SolidColorBrush(Color.FromRgb(167,174,160));
-    internal DesktopPanels(MainWindow owner,string page,HistoryAudioPlayback? playback=null,string? voiceLanguage=null,VoiceSamplePlayback? sample=null,HistoryFileStore? history=null,QuickSetupRequest? quickSetup=null)
+    internal DesktopPanels(MainWindow owner,string page,HistoryAudioPlayback? playback=null,string? voiceLanguage=null,VoiceSamplePlayback? sample=null,HistoryFileStore? history=null,QuickSetupRequest? quickSetup=null,SetupSelectionStore? setupProfile=null)
     {
-        main=owner;setupForCurrentPair=page=="Quick setup"||quickSetup!=null;this.quickSetup=quickSetup;historyStore=history??LocalHistory.Store;historyAudio=playback??new(read:id=>historyStore.ReadPayload(id),readSpeech:historyStore.ReadSpeechPayload);historyAudio.Changed+=RefreshHistoryAudio;
+        main=owner;setupForCurrentPair=page=="Quick setup"||quickSetup!=null;this.quickSetup=quickSetup;
+        SetupProfile=setupForCurrentPair?null:setupProfile??new SetupSelectionStore(VoxPackage.StorageRoot);
+        historyStore=history??LocalHistory.Store;historyAudio=playback??new(read:id=>historyStore.ReadPayload(id),readSpeech:historyStore.ReadSpeechPayload);historyAudio.Changed+=RefreshHistoryAudio;
         voiceSample=sample??new();initialVoiceLanguage=voiceLanguage;voiceSample.Changed+=RefreshVoiceSample;
         Owner=owner;Title=UiText.T(page);Width=860;Height=720;MinWidth=380;MinHeight=300;WindowStyle=WindowStyle.None;ResizeMode=ResizeMode.NoResize;FontFamily=(FontFamily)FindResource("KatFont");FontSize=16;
         Width=Math.Min(Width,owner.ActualWidth-24);Height=Math.Min(Height,owner.ActualHeight-24);
@@ -566,15 +571,18 @@ internal sealed class DesktopPanels : Window
     private void Setup()
     {
         Start(UiText.T("Quick setup"));
-        Note(UiText.T("Plan local packages for your primary language and selected target languages. Nothing is downloaded or changed until you choose an action."));
+        if(!setupForCurrentPair)Note(UiText.T("Plan local packages for your primary language and selected target languages. Nothing is downloaded or changed until you choose an action."));
         if(quickSetup!=null)Note(UiText.T("Prepare this quick translation pair without changing the main workspace."));
         bool automaticSpeechSource=quickSetup is {Voice:true,Source:"auto"};
         if(automaticSpeechSource)Note(UiText.T("Automatic speech language checks the recording with verified Whisper; the current source choice is retained."));
         bool localRequired=quickSetup?.RequiresTranslation??(!setupForCurrentPair||main.LocalTranslationRequired);
-        var languages=IndexLanguages.All;var saved=setupForCurrentPair?null:SetupSelection.Load();
-        var primary=new LanguageSelect{ItemsSource=languages,PickerTitle=UiText.T("Source language"),Caption=UiText.T("Source language")};
+        var languages=IndexLanguages.All;var saved=SetupProfile?.Load();
+        string caption=setupForCurrentPair?UiText.T("Source language"):UiText.T("Your main language");
+        var primary=new LanguageSelect{ItemsSource=languages,PickerTitle=caption,Caption=caption};
         var target=new LanguageSelect{ItemsSource=languages,PickerTitle=UiText.T("Target language"),Caption=UiText.T("Target language")};
-        string sourceCode=saved?.Primary??quickSetup?.Source??main.CurrentSourceCode;
+        string sourceCode=saved?.Primary??quickSetup?.Source??
+            (setupForCurrentPair?main.CurrentSourceCode:
+                SetupSelection.InitialPrimary(CultureInfo.CurrentUICulture.Name,CultureInfo.CurrentCulture.Name));
         var first=quickSetup!=null&&sourceCode=="auto"?TextLanguageDetector.Automatic:
             languages.FirstOrDefault(l=>l.Code==sourceCode)??languages.Single(l=>l.Code=="en");
         var second=languages.FirstOrDefault(l=>l.Code==(saved?.Targets.FirstOrDefault()??quickSetup?.Target??main.CurrentTargetCode)&&l.Code!=first.Code)??languages.First(l=>l.Code==(first.Code=="ru"?"en":"ru"));
@@ -589,6 +597,11 @@ internal sealed class DesktopPanels : Window
         var selectedList=new WrapPanel{Margin=new Thickness(9)};rows.Children.Add(selectedList);
         var add=new LanguageSelect{PickerTitle=UiText.T("Add target language"),HorizontalContentAlignment=HorizontalAlignment.Center};
         AutomationProperties.SetAutomationId(add,"SetupAddTarget");rows.Children.Add(add);
+        var saveLanguages=new Button{HorizontalAlignment=HorizontalAlignment.Left};
+        if(SetupProfile!=null){
+            AutomationProperties.SetAutomationId(saveLanguages,"SetupSaveLanguages");
+            rows.Children.Add(saveLanguages);
+        }
         var indexState=IndexCapability.Status();
         if(main.HasIndexRuntime&&!indexState.available)Note(UiText.IndexReason(indexState.reason));
         var index=new CheckBox{Content=UiText.T("More accurate translation")+" · Index9B",IsChecked=indexState.available&&(quickSetup?.Accurate??(localRequired&&main.AccuratePreference)),IsEnabled=indexState.available,Margin=new Thickness(8)};
@@ -681,11 +694,29 @@ internal sealed class DesktopPanels : Window
                 scroll.ScrollToVerticalOffset(offset);
             },open);
         }
+        SetupSelection Draft(Language source)=>new(source.Code,targets.Select(l=>l.Code).ToArray(),
+            index.IsChecked==true,speech.IsChecked==true,image.IsChecked==true,voices.IsChecked==true);
+        void UpdateSaveLanguages(Language source)
+        {
+            bool unchanged=saved!=null&&saved.Primary==source.Code&&saved.Targets.SequenceEqual(targets.Select(l=>l.Code));
+            saveLanguages.Content=unchanged?UiText.T("Languages saved"):UiText.T("Save languages");
+            WrapLabel(saveLanguages);
+            saveLanguages.IsEnabled=!unchanged&&targets.Count>0;
+        }
+        // Saving the languages requires no downloads, runtime changes or verified models.
+        saveLanguages.Click+=(_,_)=>{
+            if(SetupProfile==null||activeDownload!=null||primary.SelectedItem is not Language src||targets.Count==0)return;
+            var draft=Draft(src);
+            var choice=saved==null?draft:saved with{Primary=draft.Primary,Targets=draft.Targets};
+            try{SetupProfile.Save(choice);saved=choice;UpdateSaveLanguages(src);}
+            catch(IOException){summaryFailure();}catch(UnauthorizedAccessException){summaryFailure();}
+        };
         void Render()
         {
             if(activeDownload!=null)return;
             details.Children.Clear();selectedList.Children.Clear();statuses.Clear();missing.Clear();verified=false;download.IsEnabled=localInstall.IsEnabled=apply.IsEnabled=false;localInstall.Visibility=Visibility.Collapsed;
             if(primary.SelectedItem is not Language src)return;
+            if(SetupProfile!=null)UpdateSaveLanguages(src);
             target.ItemsSource=languages.Where(l=>l.Code!=src.Code);
             if(targets.Count>0&&!Equals(target.SelectedItem,targets[0]))target.SelectedItem=targets[0];
             add.ItemsSource=languages.Where(l=>l.Code!=src.Code&&!targets.Any(t=>t.Code==l.Code));
@@ -736,6 +767,7 @@ internal sealed class DesktopPanels : Window
                 }
             }
             using var token=new CancellationTokenSource();activeDownload=token;back.IsEnabled=primary.IsEnabled=target.IsEnabled=add.IsEnabled=index.IsEnabled=speech.IsEnabled=image.IsEnabled=voices.IsEnabled=twoWay.IsEnabled=autoVoice.IsEnabled=routePicker.IsEnabled=selectedList.IsEnabled=verify.IsEnabled=download.IsEnabled=localInstall.IsEnabled=apply.IsEnabled=remember.IsEnabled=revoke.IsEnabled=importVox.IsEnabled=false;cancel.IsEnabled=true;
+            saveLanguages.IsEnabled=false;
             verified=false;var pause=transfer?transferView.Begin(pending.Sum(x=>x.TransferBytes)):null;long transferred=0;var monitor=new System.Windows.Threading.DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};
             if(automatic){monitor.Tick+=(_,_)=>{if(!ModelSetupConsent.IsUnrestricted())token.Cancel();};monitor.Start();}
             try
@@ -768,7 +800,9 @@ internal sealed class DesktopPanels : Window
             }
             catch(OperationCanceledException){summary.Text=UiText.T("Cancelled. Verified installed files retained; verify again.");}
             catch(Exception){summary.Text=UiText.T(local?"Local bundle verification or installation failed. Existing model retained.":"Download failed. Existing model retained. Check publisher access, storage and retry.");}
-            finally{monitor.Stop();transferView.Finish(pause);activeDownload=null;back.IsEnabled=primary.IsEnabled=target.IsEnabled=add.IsEnabled=twoWay.IsEnabled=autoVoice.IsEnabled=routePicker.IsEnabled=selectedList.IsEnabled=verify.IsEnabled=remember.IsEnabled=revoke.IsEnabled=importVox.IsEnabled=true;index.IsEnabled=indexState.available;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;if(verified)RefreshActions();}
+            finally{monitor.Stop();transferView.Finish(pause);activeDownload=null;back.IsEnabled=primary.IsEnabled=target.IsEnabled=add.IsEnabled=twoWay.IsEnabled=autoVoice.IsEnabled=routePicker.IsEnabled=selectedList.IsEnabled=verify.IsEnabled=remember.IsEnabled=revoke.IsEnabled=importVox.IsEnabled=true;index.IsEnabled=indexState.available;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;if(verified)RefreshActions();
+                if(SetupProfile!=null&&primary.SelectedItem is Language src)UpdateSaveLanguages(src);
+            }
         }
         // The visible target is the first applied pair. Adding a second language
         // must never silently change that pair or reuse a previous verification.
@@ -807,7 +841,7 @@ internal sealed class DesktopPanels : Window
                     !main.ApplySetupPair(p.Code,targets[0].Code,index.IsChecked==true,true,indexTouched)){
                     main.ChangeRuntime(prior);summary.Text=UiText.T("Could not save setting.");return;
                 }
-                new SetupSelection(p.Code,targets.Select(l=>l.Code).ToArray(),index.IsChecked==true,speech.IsChecked==true,image.IsChecked==true,voices.IsChecked==true).Save();Close();
+                SetupProfile?.Save(Draft(p));Close();
             }catch(IOException){main.ChangeRuntime(prior);summary.Text=UiText.T("Could not save setting.");}catch(UnauthorizedAccessException){main.ChangeRuntime(prior);summary.Text=UiText.T("Could not save setting.");}
         };
         Render();

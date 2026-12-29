@@ -152,6 +152,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     var historyImage by rememberSaveable { mutableStateOf("") }
     var readColumns by rememberSaveable(state.image) { mutableStateOf(false) }
     var sheetStack by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var setupForPair by rememberSaveable { mutableStateOf(false) }
     var confirmation by rememberSaveable { mutableStateOf("") }
     val pageState=rememberSaveableStateHolder()
     // First run: device check, then languages; nothing is downloaded until the user confirms.
@@ -167,7 +168,10 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                 openedWithText -> !state.planEnabled && state.resolvedPairModel == null
                 else -> !state.setupCompleted && state.needsFirstSetup
             }
-            if (showSetup) sheet = "setup"
+            if (showSetup) {
+                setupForPair = openedWithText
+                sheet = "setup"
+            }
         }
     }
     var visitedPages by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
@@ -175,7 +179,12 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     val context=LocalContext.current;val focus=LocalFocusManager.current;val keyboard=LocalSoftwareKeyboardController.current
     fun leaveInput() { focus.clearFocus(force=true);keyboard?.hide() }
     fun saveRetention(cleanup:Boolean=true) { retentionDraft?.let { state.setRetention(it[0],it[1],it[2],it[3],it[4],it[5],cleanup) } }
-    fun open(value:String) { if(sheet=="history")state.stopHistoryPlayback();if(value !in visitedPages)visitedPages=visitedPages+value;if(value=="settings" && retentionDraft==null)retentionDraft=listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays);leaveInput();if(sheet.isNotEmpty() && sheet!=value)sheetStack=sheetStack+sheet;sheet=value }
+    fun open(value:String) {
+        if (value == "setup") setupForPair = sheet.isEmpty()
+        if(sheet=="history")state.stopHistoryPlayback();if(value !in visitedPages)visitedPages=visitedPages+value
+        if(value=="settings" && retentionDraft==null)retentionDraft=listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays)
+        leaveInput();if(sheet.isNotEmpty() && sheet!=value)sheetStack=sheetStack+sheet;sheet=value
+    }
     fun closeSheet(back:Boolean=false) {
         leaveInput()
         // Dismissing a manually opened wizard must not consume pending first-run setup.
@@ -314,7 +323,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                         else VoiceSettingsSheet(state, null)
                     }
                     else if(sheet.startsWith("voices:"))VoiceSettingsSheet(state,sheet.substringAfter(':'))
-                    else if(sheet=="setup")LanguageSetupSheet(state) { state.markSetupCompleted();closeSheet() }
+                    else if(sheet=="setup")LanguageSetupSheet(state, setupForPair) { state.markSetupCompleted();closeSheet() }
                     else if(sheet=="ocrModels" || sheet=="downloads")CompositionLocalProvider(LocalGroupBackground provides Color(0xFF2C2C2E)) {
                         if(sheet=="ocrModels")OcrModelsSheet(state) else DownloadsSheet(state)
                     }
@@ -803,7 +812,7 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
 @Composable internal fun stackSettingsLabels() =
     LocalConfiguration.current.screenWidthDp < 380 * LocalDensity.current.fontScale
 
-@Composable private fun RowScope.SettingLabel(title: String, value: String, valueModifier: Modifier = Modifier) {
+@Composable internal fun RowScope.SettingLabel(title: String, value: String, valueModifier: Modifier = Modifier) {
     val stack = value.isNotEmpty() && stackSettingsLabels()
     Column(Modifier.weight(1f)) {
         Text(title, fontSize = KatType.settingsLabel)
