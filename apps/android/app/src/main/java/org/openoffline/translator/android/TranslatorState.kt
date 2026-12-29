@@ -347,6 +347,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     internal val voiceLoads get()=media.voiceLoads
     private val modelFile=File(app.getExternalFilesDir(null),"Index-Translate-9B.Q4_K_M.gguf")
     private val archiveDir=File(app.filesDir,"history").apply { mkdirs() }
+    private val historyMedia=org.openoffline.translator.android.history.HistoryMedia(archiveDir)
     val exportDir=File(app.cacheDir,"exports").apply { mkdirs() }
     private var activeMode by mutableStateOf("voice")
     var mode:String
@@ -738,10 +739,27 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             filePlayer?.let { file -> file.playbackParams=android.media.PlaybackParams().setSpeed(speed).setPitch(1f);if(playbackPaused)file.pause() }
         } catch(e:Exception) { error=e.message }
     }
-    fun setHistoryLimits(count:Int=historyCount,days:Int=historyDays,applyCleanup:Boolean=true) { historyCount=count;historyDays=days;prefs.edit().putInt("historyCount",count).putInt("historyDays",days).apply();if(applyCleanup) { pruneHistory();saveHistory() } }
+    fun setHistoryLimits(count:Int=historyCount,days:Int=historyDays,applyCleanup:Boolean=true) =
+        setRetention(count,days,audioCount,audioDays,imageCount,imageDays,applyCleanup)
     fun setMediaLimits(kind:String,count:Int,days:Int,applyCleanup:Boolean=true) {
-        if(kind=="audio") { audioCount=count;audioDays=days } else { imageCount=count;imageDays=days }
-        prefs.edit().putInt("${kind}Count",count).putInt("${kind}Days",days).apply();if(applyCleanup) { pruneHistory();saveHistory() }
+        if(kind=="audio")setRetention(historyCount,historyDays,count,days,imageCount,imageDays,applyCleanup)
+        else setRetention(historyCount,historyDays,audioCount,audioDays,count,days,applyCleanup)
+    }
+
+    /** Apply all pending limits before pruning. A new, less strict audio or
+     * photo limit must take effect before any change to the text limit. */
+    fun setRetention(text:Int,textAge:Int,audio:Int,audioAge:Int,images:Int,imageAge:Int,cleanup:Boolean) {
+        historyCount=text;historyDays=textAge;audioCount=audio;audioDays=audioAge;imageCount=images;imageDays=imageAge
+        prefs.edit {
+            putInt("historyCount",text);putInt("historyDays",textAge)
+            putInt("audioCount",audio);putInt("audioDays",audioAge)
+            putInt("imageCount",images);putInt("imageDays",imageAge)
+        }
+        if(cleanup) {
+            val before=history
+            pruneHistory()
+            if(history != before)saveHistory()
+        }
     }
     fun chooseLanguage(id:String,from:Boolean) {
         if(busy || recording || (mode!="text" && from && id=="auto"))return
@@ -2145,42 +2163,71 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             canvas.save();canvas.translate(left,top);layout.draw(canvas);canvas.restore()
         };return rendered
     }
+    private fun publishHistory(entry:TranslationEntry, keepAfterSpeechCancel:Boolean=false) {
+        // Always dispose of uncommitted attachments, including during activity teardown.
+        if(!main.post {
+            if(closed.get() || (!keepAfterSpeechCancel && cancelled.get()))deleteFiles(entry)
+            else { history=listOf(entry)+history;pruneHistory();saveHistory() }
+        })deleteFiles(entry)
+    }
+
     private fun archiveManualSpeech(content:String,language:String,workspace:String,original:Boolean,speech:SpeechAudio) {
         if(!recordAudio)return
         if(!original)historyTargets[workspace]?.let { (id,text,target) ->
             if(content==text && language==target && history.any { it.id==id } && appendHistorySpeech(id,speech))return
         }
-        val id=UUID.randomUUID().toString();val file=File(archiveDir,"$id.wav")
-        player.exportWav(file,speech);checkCancelled()
-        val entry=TranslationEntry(id,if(original && recordHistory)content else "",if(!original && recordHistory)content else "",language,System.currentTimeMillis(),language,workspace,if(original)null else file.name,null,if(original)file.name else null)
-        ui { if(!cancelled.get()) { history=listOf(entry)+history;pruneHistory();saveHistory() } else deleteFiles(entry) }
+        val id=UUID.randomUUID().toString()
+        val name=historyMedia.writeAudio(if(original)"$id-original.wav" else "$id.wav",
+            { player.exportWav(it,speech) },::checkCancelled)
+        publishHistory(TranslationEntry(id,if(original && recordHistory)content else "",
+            if(!original && recordHistory)content else "",language,System.currentTimeMillis(),language,workspace,
+            if(original)null else name,null,if(original)name else null))
     }
+
     private fun appendHistorySpeech(id:String,speech:SpeechAudio):Boolean {
         if(!recordAudio)return false
-        val file=File(archiveDir,"$id.wav");val temporary=File(archiveDir,"$id.partial.wav")
-        try { player.exportWav(temporary,speech);checkCancelled();check(temporary.renameTo(file)) { "Could not save audio" } }
-        finally { temporary.delete() }
-        ui {
-            if(history.any { it.id==id }) { history=history.map { if(it.id==id)it.copy(audio=file.name) else it };pruneHistory();saveHistory() }
-            else file.delete()
+        val name=historyMedia.writeAudio("$id.wav",{ player.exportWav(it,speech) },::checkCancelled)
+        main.post {
+            val row=history.firstOrNull { it.id==id }
+            if(row==null || (closed.get() && row.audio!=name))historyMedia.file(name)?.delete()
+            else if(!closed.get()) {
+                history=history.map { if(it.id==id)it.copy(audio=name) else it }
+                pruneHistory()
+                saveHistory()
+            }
         }
         return true
     }
+
     private fun archive(original:String,translated:String,from:String,target:String,kind:String,speech:SpeechAudio?,picture:(()->Bitmap)?=null):String? {
-        if(!recordHistory && !(recordAudio && (speech!=null || (kind=="voice" && originalAudio!=null))) && !(recordImages && picture!=null))return null
+        val recording=originalAudio.takeIf { recordAudio && kind=="voice" }
+        val saveSpeech=recordAudio && speech!=null
+        if(!recordHistory && !saveSpeech && recording==null && !(recordImages && picture!=null))return null
         checkCancelled()
-        val id=UUID.randomUUID().toString();var audioPath:String?=null;var imagePath:String?=null;var originalPath:String?=null
-        if(recordAudio && speech!=null) { val file=File(archiveDir,"$id.wav");player.exportWav(file,speech);audioPath=file.name }
-        if(recordAudio && kind=="voice" && originalAudio!=null) { val file=File(archiveDir,"$id-original.wav");player.exportWav(file,originalAudio!!,normalizeVolume=true);originalPath=file.name }
-        imagePath=writePhotoArchive(recordImages,picture) { File(archiveDir,"$id.png") }
-        val entry=TranslationEntry(id,if(recordHistory)original else "",if(recordHistory)translated else "",target,System.currentTimeMillis(),from,kind,audioPath,imagePath,originalPath)
-        if(cancelled.get()) { deleteFiles(entry);checkCancelled() }
-        // This result is complete. A later cancellation of TTS must not discard it.
-        ui { history=listOf(entry)+history;pruneHistory();saveHistory() }
-        if(translated.isNotBlank())historyTargets[kind]=Triple(id,translated,target)
-        return id
+        val id=UUID.randomUUID().toString()
+        var audioPath:String?=null
+        var imagePath:String?=null
+        var originalPath:String?=null
+        var published=false
+        try {
+            if(saveSpeech)audioPath=historyMedia.writeAudio("$id.wav",{ player.exportWav(it,checkNotNull(speech)) },::checkCancelled)
+            if(recording!=null)originalPath=historyMedia.writeAudio("$id-original.wav",{
+                player.exportWav(it,recording,normalizeVolume=true)
+            },::checkCancelled)
+            imagePath=writePhotoArchive(recordImages,picture) { File(archiveDir,"$id.png") }
+            checkCancelled()
+            val entry=TranslationEntry(id,if(recordHistory)original else "",if(recordHistory)translated else "",
+                target,System.currentTimeMillis(),from,kind,audioPath,imagePath,originalPath)
+            // Cancelling subsequent speech must not discard the completed translation.
+            publishHistory(entry,keepAfterSpeechCancel=true)
+            published=true
+            if(translated.isNotBlank())historyTargets[kind]=Triple(id,translated,target)
+            return id
+        } finally {
+            if(!published)listOfNotNull(audioPath,originalPath,imagePath).forEach { historyMedia.file(it)?.delete() }
+        }
     }
-    fun historyFile(name:String?):File?=name?.takeIf { it==File(it).name }?.let { File(archiveDir,it) }?.takeIf { it.isFile }
+    fun historyFile(name:String?):File?=historyMedia.file(name)
     // Reference only a completed result that still matches this editor. An edit clears its direction.
     internal fun currentTextEntryId(): String? {
         if (!recordHistory || mode != "text" || output.isBlank()) return null
@@ -2215,19 +2262,35 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             } }
         }
     }
-    fun deleteHistory(id:String) { if(history.any { it.id==id && playingFile in listOfNotNull(it.audio,it.originalAudio) })stopPlayback();history.filter { it.id==id }.forEach(::deleteFiles);history=history.filterNot { it.id==id };saveHistory() }
-    fun clearHistory() { stopHistoryPlayback();history.forEach(::deleteFiles);history=emptyList();saveHistory() }
+    fun deleteHistory(id:String) {
+        val removed=history.filter { it.id==id }
+        if(removed.isEmpty())return
+        if(playingFile!=null && removed.any { playingFile==it.audio || playingFile==it.originalAudio })stopPlayback()
+        history=history.filterNot { it.id==id }
+        for ((key, value) in historyTargets) if(value.first==id)historyTargets.remove(key,value)
+        removed.forEach(::deleteFiles)
+        saveHistory()
+    }
+    fun clearHistory() { stopHistoryPlayback();history.forEach(::deleteFiles);historyTargets.clear();history=emptyList();saveHistory() }
     private fun deleteFiles(entry:TranslationEntry) { listOf(entry.audio,entry.image,entry.originalAudio).forEach { historyFile(it)?.delete() } }
     private fun restoreHistory() {
         try {
             val rows=JSONArray(prefs.getString("history","[]"))
-            val restored=(0 until rows.length()).map { i ->
-                rows.getJSONObject(i).let {
-                    TranslationEntry(it.getString("id"),it.optString("original"),it.optString("translated"),
-                        it.getString("target"),it.getLong("time"),it.optString("source","auto"),
-                        it.optString("kind","text"),it.optString("audio").ifEmpty { null },
-                        it.optString("image").ifEmpty { null },it.optString("originalAudio").ifEmpty { null })
-                }
+            val ids=hashSetOf<String>()
+            val restored=(0 until rows.length()).mapNotNull { i ->
+                val row=rows.optJSONObject(i) ?: return@mapNotNull null
+                fun field(name:String, fallback:String="") = row.opt(name) as? String ?: fallback
+                val incoming=field("id")
+                // A duplicate must not crash the keyed history list or claim the same attachment.
+                val id=if(incoming.isNotBlank() && ids.add(incoming))incoming else UUID.randomUUID().toString()
+                val audio=historyMedia.attachment(id,field("audio"),".wav")
+                val clip=field("originalAudio")
+                val originalAudio=historyMedia.attachment(id,clip,"-original.wav")
+                    ?: if(audio==null)historyMedia.attachment(id,clip,".wav") else null
+                val kind=field("kind").takeIf { it=="voice" || it=="camera" } ?: "text"
+                TranslationEntry(id,field("original"),field("translated"),field("target",target),
+                    row.optLong("time",System.currentTimeMillis()),field("source","auto"),kind,audio,
+                    historyMedia.attachment(id,field("image"),".png"),originalAudio)
             }
             history=restored
             pruneHistory()
@@ -2241,13 +2304,22 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun pruneHistory() {
         var textCount=0;var pictures=0;val now=System.currentTimeMillis()
         val keptAudio=org.openoffline.translator.android.history.AudioHistoryRetention.select(history.map { org.openoffline.translator.android.history.AudioRetentionEntry(it.id,it.time,it.audio,it.originalAudio) },audioCount,audioDays,now)
+        if(playingFile!=null && playingFile !in keptAudio && history.any { playingFile==it.audio || playingFile==it.originalAudio })
+            stopHistoryPlayback()
         history=history.mapNotNull { original ->
             var row=original
-            fun expired(days:Int)=days>0 && now-row.time>days*86_400_000L
-            if(row.original.isNotEmpty() || row.translated.isNotEmpty()) { textCount++;if((historyCount>0 && textCount>historyCount) || expired(historyDays))row=row.copy(original="",translated="") }
+            fun expired(days:Int)=days>0 && row.time<now-days*86_400_000L
+            if(row.original.isNotEmpty() || row.translated.isNotEmpty()) {
+                if(expired(historyDays) || (historyCount>0 && textCount>=historyCount))row=row.copy(original="",translated="")
+                else textCount++
+            }
             if(row.audio!=null && row.audio !in keptAudio) { historyFile(row.audio)?.delete();row=row.copy(audio=null) }
             if(row.originalAudio!=null && row.originalAudio !in keptAudio) { historyFile(row.originalAudio)?.delete();row=row.copy(originalAudio=null) }
-            if(row.image!=null) { pictures++;if((imageCount>0 && pictures>imageCount) || expired(imageDays)) { historyFile(row.image)?.delete();row=row.copy(image=null) } }
+            if(row.image!=null) {
+                if(expired(imageDays) || (imageCount>0 && pictures>=imageCount)) {
+                    historyFile(row.image)?.delete();row=row.copy(image=null)
+                } else pictures++
+            }
             if(row.original.isEmpty() && row.translated.isEmpty() && row.audio==null && row.image==null && row.originalAudio==null)null else row
         }
     }

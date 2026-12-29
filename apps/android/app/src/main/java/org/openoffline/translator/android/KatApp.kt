@@ -162,7 +162,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     var retentionDraft by rememberSaveable { mutableStateOf<List<Int>?>(null) }
     val context=LocalContext.current;val focus=LocalFocusManager.current;val keyboard=LocalSoftwareKeyboardController.current
     fun leaveInput() { focus.clearFocus(force=true);keyboard?.hide() }
-    fun saveRetention(cleanup:Boolean=true) { retentionDraft?.let { state.setHistoryLimits(it[0],it[1],cleanup);state.setMediaLimits("audio",it[2],it[3],cleanup);state.setMediaLimits("image",it[4],it[5],cleanup) } }
+    fun saveRetention(cleanup:Boolean=true) { retentionDraft?.let { state.setRetention(it[0],it[1],it[2],it[3],it[4],it[5],cleanup) } }
     fun open(value:String) { if(sheet=="history")state.stopHistoryPlayback();if(value !in visitedPages)visitedPages=visitedPages+value;if(value=="settings" && retentionDraft==null)retentionDraft=listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays);leaveInput();if(sheet.isNotEmpty() && sheet!=value)sheetStack=sheetStack+sheet;sheet=value }
     fun closeSheet(back:Boolean=false) {
         leaveInput()
