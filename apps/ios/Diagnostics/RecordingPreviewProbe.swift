@@ -138,11 +138,11 @@ import OfflineCore
 
 /// Private text evidence only in an explicitly requested fixture probe.
 private actor RecordingQualityLog {
-    var rows: [[String: Any]] = []
+    private(set) var rows: [[String: any Sendable]] = []
     func append(_ result: ASRResult, samples: Int) {
         guard rows.count < 200 else { return }
         rows.append(["samples": samples, "seconds": result.processingSeconds, "text": result.text,
-                     "segments": result.segments.map { ["text": $0.text, "end": $0.endSample] as [String: Any] }])
+                     "segments": result.segments.map { ["text": $0.text, "end": $0.endSample] as [String: any Sendable] }])
     }
 }
 private final class RecordingQualityASR: ASRBackend, @unchecked Sendable {

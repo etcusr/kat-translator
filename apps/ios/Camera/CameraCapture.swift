@@ -50,7 +50,7 @@ final class CameraCapture: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
         case .restricted: throw CameraError.cameraUnavailable
         @unknown default: throw CameraError.cameraUnavailable
         }
-        try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in queue.async {
+        try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in queue.async { [self] in
             do {
                 if !self.configured {
                     self.session.beginConfiguration()

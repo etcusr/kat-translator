@@ -149,7 +149,7 @@ public struct TranslatedImageBlock: Sendable {
     private func startIfNeeded() {
         guard job == nil, ready, !complete, !blocks.isEmpty else { return }
         let id = generation; working = true
-        job = Task {
+        job = Task { [self] in
             defer { partialRequest = nil; partialTranslation = nil; progress = nil; working = false; job = nil }
             do {
                 while id == generation, !Task.isCancelled,

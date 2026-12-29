@@ -557,7 +557,7 @@ public struct ConversationFields: Sendable {
         currentFields = ConversationFields()
         sourceText = text
         var fallback = false
-        let job = Task {
+        let job = Task { [self] in
             defer {
                 currentFields.partialTranslation = nil; currentFields.isOnlinePreview = false
                 usesPartialTranslationPresentation = false
@@ -639,7 +639,7 @@ public struct ConversationFields: Sendable {
         currentFields.fileDirectionRetry = nil
         currentFields.timing = nil; currentFields.completionOrder = nil; currentFields.partialTranslation = nil; currentFields.isLocalTextPreview = false
         isBusy = true; error = nil; resolvedSource = nil; resolvedTarget = nil; speechNotice = nil; sourceText = ""; translatedText = ""; lastHistoryID = nil; archiveWarning = nil; player.stop()
-        let job = Task {
+        let job = Task { [self] in
             var files = files
             var source = verifyPreview ? requestedSource : (preview?.source ?? requestedSource)
             var metric = PipelineBenchmark(source: requestedSource, inputKind: audio == nil ? "text" : "speech", inputMode: inputMode,
