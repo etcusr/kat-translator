@@ -54,6 +54,22 @@ if(args.SequenceEqual(new[]{"--overlay-palette"})){Kat.Smoke.OverlayPaletteAccep
 if(args.SequenceEqual(new[]{"--image-overlay-policy"})){ImageQualityAcceptance.Policy();return;}
 if(args.SequenceEqual(new[]{"--image-quality-compare"})){await ImageQualityAcceptance.Compare();return;}
 if(args.SequenceEqual(new[]{"--speech-overlap"})){Kat.Smoke.BoundaryAcceptance.Overlap();return;}
+if(args.SequenceEqual(new[]{"--worker-pcm"})){WorkerAudioAcceptance.Policy();return;}
+if(args.Length==2&&args[0]=="--worker-pcm-native"){await WorkerAudioAcceptance.Native(args[1]);return;}
+if(args.Length==3&&args[0]=="--whisper-timing"){
+    using var recognizer=new WhisperRecognizer();
+    var speech=await WaveInput.ReadAsync(args[2],CancellationToken.None);
+    await recognizer.PreloadAsync(args[1],CancellationToken.None);
+    for(int pass=0;pass<2;pass++){
+        var clock=System.Diagnostics.Stopwatch.StartNew();
+        var value=await recognizer.RecognizeAsync(args[1],speech,"ru",CancellationToken.None);
+        clock.Stop();
+        if(string.IsNullOrWhiteSpace(value))throw new InvalidDataException("Empty Whisper result.");
+        var digest=System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value));
+        Console.WriteLine($"WHISPER_TIMING cpus={Environment.ProcessorCount} pass={pass+1} samples={speech.Length} ms={clock.ElapsedMilliseconds} transcript_sha256={Convert.ToHexString(digest)}");
+    }
+    return;
+}
 if(args.Length==2&&args[0]=="--literal-text"){await Kat.Smoke.BoundaryAcceptance.LiteralText(args[1]);return;}
 if(args.SequenceEqual(new[]{"--lid-quality"})){await Kat.Smoke.BoundaryAcceptance.Detect();return;}
 if(args.SequenceEqual(new[]{"--auto-asr-policy"})){AutoSpeechAcceptance.Policy();return;}

@@ -70,11 +70,27 @@ public sealed class NemoRecognizer:IDisposable
         }
     }
 
+    // Both live translation and the recognized transcript pass through here.
+    // Avoid inserting spaces inside Chinese/Japanese sentences. Preserve the
+    // boundary between adjacent numbers, Latin words and Korean words.
+    private static bool CompactScript(Rune r)=>r.Value is
+        >=0x3041 and <=0x3096 or >=0x30a1 and <=0x30fa or 0x30fc or
+        >=0x3400 and <=0x4dbf or >=0x4e00 and <=0x9fff or
+        >=0x20000 and <=0x2a6df or >=0x2a700 and <=0x2ee5f or >=0x30000 and <=0x323af;
+    private static bool Touching(string previous,string addition)
+    {
+        if("、。！？：；，」』）".Contains(addition[0]))return true;
+        if(Rune.DecodeFromUtf16(addition,out var first,out _)!=System.Buffers.OperationStatus.Done||!CompactScript(first))return false;
+        if("、。！？：；，「『（".Contains(previous[^1]))return true;
+        return Rune.DecodeLastFromUtf16(previous,out var last,out _)==System.Buffers.OperationStatus.Done&&CompactScript(last);
+    }
+
     internal static string Append(string previous,string next,bool overlap)
     {
         string addition=NewWords(previous,next,overlap);
         if(string.IsNullOrWhiteSpace(previous))return addition;
-        return addition.Length==0?previous:previous+" "+addition;
+        if(addition.Length==0)return previous;
+        return Touching(previous,addition)?previous+addition:previous+" "+addition;
     }
     internal static string NewWords(string previous,string next,bool overlap)
     {
@@ -93,18 +109,22 @@ public sealed class NemoRecognizer:IDisposable
     }
     public async Task<string?> RecognizeAsync(NemoModelPack pack,float[] samples,string language,CancellationToken token)
     {
-        if(!pack.Languages.Contains(language)||samples.Length<=0||samples.Length>WaveInput.MaximumSamples||
-            samples.Any(x=>!float.IsFinite(x)||x< -1||x>1))throw new ArgumentException("Unsupported NeMo speech language/audio.");
-        if(samples.All(x=>x==0)){token.ThrowIfCancellationRequested();return null;}
-        byte[] raw=new byte[samples.Length*4];Buffer.BlockCopy(samples,0,raw,0,raw.Length);
-        await operation.WaitAsync(token);
+        await operation.WaitAsync(token).ConfigureAwait(false);
+        try{return await Task.Run(()=>RecognizeCore(pack,samples,language,token),token).ConfigureAwait(false);}
+        finally{operation.Release();}
+    }
+    private async Task<string?> RecognizeCore(NemoModelPack pack,float[] samples,string language,CancellationToken token)
+    {
+        if(!pack.Languages.Contains(language))throw new ArgumentException("Unsupported speech language.");
+        var pcm=new RecognitionPcm(samples,token);
+        if(pcm.Silent)return null;
         try{
             ObjectDisposedException.ThrowIf(disposed,this);
             using var timeout=CancellationTokenSource.CreateLinkedTokenSource(token);timeout.CancelAfter(TimeSpan.FromMinutes(3));
             var p=await Ensure(pack,timeout.Token);using var cancel=timeout.Token.Register(()=>Abort(p));
             var input=p.StandardInput.BaseStream;var output=p.StandardOutput.BaseStream;
-            await input.WriteAsync(Header(Request,(uint)samples.Length),timeout.Token);
-            await input.WriteAsync(raw,timeout.Token);await input.FlushAsync(timeout.Token);
+            await input.WriteAsync(Header(Request,(uint)pcm.Count),timeout.Token);
+            pcm.Write(input,timeout.Token);await input.FlushAsync(timeout.Token);
             int total=0,segments=0;var transcript=new RecordingTranscript();byte[] h=new byte[16];
             while(true){
                 await output.ReadExactlyAsync(h,timeout.Token);
@@ -118,14 +138,21 @@ public sealed class NemoRecognizer:IDisposable
             }
             timeout.Token.ThrowIfCancellationRequested();return transcript.Text.Length==0?null:transcript.Text;
         }catch{Stop();token.ThrowIfCancellationRequested();throw;}
-        finally{operation.Release();}
     }
     internal async Task PreloadAsync(NemoModelPack pack,CancellationToken token)
     {
-        await operation.WaitAsync(token);
-        try{ObjectDisposedException.ThrowIf(disposed,this);await Ensure(pack,token);token.ThrowIfCancellationRequested();}
+        await operation.WaitAsync(token).ConfigureAwait(false);
+        try{
+            ObjectDisposedException.ThrowIf(disposed,this);
+            await Task.Run(()=>Ensure(pack,token),token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+        }finally{operation.Release();}
+    }
+    public async Task UnloadAsync()
+    {
+        await operation.WaitAsync().ConfigureAwait(false);
+        try{if(worker!=null)await Task.Run(Stop).ConfigureAwait(false);}
         finally{operation.Release();}
     }
-    public async Task UnloadAsync(){await operation.WaitAsync();try{Stop();}finally{operation.Release();}}
     public void Dispose(){operation.Wait();try{if(!disposed){disposed=true;Stop();}}finally{operation.Release();}}
 }

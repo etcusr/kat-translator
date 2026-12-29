@@ -31,6 +31,18 @@ internal static class BoundaryAcceptance
             if(NemoRecognizer.NewWords(before,after,false)!=after.Trim())throw new Exception("Pause removed a repeated word.");
         }
         if(failed!=0)throw new Exception($"Changed {failed} of {cases.Length} overlap cases.");
+        (string before,string after,string expected)[] joins=[
+            ("明天","开会。","明天开会。"),("一行目。","次です。","一行目。次です。"),
+            ("東京で","会います","東京で会います"),("今天","，我们","今天，我们"),
+            ("𠀀","今天","𠀀今天"),("我说","我说","我说我说"),("第 12","34 页","第 12 34 页"),
+            ("API","v2","API v2"),("좋은","아침","좋은 아침"),("ещё","ещё","ещё ещё")
+        ];
+        foreach(var (before,after,expected) in joins){
+            var transcript=new RecordingTranscript();
+            transcript.Add(before,false);transcript.Add(after,false);
+            if(transcript.Text!=expected)throw new Exception($"Spurious spacing or dropped speech: {expected}");
+        }
+        Console.WriteLine($"SPEECH_SPACING_PASS {joins.Length}");
         Console.WriteLine($"OVERLAP_PASS {cases.Length} boundaries, with and without forced overlap.");
     }
 

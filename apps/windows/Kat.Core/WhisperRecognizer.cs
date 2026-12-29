@@ -47,11 +47,11 @@ public sealed class WhisperRecognizer : IDisposable
     {
         if ((language!=null&&!Supports(language)) || samples.Length == 0 || samples.Length > WaveInput.MaximumSamples)
             throw new ArgumentException("Unsupported speech language or WAV duration.");
-        await operation.WaitAsync(token);
+        await operation.WaitAsync(token).ConfigureAwait(false);
         try {
             ObjectDisposedException.ThrowIf(disposed, this);
-            if (samples.All(x => x == 0)) { token.ThrowIfCancellationRequested(); return null; }
-            await EnsureAsync(model,token);
+            if (samples.AsSpan().IndexOfAnyExcept(0f)<0) { token.ThrowIfCancellationRequested(); return null; }
+            await EnsureAsync(model,token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
             return await Task.Run(() => {
                 Abort abort = _ => token.IsCancellationRequested;
@@ -83,33 +83,39 @@ public sealed class WhisperRecognizer : IDisposable
                     if(retry!=null)transcript=transcript with{Text=WhisperDateTimeRepair.Repair(transcript.Text,retry.Text)};
                 }
                 return transcript;
-            }, token);
+            }, token).ConfigureAwait(false);
         } finally { operation.Release(); }
     }
 
     private async Task EnsureAsync(string model,CancellationToken token)
     {
-        if (context == 0)
-            {
-                await WhisperPackage.VerifyAsync(model, token);
-                await Task.Run(() => {
-                    if (Marshal.PtrToStringUTF8(kat_whisper_version()) != "1.9.6")
-                        throw new InvalidOperationException("Unexpected Whisper runtime.");
-                    context = kat_whisper_open(model);
-                    if (context == 0) throw new InvalidOperationException("Speech model could not be loaded.");
-                }, token);
-            }
+        if(context!=0)return;
+        // The native open cannot be interrupted. A cancelled load owns its
+        // new handle until it has been released, never a previously warm one.
+        await Task.Run(async () => {
+            await WhisperPackage.VerifyAsync(model,token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            if(Marshal.PtrToStringUTF8(kat_whisper_version())!="1.9.6")
+                throw new InvalidOperationException("Unexpected Whisper runtime.");
+            var loaded=kat_whisper_open(model);
+            try{
+                token.ThrowIfCancellationRequested();
+                if(loaded==0)throw new InvalidOperationException("Speech model could not be loaded.");
+                context=loaded;
+                loaded=0;
+            }finally{if(loaded!=0)kat_whisper_close(loaded);}
+        },token).ConfigureAwait(false);
     }
     internal async Task PreloadAsync(string model,CancellationToken token)
     {
-        await operation.WaitAsync(token);
-        try{ObjectDisposedException.ThrowIf(disposed,this);await EnsureAsync(model,token);token.ThrowIfCancellationRequested();}
+        await operation.WaitAsync(token).ConfigureAwait(false);
+        try{ObjectDisposedException.ThrowIf(disposed,this);await EnsureAsync(model,token).ConfigureAwait(false);token.ThrowIfCancellationRequested();}
         finally{operation.Release();}
     }
 
     public async Task UnloadAsync()
     {
-        await operation.WaitAsync();try{nint old=context;context=0;if(old!=0)await Task.Run(()=>kat_whisper_close(old));}
+        await operation.WaitAsync().ConfigureAwait(false);try{nint old=context;context=0;if(old!=0)await Task.Run(()=>kat_whisper_close(old)).ConfigureAwait(false);}
         finally{operation.Release();}
     }
 
