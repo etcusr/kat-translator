@@ -79,26 +79,40 @@ final class RetiredTranslationModelsTests: XCTestCase {
         XCTAssertFalse(TranslationModel.index2B.supports(source: .english, target: .russian))
     }
 
-    func testOldLanguageIsReadableForHistoryButUnavailableForNewSelections() throws {
+    func testUkrainianStaysInHistorySelectionsAndSetup() throws {
         XCTAssertEqual(try JSONDecoder().decode(SpeechLanguage.self, from: Data(#""uk""#.utf8)), .lang_uk)
-        XCTAssertFalse(SpeechLanguage.lang_uk.hasVoice)
-        XCTAssertFalse(LanguageSelection(sourceID: "uk", targetID: "ru").isAvailable)
+        XCTAssertTrue(SpeechLanguage.lang_uk.hasVoice)
+        XCTAssertEqual(SpeechLanguage.lang_uk.whisperCode, "uk")
+        XCTAssertEqual(TinyASRPack.pack(for: .lang_uk), .east)
+        XCTAssertTrue(LanguageSelection(sourceID: "uk", targetID: "ru").isAvailable)
+        XCTAssertEqual(LanguageSetup.initial(preferredLanguages: ["uk-UA"]).primaryID, "uk")
+        XCTAssertTrue(TranslationModel.index9B.supports(source: .english, target: .lang_uk))
+        XCTAssertFalse(TranslationModel.voxNexus.supports(source: .english, target: .lang_uk))
         for model in TranslationModel.selectable {
-            XCTAssertFalse(TranslationLanguage.selectable(for: model, automatic: true).contains { $0.id == "uk" })
-            XCTAssertFalse(model.supports(source: .english, target: .lang_uk))
+            XCTAssertTrue(TranslationLanguage.selectable(for: model, automatic: true).contains { $0.id == "uk" })
         }
         let name = UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
-        defaults.set("uk", forKey: "translationSource")
-        defaults.set("fi", forKey: "translationTarget")
-        defaults.set(try JSONEncoder().encode(LanguageSetup(primaryID: "ru", targetIDs: ["en", "uk", "fi"])), forKey: "languageSetup")
-        RetiredTranslationModels.migratePreferences(defaults)
-        XCTAssertTrue(defaults.bool(forKey: "reviewChangedLanguagePair"))
-        XCTAssertEqual(defaults.string(forKey: "translationTarget"), "fi")
-        XCTAssertNotEqual(defaults.string(forKey: "translationSource"), "uk")
-        let setup = try JSONDecoder().decode(LanguageSetup.self, from: XCTUnwrap(defaults.data(forKey: "languageSetup")))
-        XCTAssertEqual(setup.targetIDs, ["en","fi"])
+        for (source, target) in [("uk", "fi"), ("ru", "uk")] {
+            defaults.set(source, forKey: "translationSource")
+            defaults.set(target, forKey: "translationTarget")
+            defaults.set("uk", forKey: "quickTranslationTarget")
+            defaults.set(true, forKey: "downloadAllPending")
+            let setup = LanguageSetup(primaryID: source, targetIDs: [target, "en"])
+            XCTAssertTrue(setup.isValid)
+            XCTAssertEqual(setup.recommendedTranslation, source == "uk" ? .index9B : .voxNexus)
+            let data = try JSONEncoder().encode(setup)
+            defaults.set(data, forKey: "languageSetup")
+            RetiredTranslationModels.migratePreferences(defaults)
+            RetiredTranslationModels.migratePreferences(defaults)
+            XCTAssertFalse(defaults.bool(forKey: "reviewChangedLanguagePair"))
+            XCTAssertTrue(defaults.bool(forKey: "downloadAllPending"))
+            XCTAssertEqual(defaults.string(forKey: "translationSource"), source)
+            XCTAssertEqual(defaults.string(forKey: "translationTarget"), target)
+            XCTAssertEqual(defaults.string(forKey: "quickTranslationTarget"), "uk")
+            XCTAssertEqual(defaults.data(forKey: "languageSetup"), data)
+        }
     }
 
     func testPreferenceMigrationIsScoped() throws {
@@ -149,7 +163,7 @@ final class RetiredTranslationModelsTests: XCTestCase {
     }
 
     func testOnlineCatalogIsIndependentOfLocalEngines() {
-        XCTAssertEqual(TranslationLanguage.online.count, 150)
+        XCTAssertEqual(TranslationLanguage.online.count, 151)
         XCTAssertEqual(Set(TranslationLanguage.online.map(\.id)).subtracting(TranslationLanguage.supported(by: .index9B).map(\.id)), ["ban"])
         XCTAssertNil(AutoTranslation.resolve(source: .russian, target: .lang_ban, strongDevice: true, installed: { _ in true }))
     }

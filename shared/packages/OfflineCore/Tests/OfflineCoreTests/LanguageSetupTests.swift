@@ -10,7 +10,7 @@ final class LanguageSetupTests: XCTestCase {
             XCTAssertEqual(setup.primaryID, id, locale)
             XCTAssertTrue(setup.isValid)
         }
-        XCTAssertEqual(LanguageSetup.initial(preferredLanguages: ["xx-XX", "uk-UA", "fr-CA"]).primaryID, "fr")
+        XCTAssertEqual(LanguageSetup.initial(preferredLanguages: ["xx-XX", "uk-UA", "fr-CA"]).primaryID, "uk")
         XCTAssertTrue(LanguageSetup.initial(preferredLanguages: []).isValid)
     }
 
@@ -162,7 +162,9 @@ final class LanguageSetupTests: XCTestCase {
     }
     func testMixedLanguagesDeferOtherModels() {
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "fi"]).recommendedTranslation, .voxNexus)
-        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "uk"]).recommendedTranslation, .index9B)
+        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "uk"]).recommendedTranslation, .voxNexus)
+        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["uk"]).recommendedTranslation, .index9B)
+        XCTAssertEqual(LanguageSetup(primaryID: "uk", targetIDs: ["ru", "en"]).recommendedTranslation, .index9B)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "ban"]).recommendedTranslation, .index9B)
         XCTAssertNotEqual(LanguageSetup(primaryID: "ru", targetIDs: []).recommendedTranslation, .voxNexus)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en"]).recommendedTranslation(strongDevice: true), .voxNexus)

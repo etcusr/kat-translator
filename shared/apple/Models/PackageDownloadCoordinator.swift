@@ -222,7 +222,7 @@ import OfflineCore
         case .thai: return [wayuVoice, makhamVoice] + additional
         case .lang_ban: return [balineseVoice] + additional
         default:
-            let supertonicLanguages: Set<String> = ["ar", "de", "es", "fr", "hi", "it", "ja", "ko", "pt", "tr", "nl", "pl", "ro", "sv", "vi", "id", "cs", "el", "da", "hu", "fi", "sk", "bg", "lt", "sl", "et", "lv", "hr"]
+            let supertonicLanguages: Set<String> = ["ar", "de", "es", "fr", "hi", "it", "ja", "ko", "pt", "tr", "nl", "pl", "ro", "sv", "vi", "id", "uk", "cs", "el", "da", "hu", "fi", "sk", "bg", "lt", "sl", "et", "lv", "hr"]
             return (supertonicLanguages.contains(language.rawValue) ? [supertonicVoice] : []) + additional
         }
     }

@@ -671,7 +671,7 @@ final class TranslatorUITests: XCTestCase {
         let app = XCUIApplication()
         defer { app.terminate() }
         let model = "index-translate-9b-q4km"
-        let count = 149
+        let count = 150
         app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en", "-selectedTranslationModel", model, "-translationSource", "ru", "-translationTarget", "en", "-favoriteTranslationLanguages", "ban,id,ru,uk"]
         app.launch()
         XCTAssertTrue(app.buttons["language.target"].waitForExistence(timeout: 60))
@@ -679,7 +679,7 @@ final class TranslatorUITests: XCTestCase {
         XCTAssertTrue(app.buttons["language.option.ru"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["language.option.ban"].exists, "Online-only favorites must be hidden offline")
         XCTAssertTrue(app.buttons["language.option.id"].exists)
-        XCTAssertFalse(app.buttons["language.option.uk"].exists, "The Apple catalog excludes Ukrainian")
+        XCTAssertTrue(app.buttons["language.option.uk"].exists, "Index supports Ukrainian favorites")
         let search = app.searchFields.firstMatch
         search.tap(); search.typeText("Balinese")
         XCTAssertTrue(app.staticTexts["Language not found"].waitForExistence(timeout: 5))

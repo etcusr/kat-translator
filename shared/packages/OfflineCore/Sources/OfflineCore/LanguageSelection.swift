@@ -16,7 +16,7 @@ public struct TranslationLanguage: Identifiable, Sendable {
     public let whisperCode: String?
     public let hasVoice: Bool
     public let mil: Bool
-    public var available: Bool { id != "zh-Hant" && id != "uk" }
+    public var available: Bool { id != "zh-Hant" }
     public var nativeName: String { Locale(identifier: id).localizedString(forLanguageCode: id) ?? englishName }
     public func connected(to model: TranslationModel) -> Bool {
         guard available else { return false }

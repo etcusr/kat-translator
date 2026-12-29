@@ -6969,32 +6969,32 @@
         }
       }
     },
-    "149 языков": {
+    "150 языков": {
       "comment": "UI. App/Models/ModelsView.swift",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 languages"
+            "value": "150 languages"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 языков"
+            "value": "150 языков"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 idiomas"
+            "value": "150 idiomas"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 dil"
+            "value": "150 dil"
           }
         }
       }
@@ -25306,31 +25306,31 @@
         }
       }
     },
-    "149 языков. Ускоренный локальный перевод на Mac.": {
+    "150 языков. Ускоренный локальный перевод на Mac.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 языков. Ускоренный локальный перевод на Mac."
+            "value": "150 языков. Ускоренный локальный перевод на Mac."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 languages. Faster local translation on Mac."
+            "value": "150 languages. Faster local translation on Mac."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 idiomas. Traducción local más rápida en Mac."
+            "value": "150 idiomas. Traducción local más rápida en Mac."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "149 dil. Mac'te daha hızlı yerel çeviri."
+            "value": "150 dil. Mac'te daha hızlı yerel çeviri."
           }
         }
       }
@@ -27715,60 +27715,60 @@
         }
       }
     },
-    "VoxNexus для 31 языка и Index 9B для 149 языков.": {
+    "VoxNexus для 31 языка и Index 9B для 150 языков.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus для 31 языка и Index 9B для 149 языков."
+            "value": "VoxNexus для 31 языка и Index 9B для 150 языков."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus covers 31 languages and Index 9B covers 149."
+            "value": "VoxNexus covers 31 languages and Index 9B covers 150."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus admite 31 idiomas e Index 9B admite 149."
+            "value": "VoxNexus admite 31 idiomas e Index 9B admite 150."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus 31 dili, Index 9B ise 149 dili destekler."
+            "value": "VoxNexus 31 dili, Index 9B ise 150 dili destekler."
           }
         }
       }
     },
-    "Index 9B поддерживает 149 языков.": {
+    "Index 9B поддерживает 150 языков.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B поддерживает 149 языков."
+            "value": "Index 9B поддерживает 150 языков."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B supports 149 languages."
+            "value": "Index 9B supports 150 languages."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B admite 149 idiomas."
+            "value": "Index 9B admite 150 idiomas."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B 149 dili destekler."
+            "value": "Index 9B 150 dili destekler."
           }
         }
       }
