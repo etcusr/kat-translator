@@ -9,14 +9,88 @@ private final class MLXTranslationFlag: @unchecked Sendable {
     func cancel() { lock.lock(); cancelledValue = true; lock.unlock(); kat_mlx_flag_cancel(pointer) }
     deinit { kat_mlx_flag_free(pointer) }
 }
-private final class MLXPartialReporter {
-    let completed: String
-    let report: @Sendable (String) -> Void
-    let separator: String
+// The bridge delivers callbacks synchronously on the engine queue.
+final class MLXPartialReporter {
+    private var lastPiece: String?
+    private let completed: String
+    private let report: @Sendable (String) -> Void
+    private let separator: String
     init(completed: String, separator: String = " ", report: @escaping @Sendable (String) -> Void) {
         self.completed = completed; self.separator = separator; self.report = report
     }
-    func receive(_ text: String) { report(completed.isEmpty ? text : completed + separator + text) }
+    func receive(_ text: String) {
+        lastPiece = text
+        report(completed.isEmpty ? text : completed + separator + text)
+    }
+    func finish(_ text: String) {
+        // MLX generally streams the final tokens before returning. Only fill a
+        // missing or corrected ending, without comparing the entire document.
+        if lastPiece?.utf8.elementsEqual(text.utf8) != true { receive(text) }
+    }
+}
+enum MLXTranslationPlan {
+    // The target-only template can treat Finnish sentence-initial nouns
+    // as names. Use the same source-aware prompt for budgeting and decoding.
+    static func request(_ text: String, source: SpeechLanguage, target: SpeechLanguage)
+        -> (prefix: String, text: String, suffix: String) {
+        let model = TranslationModel.index9B
+        if source == .lang_fi, target == .english {
+            return ("<|im_start|>user\nTranslate the following text from Finnish into English. Choose word meanings according to context. Output only the translation, without explanations.\n\n",
+                    text, model.suffix)
+        }
+        return model.request(text: text, source: source, target: target)
+    }
+
+    static func prepare(_ text: String, source: SpeechLanguage, target: SpeechLanguage,
+                        candidate: IndexQualityPreparation.Prepared?, smallChunks: Bool,
+                        cancelled: () -> Bool, count: (String, String, String) -> Int) throws
+        -> (whole: IndexQualityPreparation.Prepared?, pieces: [String]) {
+        // For short input the chunk planner and preflight count the same source.
+        // Reuse only the last exact byte sequence within this request.
+        var last: (text: String, count: Int)?
+        var failed = false
+        func sourceTokens(_ input: String) -> Int {
+            if failed || cancelled() { return 0 }
+            if let last, last.text.utf8.elementsEqual(input.utf8) { return last.count }
+            let value = count("", input, "")
+            if value <= 0 { failed = true }
+            last = (input, value)
+            return value
+        }
+        func check() throws {
+            if cancelled() { throw CancellationError() }
+            if failed { throw PipelineError.inference }
+        }
+        func fits(_ request: (prefix: String, text: String, suffix: String)) -> Bool {
+            // The recursive splitter takes a nonthrowing predicate. Stop descending
+            // on cancellation or tokenizer error and propagate it before generation.
+            if cancelled() || failed { return true }
+            let prompt = count(request.prefix, request.text, request.suffix)
+            if prompt <= 0 { failed = true; return true }
+            if cancelled() { return true }
+            guard prompt <= 1536 else { return false }
+            let tokens = sourceTokens(request.text)
+            if cancelled() || failed { return true }
+            return TranslationPreflight.fits(promptTokens: prompt, sourceTokens: tokens)
+        }
+        // Never reapply whole-input preparation to a split fragment.
+        if let candidate, fits(candidate.request) {
+            try check()
+            return (candidate, [text])
+        }
+        try check()
+        let planned = smallChunks
+            ? try TranslationChunks.plan(text, count: sourceTokens, cancelled: cancelled) : [text]
+        var pieces: [String] = []
+        for piece in planned {
+            try check()
+            pieces += try TranslationPreflight.splitPreservingWhitespace(piece) {
+                fits(request($0, source: source, target: target))
+            }
+        }
+        try check()
+        return (nil, pieces)
+    }
 }
 private enum MacGlossaryError: LocalizedError {
     case preparation
@@ -33,7 +107,7 @@ enum MacTranslationOptions {
 final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
     private let queue = DispatchQueue(label: "org.openoffline.translation", qos: .userInitiated)
     private var context: UnsafeMutableRawPointer?
-    private var model: TranslationModel = .index9B
+    private let model: TranslationModel = .index9B
     private var glossaryDocument: (UUID, Bool)? // Accessed only on the serial engine queue.
     private let lock = NSLock()
     private var flag: MLXTranslationFlag?
@@ -47,7 +121,7 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
         guard model == .index9B else { throw PipelineError.modelLoad }
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in queue.async {
             if let old = self.context { kat_mlx_free(old); self.context = nil }
-            self.model = model; self.glossaryDocument = nil
+            self.glossaryDocument = nil
             TranslationMemoryTrace.record("load.start", model: model)
             let start = ProcessInfo.processInfo.systemUptime
             guard let resources = Bundle.main.resourceURL else { c.resume(throwing: PipelineError.modelLoad); return }
@@ -99,44 +173,29 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
                     let prepared = kat_mlx_prepare_glossary(context, useGlossary ? document.text : "", useGlossary ? document.id.uuidString : "", flag.pointer)
                     if prepared == 2 { throw CancellationError() }
                     guard prepared == 0 else { throw MacGlossaryError.preparation }
-                    func fits(_ request: (prefix: String, text: String, suffix: String)) -> Bool {
-                        let count = kat_mlx_count(context, request.prefix, request.text, request.suffix)
-                        guard count > 0 && count <= 1536 else { return false }
-                        // Conservative reserve includes the literal instTrans constraints.
-                        let sourceCount = kat_mlx_count(context, "", request.text, "")
-                        return TranslationPreflight.fits(promptTokens: Int(count), sourceTokens: Int(sourceCount))
-                    }
-                    // Select quality preparation only for the whole input, never a fragment
-                    // split out of quoted text or a table. Fall back to the existing planner.
                     let qualityEnabled = UserDefaults.standard.boolPreference("indexConditionalQuality", fallback: true)
-                    var whole = IndexQualityPreparation.prepare(text.trimmingCharacters(in: .whitespacesAndNewlines),
+                    let candidate = IndexQualityPreparation.prepare(text.trimmingCharacters(in: .whitespacesAndNewlines),
                         model: self.model, source: source, target: target, enabled: qualityEnabled && !useGlossary)
-                    if let candidate = whole, !fits(candidate.request) { whole = nil }
-                    let pieces: [String]
-                    if whole != nil {
-                        pieces = [text]
-                    } else {
-                        let planned = useSmallChunks
-                            ? try TranslationChunks.plan(text, count: { Int(kat_mlx_count(context, "", $0, "")) }, cancelled: { flag.isCancelled }) : [text]
-                        pieces = try planned.flatMap { sourcePiece in try TranslationPreflight.splitPreservingWhitespace(sourcePiece) { input in
-                            fits(self.model.request(text: input, source: source, target: target))
-                        } }
-                    }
-                    var translated: [String] = []; var first: Double?
+                    let plan = try MLXTranslationPlan.prepare(text, source: source, target: target,
+                        candidate: candidate, smallChunks: useSmallChunks, cancelled: { flag.isCancelled },
+                        count: { Int(kat_mlx_count(context, $0, $1, $2)) })
+                    var whole = plan.whole
+                    var fragments = 0, first: Double?
                     var joiner = TranslationJoiner()
-                    var work = TranslationWork(pieces: pieces)
+                    var work = TranslationWork(pieces: plan.pieces)
                     progress(work.progress)
                     while let part = work.current {
+                        if flag.isCancelled { throw CancellationError() }
                         let input = part.trimmingCharacters(in: .whitespacesAndNewlines)
                         if input.isEmpty { joiner.skip(part); work.completeCurrent(); progress(work.progress); continue }
                         var output = [CChar](repeating: 0, count: 65_536); var tokenSeconds = -1.0
                         let callStart = ProcessInfo.processInfo.systemUptime
                         TranslationMemoryTrace.record("translate.start", model: self.model)
-                        let request = whole?.request ?? self.model.request(text: input, source: source, target: target)
+                        let request = whole?.request ?? MLXTranslationPlan.request(input, source: source, target: target)
                         let done = joiner.text, separator = joiner.separator(before: part)
                         let code: Int32
-                        if let partial {
-                            let reporter = MLXPartialReporter(completed: done, separator: separator, report: partial)
+                        let reporter = partial.map { MLXPartialReporter(completed: done, separator: separator, report: $0) }
+                        if let reporter {
                             code = withExtendedLifetime(reporter) {
                                 kat_mlx_run_stream(context, request.prefix, request.text, request.suffix,
                                     flag.pointer, &output, output.count, &tokenSeconds, { text, user in
@@ -161,12 +220,14 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
                         let result = String(cString: output).trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !result.isEmpty else { throw PipelineError.inference }
                         joiner.append(result, for: part)
-                        translated.append(result); work.completeCurrent(); progress(work.progress)
-                        if useSmallChunks { partial?(joiner.text) }
+                        fragments += 1; work.completeCurrent(); progress(work.progress)
+                        if flag.isCancelled { throw CancellationError() }
+                        if useSmallChunks { reporter?.finish(result) }
                     }
-                    guard !translated.isEmpty else { throw PipelineError.noSpeech }
+                    if flag.isCancelled { throw CancellationError() }
+                    guard fragments > 0 else { throw PipelineError.noSpeech }
                     continuation.resume(returning: TranslationResult(text: joiner.text, firstTokenSeconds: first,
-                        processingSeconds: ProcessInfo.processInfo.systemUptime - started, fragments: translated.count))
+                        processingSeconds: ProcessInfo.processInfo.systemUptime - started, fragments: fragments))
                 } catch { continuation.resume(throwing: error) }
             } }
         } onCancel: { flag.cancel() }

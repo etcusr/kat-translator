@@ -12,6 +12,69 @@ private final class MLXPartialProbe: @unchecked Sendable {
 }
 
 final class MacMLXIntegrationTests: XCTestCase {
+    func testFinnishSourceHintIsCountedBeforeGeneration() throws {
+        let text = "Lumi on viisivuotias tyttö."
+        let request = MLXTranslationPlan.request(text, source: .lang_fi, target: .english)
+        XCTAssertTrue(request.prefix.contains("Finnish into English"))
+        XCTAssertEqual(request.text, text)
+        XCTAssertEqual(request.suffix, TranslationModel.index9B.suffix)
+        var prompts: [String] = []
+        _ = try MLXTranslationPlan.prepare(text, source: .lang_fi, target: .english,
+            candidate: nil, smallChunks: true, cancelled: { false }) { prefix, _, _ in
+                if !prefix.isEmpty { prompts.append(prefix) }
+                return 16
+            }
+        XCTAssertEqual(prompts, [request.prefix])
+        for (from, to) in [(SpeechLanguage.lang_fi, SpeechLanguage.russian), (.russian, .english)] {
+            let other = MLXTranslationPlan.request(text, source: from, target: to)
+            XCTAssertEqual(other.prefix, TranslationModel.index9B.prefix(source: from, target: to))
+        }
+    }
+
+    func testStreamingChunkCompletionOnlyFillsMissingOrCorrectedEndings() {
+        let probe = MLXPartialProbe()
+        let first = MLXPartialReporter(completed: "", report: { probe.receive($0) })
+        first.receive("Hello.")
+        first.finish("Hello.")
+        let next = MLXPartialReporter(completed: "Hello.", separator: "\n\n", report: { probe.receive($0) })
+        next.receive("World")
+        next.finish("World!")
+        let silent = MLXPartialReporter(completed: "Hello.\n\nWorld!", report: { probe.receive($0) })
+        silent.finish("Again.")
+        XCTAssertEqual(probe.values, ["Hello.", "Hello.\n\nWorld", "Hello.\n\nWorld!", "Hello.\n\nWorld! Again."])
+    }
+
+    func testPreflightReusesOnlyUnchangedSourceTokens() throws {
+        for input in ["Hello.", "  Hello.\n"] {
+            var sources: [String] = [], prompts = 0
+            let plan = try MLXTranslationPlan.prepare(input, source: .english, target: .russian,
+                candidate: nil, smallChunks: true, cancelled: { false }) { prefix, text, suffix in
+                    if prefix.isEmpty && suffix.isEmpty { sources.append(text) } else { prompts += 1 }
+                    return prefix.count + text.count + suffix.count
+                }
+            XCTAssertEqual(plan.pieces, [input])
+            XCTAssertEqual(prompts, 1)
+            XCTAssertEqual(sources, input == "Hello." ? [input] : [input, "Hello."])
+        }
+    }
+
+    func testPreflightStopsAtCancellationOrTokenizerFailure() {
+        let input = String(repeating: "Test. ", count: 500)
+        for cancel in [true, false] {
+            var calls = 0
+            XCTAssertThrowsError(try MLXTranslationPlan.prepare(input, source: .english, target: .russian,
+                candidate: nil, smallChunks: false, cancelled: { cancel && calls > 0 }) { _, _, _ in
+                    calls += 1
+                    return cancel ? 2000 : -1
+                }) { error in
+                    if cancel { XCTAssertTrue(error is CancellationError) }
+                    else if case PipelineError.inference = error { }
+                    else { XCTFail("Unexpected preflight error: \(error)") }
+                }
+            XCTAssertEqual(calls, 1)
+        }
+    }
+
     func testGlossaryDefaultOffAndSavedChoice() throws {
         let suite = "kat-glossary-default-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -82,6 +145,8 @@ final class MacMLXIntegrationTests: XCTestCase {
         XCTAssertNotNil(routed.firstTokenSeconds)
         let snapshots = partials.values
         XCTAssertFalse(snapshots.isEmpty, "Default Mac Index 9B must deliver partials through routed MLX")
+        XCTAssertEqual(snapshots.last, routed.text)
+        XCTAssertEqual(snapshots.filter { $0 == routed.text }.count, 1, "Do not repeat the last streamed text at the chunk boundary")
         XCTAssertTrue(snapshots.contains { !$0.isEmpty && $0 != routed.text && routed.text.hasPrefix($0) },
                       "At least one genuine partial must precede the final translation")
         try await Task.sleep(nanoseconds: 100_000_000)
@@ -95,6 +160,12 @@ final class MacMLXIntegrationTests: XCTestCase {
             XCTFail("Cancellation from a partial must abort the request")
         } catch is CancellationError { }
         XCTAssertEqual(cancelledPartials.values.count, 1)
+        do {
+            _ = try await backend.translate(text: request.text, source: .russian, target: .english, progress: { update in
+                if update.completedParts == update.totalParts { backend.cancel() }
+            })
+            XCTFail("Cancellation at the final progress update must not return success")
+        } catch is CancellationError { }
         let afterCancel = try await backend.translate(text: request.text, source: .russian, target: .english)
         XCTAssertEqual(afterCancel.text, clean.1)
         XCTAssertEqual(cancelledPartials.values.count, 1, "Reused engine must not call an old request")
