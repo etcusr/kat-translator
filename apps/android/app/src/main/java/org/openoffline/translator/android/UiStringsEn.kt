@@ -155,12 +155,15 @@ internal object UiStringsEn {
         "В избранные: " to "Add to favorites: ",
         "В меню «Поделиться» выберите «Команды» и подтвердите добавление." to "Choose Shortcuts in the share sheet and confirm.",
         "В меню приложения пока %@ языков. Список зависит от выбранной модели. Для Qwen новые направления доступны для пробного перевода. Для речи нужны отдельные модели распознавания и голоса; для камеры — распознавание текста." to "The app currently lists %@ languages for this model. Availability depends on the selected model. New Qwen languages are available for trial translations. Voice mode needs separate recognition and voice models; camera mode needs text recognition.",
+        "В настройках выберите «Перевод» → Kat translator." to "In Settings, choose Translation → Kat translator.",
+        "В основном и быстром окнах Kat переводит речь по частям. Озвучка начнётся после остановки. Работает с локальными моделями при выключенной экономии памяти. На стыках фраз возможны ошибки." to "Kat translates speech in sections in the main and quick windows. Playback starts after you stop recording. Requires local models and memory saving turned off. There may be errors between phrases.",
         "В открывшемся мессенджере выберите чат и вставьте текст сочетанием ⌘V." to "Choose a chat in the messenger, then paste the text with ⌘V.",
         "В открывшемся мессенджере выберите чат и вставьте файл сочетанием ⌘V." to "Choose a chat in the messenger, then paste the file with ⌘V.",
         "В отчёте только показатели и версии, без голоса и текста." to "The report includes only metrics and versions, without voice recordings or text.",
         "В очереди" to "Queued",
         "В пакете отсутствует нужный файл." to "Required file is missing from the package.",
         "В план входит Index 9B. Для работы модели рекомендуется не менее 12 ГБ оперативной памяти." to "This plan includes Index 9B. At least 12 GB of RAM is recommended.",
+        "В поле сообщения разведите три пальца или нажмите «Вставить». Если над клавиатурой появилась подсказка с текстом, коснитесь её." to "Spread three fingers in the message field or tap Paste. If a text suggestion appears above the keyboard, tap it.",
         "В режимах «Авто» и «Онлайн» Kat отправляет в OpenAI текст или выбранное изображение целиком, включая скриншоты. Используются лимиты вашего плана ChatGPT." to "In Auto and Online modes, Kat sends your text or the entire selected image, including screenshots, to OpenAI. Your ChatGPT plan limits apply.",
         "В режиме «Авто» голос переводится на устройстве. Для текста и снимков сначала используется ChatGPT." to "Auto translates speech on this device and tries ChatGPT first for text and photos.",
         "В режиме «Онлайн» Kat отправляет в OpenAI текст, включая готовую расшифровку речи с микрофона, или выбранное изображение целиком. Звук остаётся на устройстве. Используются лимиты вашего плана ChatGPT." to "In Online mode, Kat sends text, including the final microphone transcript, or the entire selected image to OpenAI. Audio stays on your device. Your ChatGPT plan limits apply.",
@@ -177,6 +180,7 @@ internal object UiStringsEn {
         "Версия" to "Version",
         "Виброотклик при нажатии" to "Vibrate on keypress",
         "Вид перевода" to "Translation view",
+        "Видна ли клавиатура на снимке" to "Is the keyboard visible in the screenshot?",
         "Включаю микрофон…" to "Starting microphone…",
         "Включено: %@" to "Enabled: %@",
         "Включите Kat в настройках клавиатур Android и вернитесь сюда." to "Enable Kat in Android’s keyboard settings, then come back here.",
@@ -214,20 +218,22 @@ internal object UiStringsEn {
         "Выберите изображение" to "Choose an image",
         "Выберите исходный язык" to "Choose the source language",
         "Выберите снимок экрана или аудиофайл." to "Choose a screenshot or audio file.",
+        "Выберите текст" to "Choose text",
         "Выберите язык" to "Choose a language",
+    )
+    private fun part2() = mapOf(
         "Выберите язык текста на изображении." to "Select the language of the image text.",
         "Выберите языки и нажмите «Перевести»." to "Choose the languages and tap Translate.",
         "Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже." to "Choose your languages. Shared models are downloaded once. You can add more later.",
         "Выбирать язык вручную" to "Choose language manually",
         "Выбор другой модели освобождает память предыдущей. Скачанные файлы остаются на телефоне; удалить их можно отдельной кнопкой ниже." to "Choosing another model frees the previous model's memory. Downloaded files stay on your phone; use the buttons below to delete them.",
-    )
-    private fun part2() = mapOf(
         "Выбрана" to "Selected",
         "Выбранная модель распознавания не поддерживает исходный язык." to "The selected recognizer does not support the source language.",
         "Выбрано" to "Selected",
         "Выбрать исходный язык" to "Choose source language",
         "Выбрать клавиатуру" to "Choose keyboard",
         "Выбрать направления" to "Choose directions",
+        "Выбрать ответ из записи" to "Choose a reply from audio",
         "Выбрать раскладку" to "Choose a layout",
         "Выбрать скорость" to "Choose speed",
         "Выбрать снимок без быстрой команды" to "Choose a screenshot without a shortcut",
@@ -274,11 +280,15 @@ internal object UiStringsEn {
         "Далее" to "Next",
         "Данные обновляются раз в секунду, пока открыт этот раздел. Пик памяти относится только к текущему просмотру." to "Values update every second while this section is open. Peak memory covers only this viewing session.",
         "Две колонки" to "Two columns",
+        "Действия Kat" to "Kat actions",
         "Деловой" to "Business",
         "Диагностика" to "Diagnostics",
         "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчёта происходит только через выбранное вами действие «Поделиться»." to "A diagnostic report is created at your request and contains performance metrics and model versions, without text or audio. The report is sent only when you choose a Share action.",
         "Диктовка" to "Dictation",
+        "Диктовка до 10 минут" to "Dictate for up to 10 minutes",
         "Диктовка и перевод" to "Dictation and translation",
+        "Диктовка на русском" to "Russian dictation",
+        "Диктуйте до 10 минут. Коснитесь экрана, чтобы остановить запись. Kat-RU скопирует русский текст без перевода на две минуты." to "Dictate for up to 10 minutes. Tap to stop. Kat-RU copies the Russian transcript for two minutes without translating it.",
         "Длинная незаконченная фраза будет обработана после остановки." to "The long unfinished phrase will be processed after recording stops.",
         "Для OmniVoice сейчас недостаточно памяти. Выберите более лёгкий голос или закройте другие приложения." to "There is not enough memory for OmniVoice right now. Choose a lighter voice or close other apps.",
         "Для быстрого просмотра нужен VoxNexus. Откройте снимок в Kat, чтобы выбрать другой переводчик." to "Quick Look needs VoxNexus. Open the screenshot in Kat to use another translator.",
@@ -294,6 +304,7 @@ internal object UiStringsEn {
         "Для озвучки оригинала выберите язык." to "Select the source language to read the original.",
         "Для озвучки скачайте голос в настройках. Перевод доступен без него." to "Download a voice in Settings to hear translations. Text translation is available without it.",
         "Для остальных языковых пар или ручного выбора." to "For other language pairs or when selected manually.",
+        "Для ответа сразу на русском или с переводом добавьте Kat-chat. Kat-RU всегда копирует только русский текст." to "Add Kat-chat to choose Russian or a translation in the chat. Kat-RU always copies just the Russian text.",
         "Для перевода области экрана разрешите запись экрана в настройках macOS." to "Allow Screen Recording in macOS settings to translate a screen region.",
         "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT." to "Kat uses VoxNexus for supported pairs. Other pairs require Index 9B or online translation with ChatGPT.",
         "Для поддерживаемых языков используется автоматически: латиница, китайский, японский, корейский и деванагари. Отдельная загрузка не нужна." to "Used automatically for supported languages: Latin, Chinese, Japanese, Korean and Devanagari. No additional download needed.",
@@ -311,7 +322,10 @@ internal object UiStringsEn {
         "Для этой пары не установлена модель перевода. Откройте «Настроить языки и загрузку»." to "No translation model is installed for this pair. Open language setup.",
         "До готовности текста: %@" to "Time to text: %@",
         "До запуска озвучки" to "Until playback starts",
+    )
+    private fun part3() = mapOf(
         "Добавить" to "Add",
+        "Добавьте подписанную команду Kat-chat из тестовой сборки." to "Add the signed Kat-chat shortcut from the test build.",
         "Добавьте ⌘, ⌃ или ⌥, чтобы не мешать вводу текста." to "Add ⌘, ⌃ or ⌥ to avoid interfering with typing.",
         "Дождитесь перевода предыдущего снимка." to "Wait for the previous screenshot to finish translating.",
         "Дополнительно" to "Additional options",
@@ -322,8 +336,6 @@ internal object UiStringsEn {
         "Доступ к выделению" to "Access to selected text",
         "Доступ разрешён" to "Access granted",
         "Доступна версия Kat %@" to "Kat %@ is available",
-    )
-    private fun part3() = mapOf(
         "Доступно обновление" to "Update available",
         "Доступные языки" to "Available languages",
         "Дружелюбный" to "Friendly",
@@ -374,6 +386,10 @@ internal object UiStringsEn {
         "Заменить текущий текст?" to "Replace the current text?",
         "Замеров: %@" to "Measurements: %@",
         "Запас до лимита приложения — не свободная RAM телефона. Строка «В RAM, включая файлы» также учитывает загруженные файловые страницы весов; они могут быть общими или вытесняться системой. Эти два показателя RAM не складываются. Пик измеряется только при открытом экране, данные обновляются раз в секунду." to "The app's memory headroom is not the phone's free RAM. Resident RAM also includes loaded model file pages, which may be shared or reclaimed by the system. Do not add these two RAM values together. The peak is measured only while this screen is open; values update every second.",
+        "Записать ответ в чате" to "Record a chat reply",
+        "Записывать через «Команды»" to "Record with Shortcuts",
+        "Запись" to "Recording",
+        "Запись завершена" to "Recording finished",
         "Запись на паузе" to "Recording paused",
         "Запись оригинала" to "Original recording",
         "Запись остановится по лимиту или после выбранной паузы без речи. Настройки сохраняются сразу и действуют со следующей записи." to "Recording stops at the time limit or after the selected silence interval. Changes are saved immediately and apply to the next recording.",
@@ -408,6 +424,8 @@ internal object UiStringsEn {
         "Использовать для распознавания" to "Use for recognition",
         "Использовать открытый OCR" to "Use open-source OCR",
         "Использовать этот голос" to "Use this voice",
+    )
+    private fun part4() = mapOf(
         "Исправлять дату и время" to "Correct date and time",
         "Исправляю перспективу…" to "Correcting perspective…",
         "История и отчёты" to "History and reports",
@@ -424,8 +442,6 @@ internal object UiStringsEn {
         "Как в Kat" to "Same as Kat",
         "Как в системе" to "System default",
         "Как и любая клавиатура, Kat имеет доступ к тому, что вы вводите. Для перевода Kat читает выделение или весь черновик только по нажатию. В полях пароля диктовка и перевод отключены." to "Like any keyboard, Kat can see what you type. It only reads your selection or the whole draft for translation when you tap a translation button. Dictation and translation are off in password fields.",
-    )
-    private fun part4() = mapOf(
         "Как пользоваться горячими клавишами" to "How to use keyboard shortcuts",
         "Как поставить значок Kat" to "How to use the Kat icon",
         "Как произнести" to "Pronunciation",
@@ -440,8 +456,10 @@ internal object UiStringsEn {
         "Клавиатура Kat" to "Kat keyboard",
         "Клавиатура Kat включена" to "Kat keyboard is enabled",
         "Клавиатура работает на устройстве. Для диктовки и перевода скачайте в Kat модели выбранных языков." to "The keyboard runs on your device. Download speech and translation models for your chosen languages in Kat.",
+        "Кнопка действия · Kat-preview" to "Action Button · Kat-preview",
         "Кнопка действия и другие команды" to "Action button and other shortcuts",
         "Кнопка микрофона" to "Microphone button",
+        "Когда Kat записывает звук, в черновике видны последние слова и перевод законченных фраз. Нужны доступ к микрофону и эфиры активности. Если звук записывают «Команды», текст появится после остановки." to "When Kat records, the draft shows your latest words and translates completed phrases. Allow microphone access and Live Activities. When Shortcuts records, the text appears after you stop.",
         "Когда нужен интернет" to "When internet access is needed",
         "Команда воспроизводит последний готовый текстовый или голосовой перевод текущего сеанса, если голос уже установлен. Она не включает микрофон." to "The shortcut speaks the last completed text or voice translation in this session if a voice is installed. It does not activate the microphone.",
         "Команда меняет направление как кнопка со стрелками. Если Kat занята, дождитесь завершения текущей работы и закрытия камеры." to "The shortcut changes direction like the arrow button. If Kat is busy, wait for the current task to finish and close the camera.",
@@ -508,6 +526,8 @@ internal object UiStringsEn {
         "На основной язык" to "To primary language",
         "На паузе" to "Paused",
         "На снимке не найден текст." to "No text found in the screenshot.",
+    )
+    private fun part5() = mapOf(
         "На этом устройстве" to "On this device",
         "На язык" to "To",
         "Наведите камеру на текст" to "Point the camera at text",
@@ -526,12 +546,12 @@ internal object UiStringsEn {
         "Нажмите новое сочетание клавиш" to "Press a new keyboard shortcut",
         "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана." to "Press the shortcut and drag around the text. Screen Recording permission is needed to capture the area.",
         "Назад" to "Back",
-    )
-    private fun part5() = mapOf(
         "Название или код языка" to "Language name or code",
+        "Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски до 10 минут. Нажмите «Стоп» и выберите, что скопировать — русский текст или перевод. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана." to "Assign Kat-chat to the Action button. Open the keyboard in a chat, hold the button and speak Russian for up to 10 minutes. Tap Stop, then choose whether to copy the Russian text or the translation. The copy stays on this device for two minutes. With the keyboard closed, a screen translation opens.",
         "Настроить в macOS…" to "Set up in macOS…",
         "Настроить языки и загрузку" to "Set up languages and downloads",
         "Настройки" to "Settings",
+        "Настройки iPhone → Кнопка действия" to "iPhone Settings → Action Button",
         "Настройки клавиатуры" to "Keyboard settings",
         "Настройки распознавания" to "Recognition settings",
         "Настройки сети" to "Network settings",
@@ -608,6 +628,8 @@ internal object UiStringsEn {
         "Не удалять по возрасту" to "Never delete by age",
         "Не установлено" to "Not installed",
         "Небезопасный путь в архиве" to "Unsafe archive path",
+    )
+    private fun part6() = mapOf(
         "Неверная папка архива" to "Invalid archive directory",
         "Неверный размер файла" to "Invalid file size",
         "Недопустимый путь файла" to "Invalid file path",
@@ -628,9 +650,8 @@ internal object UiStringsEn {
         "Нет речи. Попробуйте ещё раз." to "No speech detected. Try again.",
         "Нет связи с ChatGPT. Проверьте подключение." to "Cannot reach ChatGPT. Check your connection.",
         "Нет совместимой проверенной модели распознавания. Откройте быструю настройку." to "No compatible qualified recognition model. Open Quick Setup.",
-    )
-    private fun part6() = mapOf(
         "Нет текста. Проверьте выделение или длину черновика (до 4096 знаков)." to "No text. Check the selection or draft length (up to 4096 characters).",
+        "Нет, спасибо" to "No thanks",
         "Ни одна модель не прошла проверку качества." to "No model passed the quality check.",
         "Новая версия %@ (%@)" to "New version %@ (%@)",
         "Новая строка" to "New line",
@@ -709,6 +730,8 @@ internal object UiStringsEn {
         "Отключить" to "Disable",
         "Откройте настройки клавиатуры вручную в настройках Android." to "Open keyboard settings manually in Android settings.",
         "Откройте файл или вставьте изображение из буфера обмена." to "Open a file or paste an image from the clipboard.",
+    )
+    private fun part7() = mapOf(
         "Открываю запись…" to "Opening recording…",
         "Открываю изображение…" to "Opening image…",
         "Открытые компоненты и модели" to "Open components and models",
@@ -721,6 +744,7 @@ internal object UiStringsEn {
         "Открыть в «Моделях»" to "Open in Models",
         "Открыть изображение" to "Open image",
         "Открыть изображение…" to "Open image…",
+        "Открыть настройки" to "Open Settings",
         "Открыть настройки Android" to "Open Android settings",
         "Открыть настройки доступа…" to "Open permission settings…",
         "Открыть приложения по умолчанию" to "Open Default Apps",
@@ -730,8 +754,6 @@ internal object UiStringsEn {
         "Отмена…" to "Cancelling…",
         "Отменено" to "Cancelled",
         "Отменить" to "Cancel",
-    )
-    private fun part7() = mapOf(
         "Отменить всё" to "Cancel all",
         "Отменить скачивание" to "Cancel download",
         "Отменить текущую загрузку?" to "Cancel this download batch?",
@@ -751,6 +773,7 @@ internal object UiStringsEn {
         "Очистить оригинал" to "Clear original",
         "Очистить перевод" to "Clear translation",
         "Очистить перевод снимка" to "Clear photo translation",
+        "Очистить поиск" to "Clear search",
         "Ошибка" to "Error",
         "Ошибка обработки" to "Processing failed",
         "Ошибка обработки записи. Попробуйте снова." to "Could not process the recording. Try again.",
@@ -784,6 +807,7 @@ internal object UiStringsEn {
         "Перевести голосовое сообщение в Kat" to "Translate Voice Message in Kat",
         "Перевести из буфера" to "Translate from clipboard",
         "Перевести область экрана" to "Translate screen region",
+        "Перевести ответ с русского" to "Translate reply from Russian",
         "Перевести снимок без открытия Kat" to "Translate Screenshot Without Opening Kat",
         "Перевести снимок через ChatGPT" to "Translate image with ChatGPT",
         "Перевести снимок экрана в Kat" to "Translate Screenshot in Kat",
@@ -797,15 +821,20 @@ internal object UiStringsEn {
         "Перевод и ChatGPT" to "Translation and ChatGPT",
         "Перевод изображения" to "Image translation",
         "Перевод на устройстве" to "On-device translation",
+        "Перевод недоступен. Можно скопировать русский текст." to "Translation unavailable. You can copy the Russian text.",
         "Перевод обновляется при изменении текста" to "Translation updates when the text changes",
         "Перевод поверх снимка" to "Translate over the screenshot",
         "Перевод появится после остановки записи." to "Translation will appear when you stop recording.",
         "Перевод снимка" to "Photo translation",
         "Перевод снимка готов" to "Photo translation is ready",
         "Перевод экрана" to "Screen translation",
+        "Перевод → Kat translator" to "Translation → Kat translator",
         "Перевод: %@" to "Translation: %@",
         "Переводить во время записи" to "Translate during recording",
         "Переводить по частям" to "Translate in parts",
+    )
+    private fun part8() = mapOf(
+        "Переводчик по умолчанию" to "Default translation app",
         "Перевожу" to "Translating",
         "Перевожу надписи…" to "Translating text…",
         "Перевожу часть %@ из %@" to "Translating part %@ of %@",
@@ -832,8 +861,6 @@ internal object UiStringsEn {
         "Подготовить выбранную скачанную модель при открытии приложения. В режиме экономии памяти перевод загружается только перед запросом." to "Prepare the selected downloaded model when opening the app. In memory-saving mode, the translation model loads only when needed.",
         "Подготовить микрофон" to "Prepare microphone",
         "Подготовить модель" to "Prepare model",
-    )
-    private fun part8() = mapOf(
         "Подготовить отчёт" to "Prepare report",
         "Подготовить перевод" to "Prepare translation",
         "Подготовка аудио…" to "Preparing audio…",
@@ -907,6 +934,8 @@ internal object UiStringsEn {
         "Приложение использует открытые компоненты, включая whisper.cpp, llama.cpp, sherpa-onnx и ONNX Runtime. У программных компонентов, моделей и голосов разные лицензии; некоторые веса имеют ограничения, в том числе на коммерческое использование. Открытость исходного кода не означает одинаковые условия для всех моделей и не гарантирует точность результата." to "The app uses open components including whisper.cpp, llama.cpp, sherpa-onnx and ONNX Runtime. Software components, models and voices have different licenses; some weights have restrictions, including on commercial use. Open source does not imply identical terms for all models or guarantee accurate results.",
         "Принимаю условия Gemma для модели перевода" to "I accept the Gemma terms for the translation model",
         "Принимаю условия VoxNexus и Gemma" to "I accept the VoxNexus and Gemma terms",
+    )
+    private fun part9() = mapOf(
         "Приостановить запись" to "Pause recording",
         "Приостановить озвучку" to "Pause playback",
         "Приостановить скачивание" to "Pause download",
@@ -934,8 +963,6 @@ internal object UiStringsEn {
         "Проверка скорости и качества" to "Test speed and quality",
         "Проверка устройства" to "Device check",
         "Проверка целостности не пройдена. Скачайте модель заново." to "Integrity verification failed. Download the model again.",
-    )
-    private fun part9() = mapOf(
         "Проверка целостности…" to "Verifying integrity…",
         "Проверьте адрес или номер в переводе." to "Check the address or number in the translation.",
         "Проверьте числа, время, валюту и единицы измерения." to "Check numbers, times, currencies and units.",
@@ -1009,6 +1036,8 @@ internal object UiStringsEn {
         "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Speech recognition, speech playback, and image translation may support fewer languages.",
         "Распознавание речи: скачайте пакет Meta" to "Speech recognition: download the Meta package",
         "Распознавание текста" to "Text recognition",
+    )
+    private fun part10() = mapOf(
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "Camera text recognition is not available for this language yet. Choose another source language or use text or voice mode.",
         "Распознавание этого языка камерой пока не подключено. Используйте текстовый режим." to "Camera text recognition is not available for this language yet. Use text mode.",
         "Распознавание: %@ · Перевод: %@ · Всего: %@" to "Recognition: %@ · Translation: %@ · Total: %@",
@@ -1036,9 +1065,8 @@ internal object UiStringsEn {
         "Речь не обнаружена. Попробуйте снова." to "No speech detected. Try again.",
         "Речь не распознана." to "No speech recognized.",
         "Речь не распознана. Попробуйте ещё раз." to "Speech could not be recognized. Try again.",
-    )
-    private fun part10() = mapOf(
         "Речь распознаётся на устройстве. В ChatGPT отправляется только текст." to "Speech is recognized on your device. Only text is sent to ChatGPT.",
+        "Русская диктовка без перевода" to "Russian dictation without translation",
         "Русский" to "Russian",
         "Русский голос · Denis" to "Russian voice · Denis",
         "Русский голос · Irina" to "Russian voice · Irina",
@@ -1056,6 +1084,7 @@ internal object UiStringsEn {
         "Сверьте с оригиналом сумму, валюту, вес или время." to "Check the amount, currency, weight or time against the original.",
         "Свёрнуто" to "Collapsed",
         "Сделайте или выберите снимок для отправки в ChatGPT." to "Take or select a picture to send to ChatGPT.",
+        "Сделать Kat переводчиком по умолчанию?" to "Make Kat your default translation app?",
         "Сейчас выполняется другая операция. Дождитесь её завершения и повторите." to "Another operation is in progress. Wait for it to finish and try again.",
         "Сейчас: " to "Current: ",
         "Сервер вернул HTTP %@" to "Server returned HTTP %@",
@@ -1109,11 +1138,14 @@ internal object UiStringsEn {
         "Скрыть пояснения" to "Hide details",
         "Слишком большой объём данных для онлайн-перевода." to "The content is too large for online translation.",
         "Слишком много перенаправлений" to "Too many redirects",
+    )
+    private fun part11() = mapOf(
         "Слишком много файлов в архиве" to "Too many archive entries",
         "Слова без словарного произношения и числа оставлены в оригинале." to "Words without dictionary pronunciations and numbers are left unchanged.",
         "Слушаю…" to "Listening…",
         "Слышу звук" to "Sound detected",
         "Слышу речь" to "Speech detected",
+        "Смахните до «Быстрой команды» и выберите Kat-preview. Удерживайте кнопку для перевода экрана." to "Swipe to Shortcut and choose Kat-preview. Hold the button to translate the screen.",
         "Сменить направление" to "Reverse direction",
         "Сменить раскладку" to "Switch layout",
         "Сначала выделите текст в другом приложении." to "First select text in another app.",
@@ -1121,6 +1153,7 @@ internal object UiStringsEn {
         "Сначала скачайте модель перевода в разделе «Модели»." to "Download a translation model from Models first.",
         "Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера." to "Copy the text (⌘C), then press the shortcut to translate it from the clipboard.",
         "Снимаю…" to "Taking photo…",
+        "Снимок в Kat" to "Screenshot in Kat",
         "Снимок области экрана" to "Screen region capture",
         "Снимок переводится на устройстве через VoxNexus. Результат откроется поверх приложения." to "VoxNexus translates the screenshot on your device. The result appears over the app you’re using.",
         "Снимок экрана" to "Screenshot",
@@ -1138,8 +1171,6 @@ internal object UiStringsEn {
         "Сохранить" to "Save",
         "Сохранить настройки хранения" to "Save retention settings",
         "Сохранить перевод…" to "Save translation…",
-    )
-    private fun part11() = mapOf(
         "Сохранить файл…" to "Save file…",
         "Сохранять аудио переводов" to "Save translation audio",
         "Сохранять изображения с переводом" to "Save translated images",
@@ -1209,6 +1240,8 @@ internal object UiStringsEn {
         "Уместить изображение" to "Fit image",
         "Управление записью" to "Recording controls",
         "Условия VoxNexus и Gemma" to "VoxNexus and Gemma terms",
+    )
+    private fun part12() = mapOf(
         "Условия использования модели" to "Model terms of use",
         "Установите %@ в разделе «Модели»." to "Install %@ in Models.",
         "Установите Index в разделе «Модели»." to "Install Index in Models.",
@@ -1240,13 +1273,12 @@ internal object UiStringsEn {
         "Хранилище: всего" to "Storage: total",
         "Хранилище: свободно" to "Storage: free",
         "Хранить %@ дней" to "Keep for %@ days",
-    )
-    private fun part12() = mapOf(
         "Хранить аудиофайлов" to "Audio files to keep",
         "Хранить изображений" to "Images to keep",
         "Хранить переводов" to "Translations to keep",
         "Часть выбранных языков доступна только в Qwen. Качество этих направлений экспериментальное." to "Some selected languages are available only in Qwen. Translation quality for these languages is experimental.",
         "Часть направлений пока устанавливается только вручную." to "Some directions can only be installed manually for now.",
+        "Черновик ответа" to "Reply draft",
         "Число абзацев изменилось. На изображении показан перевод до правки." to "Paragraph count changed. The image shows the original translation.",
         "Число языков заявлено авторами моделей. Для выбранной модели в приложении доступны %@; озвучка и камера имеют отдельные ограничения." to "Language counts are published by the model authors. This app offers %@ for the selected model; speech playback and camera recognition have separate limits.",
         "Число языков заявлено авторами моделей. Озвучка и камера имеют отдельные ограничения." to "Language coverage is reported by model authors. Speech and camera have separate limitations.",
@@ -1254,11 +1286,13 @@ internal object UiStringsEn {
         "Читаю аудиофайл…" to "Reading audio file…",
         "Чтение аудиофайла…" to "Reading audio file…",
         "Что нового" to "What's new",
+        "Что умеют команды Kat" to "What Kat shortcuts do",
         "Чтобы заменить выделение, подтвердите действие в окне перевода." to "To replace the selection, confirm in the translation panel.",
         "Чтобы использовать одно сочетание с выделением и без него, создайте команду «Быстрый перевод в Kat», передайте входные данные типа «Текст» и выберите «Продолжить», если входных данных нет. Назначьте сочетание в «Командах» вместо сочетания службы." to "For one shortcut with or without a selection, create a shortcut using Quick translation in Kat, pass Text as input, and choose Continue when there is no input. Assign the keyboard shortcut in Shortcuts instead of Services.",
         "Экономия памяти" to "Memory-saving mode",
         "Экономный режим" to "Economy mode",
         "Экономный режим · tinyasr" to "Economy mode · tinyasr",
+        "Экран или ответ" to "Screen or reply",
         "Экспериментально" to "Experimental",
         "Экспериментальный балийский голос для текста латиницей и некоммерческого использования. Произношение пока не проверено носителем языка." to "Experimental Balinese voice for Latin-script text and noncommercial use. Pronunciation has not been reviewed by a native speaker yet.",
         "Экспериментальный голос. Синтез проверен; произношение пока не проверено носителем языка." to "Experimental voice. Synthesis tested; pronunciation has not yet been reviewed by a native speaker.",

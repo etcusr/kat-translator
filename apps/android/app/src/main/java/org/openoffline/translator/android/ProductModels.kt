@@ -275,7 +275,7 @@ internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,lan
     val states by state.packages.states.collectAsState()
     val restored by state.packages.restored.collectAsState()
     val download=rememberDownload(state)
-    val plan=state.setupPlan(state.languageSetup.withActivePair(state.source,state.target));val progress=plan.summary(states)
+    val plan=state.setupPlan(state.languageSetup.withActivePair(state.pairSource,state.target));val progress=plan.summary(states)
     val catalog=state.packages.catalog
     // The recognition settings link shows just the speech packages, with the same actions.
     val speech = listOf(FluidExperimentPackage.BACKEND, "tinyasr", "whisper", "gigaam", "parakeet", "coreml").flatMap { backend ->
@@ -424,14 +424,21 @@ internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,lan
     DisposableEffect(state) { onDispose { state.stopPreview() } }
     val states by state.packages.states.collectAsState();val restored by state.packages.restored.collectAsState()
     val download=rememberDownload(state);val plan=state.voiceDownloadPlan();val progress=plan.summary(states)
-    val voices=state.packages.catalog.filter { it.category==PackageCategory.VOICE }
+    val byLanguage = state.voicesByLanguage
     // Voice coverage is independent of translation; Balinese remains a standalone voice.
-    val languages=(IndexLanguages.all.map { it.id }+voices.flatMap { it.languages }).distinct().filter { language -> voices.any { it.supports(language) } }
+    val languages = remember(byLanguage) {
+        (IndexLanguages.all.map { it.id } + byLanguage.keys).distinct().filter { it in byLanguage }
+    }
     val scroll=rememberLazyListState()
     LaunchedEffect(initialLanguage,languages) { languages.indexOfFirst { it==initialLanguage }.takeIf { it>=0 }?.let { scroll.scrollToItem(it+1) } }
     LazyColumn(Modifier.fillMaxSize().testTag("voices.list"),state=scroll,contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
         item { Group(tr("Все языки")) {
-            val ready=languages.count { lang -> val selected=voices.firstOrNull { it.id==state.selectedVoice(lang) && it.supports(lang) } ?: voices.first { it.supports(lang) };states[selected.id]?.phase==PackagePhase.INSTALLED }
+            val ready = languages.count { lang ->
+                val options = byLanguage.getValue(lang)
+                val id = state.selectedVoice(lang)
+                val selected = options.firstOrNull { it.id == id } ?: options.first()
+                states[selected.id]?.phase == PackagePhase.INSTALLED
+            }
             Text(tr("Готово языков: %@ из %@", "Languages ready: %@ of %@", (ready), (languages.size)),modifier=Modifier.testTag("voices.coverage"))
             if(progress.busy) { CatProgress(progress.fraction);Note(bytes(progress.receivedBytes)+tr(" из ")+bytes(progress.totalBytes));TextButton(contentPadding=GroupActionPadding,onClick={plan.ids.forEach(state.packages::pause)}) { Text(tr("Приостановить скачивание голосов")) } }
             else if(!progress.ready) { TextButton(contentPadding=GroupActionPadding,onClick={download(plan.ids)},enabled=restored,modifier=Modifier.testTag("voices.downloadAll")) { Text(tr("Скачать недостающие голоса")) };Note(bytes(progress.remainingBytes)) }
@@ -441,7 +448,7 @@ internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,lan
             }
             ErrorText(state)
         } }
-        items(languages,key={it}) { language -> Group(if(language=="ban")tr("Балийский","Balinese") else IndexLanguages.byId[language]?.let { state.languageName(it.id) } ?: language) { voices.filter { it.supports(language) }.forEach { PackagePanel(state,it,states[it.id],download,language) } } }
+        items(languages,key={it}) { language -> Group(if(language=="ban")tr("Балийский","Balinese") else IndexLanguages.byId[language]?.let { state.languageName(it.id) } ?: language) { byLanguage.getValue(language).forEach { PackagePanel(state,it,states[it.id],download,language) } } }
         item { Note(tr("Голос скачивается только по нажатию. Образец создан этой же моделью заранее; время синтеза на вашем телефоне измеряется отдельно.")) }
     }
 }
@@ -625,7 +632,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         state.enterCalibrationSetup()
         onDispose {state.leaveCalibrationSetup()}
     }
-    var setup by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.listSaver(save={listOf(it.primaryId,it.targetIds.joinToString(","),it.recognition,it.speech,it.extraPrimaryIds.joinToString(","))},restore={PackageLanguageSetup(it[0] as String,(it[1] as String).split(",").filter { id -> id.isNotEmpty() },it[2] as Boolean,it[3] as Boolean,(it[4] as String).split(",").filter { id -> id.isNotEmpty() })})) { mutableStateOf(state.languageSetup.forSelectedPair(state.cameraSource,state.target)) }
+    var setup by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.listSaver(save={listOf(it.primaryId,it.targetIds.joinToString(","),it.recognition,it.speech,it.extraPrimaryIds.joinToString(","))},restore={PackageLanguageSetup(it[0] as String,(it[1] as String).split(",").filter { id -> id.isNotEmpty() },it[2] as Boolean,it[3] as Boolean,(it[4] as String).split(",").filter { id -> id.isNotEmpty() })})) { mutableStateOf(state.languageSetup.forSelectedPair(state.pairSource.takeUnless { id -> id=="auto" } ?: state.cameraSource,state.target)) }
     var started by rememberSaveable { mutableStateOf(false) }
     val states by state.packages.states.collectAsState();val restored by state.packages.restored.collectAsState()
     // Auto assembles translation by device class; an explicit choice is downloaded as selected.

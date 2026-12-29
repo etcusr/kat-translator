@@ -22,6 +22,51 @@ class VoxStreamingFlowTest {
     @get:Rule val environment=UiTestEnvironment.wrap(ui)
     private val inst=InstrumentationRegistry.getInstrumentation()
     private fun report(value:String)=inst.sendStatus(0,Bundle().apply { putString("stream","\n$value\n") })
+    @Test fun autoUsesTheDetectedLanguageAndForgetsItOnEdit() {
+        assumeTrue(android.os.Build.HARDWARE=="ranchu" && inst.targetContext.packageName.endsWith(".acceptance") &&
+            InstrumentationRegistry.getArguments().getString("syntheticVoxStreaming")=="1")
+        val state=ui.runOnIdle { ViewModelProvider(ui.activity)[TranslatorState::class.java] }
+        ui.waitUntil(60_000) { state.packages.restored.value && !state.busy }
+        assumeTrue(state.packages.installedPath(PackageCatalog.INDEX_ID)==null)
+        val russian="Поезд отправляется завтра в десять утра."
+        ui.runOnIdle {
+            assertEquals(PlanMode.OFFLINE,state.planMode)
+            state.mode="text"
+            state.changeTwoWay(false)
+            state.changeAutomaticSpeech(false)
+            state.setHistory(false)
+            state.selectTranslation(AUTO_TRANSLATION)
+            state.source="ru";state.target="en"
+            state.chooseLanguage("fi",true)
+            assertNull(state.resolvedPairModel)
+            state.chooseLanguage("auto",true)
+            assertEquals("vox",state.resolvedPairModel)
+            state.input=russian
+            state.translate()
+        }
+        ui.waitUntil(30_000) { !state.busy }
+        ui.runOnIdle {
+            assertEquals("ru",state.detectedSource)
+            assertTrue(state.output.contains("train",ignoreCase=true))
+            state.input="Juna lähtee huomenna aamulla kello kymmenen. Tulen asemalle hyvissä ajoin."
+            state.translate()
+        }
+        ui.waitUntil(30_000) { !state.busy }
+        ui.runOnIdle {
+            assertEquals("fi",state.detectedSource)
+            assertEquals("index",state.effectiveModel)
+            assertEquals(listOf(PackageCatalog.INDEX_ID),state.missingPackage?.ids)
+            state.mode="voice"
+            assertNull(state.detectedSource)
+            state.mode="text"
+            assertEquals("fi",state.detectedSource)
+            state.input=russian
+            assertNull(state.detectedSource)
+            assertNull(state.missingPackage)
+            assertEquals("vox",state.resolvedPairModel)
+        }
+    }
+
     @Test fun nativeAndRealLongTextWorkspaceStreamWithoutChangingOutput() {
         assumeTrue(android.os.Build.HARDWARE=="ranchu" && inst.targetContext.packageName.endsWith(".acceptance") &&
             InstrumentationRegistry.getArguments().getString("syntheticVoxStreaming")=="1")
@@ -73,6 +118,17 @@ class VoxStreamingFlowTest {
             assertEquals(baseline,state.output)
         }
         ui.onNodeWithTag("text.translation.text",useUnmergedTree=true).performScrollTo().assertTextEquals(baseline)
+        ui.runOnIdle {
+            state.translate()
+            assertTrue(state.busy)
+            state.input="A new draft"
+        }
+        ui.waitUntil(30_000) { !state.busy }
+        ui.runOnIdle {
+            assertEquals("A new draft",state.input)
+            assertNull(state.provisionalTextPreview)
+            assertTrue(state.output.isEmpty())
+        }
         report("ANDROID_VOX_STREAM_NATIVE_AND_REAL_WORKSPACE_PASS")
     }
 }

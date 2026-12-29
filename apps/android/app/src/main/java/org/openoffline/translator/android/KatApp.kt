@@ -65,6 +65,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.openoffline.translator.inference.OfflineMedia
 import org.openoffline.translator.android.packages.*
@@ -452,11 +453,11 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                     LanguageButton(state.target,false,Modifier.fillMaxWidth(),enabled) { open("target") }
                 }
                 GlyphButton("swap",tr("Поменять языки местами"),"language.swap",
-                    if(camera)enabled else !state.recording,size=swapSize) { state.swap() }
+                    enabled,size=swapSize) { state.swap() }
             } else {
                 LanguageButton(state.currentSource,true,Modifier.weight(1f),enabled) { open("source") }
                 GlyphButton("swap",tr("Поменять языки местами"),"language.swap",
-                    if(camera)enabled else !state.recording,size=swapSize) { state.swap() }
+                    enabled,size=swapSize) { state.swap() }
                 LanguageButton(state.target,false,Modifier.weight(1f),enabled) { open("target") }
             }
         }
@@ -464,16 +465,17 @@ internal fun shareFile(context:Context,file:File,mime:String) {
 }
 @Composable private fun LanguageControls(state:TranslatorState,open:(String)->Unit) {
     LanguagePairControls(state,open)
+    val quality = state.qualitySwitch
     AdditionalTranslationOptions("translation.additional", activeTwoWay = state.dialog != null,
         activeSpeech = state.automaticSpeech,
-        activeQuality = state.qualitySwitch.visible && state.qualitySwitch.checked,
+        activeQuality = quality.visible && quality.checked,
         activeTone = state.effectiveTranslationTone.takeUnless { it==TranslationTone.NATURAL }) {
         if (state.currentSource != "auto") ToggleRow(tr("Перевод в обе стороны"), state.twoWay,
             enabled = !state.busy && !state.recording, tag = "language.twoWay", action = state::changeTwoWay)
         ToggleRow(tr("Автоматически озвучивать"), state.automaticSpeech,
             tag = "language.automaticSpeech", action = state::changeAutomaticSpeech)
-        if(state.qualitySwitch.visible) ToggleRow(tr("Более точный перевод"),state.qualitySwitch.checked,
-            enabled=state.qualitySwitch.enabled,tag="translation.highAccuracy",action=state::changeTranslationAccuracy)
+        if(quality.visible) ToggleRow(tr("Более точный перевод"),quality.checked,
+            enabled=quality.enabled,tag="translation.highAccuracy",action=state::changeTranslationAccuracy)
         if(state.planMode==PlanMode.ONLINE) TranslationTonePicker(state,"translation.tone")
     }
     if(state.currentSource=="auto" && state.detectedSource!=null)Note(tr("Распознанный язык","Detected language")+": "+languageName(state.detectedSource!!))
@@ -533,7 +535,8 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         else SelectionContainer { Text(if(content.isEmpty()) { if(original)tr("Здесь появится распознанный текст","Recognized text will appear here") else tr("Здесь появится перевод") } else content,color=if(content.isEmpty())Muted else Color.White,fontSize=17.sp,modifier=Modifier.fillMaxWidth().heightIn(min=72.dp).testTag(if(original)"voice.original.text" else "text.translation.text")) }
         if(!original && !state.busy && !state.recording && content.isNotBlank()) PronunciationAction(pronounce)
         if(!original && state.showTechnical)state.timing?.let { TimingSummary(it) }
-        Text("${countCharacters(displayed)} "+tr("символов","characters"),fontSize=11.sp,color=Muted,modifier=Modifier.align(Alignment.End).testTag("text.$suffix.count"))
+        val characters = remember(displayed) { countCharacters(displayed) }
+        Text("$characters "+tr("символов","characters"),fontSize=11.sp,color=Muted,modifier=Modifier.align(Alignment.End).testTag("text.$suffix.count"))
     }
 }
 @Composable private fun VoiceWorkspace(state:TranslatorState,open:(String)->Unit,reader:(Boolean)->Unit) {
@@ -867,10 +870,16 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     val showOverview = query.isBlank() && !keyboardVisible
     val listState = rememberLazyListState()
     LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
+    val searchScope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().padding(horizontal=20.dp)) {
-        Row(Modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp)).padding(12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp))
+            .heightIn(min=48.dp).padding(start=12.dp,end=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             KatIcon("search",Muted,Modifier.size(18.dp))
-            BasicTextField(query,{query=it},modifier=Modifier.weight(1f).testTag("language.search"),textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
+            BasicTextField(query,{query=it},modifier=Modifier.weight(1f).padding(vertical=10.dp).testTag("language.search"),textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
+            if(query.isNotEmpty()) GlyphButton("close", tr("Очистить поиск"), "language.search.clear", size=48) {
+                query=""
+                searchScope.launch { listState.scrollToItem(0) }
+            }
         }
         LazyColumn(Modifier.weight(1f).testTag("language.list"),state=listState,verticalArrangement=Arrangement.spacedBy(4.dp)) {
             if(showOverview && source && state.mode=="text")item {
@@ -971,13 +980,14 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
         }
         if(state.mode=="voice" && state.planEnabled) Text(if(state.onlineVoice)tr("Речь распознаётся на устройстве. В ChatGPT отправляется только текст.") else tr("Голос")+" · "+tr("Офлайн"),fontSize=12.sp,color=Muted)
         if(state.mode=="camera" && (state.currentSource!="auto" || state.planMode==PlanMode.ONLINE || state.qualitySwitch.visible)) {
+            val quality = state.qualitySwitch
             AdditionalTranslationOptions("camera.additional", activeTwoWay = state.dialog != null,
-                activeQuality = state.qualitySwitch.visible && state.qualitySwitch.checked,
+                activeQuality = quality.visible && quality.checked,
                 activeTone = state.effectiveTranslationTone.takeUnless { it==TranslationTone.NATURAL }) {
                 if(state.currentSource!="auto") ToggleRow(tr("Перевод в обе стороны"), state.twoWay, enabled = enabled,
                     tag = "camera.twoWay", action = state::changeTwoWay)
-                if(state.qualitySwitch.visible) ToggleRow(tr("Более точный перевод"),state.qualitySwitch.checked,
-                    enabled=state.qualitySwitch.enabled,tag="camera.highAccuracy",action=state::changeTranslationAccuracy)
+                if(quality.visible) ToggleRow(tr("Более точный перевод"),quality.checked,
+                    enabled=quality.enabled,tag="camera.highAccuracy",action=state::changeTranslationAccuracy)
                 if(state.planMode==PlanMode.ONLINE) TranslationTonePicker(state,"camera.tone")
             }
         }

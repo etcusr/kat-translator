@@ -127,6 +127,16 @@ class PackageLanguageSetupTest {
         assertEquals(listOf("ru", "en", "de"), setup.languages)
     }
 
+    @Test fun detectionIsNotAThirdLanguageOrAnIndexDownload() {
+        val setup = PackageLanguageSetup("ru", listOf("en"))
+        val detected = setup.withActivePair("auto", "en")
+        assertEquals(setup, detected)
+        val plan = detected.plan(catalog() + PackageCatalog.voxPackage)
+        assertTrue(plan.isValid)
+        assertFalse(PackageCatalog.INDEX_ID in plan.ids)
+        assertEquals(listOf("ru", "en", "de"), setup.withActivePair("auto", "de").languages)
+    }
+
     @Test fun preferFastVoicesAndKeepExplicitAndInstalledChoices() {
         val catalog = catalog()
         val shared = catalog.single { it.backend == "supertonic" }

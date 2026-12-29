@@ -12,7 +12,11 @@ data class PackageLanguageSetup(
     val primaryIds: List<String> get() = (listOf(primaryId) + extraPrimaryIds).distinct()
     val languages: List<String> get() = (primaryIds + targetIds).distinct()
     val pairs: List<Pair<String, String>> get() = primaryIds.flatMap { p -> targetIds.filter { it !in primaryIds }.map { p to it } }
-    fun withActivePair(source: String, target: String) = copy(targetIds = (targetIds + source + target).distinct().filter { it !in primaryIds })
+    fun withActivePair(source: String, target: String): PackageLanguageSetup {
+        val own = primaryIds
+        // Auto is a detector setting, never a package language.
+        return copy(targetIds = (targetIds + source + target).distinct().filter { it != "auto" && it !in own })
+    }
     /** A repair wizard starts with the pair the user just selected; retain previous
      * language coverage and never silently switch the active pair back to an old one. */
     fun forSelectedPair(source:String,target:String):PackageLanguageSetup {

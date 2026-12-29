@@ -172,9 +172,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
 
     private val translationResources = TranslationResources<IndexEngine, VoxEngine>()
-    private var engine:IndexEngine?
-        get()=translationResources.index
-        set(value) { translationResources.index=value }
+    private val engine:IndexEngine? get()=translationResources.index
     internal var voxLoadCount = 0; private set
     private var vox: VoxEngine?
         get() = translationResources.vox
@@ -182,12 +180,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private var voxLease: AutoCloseable?
         get() = translationResources.voxLease
         set(value) { translationResources.voxLease = value }
-    private var indexLease:AutoCloseable?
-        get()=translationResources.indexLease
-        set(value) { translationResources.indexLease=value }
     val modelReady get()=when(effectiveModel) {
         "vox" -> ready && vox != null
-        else -> ready && vox == null
+        else -> ready && engine != null
     }
     private val recognitionPreparation=RecognitionPreparation()
     private var recognitionRevision by mutableIntStateOf(0)
@@ -199,7 +194,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val pack = if (useSystemRecognition()) null else recognizer(language)
         return RecognitionPreparation.key(language, recognitionPreference, pack?.id)
     }
-    private val preparationRouteKey get()="$mode|$planMode|$cameraSource|$target|$effectiveModel|${recognitionKey()}"
+    private val preparationRouteKey get()="$mode|$planMode|$currentSource|$target|$effectiveModel|${if (mode=="voice") recognitionKey() else ""}"
     internal val preparationKey get()="$preparationRouteKey|$preparationGeneration"
     val recognitionReady get():Boolean { recognitionRevision;return recognitionPreparation.isReady(recognitionKey()) }
     /** Valid installed assets make recording available even when native handles are cold.
@@ -311,7 +306,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 val completed=result!=null && !calibrationCancelled.get() && !busy && !recording &&
                     calibrationSetupVisible && inForeground &&
                     calibration.key(from,totalMemory,calibrationCandidates(from),whisperDateTimeRepair)==key
-                if(completed && result!=null) {
+                if(completed) {
                     val prior=recognitionKey()
                     calibration.save(from,result);calibrationRevision++
                     if(prior!=recognitionKey())invalidateRecognition()
@@ -332,7 +327,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         requestAuto && fluidDeviceEligible && languages.any { it in RecognitionRouting.fluidAutoLanguages }
     fun compactRecognition(choice: String) = policy(choice) == RecognitionRouting.ECONOMY
     fun setupPlan(setup: PackageLanguageSetup = languageSetup, choice: String = setupRecognizer) =
-        setup.plan(packages.catalog, TranslationLanguages.online.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap(),
+        setup.plan(packages.catalog, if (setup.speech) setup.languages.mapNotNull { language ->
+            selectedVoice(language)?.let { language to it }
+        }.toMap() else emptyMap(),
             translationPlanId, installedIDs = packages.catalog.filter { packages.installedPath(it.id) != null }.map { it.id }.toSet(),
             recognitionChoice = policy(choice), onlineOnly = onlineVoice, automaticRecognition = choice=="automatic")
     fun voiceDownloadPlan()=PackageVoiceDownloads.plan(packages.catalog,IndexLanguages.all.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap())
@@ -370,8 +367,18 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     var onlineTextPreview by mutableStateOf<String?>(null); private set
     private var offlineTextPreview by mutableStateOf<String?>(null)
     val provisionalTextPreview get()=onlineTextPreview ?: offlineTextPreview
+    // A user edit invalidates all pending previews, playback and completion for the old draft.
+    private var translatingDraft=false
     var input:String get()=inputs[mode].orEmpty(); set(value) {
-        if(mode=="text" && inputs[mode]!=value) { onlineTextPreview=null;offlineTextPreview=null }
+        if(mode=="text" && inputs[mode]!=value) {
+            if(translatingDraft && !cancelled.get()) {
+                cancel()
+                outputs["text"]=""
+                reviewOutput.remove("text")
+            }
+            onlineTextPreview=null;offlineTextPreview=null;detectedSource=null
+            if(missingPackage?.workspace=="text")missingPackage=null
+        }
         inputs[mode]=value;translatedAudio.remove(mode);audioRevision++
         directions.remove(mode);retry=null
         if(mode=="voice")importedAudioRetry=null
@@ -384,7 +391,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     val cameraSource get()=if(source=="auto")manualSource.takeUnless { it=="auto" || it.isBlank() } ?: "ru" else source
     val currentSource get()=if(mode!="text")cameraSource else source
     var target by mutableStateOf(prefs.getString("target","en")!!)
-    var detectedSource by mutableStateOf<String?>(null); private set
+    private val detectedSources=mutableStateMapOf<String,String>()
+    var detectedSource:String?
+        get()=detectedSources[mode]
+        private set(value) {
+            if(value==null)detectedSources.remove(mode) else detectedSources[mode]=value
+        }
     var twoWay by mutableStateOf(prefs.getBoolean("dialog.twoWay", true))
         private set
     private val directions = mutableStateMapOf<String,Pair<String,String>>()
@@ -438,18 +450,18 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         indexReady=packages.restored.value && modelInstalled("index") &&
             packages.installedPath(PackageCatalog.INDEX_ID)!=null &&
             TranslationLanguages.canUseOffline(pairSource,target),
-        compactReady=packages.restored.value && modelInstalled("vox") && TranslationLanguages.coversVox(pairSource,target),
+        compactReady=packages.restored.value && modelInstalled("vox") && TranslationLanguages.canPrepareVox(pairSource,target),
         online=planMode==PlanMode.ONLINE,busy=busy || recording || chatBusy || probing)
     fun changeTranslationAccuracy(enabled:Boolean) {
         val option=qualitySwitch
         if(!option.enabled || enabled==option.checked)return
         selectTranslation(if(enabled)"index" else "vox")
     }
-    private val pairSource get()=if(currentSource=="auto")manualSource else currentSource
-    val resolvedPairModel:String? get()=resolveModel(pairSource,target)
+    internal val pairSource get()=if(currentSource=="auto")detectedSource ?: "auto" else currentSource
+    val resolvedPairModel:String? get()=TranslationLanguages.initialModel(pairSource,target,translationModel,::modelInstalled)
     val effectiveModel:String get() = resolvedPairModel ?: if (
         (translationModel == "vox" || translationModel == AUTO_TRANSLATION) &&
-        TranslationLanguages.coversVox(pairSource, target) &&
+        TranslationLanguages.canPrepareVox(pairSource, target) &&
         packages.catalog.any { it.id == PackageCatalog.VOX_ID }
     ) "vox" else "index"
     val indexModel get()=effectiveModel in PackageCatalog.INDEX_MODELS
@@ -730,7 +742,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun swap() { if(busy || recording)return;if(dialog!=null)changeTwoWay(false);if(mode=="camera")stopLiveCamera();val old=if(mode!="text")cameraSource else if(source=="auto")detectedSource ?: manualSource else source;source=target;manualSource=source;target=old;saveLanguages() }
     private fun saveLanguages() {
-        retry=null;importedAudioRetry=null;detectedSource=null
+        retry=null;importedAudioRetry=null;detectedSources.clear()
         // A ready multilingual recognizer takes its input language at decode time.
         // Re-evaluate the translation route without tearing down that recognizer.
         if (mode == "voice" && recognitionReady && canRecord(cameraSource)) {
@@ -777,7 +789,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                     if(!keepPreparedRecognition || !recognitionReady)releaseRecognition()
                 }
                 ui {
-                    busy=false;chatBusy=false;streamingOutput=false;onlineTextPreview=null;offlineTextPreview=null;preparingModel=false;verificationProgress=null
+                    translatingDraft=false;busy=false;chatBusy=false;streamingOutput=false;onlineTextPreview=null;offlineTextPreview=null;preparingModel=false;verificationProgress=null
                     if(cancelled.get())status=text("Отменено","Cancelled")
                     if(recognitionPreparation.consumeDeferred(recognitionKey()) && inForeground && mode=="voice" && automaticLoad && !memorySaving && !cancelled.get())requestWarmup()
                 } } }
@@ -854,18 +866,18 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     private fun ensureEngine(model:String=effectiveModel):IndexEngine {
         translationResources.useIndex()
-        engine?.let { if(engineModel==model)return it;it.close();engine=null;indexLease?.close();indexLease=null;ui { ready=false } }
+        engine?.let { if(engineModel==model)return it;translationResources.useVox();ui { ready=false } }
         ui { preparingModel=true;status=text("Проверка модели…","Checking model…") }
         require(model=="index")
         val path = modelFile
         if (packages.installedPath(PackageCatalog.INDEX_ID) == null) verify(path)
         checkCancelled()
-        if (packages.installedPath(PackageCatalog.INDEX_ID) != null && indexLease == null)
-            indexLease = packages.acquire(PackageCatalog.INDEX_ID)
         ui { verificationProgress=null;status=text("Загрузка модели…","Loading model…") }
-        val loaded=try { measure(ProcessingStage.MODEL_LOAD) { IndexEngine.open(path.path,gpu=true,flash=true,mtp=model=="index" && mtp) } } catch(e:Exception) { indexLease?.close();indexLease=null;throw e }
-        if(cancelled.get() || closed.get()) { loaded.close();error(text("Отменено","Cancelled")) }
-        engine=loaded;engineModel=model;prefs.edit().remove("unfinishedAutomaticModelLoad").apply();ui { ready=true;preparingModel=false };return loaded
+        val lease = packages.installedPath(PackageCatalog.INDEX_ID)?.let { packages.acquire(PackageCatalog.INDEX_ID) }
+        val loaded = translationResources.openIndex(lease, {
+            measure(ProcessingStage.MODEL_LOAD) { IndexEngine.open(path.path,gpu=true,flash=true,mtp=mtp) }
+        }, ::checkCancelled)
+        engineModel=model;prefs.edit().remove("unfinishedAutomaticModelLoad").apply();ui { ready=true;preparingModel=false };return loaded
     }
     fun prepare() {
         val voice=mode=="voice"
@@ -909,7 +921,10 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun translateParts(text:String,language:String,from:String=currentSource,progress:((String)->Unit)?=null,reportFirstToken:Boolean=true,provisional:Boolean=false):String {
         if (!TranslationLanguages.canUseOffline(from, language))
             error(text("Для этой пары доступен только онлайн-перевод через ChatGPT."))
-        val model=resolveModel(from,language) ?: error(text("Для этой пары не установлена модель перевода. Откройте «Настроить языки и загрузку».","No translation model is installed for this pair. Open language setup."))
+        val model=resolveModel(from,language) ?: run {
+            if(from=="auto") error(text("Не удалось определить язык текста. Добавьте больше текста или выберите исходный язык вручную."))
+            throw MissingPackageException(text("Установите Index в разделе «Модели».","Install Index in Models."),listOf(PackageCatalog.INDEX_ID))
+        }
         if(model=="vox")return translateVox(text,from,language,progress,reportFirstToken,provisional)
         val runtime=ensureEngine(model);checkCancelled();ui { status=this.text("Подготовка текста…","Preparing text…") }
         // The narrow quality profile applies only to the whole logical input.
@@ -972,6 +987,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         onlineTextPreview=null;offlineTextPreview=null
         retry=null;directions.remove(workspace);detectedSource=null
         reviewOutput.remove(workspace);outputs[workspace]="";translatedAudio.remove(workspace);audioRevision++;timings.remove(mode);firstToken=null
+        translatingDraft=workspace=="text"
         work(text("Подготовка перевода…","Preparing translation…"),workspace) {
             try {
                 val answer=if(workspace=="text")try {
@@ -997,7 +1013,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val longPreview=workspace=="text" && preparedTranslation==null && LocalTextPreviewPolicy.accepts(original)
         val sourceParagraphs=if(workspace=="text" && preparedTranslation==null)ParagraphTranslation.of(original) else null
         // Keep Index's existing automatic source fallback if the system detector is uncertain.
-        ui { if(from=="auto")detectedSource=resolved }
+        ui { if(from=="auto" && !cancelled.get())detectedSource=resolved }
         val retain=retainMediaModels()
         if(!retain) { releaseRecognition();media.releaseSpeech() }
         val preload=if(speak && retain)preloadVoice(language) else null
@@ -1049,7 +1065,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         checkCancelled()
         ui { if(!cancelled.get()) {
             if(review) reviewOutput[workspace]=translated else reviewOutput.remove(workspace)
-            offlineTextPreview=null;inputs[workspace]=original;outputs[workspace]=translated;status=text("Готово","Done")
+            offlineTextPreview=null
+            if(workspace!="text")inputs[workspace]=original
+            outputs[workspace]=translated;status=text("Готово","Done")
             rememberDirection(workspace,resolved ?: from,language)
         } }
         // Commit the completed translation before optional speech, as on iOS.
@@ -1178,10 +1196,15 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         packageAction(visible) { PackageDownloads.importFile(getApplication(),id,uri) }
     }
     fun removePackage(id:String) { if(busy || recording)return;worker.execute { releaseTranslation();releaseRecognition();media.releaseSpeech();packages.remove(id) } }
+    // The catalog is immutable. Installation and preference changes are checked on each lookup.
+    internal val voicesByLanguage by lazy {
+        packages.catalog.filter { it.category==PackageCategory.VOICE }
+            .flatMap { pack -> pack.languages.map { it to pack } }.groupBy({ it.first }, { it.second })
+    }
     fun selectedVoice(language:String):String? {
         audioRevision
         prefs.getString("voice.$language",null)?.let { return it }
-        val voices=packages.catalog.filter { it.category==PackageCategory.VOICE && it.unavailableReason==null && it.supports(language) }
+        val voices=voicesByLanguage[language].orEmpty().filter { it.unavailableReason==null }
         val installed=packages.states.value
         return PackageVoiceDefaults.preferred(voices, language) { installed[it.id]?.phase == PackagePhase.INSTALLED }?.id
     }
@@ -1300,6 +1323,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             }
             normalizer.finish()?.let { chunks+=it;onChunk(it) }
             check(chunks.isNotEmpty()) { "Empty speech stream" }
+            if(chunks.size==1)return@use chunks.single()
             val rate=chunks.first().sampleRate;check(chunks.all { it.sampleRate==rate })
             val samples=FloatArray(chunks.sumOf { it.samples.size });var offset=0
             chunks.forEach { it.samples.copyInto(samples,offset);offset+=it.samples.size }
@@ -1348,6 +1372,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     private val playbackTicker=object:Runnable { override fun run() {
         if(filePlayer==null && playing && !player.isPlaying) { player.metrics?.failure?.let { error=it };playing=false;playbackPaused=false;return }
+        if(filePlayer==null && playing)playbackPaused=player.isPaused
         if(playing)main.postDelayed(this,150)
     } }
     private fun playSpeech(audio:SpeechAudio,key:String?=null,normalizeVolume:Boolean=false) {
@@ -1355,8 +1380,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun pausePlayback() {
         val file=filePlayer
-        if(file!=null) { if(playbackPaused)file.start() else file.pause() } else { if(playbackPaused)player.resume() else player.pause() }
-        playbackPaused=!playbackPaused
+        if(file!=null) {
+            if(playbackPaused)file.start() else file.pause()
+            playbackPaused=!playbackPaused
+        } else {
+            if(player.isPaused)player.resume() else player.pause()
+            playbackPaused=player.isPaused
+        }
     }
     fun stopPlayback() { playbackEpoch.incrementAndGet();clearPlayback() }
     private fun clearPlayback() { main.removeCallbacks(playbackTicker);player.stop();filePlayer?.release();filePlayer=null;activePreview=null;playingFile=null;playbackKey=null;playing=false;playbackPaused=false }
@@ -2295,9 +2325,8 @@ internal class LocalRecognitionPlan(
         if (choice=="automatic" && packages.restored.value) {
             if (desired != null && packages.installedPath(desired)==null) {
                 val compact = RecognitionRouting.resolveId(from,"tinyasr",translationPlanId,scope,installed)
-                listOfNotNull(RecognitionRouting.requiredId("auto"),compact,RecognitionRouting.requiredId(from))
-                    .firstOrNull { id -> packages.installedPath(id)!=null &&
-                        packages.catalog.any { it.id==id && it.supports(from) } }?.let { return it }
+                RecognitionRouting.installedFallback(packages.catalog,from,desired,compact,
+                    allowFullWhisper=selected=="whisper") { packages.installedPath(it)!=null }?.let { return it }
             }
         }
         return desired

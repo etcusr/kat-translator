@@ -23,6 +23,27 @@ class TranslationRoutingTest {
         resources.close()
         assertEquals(4, events.size)
     }
+    @Test fun openingFailureOrCancellationReleasesThePackageForRemoval() {
+        val events = mutableListOf<String>()
+        val resources = TranslationResources<Resource, Resource>()
+        assertThrows(UnsatisfiedLinkError::class.java) {
+            resources.openIndex(Resource("failed lease", events), { throw UnsatisfiedLinkError() }, {})
+        }
+        assertThrows(IllegalStateException::class.java) {
+            resources.openIndex(Resource("cancelled lease", events), { Resource("cancelled engine", events) }) {
+                error("cancelled during load")
+            }
+        }
+        assertNull(resources.index)
+        assertNull(resources.indexLease)
+        resources.close()
+        assertEquals(listOf("failed lease", "cancelled engine", "cancelled lease"), events)
+        val loaded = resources.openIndex(Resource("lease", events), { Resource("engine", events) }, {})
+        assertSame(loaded, resources.index)
+        resources.close()
+        assertEquals(listOf("engine","lease"), events.takeLast(2))
+    }
+
     @Test fun sameLanguagePassesThroughWithoutResolvingOrLoadingAnyModel() {
         assertEquals("Hello", TranslationRouting.translate("Hello", "en", "en") { error("Must not load a model") })
         assertEquals("Привет", TranslationRouting.translate("Hello", "en", "ru") { "Привет" })
