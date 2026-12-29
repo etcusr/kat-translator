@@ -2,6 +2,8 @@ package org.openoffline.translator.android
 
 import org.json.JSONArray
 import org.json.JSONObject
+import org.json.JSONTokener
+import org.json.JSONException
 import org.openoffline.translator.inference.OcrBlock
 import java.io.ByteArrayOutputStream
 import java.net.URI
@@ -63,35 +65,48 @@ data class PlanNetworkTiming(
     val model:String, val reasoningEffort:String?, val preparationSeconds:Double, val catalogSeconds:Double,
     val firstTextSeconds:Double?, val responseSeconds:Double, val decodeSeconds:Double, val completionTailSeconds:Double?=null
 )
-/** Observe newline-delimited data across arbitrary read chunks. The receiver
- * still reads all bytes and validates the whole response separately. */
-internal class PlanStreamTiming(private val preview:((String?)->Unit)?=null,private val elapsed:()->Double) {
-    private val presentation=preview?.let { OnlineTextPreviewStream() }
+/** Decode a data frame once across arbitrary network chunks. With a response
+ * attached we must keep reading through EOF, including after a completion. */
+internal class PlanStreamTiming(
+    private val preview:((String?)->Unit)?=null,
+    private val response:PlanWire.Response?=null,
+    private val elapsed:()->Double
+) {
+    private val presentation=preview?.let { OnlineTextPreviewStream(response?.paragraphs) }
     private val line=ByteArrayOutputStream()
+    private var firstLine=true
     var firstTextSeconds:Double?=null
         private set
     var completedSeconds:Double?=null
         private set
     fun receive(buffer:ByteArray,count:Int) {
-        if(firstTextSeconds!=null && completedSeconds!=null)return
+        require(count in 0..buffer.size)
         var start=0
         for(index in 0 until count) {
-            if(buffer[index].toInt()!=10)continue
+            if(buffer[index].toInt()!=10 && buffer[index].toInt()!=13)continue
             line.write(buffer,start,index-start)
-            val text=line.toString("UTF-8")
-            line.reset()
-            if(firstTextSeconds==null && PlanWire.isTextDelta(text))firstTextSeconds=elapsed()
-            val completionLine=completedSeconds==null && PlanWire.isCompletionLine(text)
-            if(completionLine)completedSeconds=elapsed()
-            if(presentation!=null && preview!=null) {
-                val update=if(completionLine)presentation.flush(elapsed()) else if(completedSeconds==null)
-                    presentation.receive(text,elapsed()) else OnlineTextPreviewStream.Update.Unchanged
-                if(update is OnlineTextPreviewStream.Update.Show)preview(update.text)
-            }
-            if(firstTextSeconds!=null && completedSeconds!=null)return
+            flushLine()
             start=index+1
         }
         line.write(buffer,start,count-start)
+    }
+    fun finish() { flushLine() }
+
+    private fun flushLine() {
+        if(line.size()==0)return
+        val raw=line.toString("UTF-8")
+        line.reset()
+        val text=if(firstLine) raw.removePrefix("\uFEFF") else raw
+        firstLine=false
+        val event=if(response!=null) response.receive(text) else PlanWire.diagnosticEvent(text)
+        if(event==null || completedSeconds!=null)return
+        if(firstTextSeconds==null && PlanWire.isTextDelta(event))firstTextSeconds=elapsed()
+        val completion=PlanWire.isCompletion(event)
+        if(completion)completedSeconds=elapsed()
+        if(presentation!=null && preview!=null) {
+            val update=if(completion)presentation.flush(elapsed()) else presentation.receive(event,elapsed())
+            if(update is OnlineTextPreviewStream.Update.Show)preview(update.text)
+        }
     }
     fun completionTail(total:Double):Double?=completedSeconds?.let { (total-it).coerceAtLeast(0.0) }
 }
@@ -217,35 +232,52 @@ internal object PlanWire {
             .also { if(text!=null && reasoningLow)it.put("reasoning",JSONObject().put("effort","low")) }.toString()
     }
 
-    fun isTextDelta(line:String):Boolean {
-        if(!line.startsWith("data:"))return false
-        return try {
-            val event=JSONObject(line.substring(5).trim())
-            event.optString("type")=="response.output_text.delta" && event.optString("delta").isNotEmpty()
-        } catch(_:Exception) { false }
+    /** Reject a second JSON value or a trailing fragment, even when the
+     * platform's JSONObject(String) would silently accept the first value. */
+    private fun objectOnly(payload:String):JSONObject {
+        val tokens=JSONTokener(payload)
+        val result=tokens.nextValue() as? JSONObject ?: throw JSONException("Expected an object")
+        if(tokens.nextClean().code!=0)throw JSONException("Unexpected trailing content")
+        return result
+    }
+
+    fun diagnosticEvent(line:String):JSONObject? {
+        if(!line.startsWith("data:"))return null
+        return try { objectOnly(line.substring(5).trim()) } catch(_:JSONException) { null }
+    }
+
+    fun isTextDelta(event:JSONObject):Boolean = event.optString("type")=="response.output_text.delta" &&
+        !(event.opt("delta") as? String).isNullOrEmpty()
+    fun isTextDelta(line:String):Boolean=diagnosticEvent(line)?.let { isTextDelta(it) }==true
+
+    fun isCompletion(event:JSONObject):Boolean {
+        if(event.optString("type")!="response.completed")return false
+        val response=event.optJSONObject("response")
+        return response?.optString("status")=="completed" && response.optJSONArray("output")!=null
     }
 
     /** Diagnostic marker, never a substitute for parsing the entire response. */
-    fun isCompletionLine(line:String):Boolean {
-        if(!line.startsWith("data:") || !line.contains("response.completed"))return false
-        return try {
-            val event=JSONObject(line.substring(5).trim())
-            val response=event.optJSONObject("response")
-            event.optString("type")=="response.completed" &&
-                response?.optString("status")=="completed" && response.optJSONArray("output")!=null
-        } catch(_:Exception) { false }
-    }
+    fun isCompletionLine(line:String):Boolean=diagnosticEvent(line)?.let(::isCompletion)==true
 
     fun parse(stream:String,text:String?,from:String,pair:DialogPair?=null):PlanAnswer {
-        var complete:String?=null
-        var ended=false
-        for(line in stream.lineSequence().filter { it.startsWith("data:") }) {
+        val response=Response(text,from,pair)
+        stream.removePrefix("\uFEFF").lineSequence().forEach { response.receive(it) }
+        return response.finish()
+    }
+
+    class Response(private val text:String?,private val from:String,private val pair:DialogPair?=null) {
+        val paragraphs=text?.let(ParagraphTranslation::of)
+        private var complete:String?=null
+        private var ended=false
+
+        fun receive(line:String):JSONObject? {
+            if(!line.startsWith("data:"))return null
             require(!ended)
             val frame=line.substring(5).trim()
-            if(frame=="[DONE]") { ended=true;continue }
-            val event=JSONObject(frame)
+            if(frame=="[DONE]") { ended=true;return null }
+            val event=objectOnly(frame)
             when(event.getString("type")) {
-                "response.refusal.done" -> throw PlanException(PlanIssue.REFUSED)
+                "response.refusal.delta","response.refusal.done" -> throw PlanException(PlanIssue.REFUSED)
                 "error","response.failed","response.incomplete" -> {
                     val inner=event.optJSONObject("response") ?: event
                     val code=(inner.optJSONObject("error") ?: inner).optString("code")
@@ -271,38 +303,48 @@ internal object PlanWire {
                     }
                 }
             }
+            return event
         }
-        val answer=JSONObject(requireNotNull(complete))
-        val detected=answer.optString("language")
-        val chineseAliases=setOf("zh-hans","zh-hant","zh-cn","zh-sg","zh-tw","zh-hk","zh-mo")
-        val language=if(from!="auto")from else if(text!=null && pair==null && detected.lowercase() in chineseAliases)"zh" else detected
-        if(pair!=null && (from!="auto" || pair.other(language)==null || answer.optString("target")!=pair.other(language)))throw ChooseDirection()
-        require(language.matches(Regex("[a-zA-Z-]{2,12}")))
-        val blocks=answer.getJSONArray("blocks")
-        val paragraphs=text?.let(ParagraphTranslation::of)
-        require(blocks.length() in 1..256 && (text==null || paragraphs!=null || blocks.length()==1))
-        val source=mutableListOf<OcrBlock>()
-        val translations=mutableListOf<String>()
-        for(i in 0 until blocks.length()) {
-            val block=blocks.getJSONObject(i)
-            val translation=block.get("translation") as String
-            require(translation.isNotBlank() && translation.toByteArray().size<=256000)
-            translations+=translation.trim()
-            if(text!=null)source+=OcrBlock(text,0f,0f,1f,1f)
-            else {
-                val original=block.get("original") as String
-                val box=block.getJSONArray("box")
-                require(original.isNotBlank() && box.length()==4)
-                val (x,y,w,h)=List(4) { (box.get(it) as Number).toFloat().also { f->require(f in 0f..1f) } }
-                require(w>0 && h>0 && x+w<=1.001f && y+h<=1.001f)
-                source+=OcrBlock(original.trim(),x,y,minOf(1f,x+w),minOf(1f,y+h))
+
+        fun finish():PlanAnswer {
+            val answer=objectOnly(requireNotNull(complete))
+            val language=if(from!="auto")from else languageCode(answer.optString("language"))
+            if(pair!=null && (from!="auto" || pair.other(language)==null || languageCode(answer.optString("target"))!=pair.other(language)))throw ChooseDirection()
+            require(language.matches(Regex("[a-zA-Z-]{2,12}")))
+            val blocks=answer.getJSONArray("blocks")
+            require(blocks.length() in 1..256 && (text==null || paragraphs!=null || blocks.length()==1))
+            val source=mutableListOf<OcrBlock>()
+            val translations=mutableListOf<String>()
+            for(i in 0 until blocks.length()) {
+                val block=blocks.getJSONObject(i)
+                val translation=block.get("translation") as String
+                require(translation.isNotBlank() && translation.toByteArray().size<=256000)
+                translations+=translation.trim()
+                if(text==null) {
+                    val original=block.get("original") as String
+                    val box=block.getJSONArray("box")
+                    require(original.isNotBlank() && box.length()==4)
+                    val (x,y,w,h)=List(4) { (box.get(it) as Number).toFloat().also { f->require(f in 0f..1f) } }
+                    require(w>0 && h>0 && x+w<=1.001f && y+h<=1.001f)
+                    source+=OcrBlock(original.trim(),x,y,minOf(1f,x+w),minOf(1f,y+h))
+                }
             }
+            if(text!=null) {
+                val joined=paragraphs?.restore(translations) ?: translations.single()
+                require(joined.toByteArray().size<=256000)
+                return PlanAnswer(language,listOf(OcrBlock(text,0f,0f,1f,1f)),listOf(joined))
+            }
+            return PlanAnswer(language,source,translations)
         }
-        if(paragraphs!=null) {
-            val joined=paragraphs.restore(translations)
-            require(joined.toByteArray().size<=256000)
-            return PlanAnswer(language,listOf(OcrBlock(text,0f,0f,1f,1f)),listOf(joined))
-        }
-        return PlanAnswer(language,source,translations)
+    }
+
+    private val languageIds by lazy { TranslationLanguages.byId.keys.associateBy { it.lowercase() } }
+    private val regionalTag=Regex("[a-z]{2,3}(?:-[a-z]{4})?-(?:[a-z]{2}|[0-9]{3})")
+    private fun languageCode(value:String):String {
+        val tag=value.lowercase().replace('_','-')
+        languageIds[tag]?.let { return it }
+        val base=if(regionalTag.matches(tag))tag.substringBeforeLast('-') else tag
+        if(base=="zh-hans" || base=="zh-hant")return "zh"
+        return languageIds[base] ?: value
     }
 }

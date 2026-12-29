@@ -97,6 +97,7 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
                 checkActive()
                 http.outputStream.use { it.write(data) }
             }
+            if(form==null)checkActive()
             val status=http.responseCode
             if(status!=200 && form?.get("grant_type")=="refresh_token") {
                 val error=http.errorStream?.use { input ->
@@ -113,20 +114,25 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
             }
             if(status==400 && form!=null)throw PlanException(PlanIssue.DENIED)
             if(status!=200)throw PlanException(PlanIssue.fromStatus(status))
-            val output=ByteArrayOutputStream()
+            // The response handler keeps only the unfinished line and terminal
+            // message. Enforce the full transfer limit even when streaming.
+            val output=if(receive==null)ByteArrayOutputStream() else null
+            var received=0
             http.inputStream.use { stream ->
                 val buffer=ByteArray(8192)
                 while(true) {
                     checkActive()
                     val n=stream.read(buffer)
                     if(n<0)break
-                    if(output.size()+n>8_000_000)throw PlanException(PlanIssue.TOO_LARGE)
-                    output.write(buffer,0,n)
+                    if(receive!=null)checkActive()
+                    received+=n
+                    if(received>8_000_000)throw PlanException(PlanIssue.TOO_LARGE)
+                    output?.write(buffer,0,n)
                     receive?.invoke(buffer,n)
                 }
             }
-            return output.toString("UTF-8")
-        } catch(e:IOException) { throw PlanException(PlanIssue.NETWORK) }
+            return output?.toString("UTF-8").orEmpty()
+        } catch(e:IOException) { checkActive();throw PlanException(PlanIssue.NETWORK) }
         finally { connection=null;http.disconnect() }
     }
 
@@ -305,11 +311,14 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
             val request=PlanWire.request(selected.model,from,to,text,jpeg,pair,tone,selected.low)
             val requestStarted=System.nanoTime()
             val preparation=((requestStarted-started)/1e9-catalogSeconds).coerceAtLeast(0.0)
-            val timing=PlanStreamTiming(preview.takeIf { text!=null && bitmap==null }) { (System.nanoTime()-requestStarted)/1e9 }
-            val stream=call(PlanLogin.RESOURCE+"/responses",access,body=request,receive=timing::receive)
+            val response=PlanWire.Response(text,from,pair)
+            val timing=PlanStreamTiming(preview.takeIf { text!=null && bitmap==null },response) { (System.nanoTime()-requestStarted)/1e9 }
+            call(PlanLogin.RESOURCE+"/responses",access,body=request,receive=timing::receive)
             checkActive()
             val parseStarted=System.nanoTime()
-            val result=PlanWire.parse(stream,text,from,pair)
+            timing.finish()
+            val result=response.finish()
+            checkActive()
             return result.copy(networkTiming=PlanNetworkTiming(selected.model,if(selected.low)"low" else null,
                 preparation,catalogSeconds,timing.firstTextSeconds,(parseStarted-requestStarted)/1e9,(System.nanoTime()-parseStarted)/1e9,
                 timing.completionTail((parseStarted-requestStarted)/1e9)))

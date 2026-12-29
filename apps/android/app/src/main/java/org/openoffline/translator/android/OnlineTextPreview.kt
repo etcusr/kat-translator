@@ -5,7 +5,7 @@ import org.json.JSONTokener
 /** Presentation only; never the authority for translation, language or side effects. */
 internal object OnlineTextPreview {
     const val BYTE_LIMIT=64*1024
-    fun translationPrefix(json:String):String? {
+    fun translationPrefix(json:String, paragraphs:ParagraphTranslation?=null):String? {
         val bytes=json.toByteArray(Charsets.UTF_8)
         if(bytes.size>BYTE_LIMIT)return null
         val scanner=Scanner(bytes)
@@ -14,6 +14,10 @@ internal object OnlineTextPreview {
             if(!scanner.end)return null
         } catch(_:Incomplete) { }
         catch(_:Exception) { return null }
+        if(paragraphs!=null) {
+            if(scanner.parts.size>paragraphs.parts.size)return null
+            return paragraphs.join(scanner.parts).takeIf { it.isNotBlank() }
+        }
         return scanner.parts.joinToString("\n\n").takeIf { it.isNotEmpty() }
     }
     private class Incomplete:Exception()
@@ -124,7 +128,7 @@ internal object OnlineTextPreview {
 }
 
 /** One provisional output sequence, never a full-response parser. */
-internal class OnlineTextPreviewStream {
+internal class OnlineTextPreviewStream(private val paragraphs:ParagraphTranslation?=null) {
     sealed interface Update {
         data object Unchanged:Update
         data class Show(val text:String?):Update
@@ -139,8 +143,12 @@ internal class OnlineTextPreviewStream {
 
     fun receive(line:String,elapsed:Double):Update {
         if(stopped || !line.startsWith("data:") || !line.contains("response.output_text.delta"))return Update.Unchanged
-        val event=try { org.json.JSONObject(line.substring(5).trim()) } catch(_:Exception){return Update.Unchanged}
-        if(event.optString("type")!="response.output_text.delta")return Update.Unchanged
+        val event=PlanWire.diagnosticEvent(line) ?: return Update.Unchanged
+        return receive(event,elapsed)
+    }
+
+    fun receive(event:org.json.JSONObject,elapsed:Double):Update {
+        if(stopped || event.optString("type")!="response.output_text.delta")return Update.Unchanged
         val delta=event.opt("delta") as? String ?: return Update.Unchanged
         if(delta.isEmpty())return Update.Unchanged
         val item=event.opt("item_id") as? String
@@ -156,7 +164,7 @@ internal class OnlineTextPreviewStream {
         if(identity!=null && identity!=next)return stopAndClear()
         identity=next
         val bytes=delta.toByteArray(Charsets.UTF_8).size
-        if(bytes>OnlineTextPreview.BYTE_LIMIT-byteCount){stopped=true;buffer.clear();return Update.Unchanged}
+        if(bytes>OnlineTextPreview.BYTE_LIMIT-byteCount)return stopAndClear()
         byteCount+=bytes;buffer.append(delta)
         if(!(shown==null && byteCount<=2048) && elapsed-lastCheck<0.1)return Update.Unchanged
         return publish(elapsed)
@@ -164,7 +172,7 @@ internal class OnlineTextPreviewStream {
     fun flush(elapsed:Double):Update=if(stopped)Update.Unchanged else publish(elapsed)
     private fun publish(elapsed:Double):Update {
         lastCheck=elapsed
-        val next=OnlineTextPreview.translationPrefix(buffer.toString())
+        val next=OnlineTextPreview.translationPrefix(buffer.toString(),paragraphs)
         if(next==shown)return Update.Unchanged
         shown=next
         return Update.Show(next)

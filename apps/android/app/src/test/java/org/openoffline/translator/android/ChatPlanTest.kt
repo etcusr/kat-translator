@@ -149,6 +149,74 @@ class ChatPlanTest {
         "data: "+"""{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"""+
             JSONObject.quote(body)+"}]}]}}\r\n\r\ndata: [DONE]\n"
 
+    @Test fun networkChunksKeepParagraphsAndValidateTheVeryLastFrame() {
+        val body="""{"language":"en-US","blocks":[{"translation":"Первый"},{"translation":"Второй"},{"translation":"Станция 🚉"}]}"""
+        val original="First\r\nSecond\n\n\nStation"
+        val expected="Первый\nВторой\n\n\nСтанция 🚉"
+        val delta="data: "+JSONObject().put("type","response.output_text.delta").put("delta",body)
+        val completion=event(body).substringBefore('\r')
+        for(newline in listOf("\n","\r","\r\n")) {
+            for(width in listOf(1,7,8192)) {
+                val response=PlanWire.Response(original,"auto")
+                val shown=mutableListOf<String?>()
+                val timing=PlanStreamTiming({shown+=it},response) { 0.1 }
+                // Omit both the newline and [DONE]. The completion itself is authoritative at EOF.
+                val wire="\uFEFF"+delta+newline+newline+completion
+                val bytes=wire.toByteArray()
+                for(start in bytes.indices step width) {
+                    val count=minOf(bytes.size-start,width)
+                    val chunk=ByteArray(width) { 10 }
+                    bytes.copyInto(chunk,0,start,start+count)
+                    timing.receive(chunk,count)
+                }
+                timing.finish()
+                val answer=response.finish()
+                assertEquals("en",answer.source)
+                assertEquals(original,answer.blocks.single().text)
+                assertEquals(expected,answer.translations.single())
+                assertEquals(listOf(expected),shown)
+                assertEquals(0.1,timing.firstTextSeconds!!,0.0)
+                assertEquals(0.1,timing.completedSeconds!!,0.0)
+            }
+        }
+    }
+
+    @Test fun completionDoesNotHideLateErrorsOrDuplicateOutput() {
+        val body="""{"language":"en","blocks":[{"translation":"Привет"}]}"""
+        val marker=event(body).substringBefore('\r')
+        fun streamed(text:String):PlanAnswer {
+            val response=PlanWire.Response("Hello","en")
+            val timing=PlanStreamTiming(response=response) { 0.1 }
+            val data="data: "+JSONObject().put("type","response.output_text.delta").put("delta",body)+"\n"
+            val bytes=(data+text).toByteArray()
+            timing.receive(bytes,bytes.size)
+            timing.finish()
+            return response.finish()
+        }
+        assertThrows(IllegalArgumentException::class.java) { streamed("data: [DONE]") }
+        assertThrows(IllegalArgumentException::class.java) { streamed("$marker\n$marker") }
+        assertThrows(IllegalArgumentException::class.java) { streamed(event(body)+marker) }
+        assertThrows(org.json.JSONException::class.java) { streamed(event(body+body)) }
+        assertThrows(org.json.JSONException::class.java) { streamed("$marker garbage") }
+        val error=assertThrows(PlanException::class.java) { streamed(marker+"\ndata: "+"""{"type":"response.failed"}""") }
+        assertEquals(PlanIssue.INVALID,error.issue)
+        val refusal=assertThrows(PlanException::class.java) { streamed(marker+"\ndata: "+"""{"type":"response.refusal.delta"}""") }
+        assertEquals(PlanIssue.REFUSED,refusal.issue)
+    }
+
+    @Test fun regionalTagsRespectBothSidesAndDoNotConfuseScripts() {
+        fun parsed(from:String,to:String,pair:DialogPair):String {
+            val body="""{"language":"$from","target":"$to","blocks":[{"translation":"example"}]}"""
+            return PlanWire.parse(event(body),"source","auto",pair).source
+        }
+        val enRu=DialogPair("en","ru")
+        assertEquals("en",parsed("EN_us","ru-RU",enRu))
+        assertEquals("zh",parsed("zh-Hans-CN","RU",DialogPair("zh","ru")))
+        assertEquals("sr-Latn",parsed("sr-latn-RS","ru",DialogPair("sr-Latn","ru")))
+        assertThrows(ChooseDirection::class.java) { parsed("sr-Latn-RS","ru",DialogPair("sr","ru")) }
+        assertThrows(ChooseDirection::class.java) { parsed("en-GB","fr-FR",enRu) }
+    }
+
     @Test fun pairedRequestAndResponse() {
         val pair=DialogPair("ru","vi")
         for (text in listOf(null,"Xin chào")) {
