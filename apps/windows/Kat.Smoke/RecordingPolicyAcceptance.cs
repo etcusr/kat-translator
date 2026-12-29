@@ -1,22 +1,146 @@
 using Kat.Core;
+using System.Buffers;
+using System.Runtime.InteropServices;
 
 internal static class RecordingPolicyAcceptance
 {
+    private sealed class PacketPool:ArrayPool<float>
+    {
+        private readonly HashSet<float[]> outstanding=[];
+        internal int Count=>outstanding.Count;
+        public override float[] Rent(int minimumLength){
+            var data=new float[minimumLength+7];
+            outstanding.Add(data);
+            return data;
+        }
+        public override void Return(float[] array,bool clearArray=false){
+            if(!clearArray||!outstanding.Remove(array))throw new Exception("Uncleared or double-returned PCM.");
+            Array.Clear(array);
+        }
+    }
+
+    private static void PacketChecks()
+    {
+        var pool=new PacketPool();
+        var queue=new RecordingPackets(pool);
+        if(queue.TryWrite(0,512)||queue.TryWrite([])||queue.TryWrite(new float[32001]))
+            throw new Exception("Invalid callback accepted.");
+        float[] source=[-0.25f,0f,0.5f];
+        for(int i=0;i<256;i++)
+            if(!queue.TryWrite(source))throw new Exception("Packet queue filled early.");
+        source[0]=1;
+        if(queue.TryWrite(source)||pool.Count!=256)throw new Exception("Queue overflow leaked PCM.");
+        if(!queue.Reader.TryRead(out var first)||first.Count!=3||first[0]!=-0.25f||first[2]!=0.5f)
+            throw new Exception("Packet did not preserve the exact callback range.");
+        queue.Release(first);
+        queue.Complete();
+        if(queue.TryWrite(source))throw new Exception("Packet accepted after stop.");
+        queue.Drain();
+        if(pool.Count!=0)throw new Exception("Pending PCM not returned after stop.");
+
+        // A 30-minute capture at 16 kHz with 10 ms packets, on one thread
+        // to isolate PCM handoff allocations from VAD traffic and inference.
+        const int length=160,packets=180000;
+        var samples=new float[length];
+        var pin=GCHandle.Alloc(samples,GCHandleType.Pinned);
+        try{
+            nint address=pin.AddrOfPinnedObject();
+            var native=new RecordingPackets(ArrayPool<float>.Shared);
+            void Transfer(int index)
+            {
+                samples[0]=index;samples[^1]=-index;
+                if(!native.TryWrite(address,length))throw new Exception("Callback rejected.");
+                samples[0]=-1;
+                if(!native.Reader.TryRead(out var block)||block.Count!=length||block[0]!=index||block[length-1]!=-index)
+                    throw new Exception("Native callback copied the wrong samples.");
+                native.Release(block);
+            }
+            for(int i=0;i<1000;i++)Transfer(i);
+            long start=GC.GetAllocatedBytesForCurrentThread();
+            for(int i=0;i<packets;i++)Transfer(i);
+            long allocated=GC.GetAllocatedBytesForCurrentThread()-start;
+            native.Complete();
+            if(allocated>packets*length*sizeof(float)/10)throw new Exception("PCM packets still allocate per callback.");
+            Console.WriteLine($"RECORDING_PACKETS_PASS packets={packets} payload_bytes={packets*length*sizeof(float)} allocated_bytes={allocated}");
+        }finally{pin.Free();}
+    }
+
+    private sealed class DispatcherProbe:SynchronizationContext
+    {
+        internal int Posts;
+        public override void Post(SendOrPostCallback d,object? state)
+        {
+            Interlocked.Increment(ref Posts);
+            base.Post(d,state);
+        }
+    }
+    private static async Task CaptureChecks()
+    {
+        var dispatcher=new DispatcherProbe();
+        using var release=new ManualResetEventSlim();
+        var recording=new RecordingSession((_,started)=>{
+            if(!release.Wait(TimeSpan.FromSeconds(10)))throw new Exception("Recording not released.");
+            started();
+            return new(new float[]{-1f,0f,1f},false);
+        });
+        var saved=SynchronizationContext.Current;
+        Task<CapturedSpeech?> pending;
+        try{
+            SynchronizationContext.SetSynchronizationContext(dispatcher);
+            pending=recording.StartAsync(()=>{},CancellationToken.None);
+        }finally{SynchronizationContext.SetSynchronizationContext(saved);release.Set();}
+        var result=await pending;
+        if(dispatcher.Posts!=0||result?.Samples.Length!=3)throw new Exception("Recording validation waited on the UI.");
+        foreach(float bad in new[]{float.NaN,float.PositiveInfinity,-1.01f,1.01f}){
+            var broken=new RecordingSession((_,_)=>new(new float[]{0f,bad},false));
+            try{await broken.StartAsync(()=>{},CancellationToken.None);throw new Exception("Invalid capture accepted.");}
+            catch(InvalidDataException){}
+        }
+        using var cancel=new CancellationTokenSource();
+        var abandoned=new RecordingSession((_,_)=>{cancel.Cancel();return new(new float[]{float.NaN},false);});
+        try{await abandoned.StartAsync(()=>{},cancel.Token);throw new Exception("Cancelled clip returned.");}
+        catch(OperationCanceledException) when(cancel.IsCancellationRequested){}
+    }
+
     internal static async Task ActualVad(string fixture)
     {
         float[] input=await AudioFileInput.ReadAsync(fixture,CancellationToken.None);
         if(input.Length<16000||input.Length>20*16000)throw new InvalidDataException("Short public speech fixture required.");
-        await using var worker=await RecordingVad.StartAsync(4,CancellationToken.None);
-        foreach(var frame in input.Chunk(512)){worker.Append(frame);await Task.Delay(8);}
+        var saved=SynchronizationContext.Current;
+        var dispatcher=new DispatcherProbe();
+        Task<RecordingVad> opening;
+        try{
+            SynchronizationContext.SetSynchronizationContext(dispatcher);
+            opening=RecordingVad.StartAsync(4,CancellationToken.None);
+        }finally{SynchronizationContext.SetSynchronizationContext(saved);}
+        await using var worker=await opening;
+        var first=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        worker.ObserveFrame=(frame,_)=>{
+            if(!first.Task.IsCompleted&&frame.AsSpan().SequenceEqual(input.AsSpan(0,512)))first.TrySetResult();
+        };
+        // Split a frame between unequal native packets and leave a gap
+        // longer than the reply timeout after the first completed decision.
+        var pin=GCHandle.Alloc(input,GCHandleType.Pinned);
+        try{
+            var start=pin.AddrOfPinnedObject();
+            worker.Append(start,160);
+            worker.Append(start+160*sizeof(float),352);
+        }finally{pin.Free();}
+        await first.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await Task.Delay(3200);
+        foreach(var frame in input.Skip(512).Chunk(512)){worker.Append(frame);await Task.Delay(8);}
         // Exact digital silence, same local worker path as recording; no
         // microphone/device, no synthetic claim about physical capture.
         for(int i=0;i<180&&!worker.Stopped&&!worker.Failed;i++){worker.Append(new float[512]);await Task.Delay(8);}
         await worker.Complete();
-        if(worker.Failed||!worker.Stopped||!worker.HeardSpeech)throw new Exception("Native Silero recording VAD did not recognize speech/silence.");
+        if(dispatcher.Posts!=0||worker.Failed||!worker.Stopped||!worker.HeardSpeech)
+            throw new Exception("Silero used the dispatcher, timed out while idle or missed speech/silence.");
         Console.WriteLine("RECORDING_VAD_ACTUAL_PASS actual verified Silero speech and four-second silence, local fixture only.");
     }
     internal static async Task Run()
     {
+        PacketChecks();
+        await CaptureChecks();
         long frequency=System.Diagnostics.Stopwatch.Frequency;
         foreach(int limit in new[]{30,60,120,600,1800})
         {

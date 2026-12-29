@@ -33,7 +33,7 @@ public sealed class RecordingSession
         if (Interlocked.Exchange(ref begun,1)!=0) throw new InvalidOperationException("Recording session already used.");
         token.ThrowIfCancellationRequested();
         if(Volatile.Read(ref stop)!=0)return null; // release before endpoint preparation
-        await using var vad=capture==null?await RecordingVad.StartAsync(silenceSeconds,token):null;
+        await using var vad=capture==null?await RecordingVad.StartAsync(silenceSeconds,token).ConfigureAwait(false):null;
         if(vad!=null)vad.ObserveFrame=ObserveFrame;
         long opened=0;bool openedDevice=false,limitReached=false;
         int Control(){
@@ -44,17 +44,29 @@ public sealed class RecordingSession
             return 0;
         }
         void Started(){if(!token.IsCancellationRequested){opened=clock();openedDevice=true;started();}}
-        var result=await Task.Run(()=>capture==null?NativeCapture(Control,Started,vad!,limitSeconds):capture(Control,Started),token);
+        // Validate on the capture thread. Stop may return 28.8 million
+        // samples and must not run a linear scan on the window's dispatcher.
+        var result=await Task.Run(()=>{
+            var clip=capture==null?NativeCapture(Control,Started,vad!,limitSeconds,token):capture(Control,Started);
+            token.ThrowIfCancellationRequested();
+            if(clip!=null){
+                var samples=clip.Samples;
+                if(samples.Length is <=0 or >MaximumSamples)throw new InvalidDataException("Invalid recorded audio.");
+                for(int i=0;i<samples.Length;i++){
+                    if((i&16383)==0)token.ThrowIfCancellationRequested();
+                    if(!float.IsFinite(samples[i])||samples[i] is < -1 or > 1)
+                        throw new InvalidDataException("Invalid recorded audio.");
+                }
+            }
+            return clip;
+        },token).ConfigureAwait(false);
         if(vad!=null){
-            await vad.Complete();token.ThrowIfCancellationRequested();
+            await vad.Complete().ConfigureAwait(false);token.ThrowIfCancellationRequested();
             if(vad.Failed)throw new IOException("Recording speech activity detector unavailable. No audio saved.");
             if(!vad.HeardSpeech)return null;
             if(result!=null)result=result with{SilenceStopped=vad.Stopped,QuietBoundaries=vad.Boundaries.ToArray()};
         }
         token.ThrowIfCancellationRequested();
-        if (result != null && (result.Samples.Length is <=0 or >MaximumSamples ||
-            result.Samples.Any(x => !float.IsFinite(x) || x < -1 || x > 1)))
-            throw new InvalidDataException("Invalid recorded audio.");
         return result!=null&&limitReached?result with{ReachedLimit=true}:result;
     }
 
@@ -67,13 +79,13 @@ public sealed class RecordingSession
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
     private static extern void kat_media_release(nint pcm);
 
-    private static CapturedSpeech? NativeCapture(Func<int> control,Action started,RecordingVad vad,int seconds)
+    private static CapturedSpeech? NativeCapture(Func<int> control,Action started,RecordingVad vad,int seconds,CancellationToken token)
     {
         // Privacy check before the native call as well as native's first check.
         if (control()!=0) return null;
         Control check=_ => control();
         Started signal=_ => { try { started(); } catch { } };
-        Frames observed=(_,data,count)=>{try{if(count is <=0 or >32000){vad.Append(Array.Empty<float>());return;}var block=new float[count];Marshal.Copy(data,block,0,count);vad.Append(block);}catch{vad.Append(Array.Empty<float>());}};
+        Frames observed=(_,data,count)=>vad.Append(data,count);
         nint output=0;
         try {
             int status=kat_capture_default_ex(check,signal,observed,0,seconds,out output,out int count);
@@ -83,8 +95,12 @@ public sealed class RecordingSession
             if (status==4) throw new UnauthorizedAccessException("Windows microphone access denied.");
             if (status is not (0 or 6) || output==0 || count<=0 || count>MaximumSamples)
                 throw new InvalidOperationException("Default Windows input unavailable or recording interrupted.");
-            float[] data=new float[count];
-            Marshal.Copy(output,data,0,count);
+            float[] data=GC.AllocateUninitializedArray<float>(count);
+            const int block=64*1024;
+            for(int offset=0;offset<count;offset+=block){
+                token.ThrowIfCancellationRequested();
+                Marshal.Copy(output+offset*sizeof(float),data,offset,Math.Min(block,count-offset));
+            }
             return new CapturedSpeech(data,status==6);
         } finally { if (output!=0) kat_media_release(output); }
     }
