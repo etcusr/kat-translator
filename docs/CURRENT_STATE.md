@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · Mac 1.6.6 (141).** [Direct](publication/macos-direct-1.6.6-2026-12-29.md) is available through Sparkle and the website. [Mac App Store](publication/macos-1.6.6-2026-12-29.md) · WAITING_FOR_REVIEW · 2026-12-29 12:30 UTC.
+
 **29 December 2026 · [iOS 1.6.6 (155)](publication/ios-1.6.6-2026-12-29.md).** Submitted to Apple at 11:53 UTC. App Store Connect confirmed Waiting for Review with automatic release after approval. The previous public version was 1.6.5 (154). The development package updated 1.6.4 (150) on an iPhone 17 Pro in place. Launch, preferences, the empty history index and all 49 model and package verification records were checked.
 
 **iOS 1.6.6 (155) · 29 December 2026, Quick Setup.** Tapping either language search field brings the first match into view above the keyboard. In search and in compact landscape, download actions scroll with the form. They stay pinned in ordinary portrait use. At accessibility text sizes the two language lists stack vertically and the actions stay in the form. [Checks in Russian](benchmarks/ios-audit-2026-12-29/README.ru.md).
@@ -14,15 +16,15 @@
 
 **iOS 1.6.6 (155) · 29 December 2026.** Auto checks installed speech packages for the current language pair. Quick setup follows the selected recognizer. Text identifies a draft after a short typing pause. With automatic playback off, optional voice downloads are under Additional options. Stop in Kat-chat skips the idle wait and preserves translations in progress. Installing another package preserves downloaded Piper voices. [iPhone test report in Russian](benchmarks/ios-audit-2026-12-29/README.ru.md).
 
-**29 December 2026 · [Mac shortcuts, text selection and speech](benchmarks/mac-shortcuts-speech-2026-12-29/README.ru.md).** The next Mac build can restore individual shortcuts and preserves plain-text indentation in Services. Sharing groups a recording and its text by export time. Synthesized audio is checked outside the main actor during loudness analysis. Recordings need at least 100 ms of above-floor windows for playback gain.
+**29 December 2026 · [Mac shortcuts, text selection and speech](benchmarks/mac-shortcuts-speech-2026-12-29/README.ru.md).** Kat 1.6.6 for Mac can restore individual shortcuts and preserves plain-text indentation in Services. Sharing groups a recording and its text by export time. Synthesized audio is checked outside the main actor during loudness analysis. Recordings need at least 100 ms of above-floor windows for playback gain.
 
-**29 December 2026 · [Mac history and media checks](benchmarks/mac-history-media-2026-12-29/README.ru.md).** The next Mac build searches the full original and translated text in history. A matching completed recording can play again without synthesis when audio history is disabled. Imports reject non-finite audio and preserve the end of the previous segment across sample-rate changes. Under memory pressure, an idle translator can release its weights while retaining the selected route. In Quick Setup, rows and the scroll bar stay clear of the close button and download controls. Short windows let you scroll down to the actions.
+**29 December 2026 · [Mac history and media checks](benchmarks/mac-history-media-2026-12-29/README.ru.md).** Kat 1.6.6 for Mac searches the full original and translated text in history. A matching completed recording can play again without synthesis when audio history is disabled. Imports reject non-finite audio and preserve the end of the previous segment across sample-rate changes. Under memory pressure, an idle translator can release its weights while retaining the selected route. In Quick Setup, rows and the scroll bar stay clear of the close button and download controls. Short windows let you scroll down to the actions.
 
-**29 December 2026 · [Mac input and translation checks](benchmarks/mac-input-quality-2026-12-29/README.ru.md).** In the next Mac build, Quick Input keeps an unfinished draft when reopened. Editing in the main window clears the old translation or error. Detection filters links and timestamps without changing the text sent for translation. Long translations preserve line breaks across retries. A failed image translation no longer blocks the next image.
+**29 December 2026 · [Mac input and translation checks](benchmarks/mac-input-quality-2026-12-29/README.ru.md).** In Kat 1.6.6 for Mac, Quick Input keeps an unfinished draft when reopened. Editing in the main window clears the old translation or error. Detection filters links and timestamps without changing the text sent for translation. Long translations preserve line breaks across retries. A failed image translation no longer blocks the next image.
 
-**29 December 2026 · [Mac follow-up checks](benchmarks/mac-performance-2026-12-29/README.ru.md).** The next Mac build avoids creating download records for unused models. The first automatic model selection survives a relaunch. Quick Input keeps newer clipboard content. Long texts keep signed amounts and times together when they fit in a chunk. Dictation takes the remaining duration into account when recording stops.
+**29 December 2026 · [Mac follow-up checks](benchmarks/mac-performance-2026-12-29/README.ru.md).** Kat 1.6.6 for Mac avoids creating download records for unused models. The first automatic model selection survives a relaunch. Quick Input keeps newer clipboard content. Long texts keep signed amounts and times together when they fit in a chunk. Dictation takes the remaining duration into account when recording stops.
 
-**29 December 2026 · [Mac source changes](benchmarks/mac-quick-2026-12-29/README.ru.md).** Editing a draft in Quick Input hides the previous translation and copy indicator. Automatic translation can wait for language detection before loading a model. Kat also ignores late speech previews and keeps the first audio buffer after resuming. Index now uses the Finnish source language to help distinguish names from common nouns when translating into English. These changes are pending release.
+**29 December 2026 · [Mac source changes](benchmarks/mac-quick-2026-12-29/README.ru.md).** Editing a draft in Quick Input hides the previous translation and copy indicator. Automatic translation can wait for language detection before loading a model. Kat also ignores late speech previews and keeps the first audio buffer after resuming. Index now uses the Finnish source language to help distinguish names from common nouns when translating into English.
 
 **29 December 2026 · [Android 0.8.3 (43)](publication/android-0.8.3-2026-12-29.md).** Auto now chooses the offline model from the detected language. Editing a draft or clearing its result cancels the pending translation. Language search recognizes regional tags. The keyboard considers the script of pasted text, preserves paragraphs and flags conflicting amounts and times. With enough free memory, it keeps TinyASR and VoxNexus loaded between phrases in a single dictation. In short windows, Quick setup actions scroll with the form. History can search both sides of each entry. Offline Camera reuses repeated labels, and imported audio keeps its timing across decoder packets. Editable selections can receive a confirmed translation. Shared files survive opening another Kat window. Online translations are parsed as data arrives. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
 
@@ -38,7 +40,7 @@
 
 **Interface.** Fixed the [compact language picker](benchmarks/windows-interaction-2026-12-29/README.md), online draft line breaks and handling of long pauses. When available memory drops, Auto considers calibration results for the remaining recognizers. Local speech prepares the next phrase during playback.
 
-**29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
+**29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Replaced during review by build 141.
 
 **29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.
 
@@ -480,7 +482,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 |---|---|---|
 | Android | **0.8.3 / code43** | `apps/android/app/build.gradle.kts` |
 | iPhone | **1.6.6 / build155** | `apps/ios/Info.plist` |
-| Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` |
+| Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` · development default, overridden for distribution |
 
 ## Releases
 
@@ -488,8 +490,8 @@ The table shows the project defaults. A signed test build can supply its own ver
 |---|---|---|---|
 | Android | **0.8.3 / code43**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.3). |
 | iPhone | **1.6.5 / build154**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), Ready for Distribution on 29 December. |
-| Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
-| Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |
+| Mac Direct | **1.6.6 / build141** | macOS 27+, Apple Silicon | [Notarized ZIP and verified Sparkle feed](publication/macos-direct-1.6.6-2026-12-29.md). |
+| Mac App Store | **1.6.6 / build141** | macOS 27+, Apple Silicon, sandbox | [WAITING_FOR_REVIEW](publication/macos-1.6.6-2026-12-29.md) · 2026-12-29 12:30 UTC. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, verified 23 December. [Submission history](publication/kat-apple-1.5.0-90-97-2026-12-20.md). |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |
 

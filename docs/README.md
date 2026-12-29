@@ -2,6 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
+- [Mac Direct 1.6.6 (141)](publication/macos-direct-1.6.6-2026-12-29.md) · [Mac App Store 1.6.6 (141)](publication/macos-1.6.6-2026-12-29.md) · 29.12.2026
 - [iOS 1.6.6 (155) · Quick Setup, dictation and upgrade checks](publication/ios-1.6.6-2026-12-29.md) · 29 December 2026
 - [Adaptive Auto model selection — shared product decision](AUTO_MODEL_SELECTION.md) · 25 December 2026
 - [Android 0.8.3 (43)](publication/android-0.8.3-2026-12-29.md) · Translate phrases as you dictate on the Kat keyboard. Replace a selection in your editor with the finished translation. Quick setup buttons scroll with the form in short windows.
