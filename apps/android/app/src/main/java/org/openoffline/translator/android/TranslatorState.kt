@@ -2390,13 +2390,23 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);discardRecorderIfStarted();player.stop();filePlayer?.release();engine?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
 }
 
-internal fun readLanguageSetup(prefs: android.content.SharedPreferences) = PackageLanguageSetup(
-    prefs.getString("setup.primary", "ru")!!,
-    prefs.getString("setup.targets", "en")!!.split(",").filter { it.isNotBlank() },
-    prefs.getBoolean("setup.recognition", true),
-    prefs.getBoolean("setup.speech", true),
-    prefs.getString("setup.extraPrimaries", "")!!.split(",").filter { it.isNotBlank() },
-)
+internal fun initialSetupLanguage(saved: String?, locale: java.util.Locale): String {
+    if (saved != null && saved in TranslationLanguages.byId) return saved
+    val variant = locale.language + "-" + locale.script
+    if (variant in IndexLanguages.byId) return variant
+    return locale.language.takeIf { it in IndexLanguages.byId } ?: "en"
+}
+
+internal fun readLanguageSetup(prefs: android.content.SharedPreferences): PackageLanguageSetup {
+    val primary = initialSetupLanguage(prefs.getString("setup.primary", null), java.util.Locale.getDefault())
+    return PackageLanguageSetup(
+        primary,
+        prefs.getString("setup.targets", if (primary == "en") "ru" else "en")!!.split(",").filter { it.isNotBlank() },
+        prefs.getBoolean("setup.recognition", true),
+        prefs.getBoolean("setup.speech", true),
+        prefs.getString("setup.extraPrimaries", "")!!.split(",").filter { it.isNotBlank() },
+    )
+}
 
 internal fun translationPlanIdFor(model: String, strongDevice: Boolean): String =
     if (model != AUTO_TRANSLATION) checkNotNull(translationPackageFor(model))

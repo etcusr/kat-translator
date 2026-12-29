@@ -17,9 +17,26 @@ data class PackageLanguageSetup(
         // Auto is a detector setting, never a package language.
         return copy(targetIds = (targetIds + source + target).distinct().filter { it != "auto" && it !in own })
     }
-    /** A repair wizard starts with the pair the user just selected; retain previous
-     * language coverage and never silently switch the active pair back to an old one. */
-    fun forSelectedPair(source:String,target:String):PackageLanguageSetup {
+    /** Only the primary-language picker may promote an existing language. When
+     * the user chooses a target, exchange it with the old primary. */
+    fun selectPrimary(id: String): PackageLanguageSetup {
+        if (id.isBlank() || id == "auto" || id == primaryId) return this
+        if (id in targetIds) {
+            return copy(primaryId = id, extraPrimaryIds = extraPrimaryIds - id,
+                targetIds = targetIds.map { if (it == id) primaryId else it }.distinct())
+        }
+        return copy(primaryId = id, extraPrimaryIds = primaryIds - id)
+    }
+
+    fun toggleOwn(id: String): PackageLanguageSetup {
+        if (id.isBlank() || id == "auto" || id == primaryId) return this
+        val extras = if (id in extraPrimaryIds) extraPrimaryIds - id else extraPrimaryIds + id
+        return copy(extraPrimaryIds = extras, targetIds = targetIds - id)
+    }
+
+    /** Temporary package scope for a repair request only. Never persist it as
+     * the user's setup, and never replace the active pair with this projection. */
+    fun forPairDownload(source:String,target:String):PackageLanguageSetup {
         if(source==target || source=="auto" || target=="auto")return this
         val extras=primaryIds.filter{it!=source && it!=target}
         return copy(primaryId=source,extraPrimaryIds=extras,

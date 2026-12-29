@@ -2,7 +2,9 @@ package org.openoffline.translator.android.packages
 
 import org.junit.Assert.*
 import org.junit.Test
+import org.openoffline.translator.android.initialSetupLanguage
 import java.io.File
+import java.util.Locale
 
 class PackageLanguageSetupTest {
     private fun catalog(): List<OfflinePackage> {
@@ -11,14 +13,40 @@ class PackageLanguageSetupTest {
         return PackageCatalog.load { File(root, "assets/catalogs/$it").readText() }
     }
 
+    @Test fun primaryLanguageStartsWithDeviceAndSavedChoiceWinsAfterLocaleChange() {
+        assertEquals("es", initialSetupLanguage(null, Locale.forLanguageTag("es-MX")))
+        assertEquals("sr-Latn", initialSetupLanguage(null, Locale.forLanguageTag("sr-Latn-RS")))
+        assertEquals("de", initialSetupLanguage("de", Locale.forLanguageTag("es-MX")))
+        assertEquals("es", initialSetupLanguage("auto", Locale.forLanguageTag("es-MX")))
+        assertEquals("en", initialSetupLanguage(null, Locale.ROOT))
+    }
+
+    @Test fun onlyExplicitSelectionChangesPrimaryAndKeepsOtherLanguages() {
+        val old = PackageLanguageSetup("ru", listOf("en", "fr"), extraPrimaryIds = listOf("de", "es"))
+        assertEquals(old, old.toggleOwn("ru"))
+        assertEquals(old, old.selectPrimary("auto"))
+        assertEquals(old, old.toggleOwn("es").toggleOwn("es"))
+        val promoted = old.selectPrimary("de")
+        assertEquals(listOf("de", "ru", "es"), promoted.primaryIds)
+        assertEquals(old.targetIds, promoted.targetIds)
+        assertEquals(old.languages.toSet(), promoted.languages.toSet())
+        val swapped = promoted.selectPrimary("fr")
+        assertEquals(listOf("fr", "ru", "es"), swapped.primaryIds)
+        assertEquals(listOf("en", "de"), swapped.targetIds)
+        assertEquals(listOf("ja", "fr", "ru", "es"), swapped.selectPrimary("ja").primaryIds)
+    }
+
     @Test fun repairSetupPreservesTheCurrentPairAndPreviouslySelectedLanguages() {
         val old=PackageLanguageSetup("ru",listOf("en","fr"),extraPrimaryIds=listOf("de"))
-        val plan=old.forSelectedPair("fr","de")
+        val plan=old.forPairDownload("fr","de")
         assertEquals("fr",plan.primaryId)
         assertEquals("de",plan.targetIds.first())
         assertTrue(plan.languages.containsAll(old.languages))
         assertTrue(("fr" to "de") in plan.pairs)
-        assertEquals(old,old.forSelectedPair("auto","de"))
+        assertEquals(old,old.forPairDownload("auto","de"))
+        assertEquals("ru", old.primaryId)
+        assertEquals(listOf("ru", "de"), old.primaryIds)
+        assertEquals(listOf("en", "fr"), old.targetIds)
     }
     @Test fun bundledVoxUsesOneRecognizerAndBothVoicesWithoutDownloadingIndex() {
         val catalog=catalog()+PackageCatalog.voxPackage
@@ -104,7 +132,7 @@ class PackageLanguageSetupTest {
             assertFalse(setup.plan(catalog, onlineOnly = true).isValid)
             assertFalse(setup.plan(catalog, translationId = PackageCatalog.INDEX_ID).isValid)
         }
-        val repaired = ownOnly.forSelectedPair("ru", "en")
+        val repaired = ownOnly.forPairDownload("ru", "en")
         assertTrue(repaired.plan(catalog, onlineOnly = true).isValid)
         assertTrue(repaired.plan(catalog, translationId = PackageCatalog.INDEX_ID).isValid)
     }

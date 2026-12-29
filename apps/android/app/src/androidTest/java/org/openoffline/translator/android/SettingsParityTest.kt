@@ -443,8 +443,9 @@ class SettingsParityTest {
                 }
                 if (locale == "en") {
                     val search = ui.onNodeWithTag("setup.search.primary")
-                    search.performScrollTo().performClick().performTextReplacement("French")
-                    val match = ui.onNodeWithTag("setup.primary.fr")
+                    val chooseFrench = saved.primaryId != "fr"
+                    search.performScrollTo().performClick().performTextReplacement(if (chooseFrench) "French" else "German")
+                    val match = ui.onNodeWithTag(if (chooseFrench) "setup.primary.fr" else "setup.primary.de")
                     ui.waitUntil(5_000) { match.isDisplayed() }
                     match.assertIsDisplayed()
                     search.assertIsDisplayed()
@@ -458,6 +459,12 @@ class SettingsParityTest {
                         ui.onAllNodesWithTag("setup.bytes").fetchSemanticsNodes().isNotEmpty()
                     }
                     ui.onNodeWithTag("setup.bytes").assertIsDisplayed()
+                    val next = if (saved.primaryId == "es") "it" else "es"
+                    ui.onNodeWithTag("setup.main").performScrollTo().performClick()
+                    ui.onNodeWithTag("setup.main.search").performScrollTo().performTextReplacement(next)
+                    ui.onNodeWithTag("setup.main.$next").performScrollTo().performClick()
+                    ui.onNodeWithTag("setup.main").assertTextContains(if (next == "es") "Spanish" else "Italian")
+                    ui.runOnIdle { assertEquals(saved, state().languageSetup) }
                 }
                 ui.onNodeWithTag("setup.recognition").performScrollTo()
                     .assert(if (saved.recognition) isOn() else isOff()).performClick()
