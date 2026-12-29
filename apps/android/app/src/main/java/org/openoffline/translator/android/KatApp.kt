@@ -65,6 +65,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import org.openoffline.translator.android.history.HistorySearch
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.openoffline.translator.inference.OfflineMedia
@@ -840,12 +842,12 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     }
 }
 @Composable internal fun LanguageSearchField(
-    query:String, tag:String, modifier:Modifier=Modifier, onChange:(String)->Unit
+    query:String, tag:String, modifier:Modifier=Modifier, placeholder:String=tr("Название или код языка"), onChange:(String)->Unit
 ) {
     Row(modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp))
         .heightIn(min=48.dp).padding(start=12.dp,end=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
         KatIcon("search",Muted,Modifier.size(18.dp))
-        BasicTextField(query,onChange,modifier=Modifier.weight(1f).padding(vertical=10.dp).testTag(tag),textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
+        BasicTextField(query,onChange,modifier=Modifier.weight(1f).padding(vertical=10.dp).testTag(tag).semantics { contentDescription=placeholder },textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(placeholder,color=Muted,fontSize=KatType.languageSearch);inner() })
         if(query.isNotEmpty()) GlyphButton("close", tr("Очистить поиск"), "$tag.clear", size=48) {
             onChange("")
         }
@@ -1347,28 +1349,75 @@ private const val settingsPrefix = "settings."
     IosSlider(days,0,365,tr("Хранение в днях","Retention in days"),"settings.${kind}Days",changeDays)
 }
 @Composable private fun HistorySheet(state:TranslatorState,delete:(String)->Unit,viewImage:(String)->Unit) {
+    val rows=state.history
+    var query by remember { mutableStateOf("") }
+    val term=query.trim()
+    val list=key(term) { rememberLazyListState() }
+    val dates=remember(java.util.Locale.getDefault()) { DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT) }
+    var matches by remember(rows,term) { mutableStateOf<List<HistorySearch.Hit>?>(null) }
+    LaunchedEffect(rows,term) {
+        if(term.isNotEmpty()) {
+            delay(100)
+            matches=withContext(Dispatchers.Default) { HistorySearch.find(rows,term) { ensureActive() } }
+        }
+    }
+    val hits=matches
+    val count=if(term.isEmpty())rows.size else hits?.size ?: 0
+    fun row(index:Int)=hits?.get(index)?.entry ?: rows[index]
+    Column(Modifier.fillMaxSize()) {
+        if(rows.isNotEmpty() || query.isNotEmpty()) {
+            LanguageSearchField(query,"history.search",Modifier.padding(horizontal=20.dp),tr("Поиск по истории")) { query=it }
+        }
+        LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("history.list"),state=list,
+            contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
+            if(rows.isEmpty())item {
+                Column(Modifier.fillMaxWidth().padding(vertical=40.dp),horizontalAlignment=Alignment.CenterHorizontally,
+                    verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                    KatIcon("history",Muted,Modifier.size(44.dp))
+                    Text(tr("История пока пуста"),fontSize=22.sp,fontWeight=FontWeight.SemiBold)
+                    Note(tr("Сохранение текста, аудио и изображений можно включить в настройках."))
+                }
+            } else if(hits?.isEmpty()==true)item {
+                Box(Modifier.testTag("history.empty")) { Note(tr("Совпадений нет")) }
+            }
+            items(count,key={row(it).id}) { index ->
+                HistoryRow(state,row(index),hits?.get(index),dates,delete,viewImage)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable private fun HistoryRow(
+    state:TranslatorState, entry:TranslationEntry, hit:HistorySearch.Hit?, dates:DateFormat,
+    delete:(String)->Unit, viewImage:(String)->Unit
+) {
     val context=LocalContext.current
-    LazyColumn(Modifier.fillMaxSize().testTag("history.list"),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
-    if(state.history.isEmpty())item { Column(Modifier.fillMaxWidth().padding(vertical=40.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)) {
-        KatIcon("history",Muted,Modifier.size(44.dp));Text(tr("История пока пуста"),fontSize=22.sp,fontWeight=FontWeight.SemiBold);Note(tr("Сохранение текста, аудио и изображений можно включить в настройках."))
-    }
-    }
-    items(state.history,key={it.id}) { entry -> Group("") {
+    Group("") {
         Row(verticalAlignment=Alignment.CenterVertically) {
             Text(if(entry.translated.isBlank() && entry.originalAudio!=null)tr("Запись оригинала")+" · "+languageName(entry.source) else languageName(entry.source)+" → "+languageName(entry.target),fontSize=15.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.weight(1f))
-            Text(DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(Date(entry.time)),fontSize=11.sp,color=Muted)
+            Text(dates.format(Date(entry.time)),fontSize=11.sp,color=Muted)
         }
         state.historyFile(entry.image)?.let { file ->
             HistoryImage(file,Modifier.fillMaxWidth().height(180.dp).clickable { viewImage(file.name) },thumbnail=true)
             TextButton(onClick={shareFile(context,file,"image/png")},modifier=Modifier.testTag("history.shareImage.${entry.id}")) { Text(tr("Поделиться изображением")) }
         }
         if(entry.original.isNotEmpty() || entry.translated.isNotEmpty()) {
+            var expanded by rememberSaveable(entry.id) { mutableStateOf(false) }
+            val long=maxOf(entry.original.length,entry.translated.length)>HistorySearch.PREVIEW
             SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                Text(entry.original,color=Muted,modifier=Modifier.testTag("history.original.${entry.id}"))
-                if(entry.translated.isNotEmpty())Text(entry.translated,modifier=Modifier.testTag("history.translation.${entry.id}"))
+                if(entry.original.isNotEmpty())Text(if(expanded)entry.original else HistorySearch.preview(entry.original,hit?.original ?: -1),
+                    color=Muted,modifier=Modifier.testTag("history.original.${entry.id}"))
+                if(entry.translated.isNotEmpty())Text(if(expanded)entry.translated else HistorySearch.preview(entry.translated,hit?.translation ?: -1),
+                    modifier=Modifier.testTag("history.translation.${entry.id}"))
             } }
-            if(entry.translated.isNotEmpty())TextButton(onClick={copy(context,entry.translated)}) { Text(tr("Скопировать перевод")) }
-            if(entry.original.isNotEmpty())TextButton(onClick={copy(context,entry.original)}) { Text(tr("Скопировать оригинал")) }
+            if(long)TextButton(onClick={expanded=!expanded},modifier=Modifier.testTag("history.expand.${entry.id}")) {
+                Text(if(expanded)tr("Свернуть") else tr("Показать полностью"))
+            }
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                if(entry.translated.isNotEmpty())TextButton(onClick={copy(context,entry.translated)}) { Text(tr("Скопировать перевод")) }
+                if(entry.original.isNotEmpty())TextButton(onClick={copy(context,entry.original)}) { Text(tr("Скопировать оригинал")) }
+            }
         } else Note(tr("Текст не сохранён или удалён по настройкам хранения"))
         listOf(entry.audio to tr("Послушать"),entry.originalAudio to tr("Воспроизвести запись оригинала")).forEach { (name,title) ->
             state.historyFile(name)?.let { file ->
@@ -1378,17 +1427,19 @@ private const val settingsPrefix = "settings."
             }
         }
         TextButton(onClick={delete(entry.id)},modifier=Modifier.testTag("history.delete.${entry.id}")) { Text(tr("Удалить запись"),color=Color(0xFFFF6961)) }
-    } }
     }
 }
+
 @Composable private fun HistoryImage(file:File?,modifier:Modifier=Modifier,thumbnail:Boolean=false) {
-    val bitmap by produceState<android.graphics.Bitmap?>(null,file?.path) {
+    val bitmap by produceState<android.graphics.Bitmap?>(null,file?.path,thumbnail) {
+        value=null
         value=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             file?.let {
                 val bounds=android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds=true }
                 android.graphics.BitmapFactory.decodeFile(it.path,bounds)
                 var sample=1
-                while(maxOf(bounds.outWidth,bounds.outHeight)/sample>2048)sample*=2
+                val limit=if(thumbnail)1024 else 2048
+                while(maxOf(bounds.outWidth,bounds.outHeight)/sample>limit)sample*=2
                 android.graphics.BitmapFactory.decodeFile(it.path,android.graphics.BitmapFactory.Options().apply { inSampleSize=sample })
             }
         }

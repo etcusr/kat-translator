@@ -894,6 +894,7 @@ internal object UiStringsEn {
         "Подтвердите установку в системном окне Android." to "Confirm installation in the Android system dialog.",
         "Подходящая модель ChatGPT недоступна." to "No suitable ChatGPT model is available.",
         "Позже" to "Later",
+        "Поиск по истории" to "Search history",
         "Поиск языка" to "Find a language",
         "Показать загрузку" to "Show download",
         "Показать полностью" to "Show full text",
@@ -933,9 +934,9 @@ internal object UiStringsEn {
         "Приблизительное чтение" to "Approximate pronunciation",
         "Приложение использует открытые компоненты, включая whisper.cpp, llama.cpp, sherpa-onnx и ONNX Runtime. У программных компонентов, моделей и голосов разные лицензии; некоторые веса имеют ограничения, в том числе на коммерческое использование. Открытость исходного кода не означает одинаковые условия для всех моделей и не гарантирует точность результата." to "The app uses open components including whisper.cpp, llama.cpp, sherpa-onnx and ONNX Runtime. Software components, models and voices have different licenses; some weights have restrictions, including on commercial use. Open source does not imply identical terms for all models or guarantee accurate results.",
         "Принимаю условия Gemma для модели перевода" to "I accept the Gemma terms for the translation model",
-        "Принимаю условия VoxNexus и Gemma" to "I accept the VoxNexus and Gemma terms",
     )
     private fun part9() = mapOf(
+        "Принимаю условия VoxNexus и Gemma" to "I accept the VoxNexus and Gemma terms",
         "Приостановить запись" to "Pause recording",
         "Приостановить озвучку" to "Pause playback",
         "Приостановить скачивание" to "Pause download",
@@ -1035,9 +1036,9 @@ internal object UiStringsEn {
         "Распознавание речи недоступно" to "Speech recognition unavailable",
         "Распознавание речи поддерживается" to "Speech recognition supported",
         "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Speech recognition, speech playback, and image translation may support fewer languages.",
-        "Распознавание речи: скачайте пакет Meta" to "Speech recognition: download the Meta package",
     )
     private fun part10() = mapOf(
+        "Распознавание речи: скачайте пакет Meta" to "Speech recognition: download the Meta package",
         "Распознавание текста" to "Text recognition",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "Camera text recognition is not available for this language yet. Choose another source language or use text or voice mode.",
         "Распознавание этого языка камерой пока не подключено. Используйте текстовый режим." to "Camera text recognition is not available for this language yet. Use text mode.",
@@ -1137,9 +1138,9 @@ internal object UiStringsEn {
         "Скорость чтения и объём памяти помогают подобрать размер модели." to "Memory size and read speed help choose a model that fits.",
         "Скрыть клавиатуру" to "Hide keyboard",
         "Скрыть пояснения" to "Hide details",
-        "Слишком большой объём данных для онлайн-перевода." to "The content is too large for online translation.",
     )
     private fun part11() = mapOf(
+        "Слишком большой объём данных для онлайн-перевода." to "The content is too large for online translation.",
         "Слишком много перенаправлений" to "Too many redirects",
         "Слишком много файлов в архиве" to "Too many archive entries",
         "Слова без словарного произношения и числа оставлены в оригинале." to "Words without dictionary pronunciations and numbers are left unchanged.",
@@ -1162,6 +1163,7 @@ internal object UiStringsEn {
         "Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения." to "Take Screenshot → Translate Screenshot in Kat. Zoom in or copy the text. Sending the screenshot to ChatGPT requires confirmation.",
         "Снять" to "Capture",
         "Снять и перевести" to "Capture and translate",
+        "Совпадений нет" to "No matches",
         "Создание озвучки" to "Speech generation",
         "Сохранение текста и аудио можно включить в настройках." to "You can enable saving text and audio in Settings.",
         "Сохранение текста, аудио и изображений можно включить в настройках." to "You can enable saving text, audio and images in Settings.",
@@ -1238,10 +1240,10 @@ internal object UiStringsEn {
         "Уже установленные файлы не скачиваются повторно." to "Installed files are not downloaded again.",
         "Уменьшить" to "Zoom out",
         "Уменьшить изображение" to "Zoom out",
-        "Уместить изображение" to "Fit image",
-        "Управление записью" to "Recording controls",
     )
     private fun part12() = mapOf(
+        "Уместить изображение" to "Fit image",
+        "Управление записью" to "Recording controls",
         "Условия VoxNexus и Gemma" to "VoxNexus and Gemma terms",
         "Условия использования модели" to "Model terms of use",
         "Установите %@ в разделе «Модели»." to "Install %@ in Models.",

@@ -894,6 +894,7 @@ internal object UiStringsEs {
         "Подтвердите установку в системном окне Android." to "Confirma la instalación en el diálogo del sistema Android.",
         "Подходящая модель ChatGPT недоступна." to "No hay ningún modelo de ChatGPT compatible.",
         "Позже" to "Más tarde",
+        "Поиск по истории" to "Buscar en el historial",
         "Поиск языка" to "Buscar un idioma",
         "Показать загрузку" to "Ver la descarga",
         "Показать полностью" to "Mostrar texto completo",
@@ -933,9 +934,9 @@ internal object UiStringsEs {
         "Приблизительное чтение" to "Pronunciación aproximada",
         "Приложение использует открытые компоненты, включая whisper.cpp, llama.cpp, sherpa-onnx и ONNX Runtime. У программных компонентов, моделей и голосов разные лицензии; некоторые веса имеют ограничения, в том числе на коммерческое использование. Открытость исходного кода не означает одинаковые условия для всех моделей и не гарантирует точность результата." to "La app usa componentes abiertos como whisper.cpp, llama.cpp, sherpa-onnx y ONNX Runtime. Los componentes, modelos y voces tienen licencias distintas; algunos pesos tienen restricciones, incluido el uso comercial. El código abierto no implica condiciones iguales para todos los modelos ni garantiza resultados precisos.",
         "Принимаю условия Gemma для модели перевода" to "Acepto las condiciones de Gemma para el modelo de traducción",
-        "Принимаю условия VoxNexus и Gemma" to "Acepto las condiciones de VoxNexus y Gemma",
     )
     private fun part9() = mapOf(
+        "Принимаю условия VoxNexus и Gemma" to "Acepto las condiciones de VoxNexus y Gemma",
         "Приостановить запись" to "Pausar grabación",
         "Приостановить озвучку" to "Pausar reproducción",
         "Приостановить скачивание" to "Pausar descarga",
@@ -1035,9 +1036,9 @@ internal object UiStringsEs {
         "Распознавание речи недоступно" to "Reconocimiento de voz no disponible",
         "Распознавание речи поддерживается" to "Reconocimiento de voz compatible",
         "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "El reconocimiento de voz, la reproducción y la traducción de imágenes pueden admitir menos idiomas.",
-        "Распознавание речи: скачайте пакет Meta" to "Reconocimiento de voz: descargue el paquete Meta",
     )
     private fun part10() = mapOf(
+        "Распознавание речи: скачайте пакет Meta" to "Reconocimiento de voz: descargue el paquete Meta",
         "Распознавание текста" to "Reconocimiento de texto",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "El reconocimiento de texto con cámara aún no está disponible para este idioma. Elija otro idioma de origen o use el modo de texto o voz.",
         "Распознавание этого языка камерой пока не подключено. Используйте текстовый режим." to "El reconocimiento de texto con cámara aún no está disponible para este idioma. Use el modo de texto.",
@@ -1137,9 +1138,9 @@ internal object UiStringsEs {
         "Скорость чтения и объём памяти помогают подобрать размер модели." to "La capacidad y la velocidad de lectura de la memoria ayudan a elegir el tamaño del modelo.",
         "Скрыть клавиатуру" to "Ocultar teclado",
         "Скрыть пояснения" to "Ocultar detalles",
-        "Слишком большой объём данных для онлайн-перевода." to "El contenido es demasiado grande para traducirlo en línea.",
     )
     private fun part11() = mapOf(
+        "Слишком большой объём данных для онлайн-перевода." to "El contenido es demasiado grande para traducirlo en línea.",
         "Слишком много перенаправлений" to "Demasiadas redirecciones",
         "Слишком много файлов в архиве" to "Demasiados archivos en el archivo comprimido",
         "Слова без словарного произношения и числа оставлены в оригинале." to "Las palabras sin pronunciación en el diccionario y los números se mantienen sin cambios.",
@@ -1162,6 +1163,7 @@ internal object UiStringsEs {
         "Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения." to "Hacer captura de pantalla → Traducir captura de pantalla en Kat. Puedes ampliar la traducción o copiar el texto. El envío a ChatGPT requiere confirmación.",
         "Снять" to "Capturar",
         "Снять и перевести" to "Capturar y traducir",
+        "Совпадений нет" to "Sin coincidencias",
         "Создание озвучки" to "Generación de voz",
         "Сохранение текста и аудио можно включить в настройках." to "Puede activar el guardado de texto y audio en Ajustes.",
         "Сохранение текста, аудио и изображений можно включить в настройках." to "Puede activar el guardado de texto, audio e imágenes en Ajustes.",
@@ -1238,10 +1240,10 @@ internal object UiStringsEs {
         "Уже установленные файлы не скачиваются повторно." to "Los archivos instalados no se vuelven a descargar.",
         "Уменьшить" to "Reducir",
         "Уменьшить изображение" to "Alejar",
-        "Уместить изображение" to "Ajustar la imagen",
-        "Управление записью" to "Controles de grabación",
     )
     private fun part12() = mapOf(
+        "Уместить изображение" to "Ajustar la imagen",
+        "Управление записью" to "Controles de grabación",
         "Условия VoxNexus и Gemma" to "Condiciones de VoxNexus y Gemma",
         "Условия использования модели" to "Condiciones de uso del modelo",
         "Установите %@ в разделе «Модели»." to "Instale %@ desde Modelos.",

@@ -894,6 +894,7 @@ internal object UiStringsTr {
         "Подтвердите установку в системном окне Android." to "Android sistem iletişim kutusunda kurulumu onaylayın.",
         "Подходящая модель ChatGPT недоступна." to "Uygun bir ChatGPT modeli bulunamadı.",
         "Позже" to "Daha sonra",
+        "Поиск по истории" to "Geçmişte ara",
         "Поиск языка" to "Dil bul",
         "Показать загрузку" to "İndirmeyi göster",
         "Показать полностью" to "Metnin tamamını göster",
@@ -933,9 +934,9 @@ internal object UiStringsTr {
         "Приблизительное чтение" to "Yaklaşık telaffuz",
         "Приложение использует открытые компоненты, включая whisper.cpp, llama.cpp, sherpa-onnx и ONNX Runtime. У программных компонентов, моделей и голосов разные лицензии; некоторые веса имеют ограничения, в том числе на коммерческое использование. Открытость исходного кода не означает одинаковые условия для всех моделей и не гарантирует точность результата." to "Uygulama whisper.cpp, llama.cpp, sherpa-onnx ve ONNX Runtime gibi açık bileşenler kullanır. Yazılım bileşenleri, modeller ve seslerin lisansları farklıdır; bazı ağırlıklar ticari kullanım dahil kısıtlamalara tabidir. Açık kaynak, tüm modellerin aynı koşullara sahip olduğu veya sonuçların doğru olacağı anlamına gelmez.",
         "Принимаю условия Gemma для модели перевода" to "Çeviri modeli için Gemma koşullarını kabul ediyorum",
-        "Принимаю условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşullarını kabul ediyorum",
     )
     private fun part9() = mapOf(
+        "Принимаю условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşullarını kabul ediyorum",
         "Приостановить запись" to "Kaydı duraklat",
         "Приостановить озвучку" to "Oynatmayı duraklat",
         "Приостановить скачивание" to "İndirmeyi duraklat",
@@ -1035,9 +1036,9 @@ internal object UiStringsTr {
         "Распознавание речи недоступно" to "Konuşma tanıma kullanılamıyor",
         "Распознавание речи поддерживается" to "Konuşma tanıma destekleniyor",
         "Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков." to "Konuşma tanıma, seslendirme ve görüntü çevirisi daha az dili destekleyebilir.",
-        "Распознавание речи: скачайте пакет Meta" to "Konuşma tanıma: Meta paketini indirin",
     )
     private fun part10() = mapOf(
+        "Распознавание речи: скачайте пакет Meta" to "Konuşma tanıma: Meta paketini indirin",
         "Распознавание текста" to "Metin tanıma",
         "Распознавание этого языка камерой пока не подключено. Выберите другой исходный язык или воспользуйтесь текстом/голосом." to "Bu dil için kamerayla metin tanıma henüz kullanılamıyor. Başka bir kaynak dil seçin veya metin ya da ses modunu kullanın.",
         "Распознавание этого языка камерой пока не подключено. Используйте текстовый режим." to "Bu dil için kamerayla metin tanıma henüz kullanılamıyor. Metin modunu kullanın.",
@@ -1137,9 +1138,9 @@ internal object UiStringsTr {
         "Скорость чтения и объём памяти помогают подобрать размер модели." to "Bellek kapasitesi ve okuma hızı uygun model boyutunu belirlemeye yardımcı olur.",
         "Скрыть клавиатуру" to "Klavyeyi gizle",
         "Скрыть пояснения" to "Ayrıntıları gizle",
-        "Слишком большой объём данных для онлайн-перевода." to "İçerik çevrimiçi çeviri için çok büyük.",
     )
     private fun part11() = mapOf(
+        "Слишком большой объём данных для онлайн-перевода." to "İçerik çevrimiçi çeviri için çok büyük.",
         "Слишком много перенаправлений" to "Çok fazla yönlendirme",
         "Слишком много файлов в архиве" to "Arşivde çok fazla dosya",
         "Слова без словарного произношения и числа оставлены в оригинале." to "Sözlükte telaffuzu bulunmayan sözcükler ve sayılar olduğu gibi bırakılır.",
@@ -1162,6 +1163,7 @@ internal object UiStringsTr {
         "Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения." to "Ekran Görüntüsü Al → Ekran görüntüsünü Kat’te çevir. Yakınlaştırabilir veya metni kopyalayabilirsiniz. Görüntüyü ChatGPT’ye göndermek için onay gerekir.",
         "Снять" to "Çek",
         "Снять и перевести" to "Çek ve çevir",
+        "Совпадений нет" to "Eşleşme yok",
         "Создание озвучки" to "Ses oluşturma",
         "Сохранение текста и аудио можно включить в настройках." to "Ayarlar'dan metin ve ses kaydetmeyi açabilirsiniz.",
         "Сохранение текста, аудио и изображений можно включить в настройках." to "Ayarlar'dan metin, ses ve görüntü kaydetmeyi açabilirsiniz.",
@@ -1238,10 +1240,10 @@ internal object UiStringsTr {
         "Уже установленные файлы не скачиваются повторно." to "Yüklü dosyalar yeniden indirilmez.",
         "Уменьшить" to "Uzaklaştır",
         "Уменьшить изображение" to "Uzaklaştır",
-        "Уместить изображение" to "Görseli sığdır",
-        "Управление записью" to "Kayıt kontrolleri",
     )
     private fun part12() = mapOf(
+        "Уместить изображение" to "Görseli sığdır",
+        "Управление записью" to "Kayıt kontrolleri",
         "Условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşulları",
         "Условия использования модели" to "Model kullanım koşulları",
         "Установите %@ в разделе «Модели»." to "Modeller'den %@ yükleyin.",

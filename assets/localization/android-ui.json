@@ -1573,5 +1573,15 @@
     "en": "Check the transcript. Translation paused.",
     "es": "Revisa la transcripción. Traducción en pausa.",
     "tr": "Tanınan metni kontrol edin. Çeviri duraklatıldı."
+  },
+  "Поиск по истории": {
+    "en": "Search history",
+    "es": "Buscar en el historial",
+    "tr": "Geçmişte ara"
+  },
+  "Совпадений нет": {
+    "en": "No matches",
+    "es": "Sin coincidencias",
+    "tr": "Eşleşme yok"
   }
 }
