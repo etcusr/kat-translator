@@ -6,7 +6,8 @@ import org.junit.Test
 class TextSegmentsTest {
     @Test fun keepTimesDatesSignsAndAmountsEvenWhenTheyFillTheMiddleWindow() {
         for(token in listOf("12345678","1234567.89","18:45","18：45","2026-12-29","12/25",
-            "١٢٫٥٠","١٢٬٣٤٥","−8123456","+125","-123.4","𝟙𝟚:𝟛𝟜")) {
+            "١٢٫٥٠","١٢٬٣٤٥","−8123456","-€123.45","＋800","－100","₽78","12\u00a0345","7\u202f000","1\u2009234",
+            "84’000","56'800","2026‑12‑29","25%","+125","-123.4","𝟙𝟚:𝟛𝟜")) {
             val source = "甲"+token+"乙"
             val (left,right) = TextSegments.bisect(source)
             assertEquals(source,left+right)
@@ -18,6 +19,18 @@ class TextSegmentsTest {
         // A standalone oversized number must still make progress on retry.
         val dense = "12345678901234567890"
         assertEquals(dense.chunked(10).first(),TextSegments.bisect(dense).first)
+    }
+
+    @Test fun aLinkOrEmailIsNotTwoSentencesAndTrailingWhitespaceStillWins() {
+        for (token in listOf("https://kat.example.org/search?id=42", "name.surname@example.org",
+            "v1.2.3-beta", "X123.45Y")) {
+            val source = "A $token B"
+            val (left, right) = TextSegments.bisect(source)
+            assertEquals(source, left + right)
+            assertTrue(source, token in left || token in right)
+        }
+        assertEquals("Price:", TextSegments.bisect("Price: 42").first.trimEnd())
+        assertEquals("Встреча!", TextSegments.bisect("Встреча! Сегодня.").first)
     }
 
     @Test fun structuralWhitespaceNeverEntersIndexTokenizer() {

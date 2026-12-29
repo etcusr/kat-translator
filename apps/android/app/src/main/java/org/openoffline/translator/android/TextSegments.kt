@@ -24,52 +24,56 @@ object TextSegments {
         require(count > 1) { "A single character exceeds the model context" }
         val middle = count / 2
         val radius = maxOf(1, count / 4)
-        val candidates = maxOf(1, middle - radius)..minOf(count - 1, middle + radius)
-        fun closer(index: Int, best: Int, anchor: Int = middle) =
-            best < 0 || kotlin.math.abs(index - anchor) < kotlin.math.abs(best - anchor)
+        val lower = maxOf(1, middle - radius)
+        val upper = minOf(count - 1, middle + radius)
         fun digit(i: Int): Boolean = i in 0 until count &&
             boundaries[i + 1] - boundaries[i] == Character.charCount(text.codePointAt(boundaries[i])) &&
             Character.isDigit(text.codePointAt(boundaries[i]))
         fun separator(i: Int): Boolean = i in 0 until count &&
-            boundaries[i + 1] - boundaries[i] == 1 && text[boundaries[i]] in ".,٫٬:/-−–：．，"
-        // Keep signs, dates, times and decimals together, including in scripts
-        // without spaces between words. A full stop after a number still ends a sentence.
-        fun numericInterior(i: Int): Boolean =
-            (digit(i - 1) && digit(i)) ||
-            (text[boundaries[i] - 1] in "+−-" && digit(i)) ||
-            (separator(i - 1) && digit(i - 2) && digit(i)) ||
-            (separator(i) && digit(i - 1) && digit(i + 1))
-        var sentence = -1
-        var word = -1
-        var blockedPoint = -1
-        for(i in candidates) {
-            val c = text[boundaries[i] - 1]
-            when {
-                c == '.' && numericInterior(i) -> if(closer(i, blockedPoint)) blockedPoint = i
-                c in ".!?\n。！？" -> if(closer(i, sentence)) sentence = i
-                c.isWhitespace() -> if(closer(i, word)) word = i
-            }
+            boundaries[i + 1] - boundaries[i] == 1 && text[boundaries[i]] in ".,٫٬:/-−‑–：．，'’\u2009\u00a0\u202f"
+        fun prefix(i: Int): Boolean = i in 0 until count &&
+            (text[boundaries[i]] in "+−-＋－" ||
+                Character.getType(text.codePointAt(boundaries[i])) == Character.CURRENCY_SYMBOL.toInt())
+        fun numericInterior(i: Int): Boolean {
+            if (digit(i - 1)) return digit(i) || (separator(i) && digit(i + 1)) ||
+                text[boundaries[i]] in "%‰％"
+            if (digit(i)) return prefix(i - 1) || (separator(i - 1) && digit(i - 2))
+            return prefix(i - 1) && prefix(i) && digit(i + 1)
         }
-        // Only when a decimal point was the sole apparent sentence boundary,
-        // select a nearby complete clause rather than changing more context.
-        var cut = sentence
-        if(cut < 0 && blockedPoint >= 0) {
-            for(i in maxOf(candidates.first, blockedPoint-64)..minOf(candidates.last, blockedPoint+64)) {
-                if(text[boundaries[i] - 1] in ";；" && closer(i, cut, blockedPoint)) cut = i
+        fun word(i: Int) = text[boundaries[i] - 1].isWhitespace() && !numericInterior(i)
+        fun nearest(distance: Int, valid: (Int) -> Boolean): Int? {
+            for (delta in 0..distance) {
+                val left = middle - delta
+                if (left > 0 && valid(left)) return left
+                val right = middle + delta
+                if (delta > 0 && right < count && valid(right)) return right
             }
+            return null
         }
-        if(cut < 0) cut = word
-        if(cut < 0) {
-            // A whole token can fill the central window and still fit in a
-            // request by itself. Search outward before falling back to a hard cut.
-            for(distance in 0..middle) {
-                val left = middle - distance
-                val right = middle + distance
-                if(left > 0 && !numericInterior(left)) { cut = left; break }
-                if(right < count && !numericInterior(right)) { cut = right; break }
+        fun boundary(): Int {
+            // Periods and question marks inside URLs or email are not sentence ends.
+            nearest(radius) { i ->
+                val c = text[boundaries[i] - 1]
+                c in "\n\r\u2028\u2029。！？" || (c in ".!?" && text[boundaries[i]].isWhitespace())
+            }?.let { return it }
+            val point = nearest(radius) { i -> text[boundaries[i] - 1] == '.' && numericInterior(i) }
+            if (point != null) {
+                for (delta in 0..64) {
+                    val left = point - delta
+                    val right = point + delta
+                    if (left >= lower && text[boundaries[left] - 1] in ";；") return left
+                    if (right <= upper && text[boundaries[right] - 1] in ";；") return right
+                }
             }
-            if(cut < 0) cut = middle
+            nearest(radius, ::word)?.let { return it }
+            if (text[boundaries[upper]].isWhitespace() && !numericInterior(upper)) return upper
+            // When the whole central window is inside one token, move outside
+            // the window before resorting to a hard cut inside the token.
+            if (numericInterior(middle) || (lower - 1..upper).any { text[boundaries[it]] in ".@:/?" })
+                nearest(middle, ::word)?.let { return it }
+            return nearest(middle) { !numericInterior(it) } ?: middle
         }
+        val cut = boundary()
         return text.substring(0, boundaries[cut]) to text.substring(boundaries[cut])
     }
 }
