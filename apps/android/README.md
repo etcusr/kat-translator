@@ -16,7 +16,7 @@ Install the APK over the previous official app to keep your models, voices and h
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 
-## Changes in the next Android version
+## Android 0.8.3 (43)
 
 In Text, choose Detect language to translate with VoxNexus when it supports both languages. For other supported offline pairs, Kat uses an installed Index 9B or offers its download. A manual Index choice stays active. Editing a draft cancels the pending translation. Clear a language search with × to get back to the full list.
 
@@ -34,11 +34,11 @@ On devices with enough free memory, the keyboard keeps TinyASR and VoxNexus load
 
 [Pixel 9 Pro results and build checks (Russian)](../../docs/benchmarks/android-quality-2026-12-29/README.ru.md)
 
-## Translation during dictation in the next version
+## Translation during dictation in 0.8.3
 
 Open the Kat keyboard and tap the microphone. The original and translation appear as you speak. Kat splits the recording at pauses or works in short sections when speech is continuous. Tap **Stop** to finish processing the remaining audio. Tap either result to insert the complete text. Cancel keeps the field unchanged.
 
-Android’s on-device recognizer shows each section once it is complete. Fluid Speech Pro receives sections shorter than 30 seconds. The keyboard still accepts up to ten minutes overall. The published 0.8.2 release translates after you stop.
+Android’s on-device recognizer shows each section once it is complete. Fluid Speech Pro receives sections shorter than 30 seconds. The keyboard still accepts up to ten minutes overall. In 0.8.2, translation started after you stopped.
 
 ## 0.8.2 · Kat keyboard
 
