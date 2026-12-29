@@ -4,6 +4,22 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class TextSegmentsTest {
+    @Test fun keepTimesDatesSignsAndAmountsEvenWhenTheyFillTheMiddleWindow() {
+        for(token in listOf("12345678","1234567.89","18:45","18：45","2026-12-29","12/25",
+            "١٢٫٥٠","١٢٬٣٤٥","−8123456","+125","-123.4","𝟙𝟚:𝟛𝟜")) {
+            val source = "甲"+token+"乙"
+            val (left,right) = TextSegments.bisect(source)
+            assertEquals(source,left+right)
+            assertTrue(source,left.contains(token) || right.contains(token))
+            val parts = TextSegments.splitForTranslation(source) { it.length <= token.length }
+            assertEquals(source,parts.joinToString(""))
+            assertTrue(source,token in parts)
+        }
+        // A standalone oversized number must still make progress on retry.
+        val dense = "12345678901234567890"
+        assertEquals(dense.chunked(10).first(),TextSegments.bisect(dense).first)
+    }
+
     @Test fun structuralWhitespaceNeverEntersIndexTokenizer() {
         for(separator in listOf("\n","\n\n","\r\n","　　"," \t\n")) {
             var called=0

@@ -1045,8 +1045,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 val whole = translateParts(request,language,source,if(longPreview)stream else null,provisional=longPreview)
                 checkCancelled()
                 val restored = paragraphs.contextual(whole,source,language) ?: run {
-                    val anchors = paragraphs.parts.map { part ->
-                        checkCancelled()
+                    val anchors = paragraphs.anchors(::checkCancelled) { part ->
                         translateParts(part,language,source,null,reportFirstToken=false).also { check(it.isNotBlank());checkCancelled() }
                     }
                     paragraphs.align(whole,anchors,source,language) ?: paragraphs.join(anchors)
