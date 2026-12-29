@@ -195,11 +195,21 @@ private struct TextFieldPanel: View {
             if let timing { TranslationTimingView(timing: timing, identifier: "text.timing") }
             #else
             if let timing { TranslationTimingView(timing: timing, identifier: "text.timing") }
-            if !canSpeak { Text(L10n.text("Озвучка недоступна для выбранного языка или голос не скачан")).font(.caption2).foregroundStyle(.secondary) }
+            if !canSpeak, language != nil, !empty, !provisional, editable == nil || !editing.wrappedValue {
+                Text(L10n.text("Озвучка недоступна для выбранного языка или голос не скачан"))
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
             if let editable {
                 TextEditor(text: editable).frame(minHeight: AppPlatform.editorHeight, maxHeight: AppPlatform.editorHeight + 80).scrollContentBackground(.hidden)
                     .font(AppPlatform.translationFont)
                     .accessibilityLabel(L10n.text("Текст оригинала")).disabled(busy).focused(editing)
+                    .overlay(alignment: .topLeading) {
+                        if text.isEmpty {
+                            Text(L10n.text("Введите текст")).font(AppPlatform.translationFont)
+                                .foregroundStyle(.secondary).padding(.horizontal, 5).padding(.top, 8)
+                                .allowsHitTesting(false).accessibilityHidden(true)
+                        }
+                    }
             } else {
                 resultText
                     .frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading)

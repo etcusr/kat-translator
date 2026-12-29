@@ -137,7 +137,7 @@ struct ConversationView: View {
     @ObservedObject private var inbox = TranslationInbox.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var importID: UUID?
-    @State private var importAttempt = 0
+    @State private var activationRevision = 0
     @State private var incomingTextConfirmation: UUID?
     @State private var showIncomingTextConfirmation = false
 
@@ -174,7 +174,7 @@ struct ConversationView: View {
         showMetrics = false
         model.showTextAfterSetup = false
         importID = id
-        importAttempt &+= 1
+        activationRevision &+= 1
         switch item.content {
         case .screen: input = .camera
         case .recording: input = .voice
@@ -347,7 +347,7 @@ struct ConversationView: View {
         #if os(macOS)
         input.rawValue + "-" + String(model.screenImageRequestID) + "-" + String(integration.textRequestID)
         #else
-        input.rawValue + String(importAttempt)
+        input.rawValue + String(activationRevision)
         #endif
     }
     private var externalTextBusy: Bool {
@@ -409,11 +409,30 @@ struct ConversationView: View {
     private var textSource: SpeechLanguage? {
         model.languages.pair != nil || model.languages.automaticActive(in: .text) ? identifiedSource : model.languages.runtimeSource
     }
+    #if os(iOS)
+    private struct DraftRequest: Equatable, Sendable {
+        let text: String
+        let languages: LanguageSelection
+
+        // Stay off the UI actor even on the first fastText model load.
+        nonisolated func detect() async throws -> SpeechLanguage? {
+            try await Task.sleep(for: .milliseconds(140))
+            try Task.checkCancellation()
+            if let pair = languages.pair { return pair.detect(text) }
+            return TextLanguageDetection.detect(text)
+        }
+    }
+    private var draftRequest: DraftRequest? {
+        guard !typedText.isEmpty, model.languages.pair != nil || model.languages.automaticActive(in: .text) else { return nil }
+        return DraftRequest(text: typedText, languages: model.languages)
+    }
+    #else
     private func identifyDraft() {
         if let pair = model.languages.pair { identifiedSource = pair.detect(typedText) }
         else if model.languages.automaticActive(in: .text) { identifiedSource = TextLanguageDetection.detect(typedText) }
         else { identifiedSource = nil }
     }
+    #endif
     private var status: String {
         if model.importingAudio && !session.isBusy { return L10n.text("Читаю аудиофайл…") }
         if model.finishing && recorder.isRecording { return L10n.text("Завершаю запись…") }
@@ -626,7 +645,13 @@ struct ConversationView: View {
                         }
                     }
                 }
-                .katFullScreenCover(isPresented: Binding(get: { input == .camera }, set: { if !$0 { input = previousInput } })) {
+                .katFullScreenCover(isPresented: Binding(get: { input == .camera }, set: {
+                    if !$0 && input == .camera { input = previousInput }
+                }), onDismiss: {
+                    // A full-screen presentation can suspend the underlying view's
+                    // task. Resume teardown once the view is visible again.
+                    if input != .camera && model.usingCamera { activationRevision &+= 1 }
+                }) {
                     CameraView(app: model).withClose { input = previousInput }.equatable()
                 }
                 #endif
@@ -711,9 +736,22 @@ struct ConversationView: View {
         }.preferredColorScheme(.dark).tint(accent).katDesktopControls()
         .onChange(of: typedText) { _, text in
             if model.textLanguageChoice != text { model.textLanguageChoice = nil }
+            #if os(iOS)
+            identifiedSource = nil
+            #else
             identifyDraft()
+            #endif
         }
+        #if os(iOS)
+        .onChange(of: model.languages) { _, _ in identifiedSource = nil }
+        .task(id: draftRequest) { [request = draftRequest] in
+            guard let request, let language = try? await request.detect(),
+                  !Task.isCancelled, request == draftRequest, identifiedSource == nil else { return }
+            identifiedSource = language
+        }
+        #else
         .onChange(of: model.languages) { _, _ in identifyDraft() }
+        #endif
         .disabled(showProcessingOverlay)
         .accessibilityHidden(showProcessingOverlay)
         .overlay {
@@ -898,12 +936,39 @@ struct ConversationView: View {
     }
     #endif
 
+    #if os(iOS)
+    // Keep required packages and active downloads visible. A translation
+    // without automatic playback does not need two voice downloads up front.
+    private var optionalTextVoices: Bool {
+        guard input == .text, !automaticSpeechText else { return false }
+        let reverse = model.languages.pair?.first
+        let missingReverse = reverse.map { $0.hasVoice && !packages.canSpeak($0) } ?? false
+        guard targetVoiceMissing || missingReverse else { return false }
+        if let reverse, packages.downloadProgress(for: .voice(reverse)) != nil { return false }
+        if let target = model.languages.runtimeTarget, packages.downloadProgress(for: .voice(target)) != nil { return false }
+        return true
+    }
+
+    @ViewBuilder private var voicePackageButtons: some View {
+        if let first = model.languages.pair?.first, first.hasVoice, !packages.canSpeak(first) {
+            PackageDownloadButton(packages: packages, shortcut: .voice(first),
+                title: L10n.text("Скачать голос") + " · " + TranslationLanguage.name(first.rawValue),
+                id: "download.voice.reverse", automaticRequired: model.languages.twoWay && (input == .voice ? automaticSpeechVoice : automaticSpeechText))
+        }
+        if targetVoiceMissing, let target = model.languages.runtimeTarget {
+            PackageDownloadButton(packages: packages, shortcut: .voice(target),
+                title: L10n.text("Скачать голос") + " · " + TranslationLanguage.name(target.rawValue),
+                id: "download.voice", automaticRequired: input == .voice ? automaticSpeechVoice : automaticSpeechText)
+        }
+    }
+    #endif
+
     private var languageControls: some View {
         Group {
                     #if os(macOS)
                     LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsDetails: false, detectedSource: input == .text ? textSource : nil, showsTwoWayToggle: false).disabled(busy)
                     #else
-                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsCaptions: input != .voice || !voiceLanguageCaptionsHidden, showsTwoWayToggle: false).disabled(busy)
+                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsCaptions: input != .voice || !voiceLanguageCaptionsHidden, detectedSource: input == .text ? textSource : nil, showsTwoWayToggle: false).disabled(busy)
                     #endif
                     if !busy, input == .text, let pair = model.languages.pair, model.textLanguageChoice == typedText {
                         DirectionChoice(pair: pair) { language in
@@ -927,8 +992,9 @@ struct ConversationView: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     #if os(iOS)
+                    let optionalTextVoices = self.optionalTextVoices
                     if model.offersTwoWay(model.languages, mode: input == .voice ? .voice : .text)
-                        || (automaticSpeechAvailable)
+                        || automaticSpeechAvailable || optionalTextVoices
                         || planRouter.access == .online || qualitySwitch.visible {
                         AdditionalTranslationOptions(
                             activeTwoWay: model.offersTwoWay(model.languages, mode: input == .voice ? .voice : .text) && model.languages.twoWay,
@@ -946,6 +1012,7 @@ struct ConversationView: View {
                             if automaticSpeechAvailable {
                                 automaticSpeechControl
                             }
+                            if optionalTextVoices { voicePackageButtons }
                             if qualitySwitch.visible { qualitySwitchControl }
                             if planRouter.access == .online {
                                 TonePicker().disabled(busy)
@@ -977,16 +1044,7 @@ struct ConversationView: View {
                     desktopVoiceDownloads
                     #endif
                     #if os(iOS)
-                    if let first = model.languages.pair?.first, first.hasVoice, !packages.canSpeak(first) {
-                        PackageDownloadButton(packages: packages, shortcut: .voice(first),
-                            title: L10n.text("Скачать голос") + " · " + TranslationLanguage.name(first.rawValue),
-                            id: "download.voice.reverse", automaticRequired: model.languages.twoWay && (input == .voice ? automaticSpeechVoice : automaticSpeechText))
-                    }
-                    if targetVoiceMissing, let target = model.languages.runtimeTarget {
-                        PackageDownloadButton(packages: packages, shortcut: .voice(target),
-                            title: L10n.text("Скачать голос") + " · " + TranslationLanguage.name(target.rawValue),
-                            id: "download.voice", automaticRequired: input == .voice ? automaticSpeechVoice : automaticSpeechText)
-                    }
+                    if !optionalTextVoices { voicePackageButtons }
                     #endif
                     CancelDownloadBatchButton(model: model, packages: packages)
                     if !targetVoiceMissing && !packages.canSpeak(model.languages.runtimeTarget ?? .english) {
@@ -1268,6 +1326,8 @@ struct ConversationView: View {
                 }
                 textControls
             }
+            .background(KatTheme.background)
+            .overlay(alignment: .top) { Divider() }
         }
     }
     #endif
