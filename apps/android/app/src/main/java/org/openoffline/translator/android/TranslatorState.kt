@@ -1938,7 +1938,11 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                     } else overlay.recycle()
                 }
             } catch(e:Exception) {
-                ui { if(epoch==cameraEpoch.get() && isCurrent())liveCameraMessage=e.message ?: text("Не удалось распознать текст.","Text recognition failed.") }
+                ui { if(epoch==cameraEpoch.get() && isCurrent()) {
+                    liveCameraOverlay=null
+                    liveCameraMessage=if(e is ChooseDirection)text("Выберите язык текста на изображении.","Select the language of the image text.")
+                        else e.message ?: text("Не удалось распознать текст.","Text recognition failed.")
+                } }
             } finally { frame.close();if(memorySaving)releaseTranslation();ui { liveCameraProcessing=false } }
         }
     }
@@ -2052,17 +2056,21 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         if(pair==null)return from to recognizeBlocks(bitmap,from,cancel)
         var missing:MissingPackageException?=null
         val options=listOf(pair.first,pair.second).distinctBy { OcrRouting.mlKitScript(it)?.name ?: it }
+        var foundText=false
         val candidates=options.mapNotNull { code ->
             if(cancel())throw java.util.concurrent.CancellationException()
             val blocks=try { recognizeBlocks(bitmap,code,cancel) }
                 catch(e:MissingPackageException) { missing=e;return@mapNotNull null }
-            if(blocks.isEmpty())return@mapNotNull null
+            if(blocks.none { it.text.isNotBlank() })return@mapNotNull null
+            foundText=true
             val joined=blocks.joinToString(" ") { it.text }
             val detected=pair.detect(joined,::detectLanguage) ?: return@mapNotNull null
             if(options.size>1 && detected!=code)return@mapNotNull null
             detected to blocks
         }
         if(candidates.isEmpty())missing?.let { throw it }
+        // Only offer direction choices for actual text, never for a blank viewfinder.
+        if(!foundText)return from to emptyList()
         return candidates.singleOrNull() ?: throw ChooseDirection()
     }
     private fun processPhoto(bitmap:Bitmap,from:String,language:String,fixed:Boolean=false) {

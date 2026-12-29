@@ -19,6 +19,7 @@ import org.openoffline.translator.inference.VoxEngine
 
 /** Generated frames only. No camera permission, sensors, playback or activity. */
 class CameraFrameSessionTest {
+    @get:org.junit.Rule val environment = UiTestEnvironment.wrap()
     private val inst = InstrumentationRegistry.getInstrumentation()
     private fun report(msg: String) = inst.sendStatus(2, Bundle().apply {
         putString("stream", "\nCAMERA_CHECK $msg\n")
@@ -87,6 +88,40 @@ class CameraFrameSessionTest {
                 assertNull(state.liveCameraMessage)
             }
             report("repeat skipped, revision refreshed")
+        } finally { inst.runOnMainSync { owner.clear() } }
+    }
+
+    @Test fun emptyBilingualFrameDoesNotAskForDirection() {
+        val app = inst.targetContext.applicationContext as Application
+        assumeTrue(app.packageName.endsWith(".acceptance"))
+        assumeTrue(InstrumentationRegistry.getArguments().getString("generatedCamera") == "1")
+        val owner = ViewModelStore()
+        lateinit var state: TranslatorState
+        fun blank() = Bitmap.createBitmap(800, 360, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+        try {
+            inst.runOnMainSync {
+                state = ViewModelProvider(owner, ViewModelProvider.AndroidViewModelFactory(app))[TranslatorState::class.java]
+                state.mode = "camera"
+                state.chooseLanguage("en", true)
+                state.chooseLanguage("es", false)
+                state.changeTwoWay(true)
+                assertNotNull(state.dialog)
+            }
+            waitFor { state.packages.restored.value && !state.busy }
+            inst.runOnMainSync { state.receiveCameraFrame(CameraFrame(blank(), 1L) {}) { true } }
+            waitFor { !state.liveCameraProcessing }
+            inst.runOnMainSync {
+                assertNull(state.liveCameraOverlay)
+                assertEquals(state.text("Наведите камеру на текст","Point the camera at text"), state.liveCameraMessage)
+                state.acceptCameraPhoto(blank())
+            }
+            waitFor { !state.busy }
+            inst.runOnMainSync {
+                assertNull(state.pendingPair)
+                assertEquals(state.text("Текст не найден. Измените область или язык.",
+                    "No text found. Change the crop or source language."), state.error)
+                state.resumeCamera()
+            }
         } finally { inst.runOnMainSync { owner.clear() } }
     }
 
