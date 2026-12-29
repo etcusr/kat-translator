@@ -865,10 +865,17 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         val results = rememberLazyListState()
         val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
         val reveal = remember { BringIntoViewRequester() }
-        LanguageSearchField(query, "setup.main.search") { query = it }
+        LanguageSearchField(query, "setup.main.search") {
+            query = it
+            // SetupViewport may compose during measurement. Schedule the new
+            // first row for the next layout instead of forcing a nested pass.
+            results.requestScrollToItem(0)
+        }
         LaunchedEffect(query, keyboard) {
-            if (matches.isNotEmpty()) results.scrollToItem(0)
-            if (query.isNotBlank()) reveal.bringIntoView()
+            if (query.isNotBlank()) {
+                withFrameNanos { }
+                reveal.bringIntoView()
+            }
         }
         LazyColumn(Modifier.fillMaxWidth().height(192.dp).bringIntoViewRequester(reveal), state = results) {
             items(matches, key = { it.id }) { row ->
@@ -902,7 +909,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
             index.rankedMatches(query).filter { primary || it.id !in ownLanguages }
         }
         LaunchedEffect(query) {
-            if (focused && rows.isNotEmpty()) results.scrollToItem(0)
+            if (focused && rows.isNotEmpty()) results.requestScrollToItem(0)
         }
         LazyColumn(Modifier.height(230.dp), state = results) {
             items(rows,key={it.id}) { language ->

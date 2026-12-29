@@ -17,15 +17,12 @@ data class PackageLanguageSetup(
         // Auto is a detector setting, never a package language.
         return copy(targetIds = (targetIds + source + target).distinct().filter { it != "auto" && it !in own })
     }
-    /** Only the primary-language picker may promote an existing language. When
-     * the user chooses a target, exchange it with the old primary. */
+    /** Choosing a target swaps it with the primary. Keep only the additional
+     * languages the user explicitly selected, not every past primary. */
     fun selectPrimary(id: String): PackageLanguageSetup {
         if (id.isBlank() || id == "auto" || id == primaryId) return this
-        if (id in targetIds) {
-            return copy(primaryId = id, extraPrimaryIds = extraPrimaryIds - id,
-                targetIds = targetIds.map { if (it == id) primaryId else it }.distinct())
-        }
-        return copy(primaryId = id, extraPrimaryIds = primaryIds - id)
+        return copy(primaryId = id, extraPrimaryIds = extraPrimaryIds - id,
+            targetIds = targetIds.map { if (it == id) primaryId else it }.distinct())
     }
 
     fun toggleOwn(id: String): PackageLanguageSetup {
