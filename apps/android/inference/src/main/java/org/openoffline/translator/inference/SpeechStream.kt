@@ -14,6 +14,7 @@ class SpeechStream {
         require(samples.isNotEmpty() && samples.all { it.isFinite() })
         return offerValidated(samples)
     }
+    fun offer(audio: SpeechAudio): Boolean = offerValidated(audio.samples)
     /** SpeechAudio already validated this PCM; avoid scanning a long recording on the UI thread. */
     @Synchronized internal fun offerValidated(samples:FloatArray):Boolean {
         if(closed || stopped.get())return false

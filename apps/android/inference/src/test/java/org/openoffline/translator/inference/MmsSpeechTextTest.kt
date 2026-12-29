@@ -21,6 +21,20 @@ class MmsSpeechTextTest {
             MmsSpeechText.prepare("$input\u0301",tamil,"ta")
         }
     }
+    @Test fun utteranceValidatesEveryPartAndDoesNotTreatMultiCharacterTokensAsLetters() {
+        val session = MmsSpeechText.Utterance(tokens + "аб 9\n𐐨 10", "la")
+        assertEquals("hello", session.prepare("Hello"))
+        assertEquals("𐐨", session.prepare("𐐨"))
+        assertThrows(IllegalArgumentException::class.java) { session.prepare("аб") }
+        assertThrows(IllegalArgumentException::class.java) { session.prepare("123") }
+        assertEquals("hello!", session.prepare("HELLO!"))
+    }
+    @Test fun oversizedIdentifierIsNotSplitIntoPronounceableAmounts() {
+        val error = assertThrows(IllegalArgumentException::class.java) {
+            MmsSpeechText.prepare("1".repeat(100_000),tokens,"ta")
+        }
+        assertTrue(error.message.orEmpty().contains("spell them out"))
+    }
     @Test fun missingNativeNumberRulesNeverUseEnglishFallback(){
         for(language in listOf("bn","kn","pa","mr"))assertThrows(IllegalArgumentException::class.java){
             MmsSpeechText.prepare("12",tokens,language)

@@ -1084,7 +1084,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                     try { speechJob.get().also { ui { if(playbackKey==streamKey)playbackKey=finalKey } } }
                     catch(e:java.util.concurrent.ExecutionException) { throw (e.cause as? Exception) ?: e }
                 } else synthesizeAndPlay(translated,language,finalKey)
-                checkCancelled();val completed=speech;ui { if(!cancelled.get()) { translatedAudio[workspace]=completed;audioRevision++ } }
+                checkCancelled();val completed=checkNotNull(speech);ui { if(!cancelled.get()) { translatedAudio[workspace]=completed;audioRevision++ } }
             }
             catch(e:Exception) { ui { if(!cancelled.get())showFailure(e) } }
         }
@@ -1223,6 +1223,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         return selected to requirePackagePath(selected.id,packages.installedPath(selected.id)) { message }
     }
     private fun findFile(root:File,predicate:(File)->Boolean):File=root.walkTopDown().firstOrNull { it.isFile && predicate(it) } ?: error(text("В пакете отсутствует нужный файл.","Required file is missing from the package."))
+    private fun piperFiles(root: File, mms: Boolean) =
+        PiperVoiceFiles.resolve(root, mms, ::bundledEspeak)
+            ?: error(text("В пакете отсутствует нужный файл.","Required file is missing from the package."))
     private fun preloadVoice(language:String):java.util.concurrent.Future<*> {
         val selected=selectedVoice(language)
         val pack=packages.catalog.firstOrNull { it.id==selected && it.category==PackageCategory.VOICE && it.supports(language) && it.unavailableReason==null && it.backend in setOf("piper","vits","mms","supertonic") }
@@ -1235,10 +1238,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                         if(!cancelled.get() && !closed.get())media.preloadSupertonic(config.parent!!)
                         return@use
                     }
-                    val model=findFile(path) { it.extension=="onnx" && !it.name.contains("encoder") }
-                    val tokens=findFile(path) { it.name=="tokens.txt" }
-                    val data=if(pack.backend=="mms")"" else path.walkTopDown().firstOrNull { it.isDirectory && it.name=="espeak-ng-data" }?.path ?: bundledEspeak().path
-                    if(!cancelled.get() && !closed.get())media.preloadPiper(model.path,tokens.path,data)
+                    val files = piperFiles(path, pack.backend == "mms")
+                    if(!cancelled.get() && !closed.get())media.preloadPiper(files.model.path,files.tokens.path,files.data)
                 }
             } catch(_:Exception) { /* The ordinary synthesis path reports an unavailable voice. */ }
         }
@@ -1247,15 +1248,15 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val selected=selectedVoice(language)
         return packages.catalog.any { it.id==selected && it.category==PackageCategory.VOICE && it.supports(language) && it.unavailableReason==null && it.backend in setOf("piper","vits","mms","supertonic") }
     }
-    private fun synthesizeAndPlay(text:String,language:String,key:String):SpeechAudio {
+    private fun synthesizeAndPlay(text:String,language:String,key:String,retain:Boolean=true):SpeechAudio? {
         val id = selectedVoice(language)
         val split = if(speed <= 1.25f && packages.catalog.any { it.id == id && it.backend == "supertonic" })
             SentenceFeed.openingSentences(text, language) else null
-        return if(split == null) synthesizeAndPlay(sequenceOf(text),language,key,true)
-            else synthesizeAndPlay(split.asSequence(),language,key,true,startSeconds=2)
+        return if(split == null) synthesizeAndPlay(sequenceOf(text),language,key,true,retain=retain)
+            else synthesizeAndPlay(split.asSequence(),language,key,true,startSeconds=2,retain=retain)
     }
     /** [texts] may block until the next translated sentence exists; all pieces form one utterance. */
-    private fun synthesizeAndPlay(texts:Sequence<String>,language:String,key:String,showStatus:Boolean,startSeconds:Int=4):SpeechAudio {
+    private fun synthesizeAndPlay(texts:Sequence<String>,language:String,key:String,showStatus:Boolean,startSeconds:Int=4,retain:Boolean=true):SpeechAudio? {
         val epoch=playbackEpoch.get()
         var stream:SpeechStream?=null // Accessed only by FIFO main-thread posts.
         val opening=SpeechStartBuffer(startSeconds)
@@ -1266,12 +1267,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                     if(stream==null) {
                         stream=player.startStream(chunk.sampleRate,speed);playbackKey=key;playing=true;playbackPaused=false;main.post(playbackTicker)
                     }
-                    stream?.offer(chunk.samples)
+                    stream?.offer(chunk)
                 } catch(e:Exception) { stopPlayback();error=e.message }
             }
         }
         return try {
-            val audio=measure(ProcessingStage.SYNTHESIS) { synthesizeImpl(texts,language,showStatus) { chunk ->
+            val audio=measure(ProcessingStage.SYNTHESIS) { synthesizeImpl(texts,language,showStatus,retain) { chunk ->
                 opening.accept(chunk).forEach(::enqueue)
             } }
             checkCancelled();opening.finish().forEach(::enqueue)
@@ -1281,7 +1282,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             ui { if(playbackEpoch.get()==epoch)stopPlayback() };throw e
         }
     }
-    private fun synthesizeImpl(texts:Sequence<String>,language:String,showStatus:Boolean,onChunk:(SpeechAudio)->Unit):SpeechAudio {
+    private fun synthesizeImpl(texts:Sequence<String>,language:String,showStatus:Boolean,retain:Boolean,onChunk:(SpeechAudio)->Unit):SpeechAudio? {
         checkCancelled()
         val selected=selectedVoice(language)
         val pack=packages.catalog.firstOrNull { it.id==selected && it.category==PackageCategory.VOICE && it.supports(language) && it.unavailableReason==null }
@@ -1292,44 +1293,45 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         checkCancelled()
         return packages.acquire(pack.id).use {
             val normalizer=StreamingSpeechLoudness()
-            val chunks=mutableListOf<SpeechAudio>()
+            val capture=SpeechCapture(retain)
             var firstChunk = true
             fun deliver(raw:SpeechAudio) {
                 checkCancelled()
                 val pcm = if(firstChunk && pack.backend == "supertonic") SpeechLoudness.trimLeadingSilence(raw) else raw
                 firstChunk = false
-                normalizer.accept(pcm)?.let { chunks+=it;onChunk(it) }
+                normalizer.accept(pcm)?.let { capture.accept(it);onChunk(it) }
             }
             // Keep a live translation lazy. Only split text the translation path has released.
             val speechParts = if (pack.backend == "supertonic" && speed <= 1.25f)
                 texts.flatMap { SentenceFeed.supertonicParts(it, language, opening = firstChunk) }.map { it.trim() }.filter { it.isNotEmpty() }
             else texts
-            for(part in speechParts.flatMap { TextSegments.split(it) { piece -> piece.length<=1500 } }) {
+            // Resolve paths and parse the voice vocabulary once, inside this package lease.
+            val piper by lazy(LazyThreadSafetyMode.NONE) { piperFiles(path, pack.backend == "mms") }
+            val mms by lazy(LazyThreadSafetyMode.NONE) {
+                MmsSpeechText.Utterance(piper.tokens.readText(), pack.runtimeLanguage(language))
+            }
+            val supertonic by lazy(LazyThreadSafetyMode.NONE) { findFile(path) { it.name=="tts.json" }.parent!! }
+            val pieces = speechParts.flatMap { part ->
                 checkCancelled()
-                val spoken=if(language=="ru" && pack.backend !in setOf("omnivoice","wayu"))RussianSpeechText.expandOrdinals(part) else part
+                speechPieces(part, language, pack.backend) { if (pack.backend == "mms") mms.prepare(it) else it }
+            }
+            for(spoken in pieces) {
+                checkCancelled()
                 if(pack.backend in setOf("omnivoice","wayu","makham"))media.releaseSpeech()
                 when(pack.backend) {
                     "omnivoice" -> deliver(media.synthesizeOmniVoice(path.path,spoken,pack.runtimeLanguage(language)))
                     "wayu" -> deliver(media.synthesizeWayu(WayuAssets.prepare(getApplication()),path.path,spoken,wayuVoice))
                     "makham" -> deliver(media.synthesizeMakham(WayuAssets.prepare(getApplication()),path.path,spoken))
-                    "supertonic" -> { val config=findFile(path) { it.name=="tts.json" };deliver(media.synthesizeSupertonic(config.parent!!,spoken,pack.runtimeLanguage(language))) }
+                    "supertonic" -> deliver(media.synthesizeSupertonic(supertonic,spoken,pack.runtimeLanguage(language)))
                     else -> {
-                        val model=findFile(path) { it.extension=="onnx" && !it.name.contains("encoder") }
-                        val tokens=findFile(path) { it.name=="tokens.txt" }
-                        val data=if(pack.backend=="mms")"" else path.walkTopDown().firstOrNull { it.isDirectory && it.name=="espeak-ng-data" }?.path ?: bundledEspeak().path
-                        val prepared=if(pack.backend=="mms")MmsSpeechText.prepare(spoken,tokens.readText(),pack.runtimeLanguage(language)) else spoken
                         // The final native aggregate is validated, never enqueued a second time.
-                        media.synthesizePiper(model.path,tokens.path,data,prepared) { samples,rate -> deliver(SpeechAudio(samples,rate)) }
+                        media.synthesizePiper(piper.model.path,piper.tokens.path,piper.data,spoken) { samples,rate -> deliver(SpeechAudio(samples,rate)) }
                     }
                 }
             }
-            normalizer.finish()?.let { chunks+=it;onChunk(it) }
-            check(chunks.isNotEmpty()) { "Empty speech stream" }
-            if(chunks.size==1)return@use chunks.single()
-            val rate=chunks.first().sampleRate;check(chunks.all { it.sampleRate==rate })
-            val samples=FloatArray(chunks.sumOf { it.samples.size });var offset=0
-            chunks.forEach { it.samples.copyInto(samples,offset);offset+=it.samples.size }
-            SpeechAudio(samples,rate)
+            normalizer.finish()?.let { capture.accept(it);onChunk(it) }
+            checkCancelled()
+            capture.finish()
         }
     }
     private fun bundledEspeak():File {
@@ -1361,7 +1363,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         if(language==null) { error=text("Для озвучки оригинала выберите язык.","Select the source language to read the original.");return }
         if(!original && translatedAudio[workspace]!=null) { playSpeech(translatedAudio.getValue(workspace),key);return }
         work(text("Подготовка озвучки…","Preparing speech…"),workspace,continueTiming=true) {
-            val speech=synthesizeAndPlay(content,language,key);checkCancelled()
+            val speech=synthesizeAndPlay(content,language,key,retain=!original || recordAudio)
+            checkCancelled()
+            if(speech==null)return@work
             archiveManualSpeech(content,language,workspace,original,speech)
             ui { if(!cancelled.get() && !original) { translatedAudio[workspace]=speech;audioRevision++ } }
         }
