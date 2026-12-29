@@ -1,6 +1,30 @@
 import XCTest
 @testable import OfflineCore
 final class PackageStoreTests: XCTestCase {
+    func testCleanupKeepsInstalledPiperVoicesAndRemovesOnlyAbandonedWork() async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: root) }
+        let store = PackageStore(root: root)
+        let archive = try XCTUnwrap(Bundle.module.url(forResource: "valid.tar", withExtension: "bz2"))
+        let voice = ModelPackage(id: "piper-hy_AM-gor-medium", archiveRoot: package.archiveRoot, files: package.files)
+        let installed = try await store.install(archive: archive, package: voice)
+        let old = Date(timeIntervalSinceNow: -172_800)
+        try fm.setAttributes([.modificationDate: old], ofItemAtPath: installed.path)
+        let stale = ["staging-", "piper-"].map { root.appendingPathComponent($0 + UUID().uuidString) }
+        let fresh = root.appendingPathComponent("piper-" + UUID().uuidString)
+        try fm.createDirectory(at: fresh, withIntermediateDirectories: false)
+        for directory in stale {
+            try fm.createDirectory(at: directory, withIntermediateDirectories: false)
+            try fm.setAttributes([.modificationDate: old], ofItemAtPath: directory.path)
+        }
+        _ = try await store.install(archive: archive, package: package)
+        let ready = try await store.readyDirectory(for: voice)
+        XCTAssertEqual(ready, installed)
+        XCTAssertTrue(fm.fileExists(atPath: fresh.path))
+        for directory in stale { XCTAssertFalse(fm.fileExists(atPath: directory.path)) }
+    }
+
     func testUpdateWithRelocatedContainerKeepsInstalledPackage() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }

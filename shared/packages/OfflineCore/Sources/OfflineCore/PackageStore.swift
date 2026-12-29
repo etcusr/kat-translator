@@ -66,8 +66,14 @@ public actor PackageStore {
     /// A running assembly keeps writing into its folder, so only folders untouched for a day are removed.
     private func removeStaleTemporaries(now: Date = Date()) {
         let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-        for name in names where name.hasPrefix("staging-") || name.hasPrefix("piper-") {
+        for name in names {
+            // Installed voices can also start with "piper-". Only our work
+            // directories have a UUID immediately after the prefix.
+            guard let separator = name.firstIndex(of: "-"),
+                  name[..<separator] == "staging" || name[..<separator] == "piper",
+                  UUID(uuidString: String(name[name.index(after: separator)...])) != nil else { continue }
             let url = root.appendingPathComponent(name)
+            guard !FileManager.default.fileExists(atPath: url.appendingPathComponent("receipt.json").path) else { continue }
             guard let modified = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate,
                   now.timeIntervalSince(modified) > 86_400 else { continue }
             try? FileManager.default.removeItem(at: url)
