@@ -14,6 +14,47 @@ import org.junit.runner.RunWith
 class ProcessingCancellationTest {
     val ui=createAndroidComposeRule<MainActivity>()
     @get:Rule val environment=UiTestEnvironment.wrap(ui)
+    @Test fun clearOrEditBeforeCompletionRejectsLateTextAudioAndTiming() {
+        lateinit var state: TranslatorState
+        ui.runOnIdle {
+            state = ViewModelProvider(ui.activity)[TranslatorState::class.java]
+            state.mode = "text"
+            state.setHistory(false)
+            state.changeRecordAudio(false)
+            state.changeAutomaticSpeech(false)
+            state.selectTranslation("vox")
+            state.chooseLanguage("ru",true)
+            state.chooseLanguage("en",false)
+        }
+        ui.waitUntil(60_000) { state.packages.restored.value && !state.busy }
+        val original = "Завтра встреча в 15:30. ".repeat(20)
+        for (edit in listOf(false, true)) {
+            ui.runOnIdle {
+                state.input = original
+                state.translate()
+                assertTrue(state.busy)
+                if (edit) state.input = "Новый текст" else state.clearOutput()
+            }
+            ui.waitUntil(30_000) { !state.busy }
+            ui.runOnIdle {
+                assertEquals(if (edit) "Новый текст" else original, state.input)
+                assertEquals("", state.output)
+                assertNull(state.provisionalTextPreview)
+                assertNull(state.firstToken)
+                assertNull(state.timing)
+                assertFalse(state.hasTranslatedAudio)
+                assertNull(state.error)
+            }
+        }
+        ui.runOnIdle { state.input = "Привет!"; state.translate() }
+        ui.waitUntil(60_000) { !state.busy }
+        ui.runOnIdle {
+            assertNull(state.error)
+            assertTrue(state.output.isNotBlank())
+            assertNotNull(state.timing?.translation)
+        }
+    }
+
     @Test fun cancelThenTranslateAgainThroughTextButtons() {
         lateinit var state:TranslatorState
         ui.runOnIdle {

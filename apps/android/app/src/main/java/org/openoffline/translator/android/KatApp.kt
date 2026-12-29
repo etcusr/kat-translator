@@ -238,7 +238,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                             verticalArrangement=Arrangement.spacedBy(4.dp)) {
                             if(WindowInsets.ime.getBottom(LocalDensity.current)>0)GlyphButton("keyboard",tr("Скрыть клавиатуру"),"keyboard.hide") { leaveInput() }
                             val ready=state.planEnabled || state.resolvedPairModel!=null
-                            Pill(if(ready)tr("Перевести") else tr("Скачать модели"),"text.translate",state.input.isNotBlank() || !ready) { leaveInput();if(ready)state.translate() else open("setup") }
+                            Pill(if(ready)tr("Перевести") else tr("Скачать модели"),"text.translate",!state.busy && !state.recording && (state.input.isNotBlank() || !ready)) { leaveInput();if(ready)state.translate() else open("setup") }
                         }
                     } else VoiceWorkspace(state,::open) { original -> open(if(original)"original" else "translation") }
                 }

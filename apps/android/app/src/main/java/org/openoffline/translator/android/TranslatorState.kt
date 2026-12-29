@@ -379,6 +379,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 cancel()
                 outputs["text"]=""
                 reviewOutput.remove("text")
+                timings.remove("text")
+                firstTokens.remove("text")
             }
             onlineTextPreview=null;offlineTextPreview=null;detectedSource=null
             if(missingPackage?.workspace=="text")missingPackage=null
@@ -487,7 +489,11 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         activeTiming?.add(stage,elapsed)
         val snapshot=activeTiming?.snapshot() ?: return
         val workspace=timingWorkspace ?: return
-        ui { timings[workspace]=snapshot }
+        ui { if (!cancelled.get()) timings[workspace]=snapshot }
+    }
+    private fun publishFirstToken(elapsed: Double) {
+        val workspace = timingWorkspace ?: return
+        ui { if (!cancelled.get()) firstTokens[workspace] = elapsed }
     }
     private inline fun <T> measure(stage:ProcessingStage,block:()->T):T {
         val start=System.nanoTime()
@@ -764,7 +770,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }
     }
     fun clear() { if(busy)cancel();stopPlayback();input="";output="";error=null;missingVoice=null;missingPackage=null;timings.remove(mode);firstToken=null;translatedAudio.remove(mode);audioRevision++;if(mode=="voice") { originalAudio=null };if(mode=="camera") { image=null;ocrBlocks=emptyList();translatedBlocks=emptyList() } }
-    fun clearOutput() { stopPlayback();output="";timings.remove(mode);firstToken=null;translatedAudio.remove(mode);audioRevision++ }
+    fun clearOutput() {
+        if (busy && timingWorkspace == mode) cancel() else stopPlayback()
+        output=""
+        timings.remove(mode)
+        firstToken=null
+        translatedAudio.remove(mode)
+        audioRevision++
+    }
     fun reportError(message:String) { error=message }
     private fun ui(block:()->Unit) { main.post { if(!closed.get())block() } }
     private fun showFailure(error:Exception) {
@@ -780,20 +793,24 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         busy=true;error=null;missingVoice=null;missingPackage=null;status=initial;segmentCount=0;segmentIndex=0;cancelled.set(false)
         val previous=if(continueTiming && timedWorkspace!=null)timings[timedWorkspace] ?: ProcessingTiming() else ProcessingTiming()
         if(timedWorkspace!=null && !continueTiming && !deferTimingReset) { timings.remove(timedWorkspace);firstTokens.remove(timedWorkspace) }
+        // Own the workspace from submission through the last queued UI update.
+        timingWorkspace=timedWorkspace
         worker.execute {
-            timingWorkspace=timedWorkspace;activeTiming=if(timedWorkspace!=null)ProcessingTimer(previous) else null
+            activeTiming=if(timedWorkspace!=null)ProcessingTimer(previous) else null
             try { checkCancelled();block() } catch(e:Exception) { ui { if(!cancelled.get())showFailure(e) } }
             finally {
                 val snapshot=activeTiming?.snapshot()
-                if(snapshot!=null && timedWorkspace!=null && acceptTiming())ui { timings[timedWorkspace]=snapshot }
-                activeTiming=null;timingWorkspace=null
+                if(snapshot!=null && timedWorkspace!=null && acceptTiming())ui {
+                    if (!cancelled.get()) timings[timedWorkspace]=snapshot
+                }
+                activeTiming=null
                 if(memorySaving)releaseTranslation()
                 if(!retainMediaModels()) {
                     media.releaseSpeech()
                     if(!keepPreparedRecognition || !recognitionReady)releaseRecognition()
                 }
                 ui {
-                    translatingDraft=false;busy=false;chatBusy=false;streamingOutput=false;onlineTextPreview=null;offlineTextPreview=null;preparingModel=false;verificationProgress=null
+                    timingWorkspace=null;translatingDraft=false;busy=false;chatBusy=false;streamingOutput=false;onlineTextPreview=null;offlineTextPreview=null;preparingModel=false;verificationProgress=null
                     if(cancelled.get())status=text("Отменено","Cancelled")
                     if(recognitionPreparation.consumeDeferred(recognitionKey()) && inForeground && mode=="voice" && automaticLoad && !memorySaving && !cancelled.get())requestWarmup()
                 } } }
@@ -857,7 +874,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 translatePiece(left);translatePiece(right)
                 return
             }
-            if(result.isEmpty()) { if(reportFirstToken)ui { firstToken=offset+answer.firstSeconds } }
+            if(result.isEmpty()) { if(reportFirstToken)publishFirstToken(offset+answer.firstSeconds) }
             else result.append(if('\n' in raw.takeWhile { it.isWhitespace() })"\n" else " ")
             val completeInput = part == original.trim()
             val restored = VoxVietnameseStreet.restore(answer.text, part, source, to, completeInput = completeInput)
@@ -961,7 +978,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             val translated=try { runtime.translate(whole ?: IndexRequest(part,language)) } finally { poller?.stop() }
             when(translated) {
                 is TranslationResult.Success -> {
-                    if(result.isEmpty() && reportFirstToken)ui { firstToken=translated.firstTokenSeconds }
+                    if(result.isEmpty() && reportFirstToken)publishFirstToken(translated.firstTokenSeconds)
                     result.append(separator);result.append(translated.text);progress?.invoke(result.toString())
                     pendingNewlines=0;index++
                 }
@@ -1367,7 +1384,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             checkCancelled()
             if(speech==null)return@work
             archiveManualSpeech(content,language,workspace,original,speech)
-            ui { if(!cancelled.get() && !original) { translatedAudio[workspace]=speech;audioRevision++ } }
+            ui { if(!cancelled.get() && !original && outputs[workspace]==content) { translatedAudio[workspace]=speech;audioRevision++ } }
         }
     }
     fun playOriginal() {
