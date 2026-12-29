@@ -237,10 +237,78 @@ final class TranslationHistoryTests: XCTestCase {
         XCTAssertEqual(entries.first?.text?.translation, "A")
         XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent(id.uuidString + ".partial.m4a").path))
     }
+    func testRefreshSkipsRedundantIndexWritesButStillExpiresText() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let writer = FailingIndexWriter()
+        let store = TranslationHistory(root: root, indexWriter: { try writer.write($0, to: $1) })
+        let now = Date()
+        let policy = HistoryPolicy(textDays: 1)
+        try await store.setPolicy(policy, now: now)
+        _ = try await store.save(original: "a", translation: "A", source: .english, now: now)
+        XCTAssertEqual(writer.writeCount, 1)
+        for seconds in 1...4 {
+            try await store.setPolicy(policy, now: now.addingTimeInterval(Double(seconds)))
+            _ = try await store.list()
+        }
+        XCTAssertEqual(writer.writeCount, 1)
+        try await store.setPolicy(policy, now: now.addingTimeInterval(86400))
+        XCTAssertEqual(writer.writeCount, 2)
+        let entries = try await TranslationHistory(root: root).list()
+        XCTAssertTrue(entries.isEmpty)
+    }
+
+    func testCancelledSpeechNeverEvictsTheLastTextAndRefreshKeepsPendingAudio() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = TranslationHistory(root: root)
+        let policy = HistoryPolicy(textCount: 1)
+        try await store.setPolicy(policy)
+        let first = try await store.save(original: "first", translation: "первый", source: .english)!
+        let cancelled = try await store.saveOriginalSpeech(text: "second", language: .english)!
+        try await store.setPolicy(policy)
+        try await store.appendAudio(pcm, to: cancelled)
+        await store.abortAudio(cancelled)
+        let retained = try await store.list()
+        XCTAssertEqual(retained.map(\.id), [first])
+
+        await store.setRecording(text: false, audio: true)
+        let pending = try await store.save(original: "other", translation: "другой", source: .english)!
+        try await store.setPolicy(policy)
+        try await store.appendAudio(pcm, to: pending)
+        try await store.finishAudio(pending)
+        let entries = try await TranslationHistory(root: root).list()
+        XCTAssertTrue(entries.contains { $0.id == pending && $0.hasAudio && $0.text == nil })
+        XCTAssertTrue(entries.contains { $0.id == first && $0.text?.original == "first" })
+    }
+
+    func testOldIndexAndClockChangesPreserveNewestFirstOrdering() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let now = Date()
+        func entry(_ offset: Double) -> HistoryEntry {
+            HistoryEntry(id: UUID(), createdAt: now.addingTimeInterval(offset), source: .english,
+                text: HistoryText(original: "a", translation: "A"), hasAudio: false)
+        }
+        let old = entry(-10), recent = entry(10)
+        try JSONEncoder().encode([old, recent]).write(to: root.appendingPathComponent("history.json"))
+        let store = TranslationHistory(root: root)
+        let middle = try await store.save(original: "b", translation: "B", source: .english, now: now)!
+        let list = try await store.list()
+        XCTAssertEqual(list.map(\.id), [recent.id, middle, old.id])
+        try await store.setPolicy(HistoryPolicy(textCount: 2), now: now)
+        let retained = try await TranslationHistory(root: root).list()
+        XCTAssertEqual(retained.map(\.id), [recent.id, middle])
+    }
+
     func testPruningWriteFailureDoesNotDeleteCommittedAudio() async throws {
         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
         let writer = FailingIndexWriter()
         let store = TranslationHistory(root: root, indexWriter: { try writer.write($0, to: $1) })
+        // A no-op prune no longer writes. Make this retention pass actually
+        // expire one older recording and fail that second write.
+        try await store.setPolicy(HistoryPolicy(audioCount: 1))
+        let old = try await store.save(original: "older", translation: "older", source: .english,
+                                       now: Date().addingTimeInterval(-60))!
+        try await store.appendAudio(pcm, to: old); try await store.finishAudio(old)
         let id = try await store.save(original: "a", translation: "A", source: .russian)!
         try await store.appendAudio(pcm, to: id)
         writer.failAfterSuccessfulWrites(1)
@@ -250,6 +318,8 @@ final class TranslationHistoryTests: XCTestCase {
         let restarted = TranslationHistory(root: root)
         let entries = try await restarted.list()
         XCTAssertTrue(try XCTUnwrap(entries.first).hasAudio)
+        XCTAssertTrue(entries.contains { $0.id == old && $0.hasAudio })
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent(old.uuidString + ".m4a").path))
         let copy = try await restarted.copyAudio(id, into: root.appendingPathComponent("exports"))
         let audio = try AVAudioFile(forReading: copy)
         XCTAssertEqual(Double(audio.length) / audio.processingFormat.sampleRate, 1, accuracy: 0.1)
@@ -259,6 +329,8 @@ final class TranslationHistoryTests: XCTestCase {
 private final class FailingIndexWriter: @unchecked Sendable {
     private let lock = NSLock()
     private var remaining: Int?
+    private var writes = 0
+    var writeCount: Int { lock.lock(); defer { lock.unlock() }; return writes }
     func failAfterSuccessfulWrites(_ count: Int) { lock.lock(); defer { lock.unlock() }; remaining = count }
     func write(_ data: Data, to url: URL) throws {
         lock.lock(); defer { lock.unlock() }
@@ -267,5 +339,6 @@ private final class FailingIndexWriter: @unchecked Sendable {
             remaining = count - 1
         }
         try data.write(to: url, options: .atomic)
+        writes += 1
     }
 }

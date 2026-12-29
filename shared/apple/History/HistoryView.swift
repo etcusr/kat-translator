@@ -250,11 +250,36 @@ struct HistoryView: View {
 enum HistoryPreview {
     static let limit = 240
     static func isLong(_ value: String) -> Bool {
-        value.count > limit || value.filter { $0.isNewline }.count > 2
+        var lines = 1
+        for (index, character) in value.enumerated() {
+            if index >= limit { return true }
+            if character.isNewline {
+                lines += 1
+                if lines > 3 { return true }
+            }
+        }
+        return false
     }
     static func text(_ value: String) -> String {
         guard isLong(value) else { return value }
-        let singleLine = value.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
-        return singleLine.count > limit ? String(singleLine.prefix(limit)) + "…" : singleLine
+        // A pasted document may contain thousands of lines. Stop at the
+        // first omitted character, preserving grapheme clusters and full copy.
+        var preview = "", count = 0, pendingSpace = false
+        for character in value {
+            if character.isWhitespace {
+                pendingSpace = count > 0
+                continue
+            }
+            if count == limit { return preview + "…" }
+            if pendingSpace {
+                preview.append(" ")
+                count += 1
+                pendingSpace = false
+                if count == limit { return preview + "…" }
+            }
+            preview.append(character)
+            count += 1
+        }
+        return preview
     }
 }
