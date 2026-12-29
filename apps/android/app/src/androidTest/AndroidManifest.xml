@@ -6,7 +6,7 @@
         <activity android:name="org.openoffline.translator.android.ImageShareSender"
             android:exported="true" android:label="Synthetic image share" />
         <provider android:name="org.openoffline.translator.android.FixtureImageProvider"
-            android:authorities="org.openoffline.translator.android.acceptance.test.fixture.images"
+            android:authorities="${applicationId}.fixture.images"
             android:exported="false" android:grantUriPermissions="true" />
     </application>
 </manifest>

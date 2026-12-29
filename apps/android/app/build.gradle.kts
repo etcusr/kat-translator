@@ -1,3 +1,5 @@
+import java.io.ByteArrayOutputStream
+
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose") }
 val acceptance = providers.gradleProperty("katAcceptance").orNull == "true"
 val withVox = providers.gradleProperty("katVox").orNull == "true"
@@ -18,6 +20,31 @@ android {
         check(vox.resolve("libs/arm64-v8a/libkat_vox.so").isFile &&
             listOf("VoxNexus-MT-0.6B-Q4_0.gguf", "NOTICE", "LICENSE", "GEMMA_TERMS", "RUNTIME_LICENSE")
                 .all { vox.resolve("assets/vox/$it").isFile }) { "Run scripts/android/setup-vox.sh before -PkatVox=true" }
+        // An older JNI library can translate normally while silently dropping all previews.
+        // Match the inference module's NDK and check the actual exported ABI before packaging.
+        ndkVersion = "28.2.13676358"
+        val ndkHome = androidComponents.sdkComponents.ndkDirectory
+        val runtime = vox.resolve("libs/arm64-v8a/libkat_vox.so")
+        val verifyVoxRuntime = tasks.register<Exec>("verifyVoxRuntime") {
+            val exports = ByteArrayOutputStream()
+            inputs.file(runtime)
+            standardOutput = exports
+            doFirst {
+                val nm = ndkHome.get().asFile.resolve("toolchains/llvm/prebuilt").listFiles().orEmpty()
+                    .flatMap { listOf(it.resolve("bin/llvm-nm"), it.resolve("bin/llvm-nm.exe")) }
+                    .first { it.isFile }
+                commandLine(nm.absolutePath, "-D", "--defined-only", "--just-symbol-name", runtime.absolutePath)
+            }
+            doLast {
+                val names = exports.toString("UTF-8").lineSequence().toSet()
+                for (method in listOf("open", "run", "runStream", "cancel", "close")) {
+                    check("Java_org_openoffline_translator_inference_VoxNative_$method" in names) {
+                        "Missing VoxNative.$method in $runtime. Rebuild with scripts/android/setup-vox.sh."
+                    }
+                }
+            }
+        }
+        tasks.named("preBuild") { dependsOn(verifyVoxRuntime) }
         sourceSets["main"].assets.srcDir(vox.resolve("assets"))
         sourceSets["main"].jniLibs.srcDir(vox.resolve("libs"))
         androidResources.noCompress += "gguf"
