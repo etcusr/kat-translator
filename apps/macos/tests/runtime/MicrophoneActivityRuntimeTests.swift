@@ -23,6 +23,20 @@ final class MicrophoneActivityRuntimeTests: XCTestCase {
         } catch WhisperError.noModel {}
     }
 
+    @MainActor func testDeviceChangeDoesNotSynchronouslyWaitForMainThread() {
+        let recorder = AudioRecorder()
+        let posted = DispatchSemaphore(value: 0)
+        // Simulate the input driver's queue while the main thread is still in
+        // a synchronous Core Audio operation. No input node is ever opened.
+        DispatchQueue.global(qos: .userInitiated).async {
+            NotificationCenter.default.post(name: .AVAudioEngineConfigurationChange, object: AVAudioEngine())
+            posted.signal()
+        }
+        withExtendedLifetime(recorder) {
+            XCTAssertEqual(posted.wait(timeout: .now() + 2), .success)
+        }
+    }
+
     func testSinkMeterPauseFreshnessAndUnchangedPCM() async throws {
         let vad = try XCTUnwrap(Bundle.main.url(forResource: "silero_vad", withExtension: "onnx"))
         let detector = try SpeechActivityDetector(modelURL: vad, silenceSeconds: 30)
@@ -45,9 +59,17 @@ final class MicrophoneActivityRuntimeTests: XCTestCase {
         XCTAssertEqual(sink.microphoneActivity(at: ProcessInfo.processInfo.systemUptime), .quiet)
         let paused = try await sink.snapshot(0..<expected.count)
         XCTAssertEqual(paused.samples, expected)
-        sink.setPaused(false)
-        XCTAssertEqual(sink.microphoneActivity(at: ProcessInfo.processInfo.systemUptime), .quiet)
+        XCTAssertThrowsError(try sink.resumeInput { throw AudioError.conversionFailed })
         sink.append(buffer)
+        do {
+            _ = try await sink.snapshot(0..<(expected.count + 1))
+            XCTFail("Failed restart should leave the sink paused")
+        } catch is CancellationError {}
+        try sink.resumeInput {
+            XCTAssertEqual(sink.microphoneActivity(at: ProcessInfo.processInfo.systemUptime), .quiet)
+            // Core Audio can deliver the first buffer inside start().
+            sink.append(buffer)
+        }
         let resumed = try await sink.snapshot(0..<(expected.count * 2))
         XCTAssertEqual(resumed.samples, expected + expected)
         XCTAssertGreaterThan(sink.microphoneActivity(at: ProcessInfo.processInfo.systemUptime).level, 0.3)

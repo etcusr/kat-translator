@@ -38,6 +38,13 @@ final class RecordingSink: @unchecked Sendable {
     func setPaused(_ value: Bool) {
         lock.lock(); paused = value; activity = .quiet; activityUpdatedAt = 0; lock.unlock()
     }
+    // An input callback may arrive before start() returns. Accept that first
+    // buffer, and close the gate again if the device could not restart.
+    func resumeInput(_ start: () throws -> Void) throws {
+        setPaused(false)
+        do { try start() }
+        catch { setPaused(true); throw error }
+    }
     func microphoneActivity(at time: Double) -> MicrophoneActivity {
         lock.lock(); defer { lock.unlock() }
         return !paused && time - activityUpdatedAt < 0.35 ? activity : .quiet
@@ -264,9 +271,14 @@ private struct RecordingEngineStartup: @unchecked Sendable {
         #else
         // AVAudioEngine stops itself when input/output hardware changes (AirPods, USB microphone).
         // Without this the timer kept "recording" silence; finish with everything captured so far.
-        observers.append(NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] notification in
-            let source = notification.object as AnyObject?
-            MainActor.assumeIsolated { self?.engineConfigurationChanged(source) }
+        // Core Audio can post from its own queue while the main thread is in
+        // engine.start/stop. A synchronous hop to .main can deadlock both.
+        observers.append(NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: nil) { [weak self] notification in
+            guard let source = notification.object as? AVAudioEngine else { return }
+            Task { @MainActor [weak self, weak source] in
+                guard let source else { return }
+                self?.engineConfigurationChanged(source)
+            }
         })
         #endif
     }
@@ -389,6 +401,9 @@ private struct RecordingEngineStartup: @unchecked Sendable {
         }
         engineStartInFlight = false; self.engine = engine
         guard generation == operation, !Task.isCancelled else { throw CancellationError() }
+        // A route change during startup can stop the engine before isRecording
+        // is set, when the observer cannot yet finish the recording.
+        guard engine.isRunning else { throw AudioError.conversionFailed }
         #endif
         RecordingStopTrace.mark("start.engineReady")
         elapsed = 0; isPaused = false; deferredLimit = false; isRecording = true
@@ -411,17 +426,17 @@ private struct RecordingEngineStartup: @unchecked Sendable {
         microphoneActivity.update(.quiet)
         if isPaused {
             do {
-                #if os(iOS)
-                // Resume can deliver PCM before AudioQueueStart returns.
-                sink?.setPaused(false)
-                try inputQueue?.resume()
-                #else
-                try engine?.start()
-                #endif
+                try sink?.resumeInput {
+                    #if os(iOS)
+                    try inputQueue?.resume()
+                    #else
+                    try engine?.start()
+                    #endif
+                }
             } catch {
                 cancel(); onInterruption?(L10n.text("Не удалось продолжить запись. Попробуйте снова.")); return
             }
-            clock?.resume(at: now); isPaused = false; sink?.setPaused(false)
+            clock?.resume(at: now); isPaused = false
             if deferredLimit { deferredLimit = false; onLimit?() }
         } else {
             sink?.setPaused(true)

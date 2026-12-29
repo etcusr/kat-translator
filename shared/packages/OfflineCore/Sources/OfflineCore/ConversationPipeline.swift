@@ -848,13 +848,23 @@ public struct ConversationFields: Sendable {
                 if !longKeyboardPreview, !hasParagraphs, files.translationModel != .voxNexus, streamedStart == nil, speakResult, !memorySaving,
                        earlySpeech == nil, translatedText.isEmpty, files.voice(target) != nil {
                     streamedStart = StreamedSpeechStart()
+                    #if os(macOS)
+                    // Overlap loading the selected lightweight voice with
+                    // decoding. Synthesis still waits for a complete sentence.
+                    if audio == nil, thermal == "nominal" || thermal == "fair",
+                       let voice = files.voice(target),
+                       (files.voiceModelIDs[target] ?? voice.lastPathComponent).hasPrefix("vits-piper-") {
+                        startVoicePreparation(target)
+                    }
+                    #endif
                 }
                 let streaming = translatedText.isEmpty ? streamedStart : nil
                 let previousTranslation = translatedText, requestID = UUID()
                 partialRequest = requestID
                 let reportProgress: @Sendable (TranslationProgress) -> Void = { [weak self] update in
                     Task { @MainActor [weak self] in
-                        guard let self, self.generation == id, let current = self.translationProgress,
+                        guard let self, self.generation == id, self.partialRequest == requestID,
+                              let current = self.translationProgress,
                               update.totalCharacters == current.totalCharacters,
                               update.revision >= current.revision,
                               update.completedCharacters >= current.completedCharacters else { return }
@@ -863,8 +873,10 @@ public struct ConversationFields: Sendable {
                 }
                 let reportPartial: @Sendable (String) -> Void = { [weak self] text in
                     Task { @MainActor [weak self] in
-                        guard let self, self.generation == id else { return }
-                        if displayParts, self.partialRequest == requestID {
+                        // A translation callback can reach the main actor during final playback
+                        // or a later part of the same turn. It must not start another voice.
+                        guard let self, self.generation == id, self.partialRequest == requestID else { return }
+                        if displayParts {
                             let value = [previousTranslation, text].filter { !$0.isEmpty }.joined(separator: " ")
                             self.currentFields.partialTranslation = value.isEmpty ? nil : value
                             self.currentFields.isLocalTextPreview = longKeyboardPreview && !value.isEmpty

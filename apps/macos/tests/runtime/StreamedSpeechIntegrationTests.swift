@@ -5,7 +5,12 @@ import OfflineCore
 
 private actor SpeechEvents {
     var values: [String] = []
-    func add(_ value: String) { values.append(value) }
+    private let start = ProcessInfo.processInfo.systemUptime
+    private(set) var times: [Double] = []
+    func add(_ value: String) {
+        times.append(ProcessInfo.processInfo.systemUptime - start)
+        values.append(value)
+    }
     var playCount: Int { values.filter { $0 == "play" }.count }
 }
 private actor UnusedRecognition: ASRBackend {
@@ -109,11 +114,14 @@ final class StreamedSpeechIntegrationTests: XCTestCase {
         func words(_ value: String) -> String { value.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
         XCTAssertEqual(words(inputs.joined(separator: " ")), words(pipeline.translatedText))
         let order = await events.values
-        XCTAssertLessThan(try XCTUnwrap(order.firstIndex(of: "play")), try XCTUnwrap(order.firstIndex(of: "translation-finished")),
+        let first = try XCTUnwrap(order.firstIndex(of: "play"))
+        let end = try XCTUnwrap(order.firstIndex(of: "translation-finished"))
+        let times = await events.times
+        print("MLX_SPEECH first=\(times[first]) finished=\(times[end]) parts=\(inputs.count) early=\(first < end)")
+        XCTAssertLessThan(first, end,
                           "Real default Mac MLX must start real voice synthesis/playback scheduling before finishing translation")
         XCTAssertGreaterThan(player.samples.count, player.sampleRate)
         XCTAssertTrue(player.samples.allSatisfy(\.isFinite))
-        print("MLX_REAL_SPEECH_OK parts=\(inputs.count) playbackParts=\(order.filter { $0 == "play" }.count) early=true wordsOnce=true")
         await pipeline.unload()
     }
     @MainActor func testRealIrinaRetainsLongSentencesWhitespaceAndOrdinals() async throws {

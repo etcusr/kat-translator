@@ -460,6 +460,74 @@ private actor StreamingMT: TranslationBackend {
         let events = await calls.items
         XCTAssertEqual(events, ["unloadASR"])
     }
+    #if os(macOS)
+    func testIndexTextOverlapsPiperLoadWithoutSpeakingUnfinishedText() async throws {
+        for thermal in ["nominal", "serious"] {
+            let calls = Calls(), mt = TestMT(calls), tts = TestTTS(calls)
+            let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: tts, player: TestPlayer(calls))
+            let files = PipelineFiles(asr: nil, translation: URL(fileURLWithPath: "/index"),
+                voices: [.english: URL(fileURLWithPath: "/voices/vits-piper-en_US-lessac-medium")],
+                translationModel: .index9B)
+            await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+            await mt.delay()
+            let run = Task {
+                await pipeline.run(audio: nil, text: "Не добавляйте сахар", source: .russian, target: .english,
+                    speakResult: true, inputMode: "text", thermal: thermal, resultMode: .text)
+            }
+            for _ in 0..<400 {
+                let ready = await mt.waiting
+                let warm = await calls.items.contains("loadTTS:en")
+                if ready && (thermal == "serious" || warm) { break }
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            let waiting = await mt.waiting
+            let before = await calls.items
+            XCTAssertTrue(waiting)
+            XCTAssertEqual(before.contains("loadTTS:en"), thermal == "nominal")
+            XCTAssertFalse(before.contains(where: { $0.hasPrefix("TTS:") }))
+            await mt.resolve()
+            await run.value
+            let after = await calls.items
+            XCTAssertEqual(after.filter { $0 == "loadTTS:en" }.count, 1)
+            XCTAssertEqual(after.filter { $0.hasPrefix("TTS:") }, ["TTS:" + TestMT.result.text])
+            await pipeline.unload()
+        }
+    }
+    #endif
+
+    func testLatePartialCannotSpeakOverFinalPlayback() async throws {
+        let calls = Calls(), mt = TestMT(calls), tts = TestTTS(calls), player = BlockingPlayer()
+        let duplicate = expectation(description: "No further synthesis during final playback")
+        duplicate.isInverted = true
+        await tts.expectSecond(duplicate)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: tts, player: player)
+        await pipeline.prepare(files, memorySaving: false)
+        let run = Task {
+            await pipeline.run(audio: nil, text: "Не добавляйте сахар", source: .russian, target: .english,
+                               speakResult: true, inputMode: "text", thermal: "nominal")
+        }
+        // Keep this generation active after the translation has finished.
+        for _ in 0..<200 where player.continuation == nil && pipeline.error == nil {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        guard player.continuation != nil else {
+            pipeline.cancel()
+            await run.value
+            XCTFail("Final playback never started")
+            return
+        }
+        XCTAssertEqual(pipeline.translatedText, TestMT.result.text)
+        await mt.emitPartial("An outdated sentence. More")
+        await fulfillment(of: [duplicate], timeout: 0.2)
+        player.release()
+        await run.value
+        let spoken = await tts.texts
+        XCTAssertEqual(spoken, [TestMT.result.text])
+        XCTAssertEqual(player.count, 1)
+        XCTAssertNil(pipeline.error)
+        await pipeline.unload()
+    }
+
     func testStreamingRetainsWholeLongSentence() async throws {
         let calls = Calls(), tts = TestTTS(calls)
         let first = "Please confirm that the hotel reservation includes breakfast for every guest and a quiet room with a beautiful view of the city."
