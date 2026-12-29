@@ -7,6 +7,7 @@ namespace Kat.Core;
 public sealed class VoxTranslator : IDisposable
 {
     private const string Dll = "KatVoxRuntime";
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
     private readonly object gate = new();
     private readonly SemaphoreSlim operation = new(1, 1);
     private nint context;
@@ -70,6 +71,7 @@ public sealed class VoxTranslator : IDisposable
             throw new ArgumentException("Language unsupported by installed model.");
         if (input.Contains('\0') || string.IsNullOrWhiteSpace(input) || input.Length > 100_000)
             throw new ArgumentException("Enter nonempty text (up to 100,000 characters).");
+        _ = StrictUtf8.GetByteCount(input);
         await operation.WaitAsync(token);
         try {
             ObjectDisposedException.ThrowIf(disposed, this);
@@ -86,7 +88,7 @@ public sealed class VoxTranslator : IDisposable
         var complete = new StringBuilder();
         // Preserve exact structural whitespace between paragraphs. Native status
         // 5 means either input or output cap; retry smaller natural units, never truncate.
-        foreach (var piece in Regex.Split(input, @"(\r?\n[\t ]*\r?\n(?:[\t ]*\r?\n)*)"))
+        foreach (var piece in Paragraphs(input))
         {
             token.ThrowIfCancellationRequested();
             if (string.IsNullOrWhiteSpace(piece)) { complete.Append(piece); continue; }
@@ -123,7 +125,7 @@ public sealed class VoxTranslator : IDisposable
                 if (parts == null) throw new InvalidOperationException("Text exceeds the model limit; nothing was saved.");
                 draft(committed);
                 TranslatePiece(parts.Value.left, from, to, complete, draft, token);
-                complete.Append(parts.Value.separator);
+                complete.Append(OutputSeparator(parts.Value.separator, to));
                 TranslatePiece(parts.Value.right, from, to, complete, draft, token);
                 return;
             }
@@ -136,22 +138,55 @@ public sealed class VoxTranslator : IDisposable
         } finally { if (buffer != 0) kat_vox_release_buffer(buffer); }
     }
 
+    // Both engines keep paragraph whitespace out of the model. A lone CRLF
+    // counts as one line break, even if the regex has to backtrack.
+    private const string LineBreak = @"(?:\r\n|\r(?!\n)|[\n\u0085\u2028\u2029])";
+    internal static string[] Paragraphs(string input) =>
+        Regex.Split(input, "(" + LineBreak + @"(?:[\t\p{Zs}]*" + LineBreak + @")+|\u2029)");
+
+    // CJK source sentences may have no intervening whitespace. Keep the
+    // source cut lossless, but don't run translated English/Russian together.
+    internal static string OutputSeparator(string separator, string target) =>
+        separator.Length == 0 && target is not ("zh" or "yue" or "ja") ? " " : separator;
+
+    private const string Closing = @"[""'”’»)\]」』】）]*";
+    private static readonly Regex Boundary = new(
+        @"[.!?;…؟؛]" + Closing + @"\s+|[。！？；｡।॥။]" + Closing + @"\s*|\s+");
+
+    private static bool GroupsThousands(string text, int cut, int end)
+    {
+        // A single spacing character between a 1–3 digit group and exactly
+        // three digits. Leave lists of years, counters and tabular rows splittable.
+        if (end != cut + 1 || text[cut] is not (' ' or '\u00a0' or '\u2009' or '\u202f') ||
+            end + 3 > text.Length || !char.IsDigit(text[cut - 1])) return false;
+        int start = cut - 1;
+        while (start > 0 && cut - start < 4 && char.IsDigit(text[start - 1])) start--;
+        return cut - start <= 3 && char.IsDigit(text[end]) && char.IsDigit(text[end + 1]) &&
+            char.IsDigit(text[end + 2]) && (end + 3 == text.Length || !char.IsDigit(text[end + 3]));
+    }
+
     public static (string left, string separator, string right)? Split(string text)
     {
-        // Split only at sentence/word boundaries; never cut surrogate pairs,
-        // numbers, words or arbitrary UTF-16 indices just to force a result.
-        var candidates = Regex.Matches(text, @"[.!?;]\s+|[。！？；](?:\s+|(?=\S))|\s+")
-            .Cast<Match>().Where(m => m.Index > 0 && m.Index + m.Length < text.Length)
-            .OrderBy(m => Math.Abs(m.Index - text.Length / 2))
-            .ToArray();
-        if (candidates.Length == 0) return null;
-        var marker = candidates[0];
-        int cut = marker.Index;
-        if (!char.IsWhiteSpace(text[cut])) cut++;
-        string left = text[..cut].TrimEnd(), right = text[cut..].TrimStart();
-        if (left.Length == 0 || right.Length == 0) return null;
-        string separator = text[cut..].Length != right.Length ? text[cut..(text.Length-right.Length)] : "";
-        return (left, separator, right);
+        // Prefer a nearby sentence or line boundary over a word break. A
+        // bounded preference keeps a distant full stop from skewing recursion.
+        // Scan once without retaining and sorting every possible cut.
+        int best = int.MaxValue, left = 0, right = 0;
+        foreach (var match in Boundary.EnumerateMatches(text))
+        {
+            int end = match.Index + match.Length;
+            if (match.Index == 0 || end == text.Length) continue;
+            var marker = text.AsSpan(match.Index, match.Length);
+            int punctuation = marker.TrimEnd().Length;
+            int cut = match.Index + punctuation;
+            bool line = marker.ContainsAny("\r\n\u0085\u2028\u2029");
+            if (punctuation == 0 && GroupsThousands(text, cut, end)) continue;
+            int score = Math.Abs(cut - text.Length / 2) + (punctuation != 0 || line ? 0 : text.Length / 4);
+            if (score >= best) continue;
+            best = score;
+            left = cut;
+            right = end;
+        }
+        return left == 0 ? null : (text[..left], text[left..right], text[right..]);
     }
 
     private static string? ReadUtf8(nint pointer)
@@ -163,7 +198,7 @@ public sealed class VoxTranslator : IDisposable
         if (length == limit) throw new InvalidDataException("Native result exceeded UTF-8 limit.");
         var bytes = new byte[length];
         Marshal.Copy(pointer, bytes, 0, length);
-        return new UTF8Encoding(false, true).GetString(bytes);
+        return StrictUtf8.GetString(bytes);
     }
 
     public void Dispose()

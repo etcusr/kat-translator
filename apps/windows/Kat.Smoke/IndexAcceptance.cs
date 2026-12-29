@@ -3,8 +3,48 @@ using System.Text.RegularExpressions;
 
 internal static class IndexAcceptance
 {
+    private static void TranslationBoundaries()
+    {
+        static (string left,string separator,string right) Split(string input)
+        {
+            var split=VoxTranslator.Split(input)??throw new Exception("Missing translation boundary");
+            if(split.left+split.separator+split.right!=input||string.IsNullOrWhiteSpace(split.left)||string.IsNullOrWhiteSpace(split.right))
+                throw new Exception("Lossy translation boundary");
+            return split;
+        }
+        foreach(string space in new[]{" ","\u00a0","\u2009","\u202f"})
+        {
+            var split=Split($"Pay 12{space}345 USD");
+            if(split.left.EndsWith("12")||VoxTranslator.Split($"12{space}345{space}678,90")!=null)
+                throw new Exception("Split a grouped number");
+        }
+        Split(string.Join(" ",Enumerable.Range(1900,200)));
+        Split(string.Join(" ",Enumerable.Repeat("1 2 3 4 5",200)));
+        Split("123\t456");
+        if(Split("She said “Wait.” Then we walked back home.").left!="She said “Wait.”"||
+           Split("First line\r\nSecond line follows.").separator!="\r\n"||
+           Split("पहला वाक्य।दूसरा वाक्य।").left!="पहला वाक्य।"||
+           Split("「一つ目です。」次の文章です。").left!="「一つ目です。」"||
+           VoxTranslator.Split("😁12.50😀")!=null)
+            throw new Exception("Natural sentence boundary mismatch");
+        var cjk=Split("第一句。第二句。");
+        if(cjk.separator!=""||VoxTranslator.OutputSeparator(cjk.separator,"ru")!=" "||
+           VoxTranslator.OutputSeparator(cjk.separator,"en")!=" "||VoxTranslator.OutputSeparator(cjk.separator,"zh")!=""||
+           VoxTranslator.OutputSeparator(cjk.separator,"ja")!=""||VoxTranslator.OutputSeparator("\r\n","zh")!="\r\n"||
+           VoxTranslator.OutputSeparator(Split("第一句。  第二句。").separator,"en")!="  ")
+            throw new Exception("Translated sentence join mismatch");
+        foreach(string gap in new[]{"\r\n\r\n","\r\r","\n\t\n\n","\n\u00a0\n","\u2029","\u2028\u2028"})
+            if(!VoxTranslator.Paragraphs("one"+gap+"two").SequenceEqual(new[]{"one",gap,"two"}))
+                throw new Exception("Lost structural paragraph separator");
+        if(!VoxTranslator.Paragraphs("one\r\ntwo").SequenceEqual(new[]{"one\r\ntwo"}))
+            throw new Exception("A single CRLF must not split a paragraph");
+        if(!IndexTranslator.Fits(814,780)||IndexTranslator.Fits(815,781)||IndexTranslator.Fits(42,43))
+            throw new Exception("Index token budget mismatch");
+        Console.WriteLine("PASS: shared Vox/Index paragraph, number, multilingual split, target spacing and token budget checks.");
+    }
     internal static async Task RouteTest()
     {
+        TranslationBoundaries();
         const ulong GiB=1073741824;
         string fast=IndexTranslator.OptimizedBackend,portable=IndexTranslator.PortableBackend;
         string[] both={fast,portable};
