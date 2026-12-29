@@ -13,6 +13,17 @@ final class TextLanguageDetectionTests: XCTestCase {
         XCTAssertEqual(TextLanguageDetection.detect("Bonjour"), .french)
         XCTAssertEqual(TextLanguageDetection.detect("Hola"), .spanish)
     }
+    func testShortGreetingsWithPhraseSeparators() {
+        for sample in ["Привет, мир!", "Привет,мир", "привет, мир", "Привет， мир!"] {
+            XCTAssertEqual(TextLanguageDetection.detect(sample), .russian, sample)
+        }
+        XCTAssertEqual(TextLanguageDetection.detect("Привіт, світ!"), .lang_uk)
+        XCTAssertEqual(TextLanguageDetection.detect("Прывітанне, свет!"), .lang_be)
+        XCTAssertEqual(TextLanguageDetection.detect("Hola, mundo!"), .spanish)
+        for word in ["gift!", "chat,", "OK..."] {
+            XCTAssertNil(TextLanguageDetection.detect(word), word)
+        }
+    }
     func testDetectsLanguagesBeyondRussianAndEnglish() {
         let examples: [(String, SpeechLanguage)] = [
             ("Доброго ранку! Підкажіть, будь ласка, де знаходиться найближча залізнична станція? Я хочу придбати квиток до Києва.", .lang_uk),
