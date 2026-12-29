@@ -210,8 +210,7 @@ internal class RecognitionCalibration(private val context:Context,private val pa
         val clips=fixtures(language);if(clips.size<3 || models.size<2)return null
         val inputs=clips.map(::audio)
         val detector by lazy { context.assets.open(TinySpeechPack.VAD).use {it.readBytes()} }
-        val vad=File(context.noBackupFilesDir,"silero_vad.onnx")
-        if(!vad.isFile)context.assets.open("silero_vad.onnx").use { input->vad.outputStream().use{input.copyTo(it)} }
+        val vad = if (models.any { it.backend == "gigaam" || it.backend == "parakeet" }) speechDetector(context) else null
         val started=SystemClock.elapsedRealtime()
         data class Sample(val text:String,val ms:Long,val completed:Boolean)
         data class Raw(val id:String,val cold:Long,val samples:List<Sample>)
@@ -245,8 +244,8 @@ internal class RecognitionCalibration(private val context:Context,private val pa
                                 when(pack.backend) {
                                     FluidExperimentPackage.BACKEND->media.transcribeFluidSpeechPro(model.path,input,language,::stopped)
                                     "tinyasr"->media.transcribeTiny(TinySpeechPack.fromId(pack.id),model.path,{detector},input,language,::stopped)
-                                    "gigaam"->media.transcribeGigaAM(model.path,input,vad.path,::stopped)
-                                    "parakeet"->media.transcribeParakeet(model.path,input,vad.path,language,::stopped)
+                                    "gigaam"->media.transcribeGigaAM(model.path,input,checkNotNull(vad).path,::stopped)
+                                    "parakeet"->media.transcribeParakeet(model.path,input,checkNotNull(vad).path,language,::stopped)
                                     "whisper"->media.transcribe(model.path,input,pack.runtimeLanguage(language),repair,false,::stopped)
                                     else->error("Unsupported calibration backend")
                                 }.text

@@ -335,7 +335,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun voiceSelection()=voicesByLanguage.keys.mapNotNull { id ->
         selectedVoice(id)?.let { id to it }
     }.toMap()
-    private val recorder by lazy { PcmRecorder(speechDetector(app).path) }
+    private val recorderHandle = lazy { PcmRecorder(speechDetector(app).path) }
+    private val recorder by recorderHandle
+    private fun discardRecorderIfStarted() { if (recorderHandle.isInitialized()) recorder.discard() }
     private val player=SpeechPlayer(app)
     internal val playbackGain get()=player.appliedGain
     internal val speechRuntimeTiming get()=media.lastSpeechTiming
@@ -1538,7 +1540,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun discardRecording() {
         main.removeCallbacks(ticker);recordingPreview?.cancel();recordingPreview=null;cancelled.set(true)
-        systemSpeech.cancel();mlKitOcr.cancel();engine?.cancel();media.cancel();recorder.stop();microphoneActivity=MicrophoneActivity.quiet;recording=false;recordingPaused=false;recordingMillis=0;previewMessage=null
+        systemSpeech.cancel();mlKitOcr.cancel();engine?.cancel();media.cancel();discardRecorderIfStarted();microphoneActivity=MicrophoneActivity.quiet;recording=false;recordingPaused=false;recordingMillis=0;previewMessage=null
         inputs["voice"]="";outputs["voice"]=""
     }
     fun finishRecording() {
@@ -2242,7 +2244,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         stopPlayback()
         trimMemory(releaseTranslation=true)
     }
-    override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);recorder.stop();player.stop();filePlayer?.release();engine?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
+    override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);discardRecorderIfStarted();player.stop();filePlayer?.release();engine?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
 }
 
 internal fun readLanguageSetup(prefs: android.content.SharedPreferences) = PackageLanguageSetup(
@@ -2340,16 +2342,6 @@ internal class LocalRecognitionPlan(
                 it.unavailableReason == null && packages.installedPath(it.id) != null
         }.map { it.id }.toSet()
     }
-}
-
-internal fun speechDetector(app: Application): File {
-    val vad = File(app.noBackupFilesDir, "silero_vad.onnx")
-    synchronized(OfflineMedia::class.java) {
-        if (!vad.isFile) app.assets.open("silero_vad.onnx").use { input ->
-            vad.outputStream().use { input.copyTo(it) }
-        }
-    }
-    return vad
 }
 
 /** Caller holds the package lease. No UI, history or network operations belong in this dispatch. */
