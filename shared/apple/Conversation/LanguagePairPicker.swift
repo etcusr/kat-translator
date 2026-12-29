@@ -266,7 +266,7 @@ struct LanguageSearchSheet: View {
         let online: Bool
         let prefersVox: Bool
         let automatic: Bool
-        let recognition: RecognitionPreference
+        let recognition: (LanguageSelection) -> RecognitionPreference
         let restored: Bool
         let hasOmnilingual: Bool
         let favoriteIDs: Set<String>
@@ -286,20 +286,33 @@ struct LanguageSearchSheet: View {
         let capability: String
         let labels: RowLabels
     }
-    private func compactPack(_ language: SpeechLanguage, recognition: RecognitionPreference) -> TinyASRPack? {
-        guard recognition == .tinyASR else { return nil }
-        return TinyASRPack.pack(for: language)
+    /// Resolve each prospective pair against one snapshot of installed packs.
+    /// Reading UserDefaults and the device profile inside every row slows scrolling.
+    private func recognitionLookup() -> (LanguageSelection) -> RecognitionPreference {
+        #if os(iOS)
+        if packages.requestedRecognition == .automatic, TinySpeech.available {
+            let profile = packages.effectiveRecognition
+            let whisper = packages.whisper.installedURL != nil
+            let meta = packages.omnilingualDirectory != nil
+            let folders = packages.recognition.directories
+            return { candidate in
+                RecognitionCatalog.installedPreference(for: candidate, whisperReady: whisper,
+                    omnilingualReady: meta, directories: folders) ?? profile
+            }
+        }
+        #endif
+        let current = app.recognitionPreference
+        return { _ in current }
     }
-    private func limitation(_ language: TranslationLanguage, context: RowContext) -> String? {
+    private func limitation(_ language: TranslationLanguage, candidate: LanguageSelection, context: RowContext) -> String? {
         if mode != .voice && context.online { return nil }
         guard context.automatic || language.connected(to: model) else { return context.labels.unavailable }
-        var candidate = selection
-        if side == .source { candidate.selectSource(language.id) } else { candidate.selectTarget(language.id) }
         if context.prefersVox, !context.online, let target = candidate.runtimeTarget,
            VoxNexus.modelForPair(source: candidate.automaticRequested ? nil : candidate.runtimeSource,
                                   target: target) == nil { return context.labels.unavailable }
         guard let source = candidate.runtimeSource else { return nil }
-        if mode == .voice && !source.supportsRecognition && compactPack(source, recognition: context.recognition) == nil {
+        if mode == .voice && RecognitionCatalog.package(for: candidate.automaticRequested ? nil : source,
+                                                       preference: context.recognition(candidate)) == nil {
             return context.labels.voiceUnavailable
         }
         if mode == .camera && !HybridOCR.supports(source) && source != .russian && source != .english {
@@ -310,11 +323,18 @@ struct LanguageSearchSheet: View {
     private func rowData(_ entry: LanguageSearchIndex.Row, context: RowContext) -> RowData {
         let language = entry.language
         let runtime = SpeechLanguage(rawValue: language.id)
-        let compact = runtime.flatMap { compactPack($0, recognition: context.recognition) } != nil
-        let recognizes = runtime?.supportsRecognition == true || compact
-        let speech = compact ? context.labels.recognizes + " · tinyasr"
-            : recognizes ? (language.whisperCode == nil && !context.hasOmnilingual ? context.labels.recognitionPack : context.labels.recognizes)
-            : context.labels.noRecognition
+        var candidate = selection
+        if side == .source { candidate.selectSource(language.id) } else { candidate.selectTarget(language.id) }
+        var spoken = candidate
+        if side == .target { spoken.reverse(); spoken.automaticRequested = false }
+        let kind = runtime.flatMap { RecognitionCatalog.package(for: $0, preference: context.recognition(spoken)) }
+        let speech: String
+        switch kind {
+        case .tinyASR: speech = context.labels.recognizes + " · tinyasr"
+        case .omnilingual where !context.hasOmnilingual: speech = context.labels.recognitionPack
+        case nil: speech = context.labels.noRecognition
+        default: speech = context.labels.recognizes
+        }
         var ready = false
         var items: [ModelDownloader] = []
         if let runtime, language.hasVoice, runtime.hasVoice {
@@ -325,8 +345,8 @@ struct LanguageSearchSheet: View {
         let busy = items.contains { $0.isManaging || packages.installing.contains($0.model.id) || [.checking, .downloading].contains($0.state.phase) }
         let voice = !language.hasVoice ? context.labels.noVoice : !context.restored ? context.labels.checkingVoice
             : ready ? context.labels.readyVoice : context.labels.missingVoice
-        return RowData(entry: entry, limitation: limitation(language, context: context),
-                       recognizes: recognizes, voiceReady: ready, restored: context.restored, busy: busy,
+        return RowData(entry: entry, limitation: limitation(language, candidate: candidate, context: context),
+                       recognizes: kind != nil, voiceReady: ready, restored: context.restored, busy: busy,
                        voiceItems: items, current: context.currentID == language.id,
                        favorite: context.favoriteIDs.contains(language.id),
                        capability: speech + ". " + voice, labels: context.labels)
@@ -402,7 +422,7 @@ struct LanguageSearchSheet: View {
         let favoriteIDs = favorites
         let groups = index.groups(query: query, favoriteIDs: favoriteIDs)
         let context = RowContext(online: onlineMode, prefersVox: prefersVox, automatic: automatic,
-                                 recognition: app.recognitionPreference, restored: packages.restored,
+                                 recognition: recognitionLookup(), restored: packages.restored,
                                  hasOmnilingual: packages.omnilingualDirectory != nil, favoriteIDs: favoriteIDs,
                                  currentID: currentID, labels: RowLabels())
         presentation {

@@ -2,6 +2,51 @@ import XCTest
 @testable import OfflineCore
 
 final class RecognitionRoutingTests: XCTestCase {
+    func testAutoConsidersOnlyPackagesThatCoverTheActiveMicrophone() throws {
+        let east = TinyASRPack.east, japanese = TinyASRPack.japanese, latin = TinyASRPack.latin
+        func installed(_ source: String, _ target: String = "en", twoWay: Bool = false,
+                       detect: Bool = false, tiny: [TinyASRPack] = [], whisper: Bool = false,
+                       meta: Bool = false) -> RecognitionPreference? {
+            let selection = LanguageSelection(sourceID: source, targetID: target, automaticRequested: detect, twoWay: twoWay)
+            let folders = Dictionary(uniqueKeysWithValues: tiny.map { ($0.id, URL(fileURLWithPath: "/packs/" + $0.id)) })
+            return RecognitionCatalog.installedPreference(for: selection, whisperReady: whisper,
+                                                          omnilingualReady: meta, directories: folders)
+        }
+        XCTAssertEqual(installed("ru", tiny: [japanese], whisper: true), .automatic)
+        XCTAssertEqual(installed("ru", tiny: [east]), .tinyASR)
+        XCTAssertNil(installed("ru", tiny: [east], whisper: true), "Keep the device profile on ties")
+        XCTAssertNil(installed("ru", tiny: [japanese]))
+        XCTAssertNil(installed("ru", detect: true, tiny: [east]))
+        XCTAssertEqual(installed("en", "ru", tiny: [latin]), .tinyASR)
+        XCTAssertEqual(installed("en", "ru", twoWay: true, tiny: [latin], whisper: true), .automatic)
+        XCTAssertEqual(installed("en", "ru", twoWay: true, tiny: [latin]), .tinyASR)
+        XCTAssertEqual(installed("ru", "en", twoWay: true, tiny: [latin]), .tinyASR)
+        XCTAssertEqual(installed("ja", "en", twoWay: true, tiny: [japanese, latin]), .tinyASR)
+        XCTAssertNil(installed("ja", "en", twoWay: true, tiny: [japanese, latin], whisper: true))
+        XCTAssertEqual(installed("ru", "ca", twoWay: true, tiny: [east], whisper: true), .automatic)
+        XCTAssertEqual(installed("sr-Latn", "en", twoWay: true, whisper: true), .tinyASR)
+        XCTAssertEqual(installed("sr-Latn", tiny: [.balkan], whisper: true), .tinyASR)
+        XCTAssertEqual(installed("uz-Cyrl", tiny: [.uzbek], whisper: true), .tinyASR)
+        XCTAssertEqual(installed("ky", whisper: true, meta: true), .automatic)
+        XCTAssertEqual(installed("ky", tiny: [.steppe], whisper: true), .tinyASR)
+        XCTAssertNil(installed("ky", tiny: [.steppe], meta: true))
+        XCTAssertNil(installed("nrm", tiny: [east], whisper: true, meta: true))
+    }
+
+    func testTinyReadyCheckUsesTheSameInstalledPackAsRuntime() throws {
+        func url(_ pack: TinyASRPack) -> URL { URL(fileURLWithPath: "/packs/" + pack.id) }
+        let folders = Dictionary(uniqueKeysWithValues: TinyASRPack.allCases.reversed().map { ($0.id, url($0)) })
+        let files = PipelineFiles(asr: nil, translation: nil, voices: [:], recognitionPreference: .tinyASR,
+                                  compactASR: folders)
+        for language in SpeechLanguage.allCases {
+            XCTAssertEqual(TinyASRPack.installedURL(for: language, in: folders), try? files.recognitionURL(for: language))
+        }
+        XCTAssertEqual(TinyASRPack.installedURL(for: .english, in: folders), url(.east))
+        let wrong = [TinyASRPack.east.id: url(.japanese), TinyASRPack.latin.id: url(.latin)]
+        XCTAssertNil(TinyASRPack.installedURL(for: .russian, in: wrong))
+        XCTAssertEqual(TinyASRPack.installedURL(for: .english, in: wrong), url(.latin))
+    }
+
     func testRetiredAppleSelectionUsesClassicWhisperWithInstalledUltra() throws {
         let preference = RecognitionPreference.restoredSelection("apple")
         let classic = URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin")

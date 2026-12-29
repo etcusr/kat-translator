@@ -58,7 +58,9 @@ enum CompactPack: String {
                         sha256: VoxNexus.digest)
     }
     static let available = Bundle.main.url(forResource: "KatCompact", withExtension: "plist") != nil
-    static var voxAvailable: Bool { available && VoxNexus.binary != nil && terms != nil }
+    // Only the signed runtime and notices are immutable. ODR and downloaded
+    // model files still have their readiness checked separately on every use.
+    static let voxAvailable = available && VoxNexus.binary != nil && terms != nil
     static let terms: String? = {
         var documents = [String]()
         for name in ["NOTICE", "LICENSE", "GEMMA_TERMS", "ENGINE", "JSON"] {

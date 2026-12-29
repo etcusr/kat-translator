@@ -10,6 +10,19 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
     /// Optional so setups saved before compact speech support decode unchanged.
     public var compactRecognition: Bool?
     public var twoWay: Bool?
+    // The current picker or the saved global preference supplies this on each
+    // download plan. Do not persist a second, potentially stale manual choice.
+    private enum CodingKeys: String, CodingKey {
+        case primaryID, targetIDs, recognition, speech, compactRecognition, twoWay
+    }
+    private var manualRecognition: RecognitionPreference?
+    public var recognitionRoute: RecognitionPreference {
+        get { manualRecognition ?? (compactRecognition == true ? .tinyASR : .automatic) }
+        set {
+            compactRecognition = newValue == .tinyASR
+            manualRecognition = newValue == .automatic || newValue == .tinyASR ? nil : newValue
+        }
+    }
     public init(primaryID: String = "ru", targetIDs: [String] = ["en"], recognition: Bool = true, speech: Bool = true) {
         self.primaryID = primaryID; self.targetIDs = targetIDs; self.recognition = recognition; self.speech = speech
     }
@@ -34,16 +47,23 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
     public var recognitionIDs: Set<String> { recognitionIDs(installed: []) }
     public func recognitionIDs(installed: Set<String>) -> Set<String> {
         guard recognition else { return [] }
-        let packs = compactRecognition == true ? TinyASRPack.packs(for: languages, installed: installed) : []
+        let route = recognitionRoute
+        let packs = route == .tinyASR ? TinyASRPack.packs(for: languages, installed: installed) : []
         var ids = Set(packs.map(\.id))
         for language in languages where !packs.contains(where: { $0.languages.contains(language) }) {
-            if language.whisperCode != nil { ids.insert(ModelDescriptor.turbo.id) }
-            else if RecognitionCatalog.omnilingualCodes[language.rawValue] != nil { ids.insert(Self.omnilingualID) }
+            switch RecognitionCatalog.package(for: language, preference: route) {
+            case .whisper: ids.insert(ModelDescriptor.turbo.id)
+            case .omnilingual: ids.insert(Self.omnilingualID)
+            case .ultra: ids.insert(RecognitionCatalog.ultraID)
+            case .psy2Metal, .psy2Split, .tinyASR, nil: break // Local-only, already handled or unsupported.
+            }
         }
         return ids
     }
     public var voiceLanguages: [SpeechLanguage] { speech ? languages.filter(\.hasVoice) : [] }
-    public var missingRecognition: [SpeechLanguage] { recognition ? languages.filter { !$0.supportsRecognition && !(compactRecognition == true && TinyASRPack.pack(for: $0) != nil) } : [] }
+    public var missingRecognition: [SpeechLanguage] {
+        recognition ? languages.filter { RecognitionCatalog.package(for: $0, preference: recognitionRoute) == nil } : []
+    }
     public var missingSpeech: [SpeechLanguage] { speech ? languages.filter { !$0.hasVoice } : [] }
 }
 public struct DownloadRequirement: Sendable {

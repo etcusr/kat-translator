@@ -2,6 +2,50 @@ import XCTest
 @testable import OfflineCore
 
 final class LanguageSetupTests: XCTestCase {
+    func testDownloadPlanHonorsExplicitMicrophoneAcrossMultipleLanguages() throws {
+        var plan = LanguageSetup(primaryID: "ru", targetIDs: ["en", "ja", "ky", "sr-Latn", "en"])
+        plan.recognitionRoute = .ultra
+        XCTAssertEqual(plan.recognitionIDs, [RecognitionCatalog.ultraID])
+        XCTAssertEqual(plan.missingRecognition.map(\.rawValue), ["ja", "ky", "sr-Latn"])
+        plan.recognitionRoute = .whisper
+        XCTAssertEqual(plan.recognitionIDs, [ModelDescriptor.turbo.id])
+        XCTAssertEqual(plan.missingRecognition.map(\.rawValue), ["ky", "sr-Latn"])
+        for preference in [RecognitionPreference.psy2Metal, .psy2Split] {
+            plan.recognitionRoute = preference
+            XCTAssertTrue(plan.recognitionIDs.isEmpty, "A local-only profile must not download Whisper")
+            XCTAssertEqual(plan.missingRecognition.map(\.rawValue), ["ja", "ky", "sr-Latn"])
+        }
+        plan.recognitionRoute = .automatic
+        XCTAssertEqual(plan.recognitionIDs, [ModelDescriptor.turbo.id, LanguageSetup.omnilingualID])
+        XCTAssertEqual(plan.missingRecognition.map(\.rawValue), ["sr-Latn"])
+        plan.recognitionRoute = .tinyASR
+        XCTAssertEqual(plan.recognitionIDs, Set([TinyASRPack.east, .japanese, .steppe, .balkan].map(\.id)))
+        XCTAssertTrue(plan.missingRecognition.isEmpty)
+        plan.recognition = false
+        for preference in RecognitionPreference.allCases {
+            plan.recognitionRoute = preference
+            XCTAssertTrue(plan.recognitionIDs.isEmpty)
+            XCTAssertTrue(plan.missingRecognition.isEmpty)
+        }
+    }
+
+    func testOnlyGlobalPreferenceOwnsManualMicrophoneChoice() throws {
+        let legacy = Data(#"{"primaryID":"ru","targetIDs":["en"],"recognition":true,"speech":false,"compactRecognition":true,"twoWay":true}"#.utf8)
+        var plan = try JSONDecoder().decode(LanguageSetup.self, from: legacy)
+        XCTAssertEqual(plan.recognitionRoute, .tinyASR)
+        plan.recognitionRoute = .ultra
+        let data = try JSONEncoder().encode(plan)
+        let keys = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(Set(keys.keys), ["primaryID", "targetIDs", "recognition", "speech", "compactRecognition", "twoWay"])
+        var restored = try JSONDecoder().decode(LanguageSetup.self, from: data)
+        XCTAssertEqual(restored.recognitionRoute, .automatic)
+        restored.recognitionRoute = RecognitionPreference.restoredSelection("ultra")
+        XCTAssertEqual(restored.recognitionIDs, [RecognitionCatalog.ultraID])
+        XCTAssertEqual(restored.twoWay, true)
+        restored.recognitionRoute = RecognitionPreference.restoredSelection("whisperKit")
+        XCTAssertEqual(restored.recognitionIDs, [ModelDescriptor.turbo.id])
+    }
+
     func testAutomaticPickerKeepsLanguagesOutsideTheCurrentlyLoadedVoxModel() {
         let ids = TranslationLanguage.selectable(for: .voxNexus, automatic: true).map(\.id)
         XCTAssertTrue(ids.contains("fi")); XCTAssertTrue(ids.contains("de"))

@@ -97,6 +97,40 @@ public enum RecognitionPackageKind: Hashable, Sendable {
     }
 }
 extension RecognitionCatalog {
+    /// For an automatic microphone, prefer an installed route for the current
+    /// selection. Leave ties to the saved setup and device profile. Automatic
+    /// language detection uses Whisper in either profile.
+    public static func installedPreference(for selection: LanguageSelection, whisperReady: Bool,
+                                           omnilingualReady: Bool, directories: [String: URL]) -> RecognitionPreference? {
+        guard !selection.automaticRequested, let source = selection.runtimeSource else { return nil }
+        func compactReady(_ language: SpeechLanguage) -> Bool {
+            TinyASRPack.installedURL(for: language, in: directories) != nil
+        }
+        let tiny: Bool, classic: Bool
+        if let pair = selection.pair, pair.canDetectVoice || pair.hasTwoMicrophones {
+            // A single TinyASR pack for just one side cannot replace a working
+            // two-way Whisper session. Some script variants require two buttons.
+            guard pair.canDetectVoice else { return .tinyASR }
+            let firstReady = pair.hasTwoMicrophones && compactReady(pair.first)
+            let secondReady = pair.hasTwoMicrophones && compactReady(pair.second)
+            // With no Whisper, keep the installed button and offer only the
+            // missing compact pack for the other speaker.
+            if !whisperReady && (firstReady || secondReady) { return .tinyASR }
+            tiny = firstReady && secondReady
+            classic = whisperReady
+        } else {
+            guard TinyASRPack.pack(for: source) != nil else { return nil }
+            tiny = compactReady(source)
+            switch package(for: source, preference: .automatic) {
+            case .whisper: classic = whisperReady
+            case .omnilingual: classic = omnilingualReady
+            default: return .tinyASR
+            }
+        }
+        guard tiny != classic else { return nil }
+        return tiny ? .tinyASR : .automatic
+    }
+
     /// Same routing as `PipelineFiles.recognitionURL(for:)`; nil when voice input is unavailable for the language.
     public static func package(for language: SpeechLanguage?, preference: RecognitionPreference) -> RecognitionPackageKind? {
         switch preference {

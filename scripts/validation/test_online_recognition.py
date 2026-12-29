@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def probe(root):
     apple = root / "shared/apple"
     app = (apple / "Conversation/AppModel.swift").read_text()
+    picker = (apple / "Conversation/LanguagePairPicker.swift").read_text()
     chat = (apple / "Translation/ChatPlanPanel.swift").read_text()
     setup = (apple / "Models/LanguageSetupDownloads.swift").read_text()
     # Exercise both branches on the build host, including the actual platform guard.
@@ -31,10 +32,30 @@ enum RecognitionPreference: CaseIterable {{
 }}
 enum TranslationModel {{ case index9B, voxNexus }}
 enum TinySpeech {{ static var available = true }}
+typealias LanguageSelection = Model.Selection
+enum RecognitionCatalog {{
+    // The full language and installation matrix is exercised in RecognitionRoutingTests.
+    static var installed: RecognitionPreference?
+    static func installedPreference(for selection: LanguageSelection, whisperReady: Bool,
+                                    omnilingualReady: Bool, directories: [String:String]) -> RecognitionPreference? {{
+        selection.candidateReady ?? installed
+    }}
+}}
 struct LanguageSetup {{
     struct Lang {{ var whisperCode: String? = "ru" }}
+    var recognition = true
+    var twoWay: Bool?
+    var targetIDs = ["en"]
     var compactRecognition: Bool?
+    var recognitionRoute: RecognitionPreference = .automatic {{
+        didSet {{ compactRecognition = recognitionRoute == .tinyASR }}
+    }}
     var languages = [Lang()]
+}}
+struct DefaultsFixture {{
+    static let standard = DefaultsFixture()
+    func boolPreference(_ key: String, fallback: Bool) -> Bool {{ fallback }}
+    func string(forKey key: String) -> String? {{ key == "translationSource" ? "de" : "ja" }}
 }}
 struct Packages {{
     var requestedRecognition: RecognitionPreference
@@ -42,13 +63,20 @@ struct Packages {{
     var autoTranslation = false
     var languageSetup = LanguageSetup()
     var prefersWhisper = false
-    struct Recognition {{ var compactDirectories = [String:String]() }}
+    struct Recognition {{
+        var compactDirectories = [String:String]()
+        var directories: [String:String] {{ compactDirectories }}
+        var hasCompact: Bool {{ !compactDirectories.isEmpty }}
+    }}
+    var omnilingualDirectory: String?
     var recognition = Recognition()
     struct Whisper {{ var installedURL: String? }}
     var whisper = Whisper()
 {method(setup, 'private func useCompact')}
 {method(setup, 'func recognitionPlan')}
+{method(setup, 'func effectiveRecognition(for')}
 {method(setup, 'var effectiveRecognition: RecognitionPreference')}
+{method(setup, 'var activeDownloadSetup').replace("UserDefaults", "DefaultsFixture")}
 }}
 struct Model {{
     struct Router {{ var access: TranslationAccess }}
@@ -56,11 +84,16 @@ struct Model {{
     var chatAccount: Account
     var packages: Packages
     struct Pair: Equatable {{ var canDetectVoice: Bool }}
-    struct Selection {{ var pair: Pair? }}
+    struct Selection {{ var pair: Pair?; var candidateReady: RecognitionPreference? }}
     var languages = Selection()
     var whisperDialog: Pair?
 {method(app, 'var onlineVoice: Bool')}
 {preference}
+}}
+struct Picker {{
+    let app: Model
+    var packages: Packages {{ app.packages }}
+{method(picker, 'private func recognitionLookup()').replace('#if os(iOS)', '#if TEST_IOS').replace('private func', 'func')}
 }}
 for (quality, available) in [(true,true), (true,false), (false,true), (false,false)] {{
     TinySpeech.available = available
@@ -81,6 +114,26 @@ for (quality, available) in [(true,true), (true,false), (false,true), (false,fal
                     }}
                     let plan = packages.recognitionPlan(LanguageSetup(), requested: choice)
                     precondition(plan.compactRecognition == (expected == .tinyASR))
+                    precondition(plan.recognitionRoute == expected)
+                    var noVoice = packages
+                    noVoice.languageSetup.recognition = false
+                    let active = noVoice.activeDownloadSetup
+                    precondition(active.recognitionRoute == expected && !active.recognition)
+                    precondition(active.targetIDs == ["en", "de", "ja"] && active.twoWay == true)
+                    let lookup = Picker(app: model).recognitionLookup()
+                    for installed in [RecognitionPreference.automatic, .tinyASR] {{
+                        let candidate = LanguageSelection(candidateReady: installed)
+                        RecognitionCatalog.installed = installed
+                        #if TEST_IOS
+                        let routed = choice == .automatic && available ? installed : expected
+                        precondition(model.recognitionPreference == routed)
+                        #else
+                        let routed = expected
+                        precondition(model.recognitionPreference == expected)
+                        #endif
+                        RecognitionCatalog.installed = nil
+                        precondition(lookup(candidate) == routed)
+                    }}
                     if choice == .automatic && available {{
                         var old = packages
                         old.recognition.compactDirectories["east"] = "installed"

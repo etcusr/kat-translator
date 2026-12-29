@@ -16,16 +16,20 @@ extension PackageDownloadCoordinator {
 
     /// A translator change must not change the selected microphone. A previous
     /// installation can keep working until a new setup has actually downloaded.
-    var effectiveRecognition: RecognitionPreference {
+    var effectiveRecognition: RecognitionPreference { effectiveRecognition(for: nil) }
+    func effectiveRecognition(for selection: LanguageSelection?) -> RecognitionPreference {
         let request = requestedRecognition
         guard request == .automatic else {
             return request == .tinyASR && !TinySpeech.available ? .automatic : request
         }
-        let setup = languageSetup
         guard TinySpeech.available else { return .automatic }
-        if whisper.installedURL == nil, !recognition.compactDirectories.isEmpty,
+        if let selection, let ready = RecognitionCatalog.installedPreference(for: selection,
+            whisperReady: whisper.installedURL != nil, omnilingualReady: omnilingualDirectory != nil,
+            directories: recognition.directories) { return ready }
+        let setup = languageSetup
+        if whisper.installedURL == nil, recognition.hasCompact,
            setup.compactRecognition != false { return .tinyASR }
-        if whisper.installedURL != nil, recognition.compactDirectories.isEmpty,
+        if whisper.installedURL != nil, !recognition.hasCompact,
            setup.compactRecognition != true { return .automatic }
         return useCompact(setup) ? .tinyASR : .automatic
     }
@@ -36,7 +40,8 @@ extension PackageDownloadCoordinator {
 
     func recognitionPlan(_ setup: LanguageSetup, requested: RecognitionPreference) -> LanguageSetup {
         var result = setup
-        result.compactRecognition = requested == .automatic ? useCompact(setup) : (requested == .tinyASR && TinySpeech.available)
+        if requested == .automatic { result.recognitionRoute = useCompact(setup) ? .tinyASR : .automatic }
+        else { result.recognitionRoute = requested == .tinyASR && !TinySpeech.available ? .automatic : requested }
         return result
     }
 
@@ -142,7 +147,7 @@ extension PackageDownloadCoordinator {
     /// Include the active pair when the user later selects a language outside the initial scope.
     var activeDownloadSetup: LanguageSetup {
         var setup = languageSetup
-        setup.compactRecognition = effectiveRecognition == .tinyASR
+        setup.recognitionRoute = effectiveRecognition
         setup.twoWay = UserDefaults.standard.boolPreference("twoWayTranslation", fallback: true)
         setup.targetIDs += [UserDefaults.standard.string(forKey: "translationSource"), UserDefaults.standard.string(forKey: "translationTarget")].compactMap { $0 }
         return setup

@@ -578,12 +578,20 @@ struct LanguageSetupView: View {
         let local = planned.map(\.title)
         let online = chatRouter.access.onlineMicrophone
         var labels = online ? ["ChatGPT"] : local
-        if plan.recognition || online {
-            if plan.compactRecognition == true {
-                labels.append("TinyASR")
-            } else if plan.recognitionIDs.contains(ModelDescriptor.turbo.id) {
-                labels.append("Whisper")
+        let scope = plan
+        let route = online ? model.recognitionPreference : scope.recognitionRoute
+        let inputs: [SpeechLanguage?] = online ? [model.microphoneSource] : (scope.recognition ? scope.languages : [])
+        for language in inputs {
+            let label: String
+            switch RecognitionCatalog.package(for: language, preference: route) {
+            case .tinyASR: label = "TinyASR"
+            case .whisper: label = "Whisper"
+            case .ultra: label = "Parakeet Ultra"
+            case .omnilingual: label = "Meta Omnilingual"
+            case .psy2Metal, .psy2Split: label = "TranscribePsy2"
+            case nil: continue
             }
+            if !labels.contains(label) { labels.append(label) }
         }
         return labels.joined(separator: "  ·  ")
     }

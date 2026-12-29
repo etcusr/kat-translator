@@ -36,9 +36,7 @@ public struct PipelineFiles: Sendable {
         switch recognitionPreference {
         case .tinyASR:
             if let language, TinyASRPack.pack(for: language) != nil {
-                for pack in TinyASRPack.allCases where pack.languages.contains(language) {
-                    if let url = compactASR[pack.id], url.lastPathComponent == pack.id { return url }
-                }
+                if let url = TinyASRPack.installedURL(for: language, in: compactASR) { return url }
                 throw RecognitionError.downloadRequired
             }
             // Unsupported languages and automatic detection follow the classic route.

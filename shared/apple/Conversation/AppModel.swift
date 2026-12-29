@@ -340,14 +340,16 @@ import OfflineCore
     #endif
 
     var recognitionPreference: RecognitionPreference {
-        let selection = packages.effectiveRecognition
         #if os(macOS)
+        let selection = packages.effectiveRecognition
         if selection == .tinyASR, let pair = languages.pair, pair.canDetectVoice,
            packages.whisper.installedURL != nil {
             if whisperDialog == pair { return .whisper }
             // Unrelated languages in setup must not force two buttons for this pair.
             if packages.requestedRecognition == .automatic && packages.prefersWhisper { return .automatic }
         }
+        #else
+        let selection = packages.effectiveRecognition(for: languages)
         #endif
         return selection
     }

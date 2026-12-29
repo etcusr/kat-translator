@@ -132,6 +132,16 @@ public enum TinyASRPack: String, CaseIterable, Sendable {
         return byLanguage[language]?.first
     }
 
+    /// Keep the same deterministic order when checking readiness and starting recognition.
+    public static func installedURL(for language: SpeechLanguage, in directories: [String: URL]) -> URL? {
+        guard let candidates = byLanguage[language] else { return nil }
+        for pack in candidates {
+            let id = pack.id
+            if let url = directories[id], url.lastPathComponent == id { return url }
+        }
+        return nil
+    }
+
     public static func packs(for languages: [SpeechLanguage], installed: Set<String> = []) -> Set<Self> {
         var packs = Set(languages.filter { $0 != .english }.compactMap { pack(for: $0) })
         // English can share any of five packs. Reuse an existing one for other pairs.

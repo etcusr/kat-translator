@@ -44,8 +44,10 @@ struct RecognitionPackage: Decodable, Identifiable {
         definition.parts.compactMap { part in downloaders.first { $0.model.id == part.id } }
     }
     var ultra: URL? { directories[RecognitionCatalog.ultraID] }
+    private static let compactIDs = Set(TinyASRPack.allCases.map(\.id))
+    var hasCompact: Bool { directories.keys.contains(where: Self.compactIDs.contains) }
     var compactDirectories: [String: URL] {
-        directories.filter { id, _ in TinyASRPack.allCases.contains { $0.id == id } }
+        directories.filter { id, _ in Self.compactIDs.contains(id) }
     }
     func restore() async {
         if Psy2NativeAPI.bundledBinary != nil {
