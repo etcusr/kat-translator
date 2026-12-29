@@ -75,7 +75,6 @@ import org.openoffline.translator.android.updates.AppUpdateBadge
 import org.openoffline.translator.android.updates.AppUpdateOffer
 import org.openoffline.translator.android.updates.AppUpdateSettings
 import java.io.File
-import java.text.BreakIterator
 import java.text.DateFormat
 import java.util.Date
 
@@ -99,7 +98,16 @@ internal val LocalUiLanguage=compositionLocalOf { "en" }
 @Composable internal fun tr(ru:String,en:String?=null,vararg args:Any?)=UiStrings.text(ru,en,LocalUiLanguage.current,*args)
 @Composable internal fun languageName(id:String)=TranslationLanguages.byId[id]?.let { UiStrings.languageName(it.id,it.russian,it.english,LocalUiLanguage.current) } ?: tr("Авто","Auto")
 private fun flag(id:String)=languageFlagSymbol(id)
-private fun countCharacters(text:String):Int { val iterator=BreakIterator.getCharacterInstance();iterator.setText(text);var n=0;while(iterator.next()!=BreakIterator.DONE)n++;return n }
+@Composable private fun characterCount(text:String):String {
+    if(text.length<=1024)return remember(text) { visibleTextLength(text).toString() }
+    // Long translations can update several times per second. Count only the current draft.
+    var count by remember(text) { mutableStateOf("…") }
+    LaunchedEffect(text) {
+        delay(100)
+        count=withContext(Dispatchers.Default) { visibleTextLength(text) { ensureActive() }.toString() }
+    }
+    return count
+}
 private fun copy(context:Context,text:String) { (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Kat translator",text)) }
 private fun share(context: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
@@ -315,7 +323,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                                 val content=if(sheet=="original")state.input else state.output
                                 SelectionContainer { Text(content,fontSize=22.sp,lineHeight=30.sp,modifier=Modifier.testTag("reader.text")) }
                                 if(sheet=="translation" && content.isNotBlank() && !state.busy && !state.recording) PronunciationAction { open("pronunciation") }
-                                Text(tr("Символов: %@", "Characters: %@", remember(content) { countCharacters(content) }),color=Muted,fontSize=12.sp,modifier=Modifier.align(Alignment.End).testTag("reader.count"))
+                                Text(tr("Символов: %@", "Characters: %@", characterCount(content)),color=Muted,fontSize=12.sp,modifier=Modifier.align(Alignment.End).testTag("reader.count"))
                             }
                             "pronunciation" -> {
                                 val original = if(state.mode=="camera") {
@@ -537,7 +545,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         else SelectionContainer { Text(if(content.isEmpty()) { if(original)tr("Здесь появится распознанный текст","Recognized text will appear here") else tr("Здесь появится перевод") } else content,color=if(content.isEmpty())Muted else Color.White,fontSize=17.sp,modifier=Modifier.fillMaxWidth().heightIn(min=72.dp).testTag(if(original)"voice.original.text" else "text.translation.text")) }
         if(!original && !state.busy && !state.recording && content.isNotBlank()) PronunciationAction(pronounce)
         if(!original && state.showTechnical)state.timing?.let { TimingSummary(it) }
-        val characters = remember(displayed) { countCharacters(displayed) }
+        val characters = characterCount(displayed)
         Text("$characters "+tr("символов","characters"),fontSize=11.sp,color=Muted,modifier=Modifier.align(Alignment.End).testTag("text.$suffix.count"))
     }
 }
