@@ -145,10 +145,6 @@ struct LanguageSetupView: View {
     }
     private var termsAccepted: Bool { planned.allSatisfy { packages.accepts($0) } }
     private var autoPlan: [TranslationModel] { packages.autoPlan(downloadScope) }
-    private var bytes: Int64 { packages.setupBytes(plan, model: choice, automatic: automatic) }
-    private var localPreparationBytes: Int64 { packages.setupLocalPreparationBytes(plan, model: choice, automatic: automatic) }
-    private var networkBytes: Int64 { max(0, bytes - localPreparationBytes) }
-    private var onlyLocalPreparation: Bool { localPreparationBytes > 0 && networkBytes == 0 }
     private var complete: Bool { packages.setupReady(plan, model: choice, automatic: automatic) }
     private func size(_ value: Int64) -> String { L10n.bytes(value) }
     private var setupForm: some View {
@@ -494,7 +490,7 @@ struct LanguageSetupView: View {
         #endif
         return .black
     }
-    private var downloadTitle: String {
+    private func downloadTitle(onlyLocalPreparation: Bool) -> String {
         if onlyLocalPreparation { return L10n.text("Готово") }
         #if os(macOS)
         if started { return L10n.text("Продолжить скачивание") }
@@ -503,6 +499,10 @@ struct LanguageSetupView: View {
     }
     private var localActions: some View {
         VStack(spacing: 8) {
+            let ready = alreadyInstalled
+            let estimate = ready ? (network: Int64(0), local: Int64(0))
+                : packages.setupDownloadEstimate(plan, model: choice, automatic: automatic)
+            let onlyLocalPreparation = estimate.local > 0 && estimate.network == 0
             #if os(macOS)
             if let error = packages.errors["downloadSpace"] {
                 Text(error).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
@@ -526,9 +526,9 @@ struct LanguageSetupView: View {
                 CatDownloadProgressView(value: Double(progress.received), total: Double(progress.total), isActive: packages.downloadingAll && progress.status == .downloading, showsStory: true)
                 #endif
             }
-            Text(!packages.restored ? L10n.text("Проверяю модели…") : alreadyInstalled ? L10n.text("Всё нужное уже скачано") :
-                 onlyLocalPreparation ? L10n.text("Осталось подготовить: ") + size(localPreparationBytes) :
-                 L10n.text("Осталось скачать: ") + size(networkBytes))
+            Text(!packages.restored ? L10n.text("Проверяю модели…") : ready ? L10n.text("Всё нужное уже скачано") :
+                 onlyLocalPreparation ? L10n.text("Осталось подготовить: ") + size(estimate.local) :
+                 L10n.text("Осталось скачать: ") + size(estimate.network))
                 .font(AppPlatform.panelHeading).accessibilityIdentifier("setup.bytes")
             if planned.contains(.voxNexus) {
                 VoxNoticeView()
@@ -538,7 +538,7 @@ struct LanguageSetupView: View {
             }
             if packages.downloadingAll {
                 Button(L10n.text("Приостановить скачивание")) { Task { await packages.pauseAll() } }
-            } else if alreadyInstalled {
+            } else if ready {
                 // Nothing to download: Download stays inactive, Done saves the language choice.
                 // Same shape and width for both, so the inactive Download does not read as plain text.
                 HStack(spacing: 12) {
@@ -551,7 +551,7 @@ struct LanguageSetupView: View {
                         .accessibilityIdentifier("setup.done")
                 }
             } else {
-                DownloadButton(complete && started ? L10n.text("Готово") : downloadTitle, items: complete && started ? [] : packages.setupDownloadFiles(plan, model: choice, automatic: automatic)) {
+                DownloadButton(complete && started ? L10n.text("Готово") : downloadTitle(onlyLocalPreparation: onlyLocalPreparation), items: complete && started ? [] : packages.setupDownloadFiles(plan, model: choice, automatic: automatic)) {
                     if started && complete { dismiss(); Task { await model.applyAutoTranslation(); await model.loadAutomaticallyIfNeeded() } }
                     else { Task { await begin() } }
                 }.buttonStyle(.borderedProminent).foregroundStyle(!setup.isValid || !packages.restored || applying || !termsAccepted ? Color.gray : actionColor).fontWeight(.semibold)

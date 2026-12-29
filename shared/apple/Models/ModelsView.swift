@@ -356,15 +356,14 @@ struct ModelsView: View {
                     #endif
                 Button(L10n.text("Приостановить скачивание")) { Task { await coordinator.pauseAll() } }
             } else if !coordinator.setupReady(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation) {
-                let bytes = coordinator.setupBytes(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)
-                let local = coordinator.setupLocalPreparationBytes(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)
-                let network = max(0, bytes - local)
-                DownloadButton(network == 0 && local > 0
-                    ? L10n.text("Подготовить") + " · " + L10n.bytes(local)
-                    : L10n.text("Скачать модели · ") + L10n.bytes(network),
-                    items: coordinator.setupDownloadFiles(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)) {
+                let setup = coordinator.activeDownloadSetup
+                let estimate = coordinator.setupDownloadEstimate(setup, model: coordinator.selectedTranslation)
+                DownloadButton(estimate.network == 0 && estimate.local > 0
+                    ? L10n.text("Подготовить") + " · " + L10n.bytes(estimate.local)
+                    : L10n.text("Скачать модели · ") + L10n.bytes(estimate.network),
+                    items: coordinator.setupDownloadFiles(setup, model: coordinator.selectedTranslation)) {
                     coordinator.startAll()
-                }.disabled(!coordinator.setupTermsAccepted(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation))
+                }.disabled(!coordinator.setupTermsAccepted(setup, model: coordinator.selectedTranslation))
             } else { Label(L10n.text("Пакеты для перевода готовы"), systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
             CancelDownloadBatchButton(model: model, packages: coordinator)
             if let error = coordinator.errors["downloadSpace"] { Text(error).foregroundStyle(.red) }

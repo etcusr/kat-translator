@@ -109,14 +109,17 @@ extension PackageDownloadCoordinator {
         }
         return files
     }
-    func setupBytes(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> Int64 {
-        DownloadRequirement.missingBytes(setupRequirements(setup, model: model, automatic: automatic))
-    }
-    func setupLocalPreparationBytes(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> Int64 {
-        let localIDs = Set(setupDownloadFiles(setup, model: model, automatic: automatic)
-            .filter { $0.compactPack?.bundledURL != nil }.map { $0.model.id })
-        return DownloadRequirement.missingBytes(setupRequirements(setup, model: model, automatic: automatic)
-            .filter { localIDs.contains($0.id) })
+    /// One snapshot for both labels. Only Vox can be prepared from the bundle.
+    /// Keep a full-size estimate for unverified files, including resumable ones.
+    func setupDownloadEstimate(_ setup: LanguageSetup, model: TranslationModel,
+                               automatic: Bool? = nil) -> (network: Int64, local: Int64) {
+        let requirements = setupRequirements(setup, model: model, automatic: automatic)
+        let total = DownloadRequirement.missingBytes(requirements)
+        guard total > 0 else { return (0, 0) }
+        let voxID = vox.model.id
+        let compact = DownloadRequirement.missingBytes(requirements.filter { $0.id == voxID })
+        guard compact > 0, vox.compactPack?.bundledURL != nil else { return (total, 0) }
+        return (total - compact, compact)
     }
     func setupProgress(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> DownloadProgress {
         let files = Dictionary(downloaders.map { ($0.model.id, $0) }, uniquingKeysWith: { first, _ in first })

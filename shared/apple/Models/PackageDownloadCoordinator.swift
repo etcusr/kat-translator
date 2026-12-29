@@ -143,8 +143,16 @@ import OfflineCore
     }
     /// One multilingual model handles both directions. Defer Index for mixed lists.
     func autoPlan(_ setup: LanguageSetup) -> [TranslationModel] {
-        if autoPrefersVox && VoxNexus.coversAny(setup) { return [.voxNexus] }
-        return [.index9B]
+        guard autoPrefersVox && VoxNexus.coversAny(setup) else { return [.index9B] }
+        #if os(iOS)
+        // Match modelForPair: an existing Index installation is enough. An
+        // explicit Vox selection can still request the compact pack.
+        if translationURL(for: .voxNexus) == nil, translationURL(for: .index9B) != nil,
+           setup.languages.allSatisfy({ TranslationLanguage.details($0).connected(to: .index9B) }) {
+            return [.index9B]
+        }
+        #endif
+        return [.voxNexus]
     }
     var translationTermsAccepted: Bool { accepts(selectedTranslation) }
     func setupTermsAccepted(_ setup: LanguageSetup, model: TranslationModel) -> Bool {
