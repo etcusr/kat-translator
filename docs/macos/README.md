@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**In the next Mac build.** Type a word in History to search both the original and the translation. A preview shows the matching passage even when it occurs near the end. Expand a row to read it in full. Copy still uses the entire field. If a filter hides the playing row, pause and stop stay next to the search field. Recognition packages show when a paused download can resume and when verification is in progress.
+
 **Editing in the next build.** Press ⌥1 again with no selection to return to an unfinished Quick Input draft while the window is still open. Closing the window discards the draft. In language search, press Return to select a language code, an exact name or the only matching entry. In the main window, editing the original clears the previous result. Clear Translation keeps your original text.
 
 **Clipboard and keyboard in the next build.** If you copy something while Kat is translating or taking dictation, the new clipboard content stays in place. Use Copy in the quick window to copy the translation manually. Escape and Enter go to the input method first while you are composing text. Holding Escape after leaving the language picker keeps the quick window open.

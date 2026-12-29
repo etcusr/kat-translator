@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · [Mac history and media checks](benchmarks/mac-history-media-2026-12-29/README.ru.md).** The next Mac build searches the full original and translated text in history. A matching completed recording can play again without synthesis when audio history is disabled. Imports reject non-finite audio and preserve the end of the previous segment across sample-rate changes. Under memory pressure, an idle translator can release its weights while retaining the selected route.
+
 **29 December 2026 · [Mac input and translation checks](benchmarks/mac-input-quality-2026-12-29/README.ru.md).** In the next Mac build, Quick Input keeps an unfinished draft when reopened. Editing in the main window clears the old translation or error. Detection filters links and timestamps without changing the text sent for translation. Long translations preserve line breaks across retries. A failed image translation no longer blocks the next image.
 
 **29 December 2026 · [Mac follow-up checks](benchmarks/mac-performance-2026-12-29/README.ru.md).** The next Mac build avoids creating download records for unused models. The first automatic model selection survives a relaunch. Quick Input keeps newer clipboard content. Long texts keep signed amounts and times together when they fit in a chunk. Dictation takes the remaining duration into account when recording stops.
