@@ -61,17 +61,31 @@ public enum ImageTextLayout {
     }
 
     private static func compact(_ text: String) -> String {
-        text.split(whereSeparator: \.isWhitespace).map(String.init).reduce("") { $0.isEmpty ? $1 : join($0, $1) }
+        // A whole page can be one region. Append tokens into one buffer
+        // instead of copying the accumulated string for every word.
+        var result = ""
+        for word in text.split(whereSeparator: \.isWhitespace) {
+            if needsSpace(result, word) { result.append(" ") }
+            result.append(contentsOf: word)
+        }
+        return result
+    }
+    private static func needsSpace(_ left: String, _ right: Substring) -> Bool {
+        guard let last = left.unicodeScalars.last, let first = right.unicodeScalars.first else { return false }
+        return !isCJK(last) || !isCJK(first)
     }
     private static func join(_ left: String, _ right: String) -> String {
-        let separator = left.unicodeScalars.last.map(isCJK) == true && right.unicodeScalars.first.map(isCJK) == true ? "" : " "
-        return left + separator + right
+        left + (needsSpace(left, right[...]) ? " " : "") + right
     }
     private static func isCJK(_ scalar: Unicode.Scalar) -> Bool {
         (0x3040...0x30FF).contains(scalar.value) || (0x3400...0x9FFF).contains(scalar.value) || (0x20000...0x3134F).contains(scalar.value)
     }
+    // OCR often drops the space after a bullet or a closing parenthesis.
+    // A minus sign or decimal point inside an amount is not a list marker.
+    private static let listMarker = try? NSRegularExpression(
+        pattern: #"^(?:[•●▪◦‣]|[*–—-]\s|(?:\d+|[A-Za-z\u0410-\u044F\u0401\u0451])(?:\.\s|\)(?=\s|\p{L})))"#)
     private static func startsListItem(_ text: String) -> Bool {
-        text.range(of: #"^(?:[•●▪◦‣*-]|\d+[.)]|[A-Za-z][.)])\s"#, options: .regularExpression) != nil
+        listMarker?.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
     }
 }
 
@@ -180,11 +194,33 @@ public extension ImageTextLayout {
         }
     }
 
+    /// Receipts may have multiword names and right-aligned amounts. Only
+    /// the explicit table mode accepts this wider class of two-column rows.
+    /// The first complete row can contain headings instead of prices.
+    private static func priceRows(_ grid: ArraySlice<[ImageTextBlock]>) -> Bool {
+        guard let first = grid.first else { return false }
+        let start = first[0].box.x
+        let ends = grid.map { $0[1].box.x + $0[1].box.width }
+        let starts = grid.map { $0[1].box.x }
+        guard starts.min()! - start >= 0.08,
+              grid.allSatisfy({ abs($0[0].box.x - start) <= 0.035 }),
+              min(starts.max()! - starts.min()!, ends.max()! - ends.min()!) < 0.025,
+              grid.map({ $0[0].box.x + $0[0].box.width }).max()! < starts.min()! else { return false }
+        for row in grid.dropFirst() {
+            let value = row[1].text.unicodeScalars.drop(while: {
+                $0.properties.isWhitespace || $0.properties.generalCategory == .currencySymbol || "+-−".unicodeScalars.contains($0)
+            })
+            guard row[0].text.contains(where: \.isLetter), value.first?.properties.generalCategory == .decimalNumber else { return false }
+        }
+        return true
+    }
+
     private static func tableOrder(_ input: [ImageTextBlock]) -> [ImageTextBlock]? {
         var rows: [[ImageTextBlock]] = []
         for block in input.sorted(by: byY) {
             if let row = rows.last,
                abs(centerY(block) - median(row.map(centerY))) <= 0.45 * min(block.box.height, median(row.map { $0.box.height })) {
+                guard row.count < 8 else { return nil }
                 rows[rows.count - 1].append(block)
             } else {
                 rows.append([block])
@@ -194,14 +230,18 @@ public extension ImageTextLayout {
         let multi = rows.indices.filter { rows[$0].count > 1 }
         guard multi.count >= 3, let first = multi.first, let last = multi.last,
               multi.count == last - first + 1,
-              (3...8).contains(rows[first].count),
               first <= 1, rows.count - last - 1 <= 1 else { return nil }
         let anchors = rows[first].map { $0.box.x }
-        guard zip(anchors, anchors.dropFirst()).allSatisfy({ $1 - $0 >= 0.08 }) else { return nil }
-        for row in rows[first...last] {
-            guard row.count == anchors.count,
-                  zip(row, anchors).allSatisfy({ abs($0.box.x - $1) <= 0.035 }),
-                  zip(row, row.dropFirst()).allSatisfy({ $0.box.x + $0.box.width <= $1.box.x }) else { return nil }
+        let grid = rows[first...last]
+        guard grid.allSatisfy({ $0.count == anchors.count }) else { return nil }
+        if anchors.count == 2 {
+            guard priceRows(grid) else { return nil }
+        } else {
+            guard zip(anchors, anchors.dropFirst()).allSatisfy({ $1 - $0 >= 0.08 }) else { return nil }
+            for row in grid {
+                guard zip(row, anchors).allSatisfy({ abs($0.box.x - $1) <= 0.035 }),
+                      zip(row, row.dropFirst()).allSatisfy({ $0.box.x + $0.box.width <= $1.box.x }) else { return nil }
+            }
         }
         // Reject vertically overlapping bands and any incomplete middle row.
         for (a, b) in zip(rows, rows.dropFirst()) {
