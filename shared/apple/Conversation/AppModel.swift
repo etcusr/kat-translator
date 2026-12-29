@@ -243,13 +243,13 @@ import OfflineCore
     @Published private(set) var screenImageRequestID = 0
     @Published private(set) var importingScreenImage = false
     private var screenImageTask: Task<Void, Never>?
-    private var pendingScreenImage: (data: Data, languages: LanguageSelection, generation: Int)?
-    func requestScreenImage(_ data: Data) {
+    private var pendingScreenImage: (image: CGImage, languages: LanguageSelection, generation: Int)?
+    func requestScreenImage(_ image: CGImage) {
         guard !isShuttingDown, !externalOperation, !session.isBusy, !recorder.isRecording,
               !recorder.starting, !finishing, !importingAudio, !changingTranslation,
               !camera.recognizing, !camera.opening, !camera.translation.working else { return }
         // Screen captures use the direction selected in the main window.
-        pendingScreenImage = (data, languages, camera.router.generation)
+        pendingScreenImage = (image, languages, camera.router.generation)
         importingScreenImage = true; externalOperation = true
         screenImageRequestID += 1
     }
@@ -262,7 +262,7 @@ import OfflineCore
             languages = request.languages
             await openCamera()
             guard !Task.isCancelled, !isShuttingDown, request.generation == camera.router.generation else { return }
-            camera.importData(request.data)
+            camera.importPixels(request.image)
         }
     }
     #endif
@@ -641,7 +641,7 @@ import OfflineCore
         defaults.removeObject(forKey: retry)
     }
     func load(resultMode: ConversationMode? = nil, localImport: Bool = false, quickMicrophone: Bool = false,
-              quickSelection: LanguageSelection? = nil) async {
+              quickSelection: LanguageSelection? = nil, detectingTextLanguage: Bool = false) async {
         await drainAdaptiveRecognitionCalibration()
         defer {
             if resultMode != .quick {
@@ -674,7 +674,14 @@ import OfflineCore
         }
         let asr = packages.primaryRecognition(for: recognitionPreference)
         if mode != .quick { message = nil }
-        await session.prepare(PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories, voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator, omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories, translationResolver: online ? nil : packages.translationResolver(selectingModel: mode != .quick)), memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), recognitionLanguage: recognitionSource, resultMode: mode)
+        let files = PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories,
+            voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator,
+            omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra,
+            recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories,
+            translationResolver: online ? nil : packages.translationResolver(selectingModel: mode != .quick))
+        await session.prepare(files, memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"),
+            recognitionLanguage: recognitionSource, resultMode: mode,
+            deferUntilTextDetection: detectingTextLanguage && !needsMicrophone)
         if mode != .quick, !online, UserDefaults.standard.string(forKey: "unfinishedAutomaticModelLoad") == pairTranslation.rawValue {
             UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoad")
             UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoadReducedMemory")
@@ -699,6 +706,12 @@ import OfflineCore
     /// Auto: switch to the best installed model for the current pair and this device; the
     /// preference stays Auto, only the loaded engine changes.
     func applyAutoTranslation() async {
+        #if os(macOS)
+        // A delayed language-change observer must not unload the pipeline
+        // and cancel a pending selection or quick request. The active input
+        // resolves its own model from the actual language pair.
+        guard !externalOperation else { return }
+        #endif
         guard packages.autoTranslation, packages.restored, !(inputMode == .voice && onlineVoice) else { return }
         let resolved = pairTranslation
         guard !usingCamera, resolved != packages.selectedTranslation else { return }
@@ -1132,7 +1145,13 @@ import OfflineCore
         // A real Translate action prepares the installed local model exactly
         // as on iOS, including after an intentional unload or memory warning.
         if !session.isReady || session.preparedForOnlineVoice {
+            #if os(macOS)
+            // Only a submitted text needs this. An idle warm-up should still
+            // prepare the default model while the user is typing.
+            await load(resultMode: resultMode, quickSelection: quickSelection, detectingTextLanguage: source == nil)
+            #else
             await load(resultMode: resultMode, quickSelection: quickSelection)
+            #endif
         }
         guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode),
               session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else {

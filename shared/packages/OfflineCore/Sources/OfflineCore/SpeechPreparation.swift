@@ -133,12 +133,12 @@ struct PreparedSpeech: Sendable {
                 continue
             }
             try Task.checkCancellation()
-            guard pcm.sampleRate > 0, pcm.sampleRate <= Int.max / 80, !pcm.samples.isEmpty,
-                  pcm.samples.count <= pcm.sampleRate * 60 else { throw PipelineError.invalidAudio }
-            // Scan the full fragment off MainActor, including samples inside pauses.
+            guard (1...192_000).contains(pcm.sampleRate),
+                  !pcm.samples.isEmpty, pcm.samples.count <= pcm.sampleRate * 60 else { throw PipelineError.invalidAudio }
+            // Invalid samples cannot belong to a quiet run. Validate the retained
+            // signal while computing loudness, off the main actor.
             let compact = try await Task.detached(priority: .userInitiated) {
-                guard pcm.samples.allSatisfy(\.isFinite) else { throw PipelineError.invalidAudio }
-                return SpeechLoudness.normalize(SpeechSilenceLimiter.compact(pcm))
+                try SpeechLoudness.normalizeValidated(SpeechSilenceLimiter.compact(pcm))
             }.value
             try Task.checkCancellation()
             parts.removeLast()

@@ -6,15 +6,29 @@ private actor ResidencySpy: TranslationBackend {
     var readyCalls = 0
     var loaded = false
     var failLoad = false
+    private var gate: CheckedContinuation<Void, Never>?
+    private var loading: XCTestExpectation?
+    func holdNextLoad(_ started: XCTestExpectation) { loading = started }
+    private var entered: XCTestExpectation?
+    func holdNextTranslation(_ started: XCTestExpectation) { entered = started }
+    func resumeEngine() { gate?.resume(); gate = nil; entered = nil; loading = nil }
+
     func failNextLoad() { failLoad = true }
     func load(modelURL: URL) async throws {
         loads += 1
+        if let loading {
+            await withCheckedContinuation { gate = $0; loading.fulfill() }
+        }
         if failLoad { failLoad = false; throw PipelineError.modelLoad }
         loaded = true
     }
     func translate(text: String, source: SpeechLanguage, target: SpeechLanguage) async throws -> TranslationResult {
         XCTAssertTrue(loaded); calls += 1
-        try await Task.sleep(nanoseconds: 80_000_000)
+        if let entered {
+            await withCheckedContinuation { gate = $0; entered.fulfill() }
+        } else {
+            try await Task.sleep(nanoseconds: 80_000_000)
+        }
         XCTAssertTrue(loaded, "Idle expiry must not unload during inference")
         return TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)
     }
@@ -31,6 +45,49 @@ private actor ResidencySpy: TranslationBackend {
 
 final class RetainedTranslationTests: XCTestCase {
     private let url = URL(fileURLWithPath: "/synthetic/model")
+    func testPressureReleasesIdleWeightsOnceAndPreservesTheRoute() async throws {
+        let spy = ResidencySpy()
+        let backend = RetainedTranslationBackend(base: spy, idleSeconds: 300)
+        try await backend.load(modelURL: url, model: .voxNexus)
+        await backend.releaseIdleMemory()
+        await backend.releaseIdleMemory()
+        let idle = await spy.counts()
+        XCTAssertEqual(idle, [1, 1, 0])
+        let first = try await backend.translate(text: "first", source: .english, target: .russian)
+        XCTAssertEqual(first.text, "first")
+        let second = try await backend.translate(text: "second", source: .english, target: .russian)
+        XCTAssertEqual(second.text, "second")
+        let reloaded = await spy.counts()
+        XCTAssertEqual(reloaded, [2, 1, 2])
+        await backend.unload()
+    }
+
+    func testPressureDuringTranslationWaitsForIdleWithoutCancellingWork() async throws {
+        let spy = ResidencySpy()
+        let backend = RetainedTranslationBackend(base: spy, idleSeconds: 300)
+        try await backend.load(modelURL: url)
+        let started = expectation(description: "Translating")
+        await spy.holdNextTranslation(started)
+        let task = Task { try await backend.translate(text: "active", source: .english, target: .russian) }
+        await fulfillment(of: [started], timeout: 2)
+        await backend.releaseIdleMemory()
+        let active = await spy.counts()
+        XCTAssertEqual(active, [1, 0, 1])
+        await spy.resumeEngine()
+        let result = try await task.value
+        XCTAssertEqual(result.text, "active")
+        _ = try await backend.translate(text: "adjacent", source: .english, target: .russian)
+        let second = await spy.counts()
+        XCTAssertEqual(second, [1, 0, 2])
+        for _ in 0..<90 {
+            if await spy.counts()[1] == 1 { break }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        let expired = await spy.counts()
+        XCTAssertEqual(expired, [1, 1, 2])
+        await backend.unload()
+    }
+
     func testReuseExpiryReloadAndExplicitUnload() async throws {
         let spy = ResidencySpy()
         let cache = RetainedTranslationBackend(base: spy, idleSeconds: 0.03)
@@ -82,6 +139,72 @@ final class RetainedTranslationTests: XCTestCase {
         let counts = await spy.counts(); XCTAssertEqual(counts[0], 3); XCTAssertEqual(counts[2], 1)
         await backend.unload()
     }
+    func testCancelledNativeLoadReleasesContextAndClearsSelection() async throws {
+        let spy = ResidencySpy(), url = self.url
+        let backend = RetainedTranslationBackend(base: spy)
+        let started = expectation(description: "Native load began")
+        await spy.holdNextLoad(started)
+        let load = Task { try await backend.load(modelURL: url) }
+        await fulfillment(of: [started], timeout: 2)
+        load.cancel()
+        await spy.resumeEngine()
+        do { try await load.value; XCTFail("Cancelled load was retained") }
+        catch is CancellationError {}
+        do {
+            _ = try await backend.translate(text: "old", source: .english, target: .russian)
+            XCTFail("Abandoned selection was reused")
+        } catch PipelineError.modelLoad {}
+        let counts = await spy.counts()
+        XCTAssertEqual(counts, [1, 1, 0])
+        try await backend.load(modelURL: url)
+        let next = try await backend.translate(text: "new", source: .english, target: .russian)
+        XCTAssertEqual(next.text, "new")
+        await backend.unload()
+    }
+
+    func testCancelledWaitersFinishBeforeActiveTranslationAndDoNotBreakUnload() async throws {
+        let spy = ResidencySpy(), url = self.url
+        let backend = RetainedTranslationBackend(base: spy)
+        try await backend.load(modelURL: url)
+        let started = expectation(description: "Running translation owns the engine")
+        await spy.holdNextTranslation(started)
+        let active = Task { try await backend.translate(text: "active", source: .english, target: .russian) }
+        await fulfillment(of: [started], timeout: 2)
+        let cancelled = expectation(description: "Queue drains without waiting for the active translation")
+        cancelled.expectedFulfillmentCount = 3
+        let queued = (0..<3).map { request in
+            Task {
+                do {
+                    switch request {
+                    case 0:
+                        try await backend.load(modelURL: url, model: .voxNexus)
+                    case 1:
+                        _ = try await backend.translateReady(texts: ["batch"], source: .english,
+                            target: .russian, progress: { _, _ in }, completed: { _, _ in })
+                    default:
+                        _ = try await backend.translate(text: "pending", source: .english, target: .russian)
+                    }
+                    XCTFail("Cancelled work started")
+                } catch is CancellationError { cancelled.fulfill() }
+                catch { XCTFail("Unexpected error: \(error)") }
+            }
+        }
+        try await Task.sleep(nanoseconds: 10_000_000)
+        queued.forEach { $0.cancel() }
+        await fulfillment(of: [cancelled], timeout: 2)
+        let held = await spy.counts()
+        XCTAssertEqual(held, [1, 0, 1])
+        let cleanup = Task { await backend.unload() }
+        cleanup.cancel()
+        await spy.resumeEngine()
+        let result = try await active.value
+        XCTAssertEqual(result.text, "active")
+        for task in queued { await task.value }
+        await cleanup.value
+        let final = await spy.counts()
+        XCTAssertEqual(final, [1, 1, 1])
+    }
+
     func testChangingModelReleasesPreviousAndSameSelectionReuses() async throws {
         let spy = ResidencySpy()
         let backend = RetainedTranslationBackend(base: spy, idleSeconds: 300)

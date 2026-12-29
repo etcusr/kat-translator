@@ -27,9 +27,8 @@ import AVFoundation
         }
     }
     nonisolated private static func write(_ audio: CapturedAudio, to destination: URL) throws {
-        guard !audio.samples.isEmpty, audio.samples.allSatisfy(\.isFinite) else { throw AudioError.invalidFormat }
         try Task.checkCancellation()
-        let gain = SpeechLoudness.recordingGain(for: audio.samples, sampleRate: 16000)
+        let gain = try SpeechLoudness.recordingGain(for: audio.samples, sampleRate: 16000)
         try Task.checkCancellation()
         try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
         let settings: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 16000,
@@ -39,11 +38,12 @@ import AVFoundation
         try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: destination.path)
         #endif
         // Bounded buffers avoid another complete copy of a long microphone recording.
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: writer.processingFormat,
+                                            frameCapacity: AVAudioFrameCount(min(16000, audio.samples.count))),
+              let samples = buffer.floatChannelData?[0] else { throw AudioError.invalidFormat }
         for start in stride(from: 0, to: audio.samples.count, by: 16000) {
             try Task.checkCancellation()
             let count = min(16000, audio.samples.count - start)
-            guard let buffer = AVAudioPCMBuffer(pcmFormat: writer.processingFormat, frameCapacity: AVAudioFrameCount(count)),
-                  let samples = buffer.floatChannelData?[0] else { throw AudioError.invalidFormat }
             buffer.frameLength = AVAudioFrameCount(count)
             if let gain {
                 for offset in 0..<count { samples[offset] = SpeechLoudness.recordingAdjusted(audio.samples[start + offset], gain: gain) }

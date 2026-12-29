@@ -122,6 +122,43 @@ final class DictationSegmenterTests: XCTestCase {
         XCTAssertEqual(join("Привет", "", true), "Привет")
     }
 
+    func testTightWhisperTailPrefersQuietToCuttingThroughSpeech() throws {
+        var samples = Array(repeating: Float(0.1), count: DictationSegmenter.lookaheadSamples)
+        let gap = (11 * rate)..<(11 * rate + rate / 4)
+        samples.replaceSubrange(gap, with: repeatElement(Float(0.001), count: gap.count))
+        let stopped = try XCTUnwrap(DictationSegmenter.boundary(in: samples[...], final: true,
+            minimumSeconds: 12, remainingSamples: 24 * rate))
+        XCTAssertTrue(gap.contains(stopped.length))
+        XCTAssertFalse(stopped.isPause, "A word gap is not a sentence boundary")
+        let live = try XCTUnwrap(DictationSegmenter.boundary(in: samples[...], final: false, minimumSeconds: 12))
+        XCTAssertGreaterThanOrEqual(live.length, 12 * rate)
+
+        // A single short dip before the requested minimum is not enough.
+        samples.replaceSubrange(gap, with: repeatElement(Float(0.1), count: gap.count))
+        samples[11 * rate] = 0
+        let steady = try XCTUnwrap(DictationSegmenter.boundary(in: samples[...], final: true,
+            minimumSeconds: 12, remainingSamples: 24 * rate))
+        XCTAssertEqual(steady.length, 12 * rate)
+    }
+
+    func testJoinHandlesMultilingualPunctuationAndCounters() {
+        let join = DictationSegmenter.join
+        for pause in [false, true] {
+            XCTAssertEqual(join("今天", "，再见。", pause), "今天，再见。")
+            XCTAssertEqual(join("没问题。", "谢谢！", pause), "没问题。谢谢！")
+            XCTAssertEqual(join("预约", "12点", pause), "预约12点")
+            XCTAssertEqual(join("午後3", "時です。", pause), "午後3時です。")
+            XCTAssertEqual(join("予約", "しました。", pause), "予約しました。")
+            XCTAssertEqual(join("الوقت", "؟", pause), "الوقت؟")
+            XCTAssertEqual(join("Он сказал «", "привет»", pause), "Он сказал «привет»")
+            XCTAssertEqual(join("Meet me (", "today)", pause), "Meet me (today)")
+            XCTAssertEqual(join("Meet me (today", ")", pause), "Meet me (today)")
+            XCTAssertEqual(join("가격", "확인", pause), "가격 확인")
+            XCTAssertEqual(join("Цена", "−5 евро.", pause), "Цена −5 евро.")
+            XCTAssertEqual(join("Meet at", "12:30.", pause), "Meet at 12:30.")
+        }
+    }
+
     func testTenMinutesWithLiveBacklogAndFinalDrain() throws {
         var pcm = [Float](repeating: 0.2, count: 600 * rate)
         for second in stride(from: 9, to: 600, by: 31) {

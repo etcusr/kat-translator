@@ -590,8 +590,12 @@ import SwiftUI
         XCTAssertNil(MacShortcutAction(rawValue: "clipboardText"))
         XCTAssertEqual(MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
             .shortcut(for: .selectedText), custom)
+        XCTAssertNil(store.set(nil, for: .screenRegion))
         store.reset()
         XCTAssertNil(store.shortcut(for: .selectedText))
+        XCTAssertEqual(store.shortcut(for: .screenRegion), MacShortcutAction.screenRegion.defaultShortcut)
+        XCTAssertEqual(MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+            .shortcut(for: .selectedText), custom, "Resetting visible shortcuts must not erase the hidden Direct binding")
     }
 
     func testDirectSelectionChecksGrantsWithoutPromptWhenRequestsAreUnavailable() async {
@@ -663,8 +667,17 @@ import SwiftUI
         let data = try JSONSerialization.jsonObject(with: JSONEncoder().encode(retired))
         defaults.set(try JSONSerialization.data(withJSONObject: ["clipboardText": ["shortcut": data]]), forKey: "macShortcuts")
         let upgraded = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
-        XCTAssertNil(upgraded.set(retired, for: .screenRegion))
-        XCTAssertEqual(upgraded.shortcut(for: .screenRegion), retired)
+        // A user may already have reserved Option-3 in macOS. Verify the
+        // retired binding independently of the workstation's global keys.
+        if MacShortcutSettings.systemConflict(retired) {
+            XCTAssertNotNil(upgraded.set(retired, for: .screenRegion))
+        } else {
+            XCTAssertNil(upgraded.set(retired, for: .screenRegion))
+            XCTAssertEqual(upgraded.shortcut(for: .screenRegion), retired)
+            upgraded.reset()
+        }
+        XCTAssertNil(upgraded.set(retired, for: .imageOpen))
+        XCTAssertEqual(upgraded.shortcut(for: .imageOpen), retired)
     }
 
     func testUnavailableSelectionKeepsEditorInFocusWithoutInstructions() {
@@ -1022,6 +1035,12 @@ import SwiftUI
     func testTwoWaySelectionServiceAndImageKeepOriginalPair() async throws {
         let session = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
         let model = AppModel(session: session)
+        let suite = "kat.quick.twoway." + UUID().uuidString
+        let isolated = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { isolated.removePersistentDomain(forName: suite) }
+        model.integration = MacIntegration(model: model, quickPreferences: MacQuickWindowPreferences(defaults: isolated))
+        var copied: [String] = []
+        model.integration.quickCopy = { copied.append($0); return true }
         let saved = model.languages
         let defaults = UserDefaults.standard
         let oldPreference = defaults.object(forKey: "twoWayTranslation")
@@ -1046,6 +1065,8 @@ import SwiftUI
         for _ in 0..<500 where model.integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
         XCTAssertEqual(session.quickFields.resolvedSource, .english)
         XCTAssertEqual(session.quickFields.resolvedTarget, .russian)
+        XCTAssertEqual(copied, [session.quickFields.translatedText])
+        XCTAssertNil(isolated.object(forKey: MacQuickWindowPreferences.languageKey))
         model.integration.dismissQuickResult()
         XCTAssertEqual(model.languages, pair)
         model.integration.accept("Где находится ближайший вокзал?")
@@ -1068,7 +1089,7 @@ import SwiftUI
                 (text as NSString).draw(at: NSPoint(x: 30, y: 110), withAttributes: [.font: NSFont.systemFont(ofSize: 44), .foregroundColor: NSColor.black])
                 return true
             }
-            model.requestScreenImage(try XCTUnwrap(picture.tiffRepresentation))
+            model.requestScreenImage(try XCTUnwrap(picture.cgImage(forProposedRect: nil, context: nil, hints: nil)))
             XCTAssertTrue(model.importingScreenImage)
             model.activateRequestedScreenImage()
             for _ in 0..<1200 where model.importingScreenImage || !model.camera.translation.complete {
@@ -1089,14 +1110,34 @@ import SwiftUI
         let model = AppModel(session: pipeline)
         let defaults = UserDefaults.standard
         let saved = model.languages
-        defer { model.integration.cancel(); model.languages = saved }
-        await model.packages.restore()
+        let packages = model.packages
+        let oldAuto = packages.autoTranslation
+        let oldSelection = packages.selectedTranslation
+        let oldKeys = ["selectedTranslationModel", AutoTranslation.preferenceKey].map { ($0, defaults.object(forKey: $0)) }
+        defer {
+            model.integration.cancel()
+            model.languages = saved
+            packages.selectTranslation(oldSelection)
+            packages.setAutoTranslation(oldAuto)
+            for (name, value) in oldKeys { defaults.set(value, forKey: name) }
+        }
+        await packages.restore()
+        // The test also runs on a Mac with no downloaded Index weights.
+        packages.setAutoTranslation(true)
+        packages.selectTranslation(.index9B)
         await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:], translationModel: .index9B), memorySaving: false)
         let pair = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: false)
         model.languages = pair
         model.integration.accept("Добрый день.")
         XCTAssertEqual(model.languages, pair)
         XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
+        XCTAssertTrue(model.pairTranslationReady)
+        XCTAssertEqual(model.pairTranslation, .voxNexus)
+        // A queued language observer may run between accepting and presenting.
+        // Unloading the session here used to cancel the pending input.
+        await model.applyAutoTranslation()
+        XCTAssertTrue(model.integration.working)
+        XCTAssertTrue(model.externalOperation)
         model.integration.activateRequestedText()
         for _ in 0..<200 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
         XCTAssertFalse(model.integration.working)
@@ -1202,6 +1243,50 @@ import SwiftUI
         XCTAssertNil(integration.message)
     }
 
+    func testRestoreSingleShortcutKeepsOtherBindingsAndRejectsConflicts() throws {
+        let suite = "kat.shortcut.restore." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        let submit = MacShortcut(keyCode: 36, modifiers: .command, character: "\r")
+        XCTAssertNil(settings.set(submit, for: .submit))
+        XCTAssertNil(settings.set(nil, for: .cancel))
+        XCTAssertNil(settings.set(nil, for: .imageOpen))
+        let escape = MacShortcutAction.cancel.defaultShortcut
+        XCTAssertNil(settings.set(escape, for: .cancel))
+        let restored = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        XCTAssertEqual(restored.shortcut(for: .cancel), escape)
+        XCTAssertEqual(restored.shortcut(for: .submit), submit)
+        XCTAssertNil(restored.shortcut(for: .imageOpen))
+        let open = MacShortcutAction.imageOpen.defaultShortcut
+        XCTAssertNil(restored.set(open, for: .submit))
+        XCTAssertNotNil(restored.set(open, for: .imageOpen))
+        XCTAssertEqual(restored.shortcut(for: .submit), open)
+        XCTAssertNil(restored.shortcut(for: .imageOpen))
+    }
+    func testGlobalShortcutChangesSkipDuplicateRegistrationsDuringRecording() throws {
+        let suite = "kat.shortcut.changes." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        var changes: [[MacShortcutAction: MacShortcut]] = []
+        let token = settings.globalShortcuts.sink { changes.append($0) }
+        defer { token.cancel() }
+        XCTAssertEqual(changes.count, 1)
+        XCTAssertNil(settings.set(nil, for: .submit))
+        settings.recordingAction = nil
+        XCTAssertEqual(changes.count, 1, "Local-only changes must leave Carbon bindings alone")
+        settings.recordingAction = .screenRegion
+        XCTAssertNil(settings.set(nil, for: .screenRegion))
+        XCTAssertEqual(changes.count, 2)
+        XCTAssertEqual(changes.last, [:])
+        settings.recordingAction = nil
+        XCTAssertEqual(changes.count, 3)
+        XCTAssertEqual(changes.last, [.selectedText: MacShortcutAction.selectedText.defaultShortcut])
+        settings.reset()
+        XCTAssertEqual(changes.count, 4)
+        XCTAssertEqual(changes.first, changes.last)
+    }
     func testShortcutPersistenceDisablingAndConflicts() throws {
         let name = "shortcut-test-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
@@ -1266,6 +1351,17 @@ import SwiftUI
         XCTAssertEqual(items.first as? String, "Translated text")
         XCTAssertEqual(items.last as? URL, url)
         XCTAssertEqual(MacSharePresenter.items(text: "Text only", file: nil).count, 1)
+    }
+    func testRegionCaptureKeepsNativeDetailUpToOCRLimit() {
+        let retina = ScreenRegionCapture.pixelSize(for: CGSize(width: 940, height: 325), scale: 2)
+        XCTAssertEqual(retina.width, 1880)
+        XCTAssertEqual(retina.height, 650)
+        let wide = ScreenRegionCapture.pixelSize(for: CGSize(width: 3000, height: 2000), scale: 2)
+        XCTAssertEqual(wide.width, CameraModel.maximumPixelSize)
+        XCTAssertEqual(wide.height, 2048)
+        let tall = ScreenRegionCapture.pixelSize(for: CGSize(width: 900, height: 3600), scale: 1)
+        XCTAssertEqual(tall.width, 768)
+        XCTAssertEqual(tall.height, CameraModel.maximumPixelSize)
     }
     func testCaptureRectangleUsesLocalCoordinatesAndClipsToDisplay() {
         let bounds = CGRect(x: 0, y: 0, width: 1000, height: 700)
@@ -1385,11 +1481,12 @@ import SwiftUI
         await pipeline.run(audio: nil, text: "Existing draft result", source: .english, target: .russian,
                            speakResult: false, inputMode: "text", thermal: "nominal", resultMode: .text)
         let integration = model.integration
+        var copied: [String] = []
+        integration.quickCopy = { copied.append($0); return true }
         var mainOpened = 0
         integration.showMain = { mainOpened += 1 }
         let board = NSPasteboard.withUniqueName()
         defer { board.releaseGlobally() }
-        let generalChangeCount = NSPasteboard.general.changeCount
         var error: NSString?
         integration.translateSelection(board, userData: nil, error: &error)
         XCTAssertNotNil(error); XCTAssertEqual(integration.text, "")
@@ -1414,7 +1511,7 @@ import SwiftUI
         integration.dismissQuickResult()
         XCTAssertNil(integration.quickResult)
         XCTAssertFalse(model.externalOperation)
-        XCTAssertEqual(NSPasteboard.general.changeCount, generalChangeCount)
+        XCTAssertEqual(copied, [pipeline.quickFields.translatedText])
         integration.accept("Cancel before the main window appears")
         model.cancel(); integration.activateRequestedText()
         XCTAssertFalse(integration.working); XCTAssertFalse(model.externalOperation)
@@ -1476,8 +1573,10 @@ import SwiftUI
         integration.quickMicrophoneAccess.status = { .authorized }
         integration.quickMicrophoneAccess.request = { XCTFail("No system prompt"); return false }
         var copied = [String]()
+        var revision = 1
+        integration.quickPasteboardRevision = { revision }
         integration.quickCopy = { copied.append($0); return true }
-        for cancel in [true, false] {
+        for (cancel, newerCopy) in [(true, false), (false, true), (false, false)] {
             let capture = QuickSegmentCapture()
             integration.quickRecorderFactory = { capture }
             integration.openQuickInput()
@@ -1507,12 +1606,14 @@ import SwiftUI
                 XCTAssertTrue(pipeline.quickFields.displayedTranslation.isEmpty)
                 XCTAssertTrue(copied.isEmpty)
             } else {
+                if newerCopy { revision += 1 }
                 integration.toggleQuickMicrophone()
                 for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
                 XCTAssertNil(state.error)
                 XCTAssertEqual(state.draft, "Opening. Tail.")
                 XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
-                XCTAssertEqual(copied, ["Translated: Opening. Translated: Tail."])
+                XCTAssertEqual(state.copied, !newerCopy)
+                XCTAssertEqual(copied, newerCopy ? [] : ["Translated: Opening. Translated: Tail."])
             }
             XCTAssertFalse(capture.isRecording)
             XCTAssertNil(capture.onBoundary)
@@ -1521,6 +1622,218 @@ import SwiftUI
             XCTAssertTrue(pipeline.textFields.sourceText.isEmpty)
         }
         await pipeline.unload()
+    }
+
+    func testQuickReopeningKeepsUnsubmittedDraftUntilDismissal() throws {
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(),
+            speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        let integration = model.integration
+        defer { integration.cancel() }
+        integration.quickCopy = { _ in XCTFail("No translation was requested"); return false }
+        integration.openQuickInput()
+        let input = try XCTUnwrap(integration.quickResult)
+        input.draft = "Unfinished paragraph"
+        integration.openQuickInput()
+        XCTAssertTrue(integration.quickResult === input)
+        XCTAssertEqual(integration.quickResult?.draft, "Unfinished paragraph")
+        XCTAssertFalse(integration.quickWorking)
+
+        input.source = input.draft
+        input.readyForFields = true
+        input.draft += " with edits"
+        integration.openQuickInput()
+        XCTAssertTrue(integration.quickResult === input)
+        XCTAssertEqual(integration.quickResult?.draft, "Unfinished paragraph with edits")
+        integration.dismissQuickResult()
+        integration.openQuickInput()
+        XCTAssertFalse(integration.quickResult === input)
+        XCTAssertEqual(integration.quickResult?.draft, "")
+    }
+
+    func testQuickSwapUsesDetectedLanguageOnlyForCurrentManualDraft() {
+        let input = MacQuickTranslationState(source: "", manual: true, selection: .init(automaticRequested: true))
+        input.draft = "Guten Morgen"
+        let fallback = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: true)
+        XCTAssertEqual(input.reversedSelection(detected: .german), fallback)
+        input.readyForFields = true
+        XCTAssertEqual(input.reversedSelection(detected: .german),
+                       LanguageSelection(sourceID: "en", targetID: "de", automaticRequested: true))
+        XCTAssertEqual(input.reversedSelection(detected: .english), fallback)
+        input.draft = "Доброе утро"
+        XCTAssertEqual(input.reversedSelection(detected: .german), fallback)
+        input.selection = LanguageSelection()
+        input.readyForFields = true
+        XCTAssertEqual(input.reversedSelection(detected: .german), LanguageSelection(sourceID: "en", targetID: "ru"))
+    }
+
+    func testQuickLanguageReturnRequiresUnambiguousMatch() {
+        let index = LanguageSearchIndex(languages: TranslationLanguage.online, interfaceLanguage: "en")
+        let input = MacQuickTranslationState(source: "", manual: true, languageIndex: index)
+        XCTAssertGreaterThan(index.matchingRows(query: "en").count, 1)
+        XCTAssertEqual(input.languageForReturn(query: " EN  "), "en")
+        XCTAssertEqual(input.languageForReturn(query: "Русский"), "ru")
+        XCTAssertEqual(input.languageForReturn(query: "German"), "de")
+        XCTAssertNil(input.languageForReturn(query: "germ"))
+        XCTAssertEqual(input.languageForReturn(query: "japan"), "ja")
+        XCTAssertNil(input.languageForReturn(query: " "))
+        XCTAssertNil(input.languageForReturn(query: "e"))
+        XCTAssertNil(input.languageForReturn(query: "abcxyz"))
+        let restricted = LanguageSearchIndex(languages: [.details(.english)], interfaceLanguage: "en")
+        let limited = MacQuickTranslationState(source: "", languageIndex: restricted)
+        XCTAssertNil(limited.languageForReturn(query: "ru"))
+        XCTAssertNil(limited.languageForReturn(query: ""))
+    }
+
+    func testQuickKeysRespectCompositionAndHeldEscape() {
+        let state = MacQuickTranslationState(source: "", manual: true)
+        func key(_ code: UInt16, _ flags: NSEvent.ModifierFlags = [], repeated: Bool = false,
+                 composing: Bool = false) -> MacQuickTranslationPanel.KeyAction? {
+            MacQuickTranslationPanel.keyAction(code, modifiers: flags, repeated: repeated,
+                                               markedText: composing, state: state)
+        }
+        XCTAssertNil(key(53, composing: true))
+        XCTAssertNil(key(36, composing: true))
+        XCTAssertNil(key(76, composing: true))
+        XCTAssertNil(key(36, .shift))
+        XCTAssertNil(key(36, .command))
+        XCTAssertEqual(key(36), .submit)
+        XCTAssertEqual(key(76), .submit)
+        XCTAssertEqual(key(36, repeated: true), .consume)
+        state.languageSide = .target
+        XCTAssertNil(key(53, composing: true))
+        XCTAssertNil(key(36))
+        XCTAssertEqual(key(53), .back)
+        state.languageSide = nil
+        XCTAssertEqual(key(53, repeated: true), .consume)
+        XCTAssertEqual(key(53), .close)
+        state.microphonePhase = .starting
+        XCTAssertEqual(key(36), .consume)
+        state.microphonePhase = .recording
+        XCTAssertEqual(key(36), .stopRecording)
+        state.microphonePhase = .finishing
+        XCTAssertEqual(key(36), .consume)
+    }
+
+    func testQuickAutoCopyPreservesNewerClipboardAndAllowsExplicitCopy() async throws {
+        let suite = "kat.quick.copy." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let preferences = MacQuickWindowPreferences(defaults: defaults)
+        let selection = LanguageSelection(sourceID: "en", targetID: "ru")
+        preferences.save(selection)
+        preferences.saveAutomaticSpeech(false)
+        let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(),
+                                            speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: pipeline)
+        let integration = MacIntegration(model: model, quickPreferences: preferences)
+        model.integration = integration
+        defer { integration.cancel() }
+        try XCTSkipIf(model.chatAccount.router.enabled, "Requires offline test defaults")
+        await model.packages.restore()
+        try XCTSkipUnless(model.quickTranslationReady(selection), "Requires English to Russian translation")
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:],
+                                             translationModel: .index9B), memorySaving: false, resultMode: .text)
+        var revision = 1, writes: [String] = []
+        integration.quickPasteboardRevision = { revision }
+        integration.quickCopy = { writes.append($0); revision += 1; return true }
+        integration.openQuickInput()
+        let input = try XCTUnwrap(integration.quickResult)
+        input.draft = "The library is open."
+        integration.submitQuickInput()
+        revision += 1 // Another app copied before the request finished.
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertTrue(writes.isEmpty)
+        XCTAssertFalse(input.copied)
+        integration.copyQuickResult()
+        XCTAssertEqual(writes, [pipeline.quickFields.translatedText])
+        XCTAssertTrue(input.copied)
+
+        input.draft = "The train is late."
+        integration.submitQuickInput()
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(input.copied)
+        XCTAssertEqual(writes.count, 2)
+        XCTAssertEqual(writes.last, pipeline.quickFields.translatedText)
+
+        integration.acceptSelection("The library is closed.")
+        let selected = try XCTUnwrap(integration.quickResult)
+        revision += 1
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertFalse(selected.copied)
+        XCTAssertEqual(writes.count, 2)
+        integration.copyQuickResult()
+        XCTAssertTrue(selected.copied)
+        XCTAssertEqual(writes.count, 3)
+        XCTAssertEqual(writes.last, pipeline.quickFields.translatedText)
+        await pipeline.unload()
+    }
+
+    func testQuickDraftInvalidatesOnlyPreviousSubmission() {
+        let state = MacQuickTranslationState(source: "", manual: true)
+        state.draft = "First"
+        state.source = state.draft
+        state.readyForFields = true
+        state.copied = true
+        state.draft = "First"
+        XCTAssertTrue(state.readyForFields)
+        state.draft = "Second"
+        XCTAssertEqual(state.draft, "Second")
+        XCTAssertFalse(state.readyForFields)
+        XCTAssertFalse(state.copied)
+        XCTAssertTrue(state.source.isEmpty)
+
+        state.choices = [.english, .russian]
+        state.draft = "New direction"
+        XCTAssertTrue(state.choices.isEmpty)
+        state.error = "Missing permission"
+        state.microphoneRecovery = .permission
+        state.draft = "Type instead"
+        XCTAssertNil(state.error)
+        XCTAssertNil(state.microphoneRecovery)
+
+        state.microphonePhase = .finishing
+        state.readyForFields = true
+        state.copied = true
+        state.source = "Transcript"
+        state.draft = state.source
+        state.microphonePhase = .idle
+        XCTAssertTrue(state.readyForFields)
+        XCTAssertTrue(state.copied)
+        XCTAssertEqual(state.draft, state.source)
+    }
+
+    func testQuickLayoutIgnoresStreamingPrefixesAndTimerTicks() {
+        let state = MacQuickTranslationState(source: "A long sentence.")
+        state.readyForFields = true
+        var fields = ConversationFields()
+        func key() -> MacQuickTranslationPanel.LayoutKey {
+            .init(state: state, fields: fields, technical: false)
+        }
+        let initial = key()
+        for i in 1...100 {
+            fields.partialTranslation = String(repeating: "abc ", count: i)
+            state.microphoneElapsed = Double(i)
+            XCTAssertEqual(key(), initial)
+        }
+        state.languageSide = .target
+        XCTAssertNotEqual(key(), initial)
+        state.languageSide = nil
+        state.error = "Error"
+        XCTAssertNotEqual(key(), initial)
+
+        let manual = MacQuickTranslationState(source: "", manual: true)
+        manual.readyForFields = true
+        let empty = MacQuickTranslationPanel.LayoutKey(state: manual, fields: ConversationFields(), technical: false)
+        let preview = MacQuickTranslationPanel.LayoutKey(state: manual, fields: fields, technical: false)
+        XCTAssertNotEqual(empty, preview)
+        XCTAssertNil(preview.finalText)
+        let height = MacQuickTranslationPanel.contentHeight(manual: true, draft: "Sample",
+            result: String(repeating: "Long translation. ", count: 100), choices: 0, width: 420)
+        XCTAssertGreaterThan(height, MacQuickTranslationPanel.minimumSize(
+            manual: true, hasResult: true, pickingLanguage: false).height)
+        XCTAssertLessThanOrEqual(height, 440)
     }
 
     func testQuickInputAndSelectedTextCopyOnlyCompletedResults() async throws {
@@ -1553,6 +1866,14 @@ import SwiftUI
         XCTAssertEqual(copied, [pipeline.quickFields.translatedText])
         XCTAssertFalse(copied.first?.isEmpty ?? true)
         XCTAssertTrue(input.copied)
+        let completed = MacQuickTranslationPanel.LayoutKey(state: input, fields: pipeline.quickFields, technical: false)
+        XCTAssertEqual(completed.finalText, copied.first)
+        input.draft = "Different text"
+        let editing = MacQuickTranslationPanel.LayoutKey(state: input, fields: pipeline.quickFields, technical: false)
+        XCTAssertNil(editing.finalText)
+        XCTAssertFalse(input.copied)
+        XCTAssertFalse(input.readyForFields)
+        XCTAssertEqual(copied.count, 1)
         XCTAssertEqual(opened, 0)
         XCTAssertEqual(integration.textRequestID, 0)
         XCTAssertTrue(pipeline.textFields.sourceText.isEmpty)
@@ -1583,6 +1904,7 @@ import SwiftUI
         XCTAssertEqual(store.selection(fallback: main).targetID, "en")
         XCTAssertTrue(store.selection(fallback: main).automaticRequested)
         XCTAssertFalse(store.selection(fallback: main).twoWay)
+        XCTAssertEqual(store.selection(fallback: main, selectedText: true), main)
         var changed = store.selection(fallback: main)
         changed.selectSource("en")
         changed.selectTarget("vi")
@@ -1591,6 +1913,7 @@ import SwiftUI
         store.saveSize(NSSize(width: 720, height: 480), manual: true)
         let reopened = MacQuickWindowPreferences(defaults: defaults)
         XCTAssertEqual(reopened.selection(fallback: main), changed)
+        XCTAssertEqual(reopened.selection(fallback: main, selectedText: true), changed)
         XCTAssertFalse(reopened.automaticSpeech(fallback: true))
         XCTAssertEqual(reopened.size(manual: true), NSSize(width: 720, height: 480))
         XCTAssertNil(reopened.size(manual: false))
@@ -1754,9 +2077,9 @@ import SwiftUI
             ("The library opens at nine." as NSString).draw(at: NSPoint(x: 30, y: 110), withAttributes: [.font: NSFont.systemFont(ofSize: 40), .foregroundColor: NSColor.black])
             return true
         }
-        let data = try XCTUnwrap(picture.tiffRepresentation)
+        let snapshot = try XCTUnwrap(picture.cgImage(forProposedRect: nil, context: nil, hints: nil))
         // Capture may finish before the main window is recreated.
-        model.requestScreenImage(data)
+        model.requestScreenImage(snapshot)
         XCTAssertTrue(model.importingScreenImage)
         let window = NSWindow(contentRect: NSRect(x: 50, y: 50, width: 1000, height: 820), styleMask: .titled, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -1777,7 +2100,7 @@ import SwiftUI
         XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
         model.languages = LanguageSelection(sourceID: "en", targetID: "fr", automaticRequested: false)
         // A second capture while Image is already selected must still import.
-        model.requestScreenImage(data)
+        model.requestScreenImage(snapshot)
         for _ in 0..<2400 where model.importingScreenImage || model.camera.recognizing || model.camera.translation.working { try await Task.sleep(for: .milliseconds(25)) }
         XCTAssertEqual(model.screenImageRequestID, 2)
         XCTAssertTrue(model.camera.translation.complete)
@@ -1819,13 +2142,13 @@ import SwiftUI
         model.integration = MacIntegration(model:model,quickPreferences:MacQuickWindowPreferences(defaults:defaults))
         var copied:[String] = []
         model.integration.quickCopy = { copied.append($0); return true }
-        func picture(_ text:String) throws -> Data {
+        func picture(_ text:String) throws -> CGImage {
             let image = NSImage(size:NSSize(width:900,height:250),flipped:false) { rect in
                 NSColor.white.setFill();rect.fill()
                 (text as NSString).draw(at:NSPoint(x:28,y:108),withAttributes:[.font:NSFont.systemFont(ofSize:40),.foregroundColor:NSColor.black])
                 return true
             }
-            return try XCTUnwrap(image.tiffRepresentation)
+            return try XCTUnwrap(image.cgImage(forProposedRect: nil, context: nil, hints: nil))
         }
         model.requestScreenImage(try picture("The library opens at nine."))
         model.activateRequestedScreenImage()
@@ -1937,6 +2260,64 @@ import SwiftUI
         XCTAssertNotNil(UserDefaults.standard.object(forKey: "automaticModelLoad"))
         XCTAssertFalse(UserDefaults.standard.bool(forKey: "automaticModelLoad"))
     }
+
+    func testHistorySearchMatchesFullTextAndKeepsOriginals() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("HistorySearch-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = TranslationHistory(root: root)
+        let short = String(repeating: "猫", count: 70) + " Café"
+        let long = String(repeating: "👩🏾‍💻 ", count: 500) + "Café Москва" + String(repeating: "猫", count: 300)
+        _ = try await store.save(original: short, translation: "Строка", source: .english, target: .russian)
+        _ = try await store.save(original: "Document", translation: long, source: .english, target: .russian)
+        let entries = try await store.list()
+        let first = try XCTUnwrap(entries.first { $0.text?.original == short })
+        let second = try XCTUnwrap(entries.first { $0.text?.translation == long })
+        let audio = HistoryEntry(id: UUID(), createdAt: Date(), source: .english, text: second.text,
+                                 hasAudio: true, kind: .originalRecording)
+        let noText = HistoryEntry(id: UUID(), createdAt: Date(), source: .english, text: nil, hasAudio: true)
+        let rows = [second, audio, first, noText]
+        let result = try await HistorySearch(query: "  cAFE\n", entries: rows).find()
+        XCTAssertEqual(result.request, HistorySearch(query: "cAFE", entries: rows))
+        XCTAssertNotEqual(result.request, HistorySearch(query: "new", entries: rows))
+        XCTAssertNotEqual(result.request, HistorySearch(query: "cAFE", entries: [first]))
+        XCTAssertEqual(result.visible.map(\.id), [second.id, first.id])
+        XCTAssertEqual(result.matches[first.id]?.original, short)
+        XCTAssertNil(result.matches[first.id]?.translation)
+        let snippet = try XCTUnwrap(result.matches[second.id]?.translation)
+        XCTAssertTrue(snippet.contains("Café Москва"))
+        XCTAssertTrue(snippet.hasPrefix("…") && snippet.hasSuffix("…"))
+        XCTAssertLessThanOrEqual(snippet.count, HistoryPreview.limit + 2)
+        XCTAssertEqual(result.visible.first?.text?.translation, long)
+        let hidden = try await HistorySearch(query: "МОСКВА", entries: [audio, noText]).find()
+        XCTAssertTrue(hidden.visible.isEmpty)
+        let original = try await HistorySearch(query: "doc", entries: [audio, noText]).find()
+        XCTAssertEqual(original.visible.map(\.id), [audio.id])
+        XCTAssertTrue(HistorySearch(query: "  \n", entries: rows).entries.isEmpty)
+    }
+
+    func testHistoryPreviewCollapsesWhitespaceAtUnicodeBoundary() {
+        let prefix = String(repeating: "👩🏾‍💻", count: HistoryPreview.limit - 1)
+        XCTAssertEqual(HistoryPreview.text(prefix + " \r\n\t末尾"), prefix + " …")
+        XCTAssertEqual(HistoryPreview.text(prefix + "猫\n\n\n"), prefix + "猫")
+        XCTAssertEqual(HistoryPreview.text(" A\r\n\r\n\tB\n C "), "A B C")
+        XCTAssertFalse(HistoryPreview.isLong("A\r\nB\r\nC"))
+    }
+
+    func testHistoryImagePreviewReadsSizedFileAndRejectsInvalidData() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let bitmap = try XCTUnwrap(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 80, pixelsHigh: 40,
+            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+            bytesPerRow: 0, bitsPerPixel: 0))
+        let data = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+        try data.write(to: url)
+        let image = try XCTUnwrap(historyImagePreview(at: url, maxPixelSize: 20))
+        XCTAssertEqual(image.width, 20)
+        XCTAssertEqual(image.height, 10)
+        try Data("invalid".utf8).write(to: url, options: .atomic)
+        XCTAssertNil(historyImagePreview(at: url, maxPixelSize: 20))
+    }
+
     // Audit 22.10 (iOS M1): a scene activation while the retention slider passes "1 day" must not prune;
     // only limits confirmed by closing the settings apply.
     @MainActor func testHistoryRetentionAppliesOnlyConfirmedLimits() async throws {

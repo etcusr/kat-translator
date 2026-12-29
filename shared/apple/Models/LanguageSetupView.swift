@@ -18,12 +18,54 @@ private struct SizeRow: View {
 private enum SetupField: Hashable { case primary, targets, translation, download }
 
 #if os(macOS)
-private struct SetupScrollFocus: ViewModifier {
+/// Keep the entire scroll viewport between the close control and the actions.
+/// On a short sheet, let a tall download notice scroll with the form instead
+/// of squeezing the language and model controls out of the window.
+private struct MacSetupLayout<Header: View, Form: View, Actions: View>: View {
+    let header: Header
+    let form: Form
+    let actions: Actions
     let field: SetupField?
-    func body(content: Content) -> some View {
-        ScrollViewReader { reader in
-            content.onChange(of: field) { _, field in
-                if let field, field != .download { reader.scrollTo(field, anchor: .center) }
+    @State private var actionHeight: CGFloat = 0
+
+    private var actionBar: some View {
+        actions
+            .frame(maxWidth: .infinity)
+            .fixedSize(horizontal: false, vertical: true)
+            .background(AppPlatform.badgeBackground)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { actionHeight = $0 }
+            .id(SetupField.download)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+                .padding(.leading, 20).padding(.trailing, 56)
+                .padding(.vertical, 6)
+                .fixedSize(horizontal: false, vertical: true)
+            Divider()
+            GeometryReader { area in
+                let inline = area.size.height - actionHeight < 210
+                VStack(spacing: 0) {
+                    ScrollViewReader { reader in
+                        ScrollView {
+                            VStack(spacing: 0) {
+                                form
+                                if inline { actionBar }
+                            }
+                        }
+                        .clipped()
+                        .accessibilityIdentifier("setup.scroll")
+                        .onChange(of: field) { _, field in
+                            if let field, inline || field != .download {
+                                reader.scrollTo(field, anchor: field == .download ? .bottom : .center)
+                            }
+                        }
+                    }
+                    if !inline { actionBar }
+                }
+                .frame(width: area.size.width, height: area.size.height)
+                .clipped()
             }
         }
     }
@@ -56,15 +98,11 @@ struct LanguageSetupView: View {
     #if os(iOS)
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var heightClass
-    #endif
     private var inlineActions: Bool {
-        #if os(iOS)
         dynamicTypeSize.isAccessibilitySize || heightClass == .compact ||
             focusedColumn == .primary || focusedColumn == .targets
-        #else
-        false
-        #endif
     }
+    #endif
     private var actionsAvailable: Bool {
         chatRouter.access.onlineMicrophone || (probe != nil && !probing)
     }
@@ -87,7 +125,9 @@ struct LanguageSetupView: View {
             .padding(16)
             .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
             #else
-            .padding(.horizontal, 20).padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20).padding(.vertical, 10)
+            .overlay(alignment: .top) { Divider() }
             #endif
         }
     }
@@ -149,36 +189,32 @@ struct LanguageSetupView: View {
     private var autoPlan: [TranslationModel] { packages.autoPlan(downloadScope) }
     private var complete: Bool { packages.setupReady(plan, model: choice, automatic: automatic) }
     private func size(_ value: Int64) -> String { L10n.bytes(value) }
-    private var setupForm: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                #if os(iOS)
-                ChatPlanSwitch(setup: true).disabled(started || applying || packages.downloadingAll)
-                if chatRouter.access == .automatic {
-                    Text(L10n.text("В режиме «Авто» голос переводится на устройстве. Для текста и снимков сначала используется ChatGPT."))
-                        .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-                    skipDownloads
-                }
-                #else
-                ChatPlanLink().disabled(started || applying)
-                    .padding(.trailing, 32) // Keep the mode label clear of the panel close button.
-                if chatRouter.enabled { skipDownloads }
-                #endif
-                if chatRouter.access.onlineMicrophone {
-                    deviceCheck
-                    onlineSetup
-                } else {
-                    localSetup
-                }
-                #if os(iOS)
-                automaticDownloads
-                #endif
-                // Keep the actions reachable when the keyboard, large text or
-                // a short window leaves too little room for the language lists.
-                if inlineActions { setupActions }
-            }.frame(maxWidth: .infinity, alignment: .leading).padding(20)
-                .padding(.bottom, 24)
-        }
+    private var setupFields: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            #if os(iOS)
+            ChatPlanSwitch(setup: true).disabled(started || applying || packages.downloadingAll)
+            if chatRouter.access == .automatic {
+                Text(L10n.text("В режиме «Авто» голос переводится на устройстве. Для текста и снимков сначала используется ChatGPT."))
+                    .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                skipDownloads
+            }
+            #else
+            if chatRouter.enabled { skipDownloads }
+            #endif
+            if chatRouter.access.onlineMicrophone {
+                deviceCheck
+                onlineSetup
+            } else {
+                localSetup
+            }
+            #if os(iOS)
+            automaticDownloads
+            // The keyboard, large text or a short window can obscure most
+            // of the form. Keep every action and notice in reading order.
+            if inlineActions { setupActions }
+            #endif
+        }.frame(maxWidth: .infinity, alignment: .leading).padding(20)
+            .padding(.bottom, 24)
     }
 
     @ViewBuilder private var setupContent: some View {
@@ -187,7 +223,7 @@ struct LanguageSetupView: View {
         // indicator should pass underneath the actions or the home indicator.
         VStack(spacing: 0) {
             ScrollViewReader { reader in
-                setupForm
+                ScrollView { setupFields }
                     .clipped()
                     .scrollDismissesKeyboard(.interactively)
                     .onChange(of: focusedColumn) { _, field in
@@ -204,9 +240,8 @@ struct LanguageSetupView: View {
             }
         }
         #else
-        setupForm
-            .modifier(SetupScrollFocus(field: focusedColumn))
-            .safeAreaInset(edge: .bottom) { setupActions }
+        MacSetupLayout(header: ChatPlanLink().disabled(started || applying),
+                       form: setupFields, actions: setupActions, field: focusedColumn)
         #endif
     }
 

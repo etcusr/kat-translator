@@ -13,11 +13,9 @@ import OfflineCore
         }
         return parts
     }()
-    static var bytes: Int64 { parts.reduce(0) { $0 + $1.byteCount } }
-    static var manifest: ModelPackage {
-        ModelPackage(id: Self.id, archiveRoot: Self.id,
-            files: parts.map { PackageFile(path: $0.path, byteCount: $0.byteCount, sha256: $0.sha256) })
-    }
+    static let manifest = ModelPackage(id: id, archiveRoot: id,
+        files: parts.map { PackageFile(path: $0.path, byteCount: $0.byteCount, sha256: $0.sha256) })
+    static let bytes = manifest.expandedBytes
     let downloaders: [ModelDownloader]
     @Published private(set) var directory: URL?
     @Published private(set) var installing = false
@@ -46,8 +44,10 @@ import OfflineCore
     }
     var downloading: Bool { downloaders.contains { [.downloading, .checking].contains($0.state.phase) || $0.isManaging } }
     func restore() async {
+        if let assembly { await assembly.value }
+        guard directory == nil else { return }
         do {
-            if let ready = try await store.readyDirectory(for: Self.manifest) { directory = ready; return }
+            if let ready = try await store.readyDirectory(for: Self.manifest) { directory = ready; error = nil; return }
             if FileManager.default.fileExists(atPath: staged.path) {
                 installing = true; defer { installing = false }
                 directory = try await store.install(files: Dictionary(uniqueKeysWithValues: Self.parts.map { ($0.path, staged.appendingPathComponent($0.path)) }), package: Self.manifest)
@@ -55,6 +55,14 @@ import OfflineCore
                 try? FileManager.default.removeItem(at: staged)
             } else { await assembleIfComplete() }
         } catch { self.error = error.localizedDescription }
+    }
+    // Downloader callbacks can precede restore() on launch. A complete set of
+    // parts is not a reason to copy and hash an already verified 5 GB package.
+    static func resolveInstallation(in store: PackageStore, package: ModelPackage,
+                                    files: [String: URL]) async throws -> (directory: URL, didInstall: Bool) {
+        if let ready = try await store.readyDirectory(for: package) { return (ready, false) }
+        try Task.checkCancellation()
+        return (try await store.install(files: files, package: package), true)
     }
     func assembleIfComplete() async {
         if let assembly { await assembly.value; return }
@@ -65,8 +73,11 @@ import OfflineCore
             let background = DownloadBackgroundWork()
             defer { background.end(); installing = false; assembly = nil; DownloadLiveActivity.changed() }
             do {
-                directory = try await store.install(files: files, package: Self.manifest)
-                await DownloadNotifications.ready(Self.id, title: "Index-Translate 9B · MLX + MTP2")
+                let result = try await Self.resolveInstallation(in: store, package: Self.manifest, files: files)
+                directory = result.directory
+                if result.didInstall {
+                    await DownloadNotifications.ready(Self.id, title: "Index-Translate 9B · MLX + MTP2")
+                }
             } catch is CancellationError {} catch { self.error = error.localizedDescription }
         }
         assembly = task; await task.value

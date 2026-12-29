@@ -96,23 +96,29 @@ import OfflineCore
         error = nil
         if pendingImport { recognize() }
     }
+    static let maximumPixelSize = 3072
     func importData(_ data: Data) {
         do {
             guard data.count <= 50*1024*1024,
                   let source = CGImageSourceCreateWithData(data as CFData, nil),
-                  let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 3072] as CFDictionary) else { throw CameraError.image }
-            // A paste/Services import can arrive before the first model is ready.
-            // Never pair the previous translation with the newly selected pixels.
-            archiveResultIfNeeded()
-            editedTranslation = nil
-            translation.clearScene()
-            translatedSnapshot = nil
-            palette = OverlayPalette(cg)
-            pixels = cg; image = NSImage(cgImage: cg, size: NSSize(width: cg.width, height: cg.height))
-            selectedGeneration = router.generation
-            pendingImport = true
-            recognize()
+                  let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: Self.maximumPixelSize] as CFDictionary) else { throw CameraError.image }
+            importPixels(cg)
         } catch { self.error = error.localizedDescription }
+    }
+    /// ScreenCaptureKit already provides a correctly oriented, bounded image.
+    /// Keep it in memory without a PNG encode/decode cycle on the main actor.
+    func importPixels(_ cg: CGImage) {
+        // A paste/Services import can arrive before the first model is ready.
+        // Never pair the previous translation with the newly selected pixels.
+        archiveResultIfNeeded()
+        editedTranslation = nil
+        translation.clearScene()
+        translatedSnapshot = nil
+        palette = OverlayPalette(cg)
+        pixels = cg; image = NSImage(cgImage: cg, size: NSSize(width: cg.width, height: cg.height))
+        selectedGeneration = router.generation
+        pendingImport = true
+        recognize()
     }
     func recognize(forceSource: SpeechLanguage? = nil) {
         guard let pixels, active, !opening else { return }
@@ -254,9 +260,9 @@ import OfflineCore
         guard recording.text || recording.image else { return }
         // Freeze the rendered scene before a tab/image change, but avoid any raster
         // or PNG encoding when only text (or no history at all) is wanted.
-        let png = recording.image ? renderedPNG() : nil
+        let snapshot = recording.image ? renderedBitmap()?.cgImage : nil
         archiving = Task {
-            do { try await history.saveImage(png, blocks: blocks, source: source, target: target) }
+            do { try await history.saveRenderedImage(snapshot, blocks: blocks, source: source, target: target) }
             catch { if revision == id { self.error = error.localizedDescription } }
         }
     }
@@ -266,10 +272,10 @@ import OfflineCore
     }
 
     // Freeze the exact PNG before running a modal dialog. Automatic history
-    // snapshots use renderedPNG() directly and never present a dialog.
+    // snapshots use a separate background encoder and never present a dialog.
     func exportPNG(confirmOriginal: (String) -> Bool) -> Data? {
         guard pixels != nil, translation.complete else { return nil }
-        guard let data = renderedPNG() else { error = CameraError.image.localizedDescription; return nil }
+        guard let data = renderedBitmap()?.representation(using: .png, properties: [:]) else { error = CameraError.image.localizedDescription; return nil }
         if let warning = imageEditWarning, !confirmOriginal(warning) { return nil }
         return data
     }
@@ -351,7 +357,7 @@ import OfflineCore
         return result
     }
 
-    private func renderedPNG() -> Data? {
+    private func renderedBitmap() -> NSBitmapImageRep? {
         // A drawing-handler NSImage can pick the display's backing scale.
         // Render at the imported pixel size even when the preview is on Retina.
         guard translation.complete, let pixels, let result = translatedImage(),
@@ -364,7 +370,7 @@ import OfflineCore
         NSGraphicsContext.current = context
         result.draw(in: CGRect(origin: .zero, size: bitmap.size), from: .zero, operation: .copy, fraction: 1)
         NSGraphicsContext.restoreGraphicsState()
-        return bitmap.representation(using: .png, properties: [:])
+        return bitmap
     }
 }
 

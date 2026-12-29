@@ -184,18 +184,19 @@ enum LanguageSide: String, Identifiable {
             stop()
             guard window != nil else { return }
             token = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] event in
-                MainActor.assumeIsolated {
-                    guard let self, let sheet = self.window, let parent = sheet.sheetParent else { return event }
+                let consumed = MainActor.assumeIsolated {
+                    guard let self, let sheet = self.window, let parent = sheet.sheetParent else { return false }
                     let eventWindow = event.window
                     let point = eventWindow?.convertPoint(toScreen: event.locationInWindow) ?? NSEvent.mouseLocation
                     let belongs = eventWindow === sheet || eventWindow === parent || (eventWindow == nil && NSApp.isActive)
                     if LanguageSheetOutsideClick.shouldDismiss(point: point, parent: parent.frame, sheet: sheet.frame,
                             belongsToSession: belongs, nestedSheet: sheet.attachedSheet != nil, enabled: self.enabled) {
                         self.close()
-                        return nil
+                        return true
                     }
-                    return event
+                    return false
                 }
+                return consumed ? nil : event
             }
         }
 

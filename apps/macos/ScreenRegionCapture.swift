@@ -14,13 +14,19 @@ import OfflineCore
     private var windows: [NSWindow] = []
     private var hidden: [NSWindow] = []
     private var previousApp: NSRunningApplication?
-    private var completion: ((Result<Data?, Error>) -> Void)?
+    private var completion: ((Result<CGImage?, Error>) -> Void)?
     private var work: Task<Void, Never>?
     private var ended = false
+    /// Keep the selected area in display points, but request only the pixels
+    /// that OCR and the translated overlay can use, even on a 6K display.
+    static func pixelSize(for size: CGSize, scale: CGFloat) -> (width: Int, height: Int) {
+        let factor = min(scale, CGFloat(CameraModel.maximumPixelSize) / max(size.width, size.height))
+        return (max(1, Int((size.width * factor).rounded())), max(1, Int((size.height * factor).rounded())))
+    }
     static func clampedRect(from start: CGPoint, to end: CGPoint, bounds: CGRect) -> CGRect {
         CGRect(x: min(start.x, end.x), y: min(start.y, end.y), width: abs(start.x - end.x), height: abs(start.y - end.y)).intersection(bounds)
     }
-    func begin(completion: @escaping (Result<Data?, Error>) -> Void) {
+    func begin(completion: @escaping (Result<CGImage?, Error>) -> Void) {
         guard self.completion == nil else { return }
         self.completion = completion; previousApp = NSWorkspace.shared.frontmostApplication
         hidden = NSApp.windows.filter { $0.isVisible }
@@ -53,18 +59,18 @@ import OfflineCore
                 let filter = SCContentFilter(display: display, excludingWindows: content.windows.filter { excluded.contains($0.windowID) })
                 let config = SCStreamConfiguration()
                 config.sourceRect = rect
-                config.width = max(1, Int((rect.width * scale).rounded()))
-                config.height = max(1, Int((rect.height * scale).rounded()))
+                let size = Self.pixelSize(for: rect.size, scale: scale)
+                config.width = size.width
+                config.height = size.height
                 config.showsCursor = false
                 let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
                 try Task.checkCancellation()
-                guard let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { throw CaptureError.unavailable }
-                finish(.success(data))
+                finish(.success(image))
             } catch is CancellationError { finish(.success(nil)) }
             catch { finish(.failure(error)) }
         }
     }
-    private func finish(_ result: Result<Data?, Error>) {
+    private func finish(_ result: Result<CGImage?, Error>) {
         guard !ended else { return }; ended = true
         windows.forEach { $0.close() }; windows = []
         hidden.forEach { $0.orderBack(nil) }; hidden = []

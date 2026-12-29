@@ -12,6 +12,101 @@ private final class MLXPartialProbe: @unchecked Sendable {
 }
 
 final class MacMLXIntegrationTests: XCTestCase {
+    func testFinnishSourceHintIsCountedBeforeGeneration() throws {
+        let text = "Lumi on viisivuotias tyttö."
+        let request = MLXTranslationPlan.request(text, source: .lang_fi, target: .english)
+        XCTAssertTrue(request.prefix.contains("Finnish into English"))
+        XCTAssertEqual(request.text, text)
+        XCTAssertEqual(request.suffix, TranslationModel.index9B.suffix)
+        var prompts: [String] = []
+        _ = try MLXTranslationPlan.prepare(text, source: .lang_fi, target: .english,
+            candidate: nil, smallChunks: true, cancelled: { false }) { prefix, _, _ in
+                if !prefix.isEmpty { prompts.append(prefix) }
+                return 16
+            }
+        XCTAssertEqual(prompts, [request.prefix])
+        for (from, to) in [(SpeechLanguage.lang_fi, SpeechLanguage.russian), (.russian, .english)] {
+            let other = MLXTranslationPlan.request(text, source: from, target: to)
+            XCTAssertEqual(other.prefix, TranslationModel.index9B.prefix(source: from, target: to))
+        }
+    }
+
+    func testStreamingChunkCompletionOnlyFillsMissingOrCorrectedEndings() {
+        let probe = MLXPartialProbe()
+        let first = MLXPartialReporter(completed: "", report: { probe.receive($0) })
+        first.receive("Hello.")
+        first.finish("Hello.")
+        let next = MLXPartialReporter(completed: "Hello.", separator: "\n\n", report: { probe.receive($0) })
+        next.receive("World")
+        next.finish("World!")
+        let silent = MLXPartialReporter(completed: "Hello.\n\nWorld!", report: { probe.receive($0) })
+        silent.finish("Again.")
+        XCTAssertEqual(probe.values, ["Hello.", "Hello.\n\nWorld", "Hello.\n\nWorld!", "Hello.\n\nWorld! Again."])
+    }
+
+    func testStreamingChunkUsesTargetSpacingAndPreservesHardBreaks() {
+        let probe = MLXPartialProbe()
+        let next = MLXPartialReporter(completed: "駅です。", report: { probe.receive($0) })
+        next.receive("次")
+        next.finish("次は上海です。")
+        let paragraph = MLXPartialReporter(completed: "到达了。", separator: "\n\n", report: { probe.receive($0) })
+        paragraph.finish("请下车。")
+        XCTAssertEqual(probe.values, ["駅です。次", "駅です。次は上海です。", "到达了。\n\n请下车。"])
+    }
+
+    func testVoxOverflowRetainsOneLineBreakInStreamAndResult() async throws {
+        guard ProcessInfo.processInfo.environment["KAT_AUTO_ROUTING_INTEGRATION"] == "1" else {
+            throw XCTSkip("Opt-in bundled VoxNexus model")
+        }
+        let engine = VoxTranslationBackend()
+        try await engine.load(modelURL: try XCTUnwrap(CompactPack.bundledVoxURL))
+        // Two equally long records exceed the pinned encoder's token budget.
+        // The middle split falls between the period and a single line break.
+        let source = (1...2).map { line in
+            (1...14).map { "Train \(line)0\($0) leaves the station at 12:45 and arrives in Moscow at 16:30." }
+                .joined(separator: " ")
+        }.joined(separator: "\n")
+        let probe = MLXPartialProbe()
+        let result = try await engine.translateProvisional(text: source, source: .english, target: .chinese,
+            progress: { _ in }, partial: { probe.receive($0) })
+        await engine.unload()
+        XCTAssertGreaterThan(result.fragments, 1)
+        XCTAssertEqual(result.text.filter(\.isNewline).count, 1)
+        XCTAssertEqual(result.text.split(whereSeparator: \.isNewline).count, 2)
+        XCTAssertEqual(probe.values.last, result.text)
+    }
+
+    func testPreflightReusesOnlyUnchangedSourceTokens() throws {
+        for input in ["Hello.", "  Hello.\n"] {
+            var sources: [String] = [], prompts = 0
+            let plan = try MLXTranslationPlan.prepare(input, source: .english, target: .russian,
+                candidate: nil, smallChunks: true, cancelled: { false }) { prefix, text, suffix in
+                    if prefix.isEmpty && suffix.isEmpty { sources.append(text) } else { prompts += 1 }
+                    return prefix.count + text.count + suffix.count
+                }
+            XCTAssertEqual(plan.pieces, [input])
+            XCTAssertEqual(prompts, 1)
+            XCTAssertEqual(sources, input == "Hello." ? [input] : [input, "Hello."])
+        }
+    }
+
+    func testPreflightStopsAtCancellationOrTokenizerFailure() {
+        let input = String(repeating: "Test. ", count: 500)
+        for cancel in [true, false] {
+            var calls = 0
+            XCTAssertThrowsError(try MLXTranslationPlan.prepare(input, source: .english, target: .russian,
+                candidate: nil, smallChunks: false, cancelled: { cancel && calls > 0 }) { _, _, _ in
+                    calls += 1
+                    return cancel ? 2000 : -1
+                }) { error in
+                    if cancel { XCTAssertTrue(error is CancellationError) }
+                    else if case PipelineError.inference = error { }
+                    else { XCTFail("Unexpected preflight error: \(error)") }
+                }
+            XCTAssertEqual(calls, 1)
+        }
+    }
+
     func testGlossaryDefaultOffAndSavedChoice() throws {
         let suite = "kat-glossary-default-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -47,16 +142,17 @@ final class MacMLXIntegrationTests: XCTestCase {
         let count = kat_mlx_count(engine, request.prefix, request.text, request.suffix)
         XCTAssertGreaterThan(count, 0) // Synthetic fixture replaces private input.
         func run(_ text: String, capacity: Int = 65536, precancel: Bool = false, during: Bool = false) -> (Int32, String) {
-            let flag = kat_mlx_flag_create()!
-            defer { kat_mlx_flag_free(flag) }
-            if precancel { kat_mlx_flag_cancel(flag) }
+            let flag = try! MLXTranslationFlag()
+            if precancel { flag.cancel() }
             let timer = DispatchGroup()
             if during {
                 timer.enter()
-                DispatchQueue.global().asyncAfter(deadline: .now()+0.05) { kat_mlx_flag_cancel(flag); timer.leave() }
+                DispatchQueue.global().asyncAfter(deadline: .now()+0.05) { flag.cancel(); timer.leave() }
             }
             var out = [CChar](repeating: 0, count: capacity); var first = -1.0
-            let code = kat_mlx_run(engine, request.prefix, text, request.suffix, flag, &out, out.count, &first)
+            let code = withExtendedLifetime(flag) {
+                kat_mlx_run(engine, request.prefix, text, request.suffix, flag.pointer, &out, out.count, &first)
+            }
             timer.wait()
             if code != 0 { XCTAssertEqual(first, -1) }
             return (code, String(cString: out))
@@ -82,6 +178,8 @@ final class MacMLXIntegrationTests: XCTestCase {
         XCTAssertNotNil(routed.firstTokenSeconds)
         let snapshots = partials.values
         XCTAssertFalse(snapshots.isEmpty, "Default Mac Index 9B must deliver partials through routed MLX")
+        XCTAssertEqual(snapshots.last, routed.text)
+        XCTAssertEqual(snapshots.filter { $0 == routed.text }.count, 1, "Do not repeat the last streamed text at the chunk boundary")
         XCTAssertTrue(snapshots.contains { !$0.isEmpty && $0 != routed.text && routed.text.hasPrefix($0) },
                       "At least one genuine partial must precede the final translation")
         try await Task.sleep(nanoseconds: 100_000_000)
@@ -95,9 +193,18 @@ final class MacMLXIntegrationTests: XCTestCase {
             XCTFail("Cancellation from a partial must abort the request")
         } catch is CancellationError { }
         XCTAssertEqual(cancelledPartials.values.count, 1)
+        do {
+            _ = try await backend.translate(text: request.text, source: .russian, target: .english, progress: { update in
+                if update.completedParts == update.totalParts { backend.cancel() }
+            })
+            XCTFail("Cancellation at the final progress update must not return success")
+        } catch is CancellationError { }
         let afterCancel = try await backend.translate(text: request.text, source: .russian, target: .english)
         XCTAssertEqual(afterCancel.text, clean.1)
         XCTAssertEqual(cancelledPartials.values.count, 1, "Reused engine must not call an old request")
+        await backend.releaseIdleMemory()
+        let afterPressure = try await backend.translate(text: request.text, source: .russian, target: .english)
+        XCTAssertEqual(afterPressure.text, clean.1, "An idle release must preserve the selected model and translation")
         await backend.unload()
         // MLX and the existing Thai speech frontend share the packaged interpreter.
         XCTAssertEqual(ot_wayu_frontend_init(resources.path), 1)

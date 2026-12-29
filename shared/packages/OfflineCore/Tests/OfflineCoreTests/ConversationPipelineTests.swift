@@ -74,6 +74,8 @@ private actor TestMT: TranslationBackend {
     func emitProgress(_ value: TranslationProgress) { progressCallback?(value) }
     var directions: [String] = []
     var loadedModels: [TranslationModel] = []
+    private var failNextLoad = false
+    func rejectNextLoad() { failNextLoad = true }
     var customText: String?
     func setText(_ text: String) { customText = text }
     let calls: Calls
@@ -87,6 +89,7 @@ private actor TestMT: TranslationBackend {
     init(_ calls: Calls) { self.calls = calls }
     func load(modelURL: URL) async throws {
         await calls.add("loadMT")
+        if failNextLoad { failNextLoad = false; throw PipelineError.modelLoad }
         if delayLoading { await withCheckedContinuation { loadingContinuation = $0 } }
     }
     func load(modelURL: URL, model: TranslationModel) async throws { loadedModels.append(model); try await load(modelURL: modelURL) }
@@ -457,6 +460,74 @@ private actor StreamingMT: TranslationBackend {
         let events = await calls.items
         XCTAssertEqual(events, ["unloadASR"])
     }
+    #if os(macOS)
+    func testIndexTextOverlapsPiperLoadWithoutSpeakingUnfinishedText() async throws {
+        for thermal in ["nominal", "serious"] {
+            let calls = Calls(), mt = TestMT(calls), tts = TestTTS(calls)
+            let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: tts, player: TestPlayer(calls))
+            let files = PipelineFiles(asr: nil, translation: URL(fileURLWithPath: "/index"),
+                voices: [.english: URL(fileURLWithPath: "/voices/vits-piper-en_US-lessac-medium")],
+                translationModel: .index9B)
+            await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+            await mt.delay()
+            let run = Task {
+                await pipeline.run(audio: nil, text: "Не добавляйте сахар", source: .russian, target: .english,
+                    speakResult: true, inputMode: "text", thermal: thermal, resultMode: .text)
+            }
+            for _ in 0..<400 {
+                let ready = await mt.waiting
+                let warm = await calls.items.contains("loadTTS:en")
+                if ready && (thermal == "serious" || warm) { break }
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            let waiting = await mt.waiting
+            let before = await calls.items
+            XCTAssertTrue(waiting)
+            XCTAssertEqual(before.contains("loadTTS:en"), thermal == "nominal")
+            XCTAssertFalse(before.contains(where: { $0.hasPrefix("TTS:") }))
+            await mt.resolve()
+            await run.value
+            let after = await calls.items
+            XCTAssertEqual(after.filter { $0 == "loadTTS:en" }.count, 1)
+            XCTAssertEqual(after.filter { $0.hasPrefix("TTS:") }, ["TTS:" + TestMT.result.text])
+            await pipeline.unload()
+        }
+    }
+    #endif
+
+    func testLatePartialCannotSpeakOverFinalPlayback() async throws {
+        let calls = Calls(), mt = TestMT(calls), tts = TestTTS(calls), player = BlockingPlayer()
+        let duplicate = expectation(description: "No further synthesis during final playback")
+        duplicate.isInverted = true
+        await tts.expectSecond(duplicate)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: tts, player: player)
+        await pipeline.prepare(files, memorySaving: false)
+        let run = Task {
+            await pipeline.run(audio: nil, text: "Не добавляйте сахар", source: .russian, target: .english,
+                               speakResult: true, inputMode: "text", thermal: "nominal")
+        }
+        // Keep this generation active after the translation has finished.
+        for _ in 0..<200 where player.continuation == nil && pipeline.error == nil {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        guard player.continuation != nil else {
+            pipeline.cancel()
+            await run.value
+            XCTFail("Final playback never started")
+            return
+        }
+        XCTAssertEqual(pipeline.translatedText, TestMT.result.text)
+        await mt.emitPartial("An outdated sentence. More")
+        await fulfillment(of: [duplicate], timeout: 0.2)
+        player.release()
+        await run.value
+        let spoken = await tts.texts
+        XCTAssertEqual(spoken, [TestMT.result.text])
+        XCTAssertEqual(player.count, 1)
+        XCTAssertNil(pipeline.error)
+        await pipeline.unload()
+    }
+
     func testStreamingRetainsWholeLongSentence() async throws {
         let calls = Calls(), tts = TestTTS(calls)
         let first = "Please confirm that the hotel reservation includes breakfast for every guest and a quiet room with a beautiful view of the city."
@@ -1507,6 +1578,101 @@ private actor StreamingMT: TranslationBackend {
         let afterReplay = try await archive.list()
         XCTAssertEqual(afterReplay, entries, "No duplicate entry on repeated playback")
     }
+    func testTemporaryReplaySeparatesOriginalTranslationAndVoiceWithoutHistory() async throws {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        defer { pipeline.clearTemporarySpeech() }
+        await pipeline.prepare(files, memorySaving: false)
+        await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true)
+        await pipeline.run(audio: nil, text: "текст", source: .russian, speakResult: true, inputMode: "text", thermal: "nominal")
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, speakResult: true, inputMode: "voice", thermal: "nominal")
+        await calls.reset()
+        await pipeline.readAloud("  Hello  ", language: .english, mode: .text, archiveOriginal: true)
+        await pipeline.replay(mode: .text)
+        await pipeline.replay(mode: .voice)
+        let reused = await calls.items
+        XCTAssertEqual(reused, ["playFile", "playFile", "playFile"])
+        pipeline.clearFields(in: .text)
+        await calls.reset()
+        await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true)
+        await pipeline.replay(mode: .voice)
+        let cleared = await calls.items
+        XCTAssertEqual(cleared, ["TTS:Hello", "play", "playFile"])
+        XCTAssertNil(pipeline.error)
+    }
+
+    func testTemporaryReplayDoesNotRelabelArchivedVoiceOrBlockReenabledRecording() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let calls = Calls(), archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls),
+                                            player: TestPlayer(calls), archive: archive)
+        await pipeline.prepare(files, memorySaving: false)
+        await pipeline.run(audio: nil, text: "текст", source: .russian, speakResult: true, inputMode: "text", thermal: "nominal")
+        let archivedID = try XCTUnwrap(pipeline.lastHistoryID)
+        await archive.setRecording(text: true, audio: false)
+        await pipeline.updateVoices(files.voices, modelIDs: [.english: "other-model"])
+        await calls.reset()
+        await pipeline.replay(mode: .text)
+        await pipeline.replay(mode: .text)
+        let temporary = await calls.items
+        XCTAssertEqual(temporary, ["loadTTS:en", "TTS:Do not add sugar", "play", "playFile"])
+        await archive.setRecording(text: true, audio: true)
+        await calls.reset()
+        await pipeline.replay(mode: .text)
+        await pipeline.replay(mode: .text)
+        let recorded = await calls.items
+        XCTAssertEqual(recorded, ["TTS:Do not add sugar", "play", "playFile"])
+        let entries = try await archive.list()
+        XCTAssertEqual(entries.map(\.id), [archivedID])
+        XCTAssertTrue(try XCTUnwrap(entries.first).hasAudio)
+        XCTAssertNil(pipeline.archiveWarning)
+    }
+
+    func testTemporarySpeechRejectsChangedVoiceIncompleteAndMissingFiles() throws {
+        let cache = TextSpeechShareCache()
+        defer { cache.clear() }
+        let voice = URL(fileURLWithPath: "/voice")
+        func file(_ url: URL, language: SpeechLanguage = .english, original: Bool = false) -> URL? {
+            cache.playbackFile(text: "Hello", language: language, original: original, voice: url, voiceModelID: "test")
+        }
+        try cache.begin(text: "Hello", language: .english, original: false, voice: voice, voiceModelID: "test")
+        try cache.append(SpeechPCM(samples: Array(repeating: 0.1, count: 1600), sampleRate: 16_000))
+        XCTAssertNil(file(voice))
+        cache.finish()
+        let saved = try XCTUnwrap(file(voice))
+        XCTAssertNil(file(voice, original: true))
+        XCTAssertNil(file(voice, language: .russian))
+        XCTAssertNil(file(URL(fileURLWithPath: "/new-voice")))
+        try FileManager.default.removeItem(at: saved)
+        XCTAssertNil(file(voice))
+    }
+
+    func testTemporaryReplayCancellationKeepsRecordingAndPlaybackSpeed() async throws {
+        let calls = Calls(), player = BlockingPlayer()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: player)
+        defer { pipeline.clearTemporarySpeech() }
+        await pipeline.prepare(files, memorySaving: false)
+        player.count = 1 // Only block on the subsequent file replay.
+        await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true)
+        pipeline.setPlaybackSpeed(.oneAndHalf)
+        await calls.reset()
+        let work = Task { await pipeline.readAloud("Hello", language: .english, mode: .text, archiveOriginal: true) }
+        for _ in 0..<500 where player.continuation == nil { try await Task.sleep(nanoseconds: 1_000_000) }
+        XCTAssertNotNil(player.continuation)
+        XCTAssertFalse(pipeline.isWaitingForSpeech)
+        XCTAssertEqual(player.rate, 1.5)
+        pipeline.cancel()
+        await work.value
+        let events = await calls.items
+        XCTAssertTrue(events.isEmpty)
+        let file = try XCTUnwrap(player.lastFile)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: file.path))
+        XCTAssertFalse(pipeline.isBusy)
+        pipeline.clearTemporarySpeech()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+    }
+
     func testTextSharingKeepsOriginalAndTranslationAudioWithoutHistory() async throws {
         let calls = Calls()
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
@@ -2465,6 +2631,52 @@ private actor StreamingMT: TranslationBackend {
         let loaded = await mt.loadedModels
         XCTAssertEqual(loaded, [.voxNexus, .index9B, .voxNexus])
         XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.voxNexus.rawValue)
+    }
+
+    func testColdAutomaticTextSkipsOnlyTheSpeculativeLoadInBothWindows() async {
+        let initial = PipelineFiles(asr: nil, translation: URL(fileURLWithPath: "/vox"), voices: [:],
+            translationModel: .voxNexus, translationResolver: { source, target in
+                let model = try XCTUnwrap(VoxNexus.modelForPair(source: source, target: target))
+                return TranslationInstallation(model: model, url: URL(fileURLWithPath: model == .index9B ? "/index" : "/vox"))
+            })
+        for mode in [ConversationMode.text, .quick] {
+            for deferred in [false, true] {
+                let calls = Calls(), mt = TestMT(calls)
+                let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+                await pipeline.prepare(initial, memorySaving: false, resultMode: mode, deferUntilTextDetection: deferred)
+                XCTAssertTrue(pipeline.isReady)
+                let warmup = await mt.loadedModels
+                XCTAssertEqual(warmup, deferred ? [] : [.voxNexus])
+                for text in ["Juna Berliiniin lähtee huomenna klo 07:45.", "Поезд до Москвы отправится завтра в 07:45."] {
+                    await pipeline.run(audio: nil, text: text, source: nil, target: .english, speakResult: false,
+                        inputMode: "text", thermal: "nominal", resultMode: mode)
+                    XCTAssertNil(pipeline.fields(for: mode).error)
+                    XCTAssertTrue(pipeline.fields(for: mode).isCompletedTranslation)
+                }
+                let loaded = await mt.loadedModels
+                XCTAssertEqual(loaded, deferred ? [.index9B, .voxNexus] : [.voxNexus, .index9B, .voxNexus])
+                await pipeline.unload()
+            }
+        }
+    }
+
+    func testColdAutomaticTextReportsLoadFailureAndRetries() async {
+        let calls = Calls(), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let url = URL(fileURLWithPath: "/vox")
+        let initial = PipelineFiles(asr: nil, translation: url, voices: [:], translationModel: .voxNexus,
+            translationResolver: { _, _ in TranslationInstallation(model: .voxNexus, url: url) })
+        await mt.rejectNextLoad()
+        await pipeline.prepare(initial, memorySaving: false, resultMode: .quick, deferUntilTextDetection: true)
+        for attempt in 1...2 {
+            await pipeline.run(audio: nil, text: "Где находится железнодорожный вокзал?", source: nil,
+                target: .english, speakResult: false, inputMode: "text", thermal: "nominal", resultMode: .quick)
+            XCTAssertEqual(pipeline.quickFields.error, attempt == 1 ? PipelineError.modelLoad.localizedDescription : nil)
+            XCTAssertEqual(pipeline.quickFields.isCompletedTranslation, attempt == 2)
+            XCTAssertFalse(pipeline.isBusy)
+        }
+        let loaded = await mt.loadedModels
+        XCTAssertEqual(loaded, [.voxNexus, .voxNexus])
     }
 
     func testAutomaticModelResolvesAfterTextDetectionAndSwitchesBack() async {

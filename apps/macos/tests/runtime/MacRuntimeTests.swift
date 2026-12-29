@@ -35,11 +35,22 @@ final class MacRuntimeTests: XCTestCase {
         }
     }
 
+    func testRecognitionTransferShowsResumeAndVerificationForMultipartDownloads() {
+        let status = MacRecognitionTransfer.status
+        XCTAssertEqual(status([.installed, .paused], false, false), .paused)
+        XCTAssertEqual(status([.installed, .checking], true, false), .verifying)
+        XCTAssertEqual(status([.installed, .installed], true, false), .verifying)
+        XCTAssertEqual(status([.installed, .installed], false, false), .idle)
+        XCTAssertEqual(status([.paused, .downloading], true, false), .active)
+        XCTAssertEqual(status([.downloading], true, true), .managing)
+        XCTAssertEqual(status([], false, false), .idle)
+    }
+
     func testTransferFailureDoesNotExposeSystemDescriptionsOrLocations() {
         let synthetic = "https://example.invalid/private-fixture"
         let error = NSError(domain: NSURLErrorDomain, code: URLError.networkConnectionLost.rawValue,
                             userInfo: [NSLocalizedDescriptionKey: "Raw system error " + synthetic,
-                                       NSURLErrorFailingURLStringErrorKey: synthetic])
+                                       NSURLErrorFailingURLErrorKey: URL(string: synthetic)!])
         let restart = DownloadInterruption.message(error, canResume: false)
         let resume = DownloadInterruption.message(error, canResume: true)
         XCTAssertEqual(restart, L10n.text("Файл скачан не полностью. Попробуйте скачать модель заново."))
@@ -504,6 +515,216 @@ final class MacRuntimeTests: XCTestCase {
         try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         return file
     }
+    private func transferFixture() -> ModelDescriptor {
+        ModelDescriptor(id: "mac-restore-" + UUID().uuidString.lowercased(),
+            title: "Test", remoteURL: URL(string: "https://example.invalid/fixture.bin")!,
+            byteCount: 3, sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
+
+    @MainActor func testIdleCatalogEntryStaysLocalUntilFirstImport() async throws {
+        let model = transferFixture()
+        let item = ModelDownloader(model: model)
+        let fm = FileManager.default
+        let root = item.transferRoot
+        let record = root.appendingPathComponent("transfer.json")
+        let fixture = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: fixture); try? fm.removeItem(at: root) }
+        XCTAssertFalse(item.hasBackgroundSession)
+        XCTAssertFalse(fm.fileExists(atPath: root.path))
+        // Two callers must both see completed restoration.
+        let first = Task { @MainActor in await item.restore(); return item.restored }
+        let second = Task { @MainActor in await item.restore(); return item.restored }
+        let ready = await (first.value, second.value)
+        XCTAssertTrue(ready.0 && ready.1)
+        XCTAssertEqual(item.state.phase, .idle)
+        XCTAssertFalse(item.hasBackgroundSession)
+        XCTAssertFalse(fm.fileExists(atPath: root.path))
+
+        try Data("abc".utf8).write(to: fixture)
+        await item.importFile(fixture)
+        for _ in 0..<500 where item.state.phase == .checking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(item.state.phase, .installed, item.state.error ?? "")
+        XCTAssertNotNil(item.installedURL)
+        XCTAssertTrue(fm.fileExists(atPath: record.path))
+        XCTAssertFalse(item.hasBackgroundSession)
+        XCTAssertGreaterThanOrEqual(getxattr(root.path, ModelDownloader.backupExclusionAttribute, nil, 0, 0, 0), 0)
+
+        // A previously installed model is readable without rewriting transfer.json.
+        let stamp = Date(timeIntervalSince1970: 1_700_000_000)
+        try fm.setAttributes([.modificationDate: stamp], ofItemAtPath: record.path)
+        let reopened = ModelDownloader(model: model)
+        await reopened.restore()
+        XCTAssertEqual(reopened.installedURL, item.installedURL)
+        XCTAssertEqual(reopened.state.phase, .installed)
+        XCTAssertFalse(reopened.hasBackgroundSession)
+        XCTAssertEqual(try fm.attributesOfItem(atPath: record.path)[.modificationDate] as? Date, stamp)
+
+        // Installed assets are discovered independently of download metadata.
+        try fm.removeItem(at: root)
+        let recovered = ModelDownloader(model: model)
+        await recovered.restore()
+        XCTAssertEqual(recovered.installedURL, item.installedURL)
+        XCTAssertEqual(recovered.state.phase, .installed)
+        XCTAssertFalse(recovered.hasBackgroundSession)
+        XCTAssertTrue(fm.fileExists(atPath: record.path))
+        await recovered.remove()
+        XCTAssertNil(recovered.installedURL)
+        let idle = ModelDownloader(model: model)
+        await idle.restore()
+        XCTAssertEqual(idle.state.phase, .idle)
+        XCTAssertEqual(idle.state.generation, recovered.state.generation)
+        XCTAssertFalse(idle.hasBackgroundSession)
+    }
+
+    @MainActor func testInterruptedMacDownloadReattachesAndKeepsResumeData() async throws {
+        let model = transferFixture()
+        let fm = FileManager.default
+        let root = ModelDownloader.root.appendingPathComponent("Downloads/" + model.id)
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        var state = TransferState(expectedBytes: model.byteCount)
+        state.start()
+        let record = root.appendingPathComponent("transfer.json")
+        let transfer: [String: Any] = [
+            "state": try JSONSerialization.jsonObject(with: JSONEncoder().encode(state)),
+            "taskID": 23, "allowCellular": false
+        ]
+        try JSONSerialization.data(withJSONObject: transfer).write(to: record)
+        let resume = root.appendingPathComponent("resume.data")
+        let bytes = Data("resume fixture".utf8)
+        try bytes.write(to: resume)
+        let item = ModelDownloader(model: model)
+        XCTAssertTrue(item.hasBackgroundSession)
+        await item.restore()
+        XCTAssertEqual(item.state.phase, .paused)
+        XCTAssertEqual(item.state.generation, state.generation)
+        XCTAssertEqual(try Data(contentsOf: resume), bytes)
+        let paused = ModelDownloader(model: model)
+        await paused.restore()
+        XCTAssertEqual(paused.state.phase, .paused)
+        XCTAssertFalse(paused.hasBackgroundSession)
+        XCTAssertEqual(try Data(contentsOf: resume), bytes)
+    }
+
+    @MainActor func testIndexDownloadCallbacksReuseVerifiedPackageAndRepairChanges() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = PackageStore(root: root.appendingPathComponent("Packages"))
+        let file = PackageFile(path: "weights", byteCount: 3,
+            sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        let package = ModelPackage(id: "test-index", archiveRoot: "test-index", files: [file])
+        let source = root.appendingPathComponent("part.bin")
+        let files = [file.path: source]
+        let bytes = Data("abc".utf8)
+        try bytes.write(to: source)
+        let first = try await MacIndexPackage.resolveInstallation(in: store, package: package, files: files)
+        XCTAssertTrue(first.didInstall)
+        let installed = first.directory.appendingPathComponent(file.path)
+        let repeated = try await MacIndexPackage.resolveInstallation(in: store, package: package, files: files)
+        XCTAssertFalse(repeated.didInstall)
+        XCTAssertEqual(repeated.directory, first.directory)
+        try Data("xyz".utf8).write(to: installed, options: .atomic)
+        let repaired = try await MacIndexPackage.resolveInstallation(in: store, package: package, files: files)
+        XCTAssertTrue(repaired.didInstall)
+        XCTAssertEqual(try Data(contentsOf: installed), bytes)
+    }
+
+    @MainActor func testFirstAutomaticRouteSurvivesRelaunchWithoutOverridingManualSelection() throws {
+        let suite = "kat.auto.route." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        typealias Catalog = PackageDownloadCoordinator
+        XCTAssertTrue(Catalog.automaticTranslationEnabled(in: defaults))
+        Catalog.persistTranslation(.voxNexus, automatic: true, in: defaults)
+        XCTAssertTrue(Catalog.automaticTranslationEnabled(in: defaults))
+        XCTAssertEqual(defaults.string(forKey: "selectedTranslationModel"), TranslationModel.voxNexus.rawValue)
+        Catalog.persistTranslation(.index9B, automatic: true, in: defaults)
+        XCTAssertTrue(Catalog.automaticTranslationEnabled(in: defaults))
+        defaults.set(false, forKey: AutoTranslation.preferenceKey)
+        Catalog.persistTranslation(.index9B, automatic: false, in: defaults)
+        XCTAssertFalse(Catalog.automaticTranslationEnabled(in: defaults))
+        defaults.removeObject(forKey: AutoTranslation.preferenceKey)
+        XCTAssertFalse(Catalog.automaticTranslationEnabled(in: defaults), "Keep explicit selections from older versions")
+    }
+
+    @MainActor func testAutoRoutingPublishesOnlyWhenModelChanges() throws {
+        let packages = PackageDownloadCoordinator.shared
+        let defaults = UserDefaults.standard
+        let oldAuto = packages.autoTranslation
+        let oldSelection = packages.selectedTranslation
+        let oldKeys = ["selectedTranslationModel", AutoTranslation.preferenceKey].map { ($0, defaults.object(forKey: $0)) }
+        defer {
+            packages.selectTranslation(oldSelection)
+            packages.setAutoTranslation(oldAuto)
+            for (name, value) in oldKeys { defaults.set(value, forKey: name) }
+        }
+        packages.setAutoTranslation(true)
+        packages.selectTranslation(.index9B)
+        let bundled = try XCTUnwrap(CompactPack.bundledVoxURL)
+        XCTAssertEqual(bundled, Bundle.main.url(forResource: VoxNexus.filename, withExtension: nil))
+        let resolver = try XCTUnwrap(packages.translationResolver)
+        let quick = try XCTUnwrap(packages.translationResolver(selectingModel: false))
+        var updates: [TranslationModel] = []
+        let observer = packages.$selectedTranslation.dropFirst().sink { updates.append($0) }
+        defer { observer.cancel() }
+        XCTAssertEqual(try quick(.english, .russian).model, .voxNexus)
+        XCTAssertTrue(updates.isEmpty)
+        XCTAssertEqual(try resolver(.english, .russian).model, .voxNexus)
+        XCTAssertEqual(try resolver(.russian, .english).model, .voxNexus)
+        XCTAssertEqual(updates, [.voxNexus])
+    }
+
+    @MainActor func testDraftLanguageSkipsManualInputAndCancelsSupersededWork() async throws {
+        let automatic = LanguageSelection(automaticRequested: true)
+        XCTAssertNil(MacDraftLanguageRequest("", languages: automatic))
+        XCTAssertNil(MacDraftLanguageRequest("Hello", languages: LanguageSelection()))
+        let stale = try XCTUnwrap(MacDraftLanguageRequest("Hello", languages: automatic))
+        let task = Task { try await stale.detect() }
+        task.cancel()
+        do {
+            _ = try await task.value
+            XCTFail("Cancelled detection must not assign a language")
+        } catch is CancellationError {}
+        let draft = "[20:14, 29.12.2026] Привет! https://example.com/next"
+        let request = try XCTUnwrap(MacDraftLanguageRequest(draft, languages: automatic))
+        let language = try await request.detect()
+        XCTAssertEqual(language, .russian)
+        XCTAssertEqual(request.text, draft)
+        let pair = try XCTUnwrap(MacDraftLanguageRequest("Bonjour", languages: LanguageSelection(twoWay: true)))
+        let outsidePair = try await pair.detect()
+        XCTAssertNil(outsidePair)
+        XCTAssertNotEqual(request, MacDraftLanguageRequest(draft, languages: LanguageSelection(twoWay: true)))
+    }
+
+    @MainActor func testEditedDraftDropsStaleTranslationAndKeepsVoiceResult() async throws {
+        let pipeline = ConversationPipeline(asr: VoiceCardTestASR(), translator: VoiceCardTestMT(),
+            speech: VoiceCardTestSpeech(), player: VoiceCardTestPlayer())
+        let url = FileManager.default.temporaryDirectory
+        await pipeline.prepare(PipelineFiles(asr: url, translation: url, voices: [:], translationModel: .index9B),
+            memorySaving: false)
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: .english,
+            speakResult: false, inputMode: "fixture", thermal: "nominal")
+        let voice = pipeline.voiceFields.translatedText
+        XCTAssertFalse(voice.isEmpty)
+        await pipeline.run(audio: nil, text: "Ваш номер готов", source: .russian, target: .english,
+            speakResult: false, inputMode: "fixture", thermal: "nominal")
+        XCTAssertTrue(pipeline.textFields.isCompletedTranslation)
+        pipeline.invalidateEditedMacText(" Ваш номер готов ")
+        XCTAssertFalse(pipeline.textFields.displayedTranslation.isEmpty)
+        pipeline.invalidateEditedMacText("Ваш номер ещё не готов")
+        XCTAssertTrue(pipeline.textFields.displayedTranslation.isEmpty)
+        XCTAssertNil(pipeline.textFields.resolvedTarget)
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .voice)
+        await pipeline.run(audio: nil, text: "12345", source: nil, target: .english,
+            speakResult: false, inputMode: "fixture", thermal: "nominal")
+        XCTAssertNotNil(pipeline.textFields.error)
+        pipeline.invalidateEditedMacText("Доброе утро!")
+        XCTAssertNil(pipeline.textFields.error)
+        XCTAssertEqual(pipeline.voiceFields.translatedText, voice)
+        await pipeline.unload()
+    }
+
     @MainActor func testAutomaticDetectedTextSwitchesRealVoxAndIndexModels() async throws {
         guard ProcessInfo.processInfo.environment["KAT_AUTO_ROUTING_INTEGRATION"] == "1" else { throw XCTSkip("Opt-in installed VoxNexus and Index models") }
         let packages = PackageDownloadCoordinator.shared
@@ -517,7 +738,7 @@ final class MacRuntimeTests: XCTestCase {
                 let model = try XCTUnwrap(AutoTranslation.resolve(source: source, target: target, strongDevice: false,
                     installed: { [.voxNexus, .index9B].contains($0) }))
                 return TranslationInstallation(model: model, url: model == .voxNexus ? vox : index)
-            }), memorySaving: false)
+            }), memorySaving: false, resultMode: .text, deferUntilTextDetection: true)
         XCTAssertTrue(pipeline.isReady, pipeline.error ?? "Preparation failed")
         for (text, language, expectedModel) in [
             ("Juna Berliiniin lähtee huomenna klo 07:45.", SpeechLanguage.lang_fi, TranslationModel.index9B),
@@ -531,8 +752,63 @@ final class MacRuntimeTests: XCTestCase {
             XCTAssertTrue(pipeline.translatedText.contains("07:45") || pipeline.translatedText.contains("7:45"), pipeline.translatedText)
             print("AUTO_REAL_MODEL", expectedModel.rawValue, pipeline.translatedText)
         }
+        for (text, expected) in [("Juna on tyttäreni nimi.", "Juna"),
+                                 ("Lumi peittää tiet ja pellot.", "snow"),
+                                 ("Kuusi kasvaa pihalla.", "spruce")] {
+            await pipeline.run(audio: nil, text: text, source: .lang_fi, target: .english,
+                speakResult: false, inputMode: "test", thermal: "nominal")
+            XCTAssertNil(pipeline.error)
+            XCTAssertTrue(pipeline.translatedText.localizedCaseInsensitiveContains(expected), pipeline.translatedText)
+        }
         await pipeline.unload()
     }
+    /// Two known synthetic speech fixtures. No physical input or playback.
+    @MainActor func testWhisperSegmentedRussianNumbersAndFinalPhrase() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["KAT_SEGMENTED_ASR"] == "1", let path = env["KAT_ASR_FIXTURES"] else {
+            throw XCTSkip("Opt-in numbers-ru.aiff and short.aiff fixtures")
+        }
+        let packages = PackageDownloadCoordinator.shared
+        await packages.restore()
+        let asr = RoutedASRBackend()
+        try await asr.load(modelURL: try XCTUnwrap(packages.whisper.installedURL))
+        func read(_ name: String) throws -> [Float] {
+            let file = try AVAudioFile(forReading: URL(fileURLWithPath: path).appendingPathComponent(name))
+            let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)))
+            try file.read(into: buffer)
+            let normalizer = AudioNormalizer()
+            return try normalizer.convert(buffer) + normalizer.finish()
+        }
+        let numbers = try read("numbers-ru.aiff")
+        let tail = try read("short.aiff")
+        let rate = 16_000
+        XCTAssertTrue((23 * rate...24 * rate).contains(numbers.count))
+        guard numbers.count <= 24 * rate else { await asr.unload(); return }
+        let padded = numbers + Array(repeating: Float(0), count: 24 * rate - numbers.count)
+        for audio in [padded, padded + tail] {
+            var sizes: [Int] = []
+            let worker = RecordingPreviewCoordinator(source: .russian, target: .english, snapshot: { range in
+                XCTAssertLessThanOrEqual(range.count, DictationSegmenter.lookaheadSamples)
+                return CapturedAudio(samples: Array(audio[range]))
+            }, recognize: { pcm, _ in
+                sizes.append(pcm.samples.count)
+                return try await asr.transcribe(pcm, language: .russian)
+            }, translate: { text, _, _ in
+                TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)
+            }, prepareSpeech: nil, publish: { _ in }, segmentMinimum: 12)
+            let result = await worker.finish(end: audio.count)
+            XCTAssertEqual(result.committedSamples, audio.count)
+            XCTAssertEqual(sizes.reduce(0,+), audio.count)
+            let text = result.sourceText.lowercased()
+            print("SEGMENTED_WHISPER", sizes, text)
+            for term in ["отел", "октябр", "завтрак", "сдач"] {
+                XCTAssertTrue(text.contains(term), text)
+            }
+            if audio.count > padded.count { XCTAssertTrue(text.contains("сахар"), text) }
+        }
+        await asr.unload()
+    }
+
     @MainActor func testNativeBackendsWithExistingModels() async throws {
         var report: [String: Any] = [:]
         let packages = PackageDownloadCoordinator.shared
@@ -680,7 +956,9 @@ final class MacRuntimeTests: XCTestCase {
         let copy = await history.imageURL(entry.id)
         let file = try XCTUnwrap(copy)
         defer { try? FileManager.default.removeItem(at: file) }
-        XCTAssertNotNil(NSImage(contentsOf: file))
+        let stored = try XCTUnwrap(NSBitmapImageRep(data: Data(contentsOf: file)))
+        XCTAssertEqual(stored.pixelsWide, Int(preview.size.width))
+        XCTAssertEqual(stored.pixelsHigh, Int(preview.size.height))
         let host = NSHostingView(rootView: HistoryView(history: history).preferredColorScheme(.dark))
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 960, height: 850), styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false; window.contentView = host; window.makeKeyAndOrderFront(nil)
@@ -795,6 +1073,65 @@ final class MacRuntimeTests: XCTestCase {
         XCTAssertFalse(model.translation.ready)
     }
 
+    @MainActor func testSelectionKeepsOriginalLineEndingsAndIndentation() {
+        let plain = "Title\r\n\tItem one  Item two\n    Item three"
+        let variants: [[String]] = [[], [plain], ["Unrelated\n\nparagraph"], ["Title\nItem one Item two\nItem three"]]
+        for candidates in variants {
+            XCTAssertEqual(MacSelectionPayload.best(plain: plain, candidates: candidates), plain)
+        }
+        XCTAssertEqual(MacSelectionPayload.best(plain: nil, candidates: ["  ", plain]), plain)
+        let rich = "Title\nItem one\n\nItem two\nItem three"
+        XCTAssertEqual(MacSelectionPayload.best(plain: plain, candidates: [rich]),
+                       "Title\r\n\tItem one\r\n\r\nItem two\n    Item three")
+        XCTAssertEqual(MacSelectionPayload.best(plain: "A\r\n\tB", candidates: ["A\n\nB"]), "A\r\n\r\n\tB")
+    }
+
+    @MainActor func testHTMLSelectionPreservesRepeatedLineBreaksAcrossBlocks() {
+        let breaks = String(repeating: "<br>", count: 4096)
+        let html = "<p>A\(breaks)</p><p>B</p><p>C</p>"
+        XCTAssertEqual(MacSelectionPayload.htmlText(Data(html.utf8)),
+                       "A" + String(repeating: "\n", count: 4096) + "B\n\nC")
+    }
+
+    @MainActor func testMessengerHandoffExpiresWholeTransfersByExportDate() throws {
+        let manager = FileManager.default
+        let folder = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let root = folder.appendingPathComponent("KatShare", isDirectory: true)
+        try manager.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? manager.removeItem(at: folder) }
+        let source = folder.appendingPathComponent("recording.m4a")
+        let unrelated = root.appendingPathComponent("other.txt")
+        let bytes = Data([1, 2, 3])
+        let old = Date().addingTimeInterval(-172_800)
+        for file in [source, unrelated] {
+            try bytes.write(to: file)
+            try manager.setAttributes([.modificationDate: old], ofItemAtPath: file.path)
+        }
+        let first = try MacShareHandoff.attachments(file: source, text: "Перевод", in: root)
+        let second = try MacShareHandoff.attachments(file: source, text: "", in: root)
+        XCTAssertEqual(first.count, 2)
+        XCTAssertEqual(second.count, 1)
+        let audio = try XCTUnwrap(first.first)
+        XCTAssertEqual(try Data(contentsOf: audio), bytes)
+        XCTAssertEqual(try String(contentsOf: XCTUnwrap(first.last), encoding: .utf8), "Перевод")
+        try manager.setAttributes([.modificationDate: old], ofItemAtPath: audio.deletingLastPathComponent().path)
+        let missing = folder.appendingPathComponent("missing.m4a")
+        XCTAssertThrowsError(try MacShareHandoff.attachments(file: missing, text: "unused", in: root))
+        for file in first { XCTAssertFalse(manager.fileExists(atPath: file.path)) }
+        for file in [source, unrelated] + second { XCTAssertEqual(try Data(contentsOf: file), bytes) }
+        XCTAssertEqual(try manager.contentsOfDirectory(atPath: root.path).count, 2)
+    }
+
+    @MainActor func testMessengerLinksAvoidOversizedAndBotQueries() {
+        let limit = String(repeating: "🙂", count: 2000)
+        for messenger in MacMessenger.allCases {
+            XCTAssertNotNil(messenger.textURL(limit))
+            XCTAssertNil(messenger.textURL(limit + "x"))
+        }
+        XCTAssertNil(MacMessenger.telegram.textURL(" \n @example"))
+        XCTAssertNotNil(MacMessenger.whatsapp.textURL(" \n @example"))
+    }
+
     @MainActor func testMessengerLinksPreserveText() throws {
         let text = "Привет & 23:30 + 15% #ok\nSecond line?"
         for messenger in MacMessenger.allCases {
@@ -834,6 +1171,52 @@ final class MacRuntimeTests: XCTestCase {
         for (hint, destination) in routes {
             XCTAssertEqual(SettingsPage.initialPath(page: .history, focus: hint), [.models, destination])
         }
+    }
+
+    @MainActor func testHistoryRefreshPublishesOnlyChangedRows() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let suite = "history-refresh-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = TranslationHistory(root: root)
+        let model = HistoryModel(store: store, defaults: defaults, temporary: root.appendingPathComponent("exports"))
+        var updates = 0
+        let subscription = model.objectWillChange.sink { updates += 1 }
+        defer { subscription.cancel() }
+        _ = try await store.save(original: "one", translation: "один", source: .english)
+        await model.refresh()
+        XCTAssertEqual(updates, 1)
+        await model.refresh()
+        XCTAssertEqual(updates, 1)
+        let first = try XCTUnwrap(model.entries.first)
+        await model.remove(first)
+        XCTAssertTrue(model.entries.isEmpty)
+        XCTAssertEqual(updates, 2)
+    }
+
+    @MainActor func testHistoryPlaybackIgnoresSupersededCopyAndDeletesFailedExports() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let model = HistoryModel(store: TranslationHistory(root: root), temporary: root.appendingPathComponent("exports"))
+        let entry = HistoryEntry(id: UUID(), createdAt: Date(), source: .english, text: nil, hasAudio: true)
+        await model.play(entry) {
+            model.stopPlayback()
+            throw HistoryError.missing
+        }
+        XCTAssertNil(model.error)
+        XCTAssertNil(model.playingID)
+        let export = root.appendingPathComponent("invalid.m4a")
+        try Data([0, 1]).write(to: export)
+        await model.play(entry) { model.stopPlayback(); return export }
+        XCTAssertNil(model.error)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: export.path))
+        try Data([0, 1]).write(to: export)
+        await model.play(entry) { export }
+        XCTAssertNotNil(model.error)
+        XCTAssertNil(model.playingID)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: export.path))
     }
 
     @MainActor func testHistoryPreviewsPreserveFullPairOnReopen() async throws {

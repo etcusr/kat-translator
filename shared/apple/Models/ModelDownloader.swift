@@ -61,6 +61,9 @@ enum CompactPack: String {
     // Only the signed runtime and notices are immutable. ODR and downloaded
     // model files still have their readiness checked separately on every use.
     static let voxAvailable = available && VoxNexus.binary != nil && terms != nil
+    #if os(macOS)
+    static let bundledVoxURL = CompactPack.vox.bundledURL?.absoluteURL
+    #endif
     static let terms: String? = {
         var documents = [String]()
         for name in ["NOTICE", "LICENSE", "GEMMA_TERMS", "ENGINE", "JSON"] {
@@ -108,8 +111,10 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     private var verificationGeneration: Int?
     private var storedTaskID: Int?
     private var lastPersist = Date.distantPast
-    private var session: URLSession!
-    private var restoreStarted = false
+    private var connectedSession: URLSession?
+    var hasBackgroundSession: Bool { connectedSession != nil }
+    private var folderPrepared = false
+    private var restoreJob: Task<Void, Never>?
     private var recordURL: URL { transferRoot.appendingPathComponent("transfer.json") }
     private var resumeURL: URL { transferRoot.appendingPathComponent("resume.data") }
     private struct Record: Codable {
@@ -126,24 +131,61 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         store = ModelStore(root: Self.root.appendingPathComponent("Models", isDirectory: true), onUncachedVerification: ModelVerificationStatus.changed)
         super.init()
         state = TransferState(expectedBytes: model.byteCount)
-        do {
-            try Self.prepareTransferRoot(transferRoot, dataRoot: Self.root)
-            if let data = try? Data(contentsOf: recordURL), let record = try? JSONDecoder().decode(Record.self, from: data) {
-                state = record.state; storedTaskID = record.taskID; taskAllowsCellular = record.taskAllowsCellular
-                automaticWiFiOnly = record.automaticWiFiOnly ?? false
-            }
-        } catch { state.fail(error.localizedDescription, generation: state.generation) }
+        // Preserve the history backup migration and any previous transfer. On
+        // Mac, catalog entries the user never requested have no transfer folder.
+        #if os(macOS)
+        let inspectTransfer = model.transferStorageKey == nil || FileManager.default.fileExists(atPath: transferRoot.path)
+        #else
+        let inspectTransfer = true
+        #endif
+        #if os(macOS)
+        var decodedRecord = false
+        #endif
+        if inspectTransfer {
+            do {
+                try prepareFolder()
+                if let data = try? Data(contentsOf: recordURL), let record = try? JSONDecoder().decode(Record.self, from: data) {
+                    state = record.state; storedTaskID = record.taskID; taskAllowsCellular = record.taskAllowsCellular
+                    automaticWiFiOnly = record.automaticWiFiOnly ?? false
+                    #if os(macOS)
+                    decodedRecord = true
+                    #endif
+                }
+            } catch { state.fail(error.localizedDescription, generation: state.generation) }
+        }
         allowCellular = DownloadAccessSettings.shared.allowCellular
         cellularObserver = DownloadAccessSettings.shared.$allowCellular.dropFirst().sink { [weak self] value in self?.allowCellular = value }
+        #if os(macOS)
+        // Reattach a live task before restoring staged files. A previously
+        // created folder with a missing or invalid record may have orphan tasks.
+        if storedTaskID != nil || state.phase == .downloading || state.phase == .checking ||
+            (inspectTransfer && !decodedRecord && (model.transferStorageKey != nil ||
+                FileManager.default.fileExists(atPath: recordURL.path))) {
+            _ = session
+        }
+        #else
+        _ = session
+        #endif
+    }
+    private func prepareFolder() throws {
+        guard !folderPrepared else { return }
+        try Self.prepareTransferRoot(transferRoot, dataRoot: Self.root)
+        folderPrepared = true
+    }
+    private var session: URLSession {
+        if let connectedSession { return connectedSession }
         let config = URLSessionConfiguration.background(withIdentifier: identifier)
         config.sessionSendsLaunchEvents = true
         config.isDiscretionary = false
         config.waitsForConnectivity = true
         config.timeoutIntervalForResource = 7 * 24 * 3600
-        session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
+        let created = URLSession(configuration: config, delegate: self, delegateQueue: nil)
+        connectedSession = created
+        return created
     }
     private func persist() {
         do {
+            try prepareFolder()
             try JSONEncoder().encode(Record(state: state, taskID: storedTaskID, allowCellular: allowCellular, taskAllowsCellular: taskAllowsCellular, automaticWiFiOnly: automaticWiFiOnly))
                 .write(to: recordURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } catch {
@@ -178,34 +220,57 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         }
     }
     func restore() async {
-        guard !restoreStarted else { return }; restoreStarted = true
-        let tasks = await session.allTasks
+        if let restoreJob { await restoreJob.value; return }
+        guard !restored else { return }
+        let job = Task { await restoreTransfer() }
+        restoreJob = job
+        await job.value
+        restoreJob = nil
+    }
+    private func restoreTransfer() async {
+        let tasks = await connectedSession?.allTasks ?? []
         for task in tasks {
             if task.taskIdentifier == storedTaskID, Int(task.taskDescription ?? "") == state.generation,
                state.phase == .downloading, let download = task as? URLSessionDownloadTask {
                 currentTask = download; download.resume()
             } else { task.cancel() }
         }
-        removeOrphanedStaging()
+        if folderPrepared { removeOrphanedStaging() }
         // Delegate delivery can begin verification while allTasks is suspended.
         if verificationGeneration == state.generation { restored = true; return }
         if currentTask != nil { restored = true; return }
         let staged = self.stagingURL(generation: state.generation)
-        if FileManager.default.fileExists(atPath: staged.path), [.checking, .downloading].contains(state.phase) {
+        if [.checking, .downloading].contains(state.phase), FileManager.default.fileExists(atPath: staged.path) {
             state.phase = .checking; restored = true
             verify(staged, generation: state.generation); return
         }
+        // Installed files can be imported without a transfer record. Always
+        // validate the receipt, even when there was no network session.
+        #if os(macOS)
+        let previous = state
+        let orphanID = storedTaskID
+        storedTaskID = nil
+        #endif
         isManaging = true
         do {
-            installedURL = try await store.installedURL(for: model)
-            if installedURL != nil { state.phase = .installed; state.error = nil }
-            else if [.downloading, .checking, .installed].contains(state.phase) {
+            let installed = try await store.installedURL(for: model)
+            if installedURL != installed { installedURL = installed }
+            if installed != nil {
+                if state.phase != .installed { state.phase = .installed }
+                if state.error != nil { state.error = nil }
+            } else if [.downloading, .checking, .installed].contains(state.phase) {
                 state.phase = FileManager.default.fileExists(atPath: resumeURL.path) ? .paused : .restartRequired
             }
         } catch { state.fail(error.localizedDescription, generation: state.generation) }
-        isManaging = false; restored = true; persist()
+        isManaging = false; restored = true
+        #if os(macOS)
+        // Do not create an empty transfer record or rewrite an unchanged one.
+        if previous.phase == state.phase, previous.error == state.error, orphanID == nil { return }
+        #endif
+        persist()
     }
     private func checkSpace() throws {
+        try prepareFolder()
         let available = try transferRoot.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
             .volumeAvailableCapacityForImportantUsage
         let required = model.byteCount * 2 + 256 * 1024 * 1024

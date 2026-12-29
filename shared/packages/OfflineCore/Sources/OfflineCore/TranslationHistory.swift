@@ -1,6 +1,7 @@
 import Foundation
 import AVFoundation
 import ImageIO
+import Darwin
 
 public struct HistoryPolicy: Codable, Sendable, Equatable {
     public var textCount: Int, audioCount: Int, textDays: Int, audioDays: Int
@@ -61,9 +62,17 @@ public actor TranslationHistory: TranslationArchive {
     // A refresh while the voice model is loading must not discard the
     // current audio-only turn. The first PCM fragment takes over via drafts.
     private var awaitingAudio: UUID?
+    // Listening to the original first must not invalidate the pending
+    // translation. Keep just the latest unsynthesized item of each kind.
+    private var awaitingOriginal: UUID?
+    private func clearPending(_ id: UUID) {
+        if awaitingAudio == id { awaitingAudio = nil }
+        if awaitingOriginal == id { awaitingOriginal = nil }
+    }
     private var policy = HistoryPolicy()
     private var recordText = true
     private var recordAudio = true
+    var recordsAudio: Bool { recordAudio }
     private var recordImages = true
     private var drafts: [UUID: AVAudioFile] = [:]
     public init(root: URL) { self.root = root; indexWriter = nil }
@@ -80,6 +89,31 @@ public actor TranslationHistory: TranslationArchive {
             .first { FileManager.default.fileExists(atPath: $0.path) } ?? root.appendingPathComponent(id.uuidString + ".png")
     }
     private func draftURL(_ id: UUID) -> URL { root.appendingPathComponent(id.uuidString + ".partial.m4a") }
+    /// Only Kat's UUID-named media and its own unfinished AAC files are disposable.
+    private static func mediaID(_ url: URL) -> UUID? {
+        let type = url.pathExtension
+        guard type == "m4a" || imageExtensions.contains(type) else { return nil }
+        var name = url.deletingPathExtension().lastPathComponent
+        if type == "m4a", name.hasSuffix(".partial") { name.removeLast(8) }
+        guard let id = UUID(uuidString: name), name == id.uuidString,
+              (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { return nil }
+        return id
+    }
+    private func removeMedia(_ url: URL) {
+        guard Self.mediaID(url) != nil else { return }
+        try? FileManager.default.removeItem(at: url)
+    }
+    private static func isRecoveryItem(_ url: URL) -> Bool {
+        let name = url.lastPathComponent
+        let stamp: Substring
+        if name.hasPrefix("Recovered-"), url.hasDirectoryPath {
+            stamp = name.dropFirst("Recovered-".count)
+        } else if name.hasPrefix("history.unreadable-"), name.hasSuffix(".json"), !url.hasDirectoryPath {
+            stamp = name.dropFirst("history.unreadable-".count).dropLast(5)
+        } else { return false }
+        let parts = stamp.split(separator: "-", omittingEmptySubsequences: false)
+        return parts.count == 2 && Int(parts[0]) != nil && parts[1].count == 8 && parts[1].allSatisfy(\.isHexDigit)
+    }
     private func load() throws {
         guard !loaded else { return }
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -104,22 +138,25 @@ public actor TranslationHistory: TranslationArchive {
             try FileManager.default.createDirectory(at: recovery, withIntermediateDirectories: true)
             try FileManager.default.moveItem(at: url, to: recovery.appendingPathComponent(url.lastPathComponent))
         }
-        let owned = Set(entries.filter(\.hasAudio).map { $0.id.uuidString + ".m4a" })
-        for url in try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) {
-            if url.pathExtension == "m4a", !owned.contains(url.lastPathComponent) { try discard(url) }
-        }
-        let ownedImages = Set(entries.filter(\.hasImage).map { $0.id.uuidString })
-        for url in try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
-            where Self.imageExtensions.contains(url.pathExtension) && UUID(uuidString: url.deletingPathExtension().lastPathComponent) != nil
-                && !ownedImages.contains(url.deletingPathExtension().lastPathComponent) {
-            try discard(url)
+        let ownedAudio = Set(entries.lazy.filter(\.hasAudio).map(\.id))
+        let ownedImages = Set(entries.lazy.filter(\.hasImage).map(\.id))
+        var foundAudio = Set<UUID>(), foundImages = Set<UUID>()
+        for url in try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: [.isRegularFileKey]) {
+            guard let id = Self.mediaID(url) else { continue }
+            if url.pathExtension == "m4a" {
+                if ownedAudio.contains(id), url.lastPathComponent == id.uuidString + ".m4a" { foundAudio.insert(id) }
+                else { try discard(url) }
+            } else if ownedImages.contains(id) { foundImages.insert(id) }
+            else { try discard(url) }
         }
         needsIndexRepair = recovery != nil
-        for i in entries.indices where entries[i].hasImage && !FileManager.default.fileExists(atPath: imageURL(entries[i].id).path) {
-            entries[i].hasImage = false; needsIndexRepair = true
-        }
-        for i in entries.indices where entries[i].hasAudio && !FileManager.default.fileExists(atPath: audioURL(entries[i].id).path) {
-            entries[i].hasAudio = false; needsIndexRepair = true
+        for i in entries.indices {
+            if entries[i].hasImage && !foundImages.contains(entries[i].id) {
+                entries[i].hasImage = false; needsIndexRepair = true
+            }
+            if entries[i].hasAudio && !foundAudio.contains(entries[i].id) {
+                entries[i].hasAudio = false; needsIndexRepair = true
+            }
         }
         entries.sort { $0.createdAt > $1.createdAt }
         loaded = true
@@ -149,6 +186,7 @@ public actor TranslationHistory: TranslationArchive {
         recordText = text; recordAudio = audio; recordImages = images
         if !audio {
             if let awaitingAudio { abortAudio(awaitingAudio) }
+            if let awaitingOriginal { abortAudio(awaitingOriginal) }
             for id in Array(drafts.keys) { abortAudio(id) }
         }
     }
@@ -156,6 +194,23 @@ public actor TranslationHistory: TranslationArchive {
         try load()
         return entries.filter { ($0.text != nil || $0.hasAudio || $0.hasImage) && (!$0.isOriginalAudio || $0.hasAudio) }
     }
+    #if os(macOS)
+    /// Compress the frozen Mac overlay on the store actor. This keeps PNG
+    /// encoding off the UI thread and ordered with clear and retention.
+    public func saveRenderedImage(_ image: CGImage?, original: String, translation: String,
+                                  source: SpeechLanguage, target: SpeechLanguage) throws {
+        var png: Data?
+        if recordImages, let image {
+            let buffer = NSMutableData()
+            if let destination = CGImageDestinationCreateWithData(buffer, "public.png" as CFString, 1, nil) {
+                CGImageDestinationAddImage(destination, image, nil)
+                if CGImageDestinationFinalize(destination) { png = buffer as Data }
+            }
+        }
+        _ = try saveImage(png, original: original, translation: translation, source: source, target: target)
+        if recordImages && image != nil && png == nil { throw CocoaError(.fileWriteUnknown) }
+    }
+    #endif
     /// Commit a translated image and/or text. A text-only result needs no rendered data.
     /// Honor the latest recording setting; never mark an absent image as saved.
     public func saveImage(_ png: Data?, original: String, translation: String, source: SpeechLanguage, target: SpeechLanguage) throws -> UUID? {
@@ -185,7 +240,7 @@ public actor TranslationHistory: TranslationArchive {
     public func imageData(_ id: UUID) throws -> Data {
         try load()
         guard entries.contains(where: { $0.id == id && $0.hasImage }) else { throw HistoryError.missing }
-        return try Data(contentsOf: imageURL(id))
+        return try Data(contentsOf: imageURL(id), options: .mappedIfSafe)
     }
     public func copyImage(_ id: UUID, into directory: URL) throws -> URL {
         try load()
@@ -204,7 +259,7 @@ public actor TranslationHistory: TranslationArchive {
             text: recordText ? HistoryText(original: text, translation: "") : nil,
             hasAudio: false, target: language, kind: .originalSpeech)
         try insert(entry)
-        awaitingAudio = id
+        awaitingOriginal = id
         try prune(now: now)
         return id
     }
@@ -262,9 +317,14 @@ public actor TranslationHistory: TranslationArchive {
                 hasAudio: false, target: target)
             result = item.id
         }
-        guard next != entries else { return result }
-        try persist(next)
-        if let result { try? FileManager.default.removeItem(at: audioURL(result)) }
+        let changed = next != entries
+        if changed { try persist(next) }
+        if let result {
+            if recordAudio, next.contains(where: { $0.id == result && $0.text == nil }) {
+                awaitingAudio = result
+            }
+            if changed { removeMedia(audioURL(result)) }
+        }
         return result
     }
 
@@ -280,10 +340,6 @@ public actor TranslationHistory: TranslationArchive {
             // consume a text slot and evict a saved translation.
             if drafts[next[i].id] != nil || (next[i].isOriginalAudio && !next[i].hasAudio) { continue }
             let age = now.timeIntervalSince(next[i].createdAt)
-            if next[i].text != nil {
-                texts += 1
-                if (policy.textCount > 0 && texts > policy.textCount) || (policy.textDays > 0 && age >= Double(policy.textDays) * 86400) { next[i].text = nil }
-            }
             if next[i].hasImage {
                 images += 1
                 if (policy.imageCount > 0 && images > policy.imageCount) || (policy.imageDays > 0 && age >= Double(policy.imageDays) * 86400) {
@@ -296,21 +352,31 @@ public actor TranslationHistory: TranslationArchive {
                     next[i].hasAudio = false; removedAudio.append(next[i].id)
                 }
             }
+            // The transcript of a removed original is hidden with its
+            // recording. It cannot consume a slot in the retained text list.
+            if next[i].isOriginalAudio && !next[i].hasAudio { continue }
+            if next[i].text != nil {
+                texts += 1
+                if (policy.textCount > 0 && texts > policy.textCount) || (policy.textDays > 0 && age >= Double(policy.textDays) * 86400) { next[i].text = nil }
+            }
         }
-        next.removeAll { ($0.text == nil || $0.isOriginalAudio) && !$0.hasAudio && !$0.hasImage && $0.id != awaitingAudio && drafts[$0.id] == nil }
+        next.removeAll {
+            ($0.text == nil || $0.isOriginalAudio) && !$0.hasAudio && !$0.hasImage &&
+            $0.id != awaitingAudio && $0.id != awaitingOriginal && drafts[$0.id] == nil
+        }
         // A no-op refresh must not encode and atomically rewrite the entire
         // history. Age limits still apply even if the policy did not change.
         guard needsIndexRepair || next != entries else { return }
         try persist(next)
-        for id in removedImages { try? FileManager.default.removeItem(at: imageURL(id)) }
-        for id in removedAudio { try? FileManager.default.removeItem(at: audioURL(id)) }
+        for id in removedImages { removeMedia(imageURL(id)) }
+        for id in removedAudio { removeMedia(audioURL(id)) }
     }
     public func appendAudio(_ pcm: SpeechPCM, to id: UUID) throws {
         guard recordAudio else { return }
         try load()
         guard entries.contains(where: { $0.id == id }) else { throw HistoryError.missing }
-        guard SpeechAudioWriter.valid(pcm) else { throw HistoryError.invalidAudio }
         if drafts[id] == nil {
+            guard SpeechAudioWriter.valid(pcm) else { throw HistoryError.invalidAudio }
             let settings: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: pcm.sampleRate,
                 AVNumberOfChannelsKey: 1]
             drafts[id] = try AVAudioFile(forWriting: draftURL(id), settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
@@ -318,7 +384,7 @@ public actor TranslationHistory: TranslationArchive {
             try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: draftURL(id).path)
             #endif
         }
-        if awaitingAudio == id { awaitingAudio = nil }
+        clearPending(id)
         guard let file = drafts[id] else { throw HistoryError.invalidAudio }
         try SpeechAudioWriter.write(pcm, to: file)
     }
@@ -326,41 +392,44 @@ public actor TranslationHistory: TranslationArchive {
         guard recordAudio else { abortAudio(id); return }
         guard drafts.removeValue(forKey: id) != nil, let i = entries.firstIndex(where: { $0.id == id }) else { throw HistoryError.missing }
         let url = audioURL(id)
-        do {
-            if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.removeItem(at: url) }
-            try FileManager.default.moveItem(at: draftURL(id), to: url)
-            var next = entries; next[i].hasAudio = true; try persist(next)
-        } catch { try? FileManager.default.removeItem(at: url); throw error }
+        // Both files live in the same directory. Atomic rename keeps the old
+        // recording playable if committing the replacement fails or Kat exits.
+        let draft = draftURL(id)
+        guard rename(draft.path, url.path) == 0 else {
+            throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+        }
+        if !entries[i].hasAudio {
+            var next = entries; next[i].hasAudio = true
+            do { try persist(next) }
+            catch { try? FileManager.default.removeItem(at: url); throw error }
+        }
         // The audio is committed. A failed retention write must not roll it back.
         try prune()
     }
     public func abortAudio(_ id: UUID) {
-        if awaitingAudio == id { awaitingAudio = nil }
-        drafts[id] = nil; try? FileManager.default.removeItem(at: draftURL(id))
+        clearPending(id)
+        drafts[id] = nil; removeMedia(draftURL(id))
         if entries.contains(where: { $0.id == id && ($0.kind == .originalSpeech || $0.text == nil) && !$0.hasAudio && !$0.hasImage }) {
             try? persist(entries.filter { $0.id != id })
         }
     }
     public func remove(_ id: UUID) throws {
-        try load(); abortAudio(id); try persist(entries.filter { $0.id != id }); try? FileManager.default.removeItem(at: audioURL(id)); try? FileManager.default.removeItem(at: imageURL(id))
+        try load()
+        guard entries.contains(where: { $0.id == id }) else { return }
+        try persist(entries.filter { $0.id != id })
+        abortAudio(id)
+        removeMedia(audioURL(id))
+        removeMedia(imageURL(id))
     }
     public func removeAll() throws {
         try load()
         try persist([])
-        awaitingAudio = nil
+        awaitingAudio = nil; awaitingOriginal = nil
         drafts.removeAll() // Close partial writers before deleting their files.
-        // Include orphaned files from an interrupted clear; never remove unrelated files/subdirectories.
-        for url in try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) where (Self.imageExtensions + ["m4a"]).contains(url.pathExtension) {
-            let stem = url.deletingPathExtension().lastPathComponent
-            let id = stem.hasSuffix(".partial") ? String(stem.dropLast(8)) : stem
-            if UUID(uuidString: id) != nil { try FileManager.default.removeItem(at: url) }
-        }
-        // Clearing history also clears copies kept aside while recovering an unreadable index.
-        for url in try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) {
-            let name = url.lastPathComponent
-            if (name.hasPrefix("history.unreadable-") && url.pathExtension == "json") || name.hasPrefix("Recovered-") {
-                try FileManager.default.removeItem(at: url)
-            }
+        // A clear includes orphaned media and backups made during index recovery.
+        for url in try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: [.isRegularFileKey])
+            where Self.mediaID(url) != nil || Self.isRecoveryItem(url) {
+            try FileManager.default.removeItem(at: url)
         }
     }
     /// A private copy stays valid even if retention removes the original while the share sheet is open.
@@ -384,7 +453,7 @@ private struct LenientHistoryEntry: Decodable {
 enum SpeechAudioWriter {
     static let maximumSeconds = 3600
     static func valid(_ pcm: SpeechPCM) -> Bool {
-        pcm.sampleRate > 0 && !pcm.samples.isEmpty && pcm.samples.count <= pcm.sampleRate * maximumSeconds && pcm.samples.allSatisfy(\.isFinite)
+        (1...192_000).contains(pcm.sampleRate) && !pcm.samples.isEmpty && pcm.samples.count <= pcm.sampleRate * maximumSeconds && pcm.samples.allSatisfy(\.isFinite)
     }
     static func write(_ pcm: SpeechPCM, to file: AVAudioFile) throws {
         guard valid(pcm), file.processingFormat.sampleRate == Double(pcm.sampleRate) else { throw HistoryError.invalidAudio }

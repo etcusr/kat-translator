@@ -6,17 +6,55 @@ public enum TextLanguageDetection {
         guard let url = Bundle.module.url(forResource: "LanguageIdentification-NOTICE", withExtension: "txt") else { return "" }
         return (try? String(contentsOf: url, encoding: .utf8)) ?? ""
     }
-    /// URLs and email addresses often contain many English words even
-    /// when the sender wrote in a different language. Only the detector
-    /// sees this bounded sample. Translation still receives the full input.
+    // Timestamps and addresses can outweigh the words in a short selection.
+    // Filter only the detector's sample. Keep the original text for translation.
+    private static let timestamp: NSRegularExpression = {
+        let clock = #"[0-9]{1,2}:[0-9]{2}(?::[0-9]{2}(?:[.,][0-9]{1,3})?)?Z?"#
+        let date = #"[0-9]{1,2}[./-][0-9]{1,2}[./-][0-9]{2,4}"#
+        let iso = #"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T\#(clock))?"#
+        return try! NSRegularExpression(pattern: #"^[\[(]?(?:\#(clock)|\#(date)|\#(iso))[,\])]?$"#)
+    }()
+
+    private static let subtitleIndex = try! NSRegularExpression(
+        pattern: #"(?m)^\h*[0-9]{1,7}\h*\r?\n(?=\h*[0-9]{1,2}:[0-9]{2}:[0-9]{2}(?:[.,][0-9]{1,3})?\h*-->)"#)
+
     static func sample(_ input: String) -> String {
-        input.prefix(4_000).split(whereSeparator: \.isWhitespace).filter { word in
-            if word.utf8.contains(UInt8(ascii: "@")) { return false }
-            if word.utf8.contains(UInt8(ascii: ":")), word.contains("://") { return false }
-            guard word.utf8.contains(UInt8(ascii: ".")) else { return true }
+        var window = input.prefix(4_000)
+        // Allow a little extra input only if a link might fill the sample.
+        if window.endIndex != input.endIndex, window.contains("://") {
+            window = input.prefix(8_000)
+        }
+        if window.contains("-->") {
+            let text = String(window)
+            window = subtitleIndex.stringByReplacingMatches(in: text,
+                range: NSRange(location: 0, length: text.utf16.count), withTemplate: "")[...]
+        }
+        let words = window.split(whereSeparator: \.isWhitespace).compactMap(visibleWord)
+        return String(words.joined(separator: " ").prefix(4_000))
+    }
+
+    private static func visibleWord(_ word: Substring) -> Substring? {
+        if word.utf8.contains(UInt8(ascii: ":")), let scheme = word.range(of: "://") {
+            // Keep a Markdown label or words touching a link in scripts
+            // that do not use spaces. Drop the entire URL including queries.
+            let prefix = word[..<scheme.lowerBound]
+            guard let start = prefix.lastIndex(where: { !$0.isASCII || !$0.isLetter }) else { return nil }
+            let label = String(prefix[...start]).trimmingCharacters(in: .punctuationCharacters.union(.symbols))
+            return label.isEmpty || label.contains("@") ? nil : label[...]
+        }
+        if word.utf8.contains(UInt8(ascii: "@")) || word == "-->" { return nil }
+        if (4...32).contains(word.utf8.count), let first = word.utf8.first,
+           (48...57).contains(first) || first == UInt8(ascii: "[") || first == UInt8(ascii: "(") {
+            let value = String(word)
+            if timestamp.firstMatch(in: value, range: NSRange(location: 0, length: value.utf16.count)) != nil {
+                return nil
+            }
+        }
+        if word.utf8.contains(UInt8(ascii: ".")) {
             let start = word.drop(while: { $0.isPunctuation || $0.isSymbol })
-            return start.prefix(4).lowercased() != "www."
-        }.joined(separator: " ")
+            if start.prefix(4).lowercased() == "www." { return nil }
+        }
+        return word
     }
     /// Bundled, offline identification. Apple resolves close alternatives,
     /// but cannot override a confident fastText result (notably Belarusian versus Kazakh).

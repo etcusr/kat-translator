@@ -22,28 +22,14 @@ public enum TextSegments {
         let radius = max(1, characters.count / 4)
         let lower = max(1, middle - radius)
         let upper = min(characters.count - 1, middle + radius)
-        func digit(_ i: Int) -> Bool {
-            guard characters.indices.contains(i), characters[i].unicodeScalars.count == 1,
-                  let scalar = characters[i].unicodeScalars.first else { return false }
-            return CharacterSet.decimalDigits.contains(scalar)
-        }
-        // Keep decimal, price, date and time separators between their digits.
         func numericInterior(_ i: Int) -> Bool {
-            let separators = ".,:/-‑–٫٬'’\u{2009}\u{a0}\u{202f}"
-            let left = characters[i - 1], right = characters[i]
-            if digit(i - 1) {
-                return digit(i) || (separators.contains(right) && digit(i + 1))
-            }
-            guard digit(i) else { return false }
-            return "+-−＋－".contains(left)
-                || left.unicodeScalars.first?.properties.generalCategory == .currencySymbol
-                || (separators.contains(left) && digit(i - 2))
+            TranslationNumberBoundary.inside(characters[..<i], characters[i...])
         }
         // Search outwards, keeping the original left tie-break without
         // allocating an array of candidates for each kind of boundary.
-        func nearest(_ predicate: (Int) -> Bool, includingEdges: Bool = false) -> Int? {
-            for delta in 0...(includingEdges ? middle : radius) {
-                if middle - delta > 0, predicate(middle - delta) { return middle - delta }
+        func nearest(within distance: Int = radius, _ predicate: (Int) -> Bool) -> Int? {
+            for delta in 0...distance {
+                if middle - delta >= 1, predicate(middle - delta) { return middle - delta }
                 if delta > 0, middle + delta < characters.count, predicate(middle + delta) { return middle + delta }
             }
             return nil
@@ -53,8 +39,7 @@ public enum TextSegments {
                 if let sentence = nearest({ i in
                     let previous = characters[i - 1]
                     if previous.isNewline || "。！？".contains(previous) { return true }
-                    // Internal punctuation in URLs, email addresses and
-                    // identifiers must not outrank a complete nearby word.
+                    // A dot inside an address is not a sentence boundary.
                     return ".!?".contains(previous) && characters[i].isWhitespace
                 }) { return sentence }
                 if let point = nearest({ characters[$0 - 1] == "." && numericInterior($0) }),
@@ -66,18 +51,15 @@ public enum TextSegments {
                 characters[i - 1].isWhitespace && !numericInterior(i)
             }
             if let cut = nearest(word) { return cut }
-            // An address or number may occupy the entire middle window.
-            // Prefer a boundary just outside it to breaking the token.
+            // Preserve a whole word even if only the start of its trailing
+            // space is in the search window (for example, "Price: 42").
+            if characters[upper].isWhitespace, !numericInterior(upper) { return upper }
             if numericInterior(middle) || characters[(lower - 1)...upper].contains(where: { ".@:/?".contains($0) }) {
-                let left = (1..<lower).last(where: word)
-                let right = (upper + 1..<characters.count).first(where: word)
-                if let cut = [left, right].compactMap({ $0 }).min(by: { abs($0 - middle) < abs($1 - middle) }) {
-                    return cut
-                }
+                if let cut = nearest(within: middle, word) { return cut }
             }
-            // Even a short token can fill the middle window (X123.45Y).
-            // Leave a number intact if either outer edge is reachable.
-            return nearest({ !numericInterior($0) }, includingEdges: true) ?? middle
+            // A number surrounded by unspaced text can span the whole
+            // central window. Prefer either outside edge before breaking it.
+            return nearest(within: middle) { !numericInterior($0) } ?? middle
         }
         let cut = boundary()
         let index = text.index(text.startIndex, offsetBy: cut)

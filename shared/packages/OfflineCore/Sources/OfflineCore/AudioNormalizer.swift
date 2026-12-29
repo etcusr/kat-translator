@@ -9,12 +9,14 @@ public enum AudioError: LocalizedError {
     public var errorDescription: String? { L10n.text("Не удалось обработать формат записи микрофона.") }
 }
 public final class AudioNormalizer {
+    private let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16000, channels: 1, interleaved: false)!
     private var converter: AVAudioConverter?
+    private var scratch: AVAudioPCMBuffer?
     private var inputFormat: AVAudioFormat?
     public init() {}
     public func finish() throws -> [Float] {
         guard let converter else { return [] }
-        defer { self.converter = nil; inputFormat = nil }
+        defer { self.converter = nil; inputFormat = nil; scratch = nil }
         var result: [Float] = []
         while true {
             guard let output = AVAudioPCMBuffer(pcmFormat: converter.outputFormat, frameCapacity: 4096) else { throw AudioError.invalidFormat }
@@ -31,21 +33,39 @@ public final class AudioNormalizer {
         }
     }
     public func convert(_ buffer: AVAudioPCMBuffer) throws -> [Float] {
-        guard buffer.frameLength > 0 else { return [] }
-        guard buffer.format.sampleRate > 0, buffer.format.channelCount > 0 else { throw AudioError.invalidFormat }
-        let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16000, channels: 1, interleaved: false)!
-        if buffer.format == target, let samples = buffer.floatChannelData?[0] {
-            return Array(UnsafeBufferPointer(start: samples, count: Int(buffer.frameLength)))
+        var result: [Float] = []
+        try convert(buffer) { result.append(contentsOf: $0) }
+        return result
+    }
+
+    /// The samples are borrowed only during consume. A format change may
+    /// produce two blocks: the previous converter's tail and the new audio.
+    func convert(_ buffer: AVAudioPCMBuffer, consume: (UnsafeBufferPointer<Float>) throws -> Void) throws {
+        guard buffer.frameLength > 0 else { return }
+        let format = buffer.format
+        guard format.sampleRate.isFinite, format.sampleRate > 0, format.channelCount > 0 else { throw AudioError.invalidFormat }
+        if let inputFormat, inputFormat != format {
+            // Flush before the native mono shortcut too, or the tail will be
+            // delayed until the recording ends, after the next device's audio.
+            try finish().withUnsafeBufferPointer(consume)
         }
-        if inputFormat != buffer.format {
-            inputFormat = buffer.format
-            converter = AVAudioConverter(from: buffer.format, to: target)
+        if format == target, let samples = buffer.floatChannelData?[0] {
+            return try consume(UnsafeBufferPointer(start: samples, count: Int(buffer.frameLength)))
+        }
+        if converter == nil {
+            inputFormat = format
+            converter = AVAudioConverter(from: format, to: target)
             // Mix every input channel: interfaces and aggregate devices may carry the microphone on any channel.
             converter?.downmix = true
         }
-        guard let converter else { throw AudioError.invalidFormat }
-        let capacity = AVAudioFrameCount(ceil(Double(buffer.frameLength) * 16000 / buffer.format.sampleRate)) + 64
-        guard let output = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: capacity) else { throw AudioError.invalidFormat }
+        guard let converter,
+              let capacity = AVAudioFrameCount(exactly: ceil(Double(buffer.frameLength) * 16000 / format.sampleRate) + 64)
+        else { throw AudioError.invalidFormat }
+        if (scratch?.frameCapacity ?? 0) < capacity {
+            scratch = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: capacity)
+        }
+        guard let output = scratch else { throw AudioError.invalidFormat }
+        output.frameLength = 0
         var supplied = false
         var error: NSError?
         let status = converter.convert(to: output, error: &error) { _, status in
@@ -54,6 +74,6 @@ public final class AudioNormalizer {
         }
         if let error { throw error }
         guard status != .error, let samples = output.floatChannelData?[0] else { throw AudioError.conversionFailed }
-        return Array(UnsafeBufferPointer(start: samples, count: Int(output.frameLength)))
+        try consume(UnsafeBufferPointer(start: samples, count: Int(output.frameLength)))
     }
 }

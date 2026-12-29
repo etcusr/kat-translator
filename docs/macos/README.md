@@ -2,6 +2,16 @@
 
 **English** | [Русский](README.ru.md)
 
+**Shortcuts and sharing in the next build.** Open a changed or disabled shortcut and click Restore to return just that action to its default, including Esc. If the combination is taken, Kat identifies the conflicting action. Selected text keeps its original line endings and indentation. A fresh copy of an old recording remains available when you share another one.
+
+**In the next Mac build.** Type a word in History to search both the original and the translation. A preview shows the matching passage even when it occurs near the end. Expand a row to read it in full. Copy still uses the entire field. If a filter hides the playing row, pause and stop stay next to the search field. Recognition packages show when a paused download can resume and when verification is in progress. In Quick Setup, scroll the languages and models between the mode selector and the download controls. In short windows, scroll to the end of the form to reach the Wi-Fi setting and buttons.
+
+**Editing in the next build.** Press ⌥1 again with no selection to return to an unfinished Quick Input draft while the window is still open. Closing the window discards the draft. In language search, press Return to select a language code, an exact name or the only matching entry. In the main window, editing the original clears the previous result. Clear Translation keeps your original text.
+
+**Clipboard and keyboard in the next build.** If you copy something while Kat is translating or taking dictation, the new clipboard content stays in place. Use Copy in the quick window to copy the translation manually. Escape and Enter go to the input method first while you are composing text. Holding Escape after leaving the language picker keeps the quick window open.
+
+**Quick Input in the next build.** After editing the source, press Enter again to translate it. Editing hides the previous result and checkmark and leaves the clipboard unchanged. Holding Enter submits only once. The window grows to show a longer result unless you saved a size by resizing it yourself. When translating selected text, Kat uses the main window’s two-way pair unless you saved separate quick-window languages. An empty editor still defaults to automatic source detection.
+
 **macOS Direct 1.6.5 (140)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.5/Kat-translator-1.6.5-build140-mac-arm64.zip) · [Checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.5) · Apple Silicon, macOS 27+
 
 **Translate while recording.** Click the microphone in the main window or open quick input with ⌥1. Kat adds phrases to the transcript and translation as you speak. Click Stop to finish the last phrase. A short utterance may appear in one piece after Stop.

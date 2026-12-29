@@ -1,14 +1,22 @@
 """Compile the real MLX C bridge and exercise callback lifetime without model weights."""
+import os
 from pathlib import Path
+import runpy
 import subprocess
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PYTHON = Path('/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11')
+# Use the same standalone runtime as the app when it has been prepared.
+profile = runpy.run_path(str(ROOT / 'scripts/mac-build-profile.py'))['profile']('modern')
+PYTHON = ROOT / profile['python']
+LIBRARY = PYTHON / 'lib/libpython3.11.dylib'
+if not LIBRARY.is_file():
+    PYTHON = Path('/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11')
+    LIBRARY = PYTHON / 'Python'
 
 
-@unittest.skipUnless((PYTHON / 'Python').exists(), 'Local embedded Python 3.11 required')
+@unittest.skipUnless(LIBRARY.is_file(), 'Local embedded Python 3.11 required')
 class BridgeTests(unittest.TestCase):
     def test_stream_cancel_error_and_retained_callbacks(self):
         with tempfile.TemporaryDirectory(prefix='kat-mlx-stream-') as folder:
@@ -103,10 +111,12 @@ int main(int argc,char **argv) {
             binary = work / 'probe'
             compile_result = subprocess.run(['xcrun', 'clang', '-DOT_MACOS=1',
                 '-I' + str(PYTHON / 'include/python3.11'), '-I' + str(source.parent),
-                str(work / 'probe.c'), str(source), str(PYTHON / 'Python'), '-o', str(binary)],
+                str(work / 'probe.c'), str(source), str(LIBRARY),
+                '-Wl,-rpath,' + str(LIBRARY.parent), '-o', str(binary)],
                 capture_output=True, text=True)
             self.assertEqual(compile_result.returncode, 0, compile_result.stderr)
-            result = subprocess.run([str(binary), str(work)], capture_output=True, text=True)
+            result = subprocess.run([str(binary), str(work)], capture_output=True, text=True,
+                                    env={**os.environ, 'PYTHONHOME': str(PYTHON), 'PYTHONNOUSERSITE': '1'})
             self.assertEqual(result.returncode, 0, result.stderr)
 
 if __name__ == '__main__': unittest.main()

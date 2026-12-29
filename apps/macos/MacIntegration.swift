@@ -59,6 +59,7 @@ extension AudioRecorder: MacQuickAudioCapture {
         let source: SpeechLanguage?
         let target: SpeechLanguage
         let microphone: MicrophoneTranslation?
+        let pasteboardRevision: Int
     }
     private var quickVoiceContext: QuickVoiceContext?
     private var activationObserver: NSObjectProtocol?
@@ -304,14 +305,21 @@ extension AudioRecorder: MacQuickAudioCapture {
     func openQuickInput() {
         stopWaitingForSelection()
         guard !unavailable, let model else { NSSound.beep(); return }
-        dismissQuickResult()
         clearPermissionNotice()
+        // A second empty request can come from the shortcut or a delayed
+        // fallback. Do not lose edits or the editor's undo stack.
+        if let result = quickResult, result.manual, !result.draft.isEmpty,
+           !result.readyForFields || result.error != nil {
+            quickPanel?.bringForward()
+            return
+        }
+        dismissQuickResult()
         let result = makeQuickState(source: "", manual: true, model: model)
         presentQuickResult(result, pipeline: model.session)
     }
 
     private func makeQuickState(source: String, manual: Bool, model: AppModel) -> MacQuickTranslationState {
-        let selection = quickPreferences.selection(fallback: model.languages)
+        let selection = quickPreferences.selection(fallback: model.languages, selectedText: !manual)
         let packages = model.packages
         let online = model.chatAccount.router.enabled || model.onlineVoice
         let index = LanguagePickerCatalogCache.index(model: packages.selectedTranslation,
@@ -325,6 +333,7 @@ extension AudioRecorder: MacQuickAudioCapture {
     func chooseQuickLanguage(_ side: LanguageSide, id: String) {
         guard let result = quickResult, !result.loading, result.microphonePhase == .idle, !unavailable else { return }
         var selection = result.selection
+        selection.twoWay = false
         if side == .source && id == "auto" { selection.automaticRequested = true }
         else {
             guard result.languageIndex.rows.contains(where: { $0.id == id }) else { return }
@@ -335,9 +344,9 @@ extension AudioRecorder: MacQuickAudioCapture {
 
     func swapQuickLanguages() {
         guard let result = quickResult, !result.loading, result.microphonePhase == .idle, !unavailable else { return }
-        var selection = result.selection
-        selection.reverse()
-        applyQuickSelection(selection, to: result)
+        let fields = model?.session.quickFields
+        let detected = fields?.isCompletedTranslation == true ? fields?.resolvedSource : nil
+        applyQuickSelection(result.reversedSelection(detected: detected), to: result)
     }
 
     private func applyQuickSelection(_ selection: LanguageSelection, to result: MacQuickTranslationState) {
@@ -418,6 +427,7 @@ extension AudioRecorder: MacQuickAudioCapture {
 
     private func startQuickRecording(_ result: MacQuickTranslationState, model: AppModel) {
         RecordingStopTrace.mark("quick.start")
+        let pasteboardRevision = quickPasteboardRevision()
         result.microphonePhase = .starting
         result.microphoneElapsed = 0
         result.error = nil; result.microphoneRecovery = nil; result.choices = []
@@ -467,7 +477,7 @@ extension AudioRecorder: MacQuickAudioCapture {
             let microphone = online ? MicrophoneTranslation(router: account.router) : nil
             guard !online || microphone != nil else { return }
             self.quickVoiceContext = QuickVoiceContext(source: model.quickMicrophoneSource(result.selection), target: target,
-                microphone: microphone)
+                microphone: microphone, pasteboardRevision: pasteboardRevision)
             RecordingStopTrace.mark("quick.validationReady")
             let status = self.quickMicrophoneAccess.status()
             var allowed = status == .authorized
@@ -568,11 +578,7 @@ extension AudioRecorder: MacQuickAudioCapture {
                 guard self.quickResult === result, !Task.isCancelled, !model.isShuttingDown else { return }
                 if !model.session.isRecordingPreview { model.session.clearFields(in: .quick) }
                 result.readyForFields = true
-                let copy = model.session.$quickFields.sink { [weak self] fields in
-                    guard fields.isCompletedTranslation, let self,
-                          self.quickResult === result, !result.copied else { return }
-                    self.copyQuickResult(fields.translatedText)
-                }
+                let copy = self.observeQuickCopy(result, session: model.session, revision: context.pasteboardRevision)
                 defer { copy.cancel() }
                 await model.translateQuickSpeech(audio, source: context.source, target: context.target,
                     pair: nil, microphone: context.microphone, selection: result.selection, speakResult: result.automaticSpeech,
@@ -587,7 +593,6 @@ extension AudioRecorder: MacQuickAudioCapture {
                 if result.error == nil, !fields.isCompletedTranslation {
                     result.error = fields.error ?? L10n.text("Не удалось подготовить перевод.")
                 }
-                if result.error == nil, !result.copied { self.copyQuickResult() }
                 // Restore residency for the real selected main tab. Never
                 // replace the Voice tab's result or original audio.
                 await model.synchronizeRecognition()
@@ -611,22 +616,37 @@ extension AudioRecorder: MacQuickAudioCapture {
         model.externalOperation = false
     }
 
-    // Default is only a write on explicit Copy or successful submitted quick input.
-    // Tests can supply an isolated sink instead of the real system pasteboard.
+    // Track only the change count. Never read or retain clipboard contents.
+    var quickPasteboardRevision: () -> Int = {
+        KatMacApp.isHostingTests ? 0 : NSPasteboard.general.changeCount
+    }
     var quickCopy: (String) -> Bool = { text in
+        // Hosted tests that exercise copying install a private sink.
+        guard !KatMacApp.isHostingTests else { return false }
         NSPasteboard.general.clearContents()
         return NSPasteboard.general.setString(text, forType: .string)
     }
-    private func copyQuickResult(_ final: String? = nil) {
+    private func observeQuickCopy(_ result: MacQuickTranslationState, session: ConversationPipeline,
+                                  revision: Int) -> AnyCancellable {
+        // A copy in another app while Kat was working wins. Observe the first
+        // committed text only: later timing and playback updates must not retry
+        // a skipped or failed write. @Published delivers before storage updates.
+        session.$quickFields.first(where: { $0.isCompletedTranslation }).sink { [weak self] fields in
+            guard let self, self.quickResult === result, result.readyForFields, result.error == nil,
+                  !result.copied, self.quickPasteboardRevision() == revision else { return }
+            result.copied = self.quickCopy(fields.translatedText)
+        }
+    }
+    // Explicit Copy stays available even if automatic copying was skipped.
+    func copyQuickResult() {
         guard let result = quickResult, result.readyForFields, result.error == nil,
-              let fields = model?.session.quickFields,
-              let value = final ?? (fields.isCompletedTranslation ? fields.translatedText : nil),
-              !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        result.copied = quickCopy(value)
+              let fields = model?.session.quickFields, fields.isCompletedTranslation else { return }
+        result.copied = quickCopy(fields.translatedText)
     }
 
     private func startQuickTranslation(_ result: MacQuickTranslationState, source forced: SpeechLanguage? = nil) {
         guard quickResult === result, task == nil, let model, !unavailable else { return }
+        let pasteboardRevision = quickPasteboardRevision()
         result.loading = true; result.error = nil; result.choices = []
         result.readyForFields = false; result.copied = false
         model.externalOperation = true
@@ -657,12 +677,8 @@ extension AudioRecorder: MacQuickAudioCapture {
             }
             // Both selected text and explicitly submitted input copy at the
             // final text boundary, never on a partial stream or cancellation.
-            let autoCopy = model.session.$quickFields.sink { [weak self] fields in
-                guard fields.isCompletedTranslation, let self,
-                      self.quickResult === result, !result.copied else { return }
-                self.copyQuickResult(fields.translatedText)
-            }
-            defer { autoCopy.cancel() }
+            let autoCopy = self?.observeQuickCopy(result, session: model.session, revision: pasteboardRevision)
+            defer { autoCopy?.cancel() }
             await model.translateText(result.source, forceSource: forced, resultMode: .quick,
                 quickSelection: result.selection, quickSpeak: result.automaticSpeech,
                 quickError: { result.error = $0 }, quickDirection: {
@@ -670,11 +686,15 @@ extension AudioRecorder: MacQuickAudioCapture {
                 })
             guard !Task.isCancelled else { return }
             let fields = model.session.quickFields
+            if result.selection.pair != nil, fields.isCompletedTranslation,
+               let from = fields.resolvedSource, let to = fields.resolvedTarget {
+                // Subsequent swaps and edits follow the displayed direction.
+                // Keep this per-selection decision out of saved preferences.
+                result.selection = LanguageSelection(sourceID: from.rawValue, targetID: to.rawValue)
+            }
             if result.error == nil, result.choices.isEmpty, fields.translatedText.isEmpty {
                 result.error = fields.error ?? L10n.text("Не удалось подготовить перевод.")
             }
-            if !result.copied, result.error == nil, result.choices.isEmpty,
-               self?.quickResult === result { self?.copyQuickResult() }
             // The original Voice tab can re-warm its recognizer if preparation
             // was interrupted, without changing its input selection.
             if model.inputMode == .voice, !model.usingCamera {
@@ -741,10 +761,13 @@ extension AudioRecorder: MacQuickAudioCapture {
             guard model.pairTranslationReady, model.packages.accepts(model.pairTranslation) else {
                 message = L10n.text("Сначала скачайте модель перевода в разделе «Модели»."); return
             }
-            if !model.session.isReady { await model.load(resultMode: .text) }
-            guard !Task.isCancelled, !model.isShuttingDown else { return }
-            if model.session.isReady { await model.translateText(source) }
-            else { message = model.session.textFields.error ?? L10n.text("Не удалось подготовить перевод.") }
+            // Use the same on-demand loading path as typing in the main
+            // editor. With automatic detection the target alone is not enough
+            // to choose between the bundled model and Index.
+            await model.translateText(source)
+            if !Task.isCancelled, !model.isShuttingDown, !model.session.isReady {
+                message = model.message ?? model.session.textFields.error ?? L10n.text("Не удалось подготовить перевод.")
+            }
         }
     }
     func cancel() {
@@ -857,10 +880,10 @@ extension AudioRecorder: MacQuickAudioCapture {
             switch result {
             case .success(nil): break
             case .failure(let error): self.showMessage(error.localizedDescription)
-            case .success(let data?):
+            case .success(let image?):
                 guard !self.unavailable else { self.busyNotice(); return }
                 self.showMain?()
-                model.requestScreenImage(data)
+                model.requestScreenImage(image)
             }
         }
     }
@@ -1225,7 +1248,20 @@ extension AudioRecorder: MacQuickAudioCapture {
     enum MicrophoneRecovery { case permission, settings, consent }
     var source: String
     let manual: Bool
-    @Published var draft = ""
+    @Published var draft = "" {
+        didSet {
+            // Voice commits the transcript while finishing. Only edits in
+            // the idle editor invalidate a previously submitted request.
+            guard manual, !loading, microphonePhase == .idle, draft != oldValue,
+                  readyForFields || copied || error != nil || !choices.isEmpty else { return }
+            source = ""
+            if readyForFields { readyForFields = false }
+            if copied { copied = false }
+            if !choices.isEmpty { choices = [] }
+            if error != nil { error = nil }
+            if microphoneRecovery != nil { microphoneRecovery = nil }
+        }
+    }
     @Published var loading: Bool
     @Published var copied = false
     @Published var readyForFields = false
@@ -1246,6 +1282,33 @@ extension AudioRecorder: MacQuickAudioCapture {
         self.languageIndex = languageIndex ?? LanguagePickerCatalogCache.index(model: .voxNexus,
             automatic: true, online: false, interfaceLanguage: L10n.language)
     }
+
+    func reversedSelection(detected: SpeechLanguage?) -> LanguageSelection {
+        // Auto displays the language of the completed input. Its stored
+        // fallback can belong to a different conversation in the main window.
+        if manual, readyForFields, error == nil, selection.automaticRequested,
+           let detected, detected.rawValue != selection.targetID, detected.isEnabled {
+            return LanguageSelection(sourceID: selection.targetID, targetID: detected.rawValue, automaticRequested: true)
+        }
+        var reversed = selection
+        reversed.twoWay = false
+        reversed.reverse()
+        return reversed
+    }
+
+    func languageForReturn(query: String) -> String? {
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !term.isEmpty else { return nil }
+        // A code such as "en" also matches other language names. Never
+        // choose an arbitrary favorite for ambiguous partial input.
+        if let code = languageIndex.rows.first(where: { $0.id.caseInsensitiveCompare(term) == .orderedSame }) {
+            return code.id
+        }
+        let matches = languageIndex.matchingRows(query: term)
+        if matches.count == 1 { return matches[0].id }
+        let exact = matches.filter { languageIndex.exactMatch($0, query: term) }
+        return exact.count == 1 ? exact[0].id : nil
+    }
 }
 
 /// Separate compact-window settings. Missing preferences inherit the main
@@ -1255,13 +1318,17 @@ extension AudioRecorder: MacQuickAudioCapture {
     static let speakKey = "macQuickTranslationAutomaticSpeech"
     let defaults: UserDefaults
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
-    func selection(fallback: LanguageSelection) -> LanguageSelection {
+    func selection(fallback: LanguageSelection, selectedText: Bool = false) -> LanguageSelection {
         if let value = defaults.dictionary(forKey: Self.languageKey),
            let source = value["source"] as? String, let target = value["target"] as? String,
            let automatic = value["auto"] as? Bool {
             let saved = LanguageSelection(sourceID: source, targetID: target, automaticRequested: automatic)
             if saved.isAvailable { return saved }
         }
+        // A system selection can arrive in either language of the main pair.
+        // An explicit quick-window preference always wins. The empty editor
+        // and dictation keep their independent automatic-source default.
+        if selectedText, fallback.pair != nil { return fallback }
         return LanguageSelection(sourceID: fallback.sourceID, targetID: fallback.targetID, automaticRequested: true)
     }
     func save(_ selection: LanguageSelection) {
@@ -1412,6 +1479,27 @@ struct MacQuickDragArea: NSViewRepresentable {
 
     static let windowStyle: NSWindow.StyleMask = [.borderless, .nonactivatingPanel, .resizable]
 
+    enum KeyAction: Equatable { case close, back, submit, stopRecording, consume }
+
+    static func keyAction(_ code: UInt16, modifiers: NSEvent.ModifierFlags, repeated: Bool,
+                          markedText: Bool, state: MacQuickTranslationState) -> KeyAction? {
+        // The input method owns both Return (commit) and Escape (discard)
+        // while composing text in the editor or in the language search field.
+        guard !markedText else { return nil }
+        if code == 53 {
+            if repeated { return .consume }
+            return state.languageSide == nil ? .close : .back
+        }
+        guard state.manual, state.languageSide == nil, code == 36 || code == 76,
+              modifiers.intersection([.shift, .control, .option, .command]).isEmpty else { return nil }
+        guard !repeated, !state.loading else { return .consume }
+        switch state.microphonePhase {
+        case .idle: return .submit
+        case .recording: return .stopRecording
+        case .starting, .finishing: return .consume
+        }
+    }
+
     static func placement(pointer: NSPoint, visible: NSRect, size: NSSize) -> NSRect {
         let w = min(size.width, visible.width), h = min(size.height, visible.height)
         let x = max(visible.minX, min(pointer.x - w / 2, visible.maxX - w))
@@ -1459,11 +1547,11 @@ struct MacQuickDragArea: NSViewRepresentable {
             // measure tolerance. No artificial 340-point cap for selected text.
             return max(minimum.height, ceil(measured.height * max(1, textHeightMultiplier)) + 126 + max(0, diagnosticHeight))
         }
-        var best = NSSize(width: maximumWidth, height: min(maximumHeight, height(maximumWidth)))
+        var best = NSSize(width: maximumWidth, height: maximumHeight)
         for width in widths {
             let desiredHeight = height(width)
-            if desiredHeight <= min(maximumHeight, max(280, width * 1.08)) {
-                best = NSSize(width: width, height: desiredHeight)
+            if width == maximumWidth || desiredHeight <= min(maximumHeight, max(280, width * 1.08)) {
+                best = NSSize(width: width, height: min(maximumHeight, desiredHeight))
                 break
             }
         }
@@ -1491,12 +1579,35 @@ struct MacQuickDragArea: NSViewRepresentable {
         NSSize(width: min(visible.width, max(minimum.width, desired.width)),
                height: min(visible.height, max(minimum.height, desired.height)))
     }
-    private var hasResult: Bool {
-        state.error != nil || !state.choices.isEmpty || state.loading ||
-            (state.readyForFields && !pipeline.quickFields.displayedTranslation.isEmpty)
+    // A provisional stream can publish hundreds of prefixes. They share
+    // one fixed layout until the translation is committed.
+    struct LayoutKey: Equatable {
+        let picker: Bool
+        let error: String?
+        let choices: Int
+        let hasResult: Bool
+        let finalText: String?
+        let diagnostics: CGFloat
+
+        @MainActor init(state: MacQuickTranslationState, fields: ConversationFields, technical: Bool) {
+            picker = state.languageSide != nil
+            error = state.error
+            choices = state.choices.count
+            hasResult = !state.manual || error != nil || choices != 0 || state.loading ||
+                (state.readyForFields && !fields.displayedTranslation.isEmpty)
+            finalText = state.readyForFields && fields.isCompletedTranslation ? fields.translatedText : nil
+            diagnostics = technical ? (finalText != nil && fields.timing?.networkTiming == nil ? 44 : 104) : 0
+        }
+    }
+    private var lastLayout: LayoutKey?
+    private var resizePending = false
+    private var layout: LayoutKey {
+        LayoutKey(state: state, fields: pipeline.quickFields,
+                  technical: UserDefaults.standard.bool(forKey: "showTechnicalInfo"))
     }
     private var minimumSize: NSSize {
-        Self.minimumSize(manual: state.manual, hasResult: hasResult, pickingLanguage: state.languageSide != nil)
+        let key = layout
+        return Self.minimumSize(manual: state.manual, hasResult: key.hasResult, pickingLanguage: key.picker)
     }
 
     // Keep size calculation separate from frame placement. Swift 6.4.4's
@@ -1516,9 +1627,18 @@ struct MacQuickDragArea: NSViewRepresentable {
                                         minimum: minimum, visible: available)
         }
         if state.manual {
-            // An unsized input window uses the normal compact default. Once
-            // resized, its previous size wins above; results may scroll.
-            return Self.constrainedSize(NSSize(width: width, height: minimum.height), minimum: minimum, visible: available)
+            // Grow once for the completed result. Typing and provisional
+            // updates keep the editor stable. Explicit sizes win above.
+            let key = layout
+            let height: CGFloat
+            if key.finalText != nil || key.error != nil || key.choices > 0 {
+                let original = key.finalText == nil ? state.draft : pipeline.quickFields.sourceText
+                height = Self.contentHeight(manual: true, draft: original, result: key.error ?? key.finalText ?? "",
+                    choices: key.choices, width: width, extra: key.diagnostics)
+            } else {
+                height = minimum.height
+            }
+            return Self.constrainedSize(NSSize(width: width, height: height), minimum: minimum, visible: available)
         }
         if state.error != nil || !state.choices.isEmpty {
             let height = Self.contentHeight(manual: false, draft: "", result: state.error ?? "",
@@ -1628,8 +1748,20 @@ struct MacQuickDragArea: NSViewRepresentable {
                                 height: min(minimum.height, visibleArea.height))
     }
 
+    private func scheduleResize() {
+        guard !resizePending else { return }
+        resizePending = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.resizePending = false
+            guard self.panel != nil, self.layout != self.lastLayout else { return }
+            self.resizeToContent()
+        }
+    }
+
     private func resizeToContent() {
         guard let panel, !panel.inLiveResize, dragStartFrame == nil, resizeStartFrame == nil else { return }
+        lastLayout = layout
         refreshVisibleArea()
         updateNativeSizeLimits(panel)
         let frame = preferredFrame()
@@ -1638,6 +1770,10 @@ struct MacQuickDragArea: NSViewRepresentable {
             // Never reuse a stale pre-clamp origin on a later content change.
             topLeft = NSPoint(x: panel.frame.minX, y: panel.frame.maxY)
         }
+    }
+
+    func bringForward() {
+        panel?.makeKeyAndOrderFront(nil)
     }
 
     func present() {
@@ -1685,11 +1821,12 @@ struct MacQuickDragArea: NSViewRepresentable {
         window.setFrame(frame, display: false)
         // ObservableObject publishes before mutation. Defer one main-actor
         // turn so geometry uses the new text, and drop work after dismissal.
+        lastLayout = layout
         state.objectWillChange.sink { [weak self] _ in
-            Task { @MainActor in self?.resizeToContent() }
+            self?.scheduleResize()
         }.store(in: &resizing)
-        pipeline.$quickFields.sink { [weak self] _ in
-            Task { @MainActor in self?.resizeToContent() }
+        pipeline.$quickFields.dropFirst().sink { [weak self] _ in
+            self?.scheduleResize()
         }.store(in: &resizing)
         state.$languageSide.sink { [weak self, weak window] side in
             guard let self, let window else { return }
@@ -1709,27 +1846,27 @@ struct MacQuickDragArea: NSViewRepresentable {
         else { window.orderFrontRegardless() }
         let clicks: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
         localMonitor = NSEvent.addLocalMonitorForEvents(matching: clicks.union(.keyDown)) { [weak self, weak window] event in
-            MainActor.assumeIsolated {
-                guard let self, let window, self.panel === window else { return event }
+            let handled = MainActor.assumeIsolated {
+                guard let self, let window, self.panel === window else { return false }
                 if event.type == .keyDown {
-                    if event.window === window && event.keyCode == 53 {
-                        if self.state.languageSide != nil { self.state.languageSide = nil }
-                        else { self.close() }
-                        return nil
+                    guard event.window === window, [36, 53, 76].contains(event.keyCode),
+                          let action = Self.keyAction(event.keyCode, modifiers: event.modifierFlags,
+                              repeated: event.isARepeat, markedText: (window.firstResponder as? NSTextView)?.hasMarkedText() == true,
+                              state: self.state) else { return false }
+                    switch action {
+                    case .close: self.close()
+                    case .back: self.state.languageSide = nil
+                    case .submit: self.submit()
+                    case .stopRecording: self.microphone()
+                    case .consume: break
                     }
-                    // Let the input method commit marked text before translating.
-                    if self.state.manual, self.state.languageSide == nil, event.window === window, [36, 76].contains(event.keyCode),
-                       event.modifierFlags.intersection([.shift, .control, .option, .command]).isEmpty,
-                       (window.firstResponder as? NSTextView)?.hasMarkedText() != true {
-                        if self.state.microphonePhase == .recording { self.microphone() }
-                        else if self.state.microphonePhase == .idle { self.submit() }
-                        return nil
-                    }
+                    return true
                 } else if event.window !== window && !self.state.requestingMicrophonePermission {
                     self.close()
                 }
-                return event
+                return false
             }
+            return handled ? nil : event
         }
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: clicks) { [weak self, weak window] _ in
             let click = NSEvent.mouseLocation
@@ -1787,14 +1924,17 @@ struct MacQuickTranslationView: View {
         }
     }
     private var canSubmit: Bool {
-        !state.loading && state.microphonePhase == .idle && !state.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !state.loading && state.microphonePhase == .idle &&
+            state.draft.unicodeScalars.contains { !CharacterSet.whitespacesAndNewlines.contains($0) }
     }
     private var canChooseLanguage: Bool { !state.loading && state.microphonePhase == .idle }
 
     private func languageButton(_ side: LanguageSide) -> some View {
         let source = side == .source
         let auto = source && state.selection.automaticRequested
-        let id = source ? state.selection.sourceID : state.selection.targetID
+        let resolved = source ? fields.resolvedSource : fields.resolvedTarget
+        let chosen = source ? state.selection.sourceID : state.selection.targetID
+        let id = state.selection.pair == nil ? chosen : (resolved?.rawValue ?? chosen)
         let detected = auto && state.readyForFields ? fields.resolvedSource : nil
         let title = auto ? L10n.text("Авто") : TranslationLanguage.name(id)
         return Button {
@@ -1858,6 +1998,11 @@ struct MacQuickTranslationView: View {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                 TextField(L10n.text("Название или код языка"), text: $languageQuery)
                     .textFieldStyle(.plain).focused($languageFocused)
+                    .onSubmit {
+                        guard state.languageSide == side,
+                              let id = state.languageForReturn(query: languageQuery) else { return }
+                        selectLanguage(side, id)
+                    }
                     .accessibilityIdentifier("kat.quick.language.search")
             }.padding(9).background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
             ScrollView {
@@ -1872,6 +2017,10 @@ struct MacQuickTranslationView: View {
                             }.padding(8).contentShape(Rectangle())
                         }.buttonStyle(.plain).accessibilityIdentifier("kat.quick.language.auto")
                         Divider()
+                    }
+                    if groups.favorites.isEmpty && groups.others.isEmpty {
+                        Text(L10n.text("Языки не найдены")).foregroundStyle(.secondary)
+                            .padding(8).accessibilityIdentifier("kat.quick.language.empty")
                     }
                     if !groups.favorites.isEmpty {
                         Text(L10n.text("Избранные")).font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 8).padding(.top, 4)

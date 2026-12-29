@@ -7,6 +7,42 @@ import UIKit
 import AppKit
 #endif
 import OfflineCore
+#if os(macOS)
+/// The editor can change again before language identification finishes.
+/// Submitting a translation never waits for this display-only hint.
+struct MacDraftLanguageRequest: Equatable, Sendable {
+    let text: String
+    let languages: LanguageSelection
+
+    init?(_ text: String, languages: LanguageSelection) {
+        guard !text.isEmpty, languages.pair != nil || languages.automaticActive(in: .text) else { return nil }
+        self.text = text
+        self.languages = languages
+    }
+
+    nonisolated func detect() async throws -> SpeechLanguage? {
+        try await Task.sleep(for: .milliseconds(140))
+        try Task.checkCancellation()
+        let result: SpeechLanguage?
+        if let pair = languages.pair { result = pair.detect(text) }
+        else { result = TextLanguageDetection.detect(text) }
+        try Task.checkCancellation()
+        return result
+    }
+}
+
+extension ConversationPipeline {
+    /// An edited draft invalidates the previous result and its shareable audio,
+    /// while preserving the original in history and leaving other tabs alone.
+    func invalidateEditedMacText(_ draft: String) {
+        guard !isBusy, !textFields.displayedTranslation.isEmpty || textFields.error != nil,
+              textFields.sourceText.trimmingCharacters(in: .whitespacesAndNewlines) !=
+                draft.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
+        clearFields(in: .text)
+    }
+}
+#endif
+
 #if os(iOS)
 struct AdditionalTranslationOptions<Content: View>: View {
     @State private var expanded = false
@@ -430,6 +466,10 @@ struct ConversationView: View {
         guard !typedText.isEmpty, model.languages.pair != nil || model.languages.automaticActive(in: .text) else { return nil }
         return DraftRequest(text: typedText, languages: model.languages)
     }
+    #elseif os(macOS)
+    private var draftRequest: MacDraftLanguageRequest? {
+        MacDraftLanguageRequest(typedText, languages: model.languages)
+    }
     #else
     private func identifyDraft() {
         if let pair = model.languages.pair { identifiedSource = pair.detect(typedText) }
@@ -748,12 +788,16 @@ struct ConversationView: View {
                text != session.textFields.sourceText {
                 session.clearFields(in: .text)
             }
+            #elseif os(macOS)
+            identifiedSource = nil
+            session.invalidateEditedMacText(text)
             #else
             identifyDraft()
             #endif
         }
-        #if os(iOS)
+        #if os(iOS) || os(macOS)
         .onChange(of: model.languages) { _, _ in identifiedSource = nil }
+        #if os(iOS)
         // The pair is shared with Voice. Recheck on return to Text and
         // after any pending model preparation, without cancelling a turn.
         .onChange(of: input == .text && !session.isBusy ? model.languages : nil) { _, selection in
@@ -764,6 +808,7 @@ struct ConversationView: View {
                 session.clearFields(in: .text)
             }
         }
+        #endif
         .task(id: draftRequest) { [request = draftRequest] in
             guard let request, let language = try? await request.detect(),
                   !Task.isCancelled, request == draftRequest, identifiedSource == nil else { return }
@@ -1198,7 +1243,7 @@ struct ConversationView: View {
                             pauseResume: session.toggleSpeechPause, selectSpeed: session.setPlaybackSpeed,
                             editing: $editingText,
                             clearSource: clearFields,
-                            clearTarget: clearFields,
+                            clearTarget: clearTextTranslation,
                             speak: { text, language, field in
                                 editingText = false; speakingField = field
                                 Task { await model.readText(text, language: language, isTranslation: field == "target"); speakingField = nil }
@@ -1329,6 +1374,15 @@ struct ConversationView: View {
     private func voiceAction(compact: Bool, availableSize: CGSize) -> some View {
         VoiceStageControls(model: model, recordingMode: recordingMode, status: status,
                          showWizard: showWizard && !voiceResultRevealed && !showProcessingOverlay, compact: compact, availableSize: availableSize, showModels: { modelsFocus = nil; settingsPage = .models; showSettings = true }, importAudio: { audioImportRetry = nil; showAudioImporter = true })
+    }
+    private func clearTextTranslation() {
+        #if os(macOS)
+        session.clearFields(in: .text)
+        model.message = nil
+        speakingField = nil
+        #else
+        clearFields()
+        #endif
     }
     private func clearFields() {
         model.cancel()

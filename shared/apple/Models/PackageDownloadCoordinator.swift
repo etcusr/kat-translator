@@ -65,7 +65,7 @@ import OfflineCore
         // The signed Mac bundle already contains the verified GGUF. Older
         // installations may have their own copy, which remains usable.
         if choice == .voxNexus {
-            return vox.installedURL ?? Bundle.main.url(forResource: VoxNexus.filename, withExtension: nil)
+            return vox.installedURL ?? CompactPack.bundledVoxURL
         }
         if choice == .index9B { return indexMLX.directory }
         #endif
@@ -91,8 +91,11 @@ import OfflineCore
         #endif
     }
     /// Auto follows the language pair and installed models.
-    @Published private(set) var autoTranslation: Bool = UserDefaults.standard.boolPreference(AutoTranslation.preferenceKey,
-        fallback: UserDefaults.standard.string(forKey: "selectedTranslationModel") == nil)
+    static func automaticTranslationEnabled(in defaults: UserDefaults) -> Bool {
+        defaults.boolPreference(AutoTranslation.preferenceKey,
+            fallback: defaults.string(forKey: "selectedTranslationModel") == nil)
+    }
+    @Published private(set) var autoTranslation: Bool = PackageDownloadCoordinator.automaticTranslationEnabled(in: .standard)
     func setAutoTranslation(_ value: Bool) { autoTranslation = value; UserDefaults.standard.set(value, forKey: AutoTranslation.preferenceKey) }
     var strongDevice: Bool { DeviceProbe.saved?.strong ?? false }
     var autoPrefersVox: Bool { CompactPack.voxAvailable }
@@ -137,7 +140,9 @@ import OfflineCore
         return { [weak self] source, target in
             guard let self, let model = self.resolvedTranslation(source: source, target: target),
                   let url = self.translationURL(for: model) else { throw PipelineError.modelLanguageUnavailable }
-            if selectingModel && self.autoTranslation { self.selectTranslation(model) }
+            if selectingModel && self.autoTranslation && self.selectedTranslation != model {
+                self.selectTranslation(model)
+            }
             return TranslationInstallation(model: model, url: url)
         }
     }
@@ -161,7 +166,15 @@ import OfflineCore
     func selectTranslation(_ model: TranslationModel) {
         guard TranslationModel.selectable.contains(model) else { return }
         selectedTranslation = model
-        UserDefaults.standard.set(model.rawValue, forKey: "selectedTranslationModel")
+        Self.persistTranslation(model, automatic: autoTranslation, in: .standard)
+    }
+    static func persistTranslation(_ model: TranslationModel, automatic: Bool, in defaults: UserDefaults) {
+        // On first launch Auto is implicit. Saving the routed model without
+        // its mode would make the next launch treat it as a manual choice.
+        if automatic && defaults.object(forKey: AutoTranslation.preferenceKey) == nil {
+            defaults.set(true, forKey: AutoTranslation.preferenceKey)
+        }
+        defaults.set(model.rawValue, forKey: "selectedTranslationModel")
     }
     let russianVoice = ModelDownloader(model: ModelCatalog.russianVoice)
     let englishVoice = ModelDownloader(model: ModelCatalog.englishVoice)

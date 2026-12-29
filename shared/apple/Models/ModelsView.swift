@@ -594,6 +594,22 @@ enum ModelAdvice {
     }
 }
 
+#if os(macOS)
+enum MacRecognitionTransfer {
+    case idle, active, managing, verifying, paused
+
+    static func status(phases: [TransferPhase], assembling: Bool, managing: Bool) -> Self {
+        if managing { return .managing }
+        if phases.contains(.downloading) { return .active }
+        if phases.contains(.checking) || (assembling && !phases.isEmpty && phases.allSatisfy({ $0 == .installed })) {
+            return .verifying
+        }
+        if assembling { return .active }
+        return phases.contains(.paused) ? .paused : .idle
+    }
+}
+#endif
+
 private struct RecognitionPackageRow: View {
     let definition: RecognitionPackage
     @ObservedObject var packages: RecognitionPackages
@@ -625,10 +641,12 @@ private struct RecognitionPackageRow: View {
         let managing = packages.cancellingID == definition.id || items.contains { $0.isManaging }
         let verifying = busy && !active && (items.contains { $0.state.phase == .checking } || items.allSatisfy { $0.installedURL != nil })
         #else
-        let busy = packages.busyID == definition.id
-        let paused = false
-        let managing = false
-        let verifying = false
+        let status = MacRecognitionTransfer.status(phases: items.map { $0.state.phase },
+            assembling: packages.busyID == definition.id, managing: items.contains { $0.isManaging })
+        let busy = status == .active
+        let paused = status == .paused
+        let managing = status == .managing
+        let verifying = status == .verifying
         #endif
         if managing {
             ProgressView(L10n.text("Подготовка…"))
@@ -657,7 +675,12 @@ private struct RecognitionPackageRow: View {
                     #endif
                     packages.start(ids: [definition.id])
                 }
+                #if os(iOS)
                 .disabled((packages.busyID != nil && !paused) || items.contains { !$0.restored })
+                #else
+                // Mac downloads run serially, including a resumed package.
+                .disabled(packages.busyID != nil || items.contains { !$0.restored })
+                #endif
                 .accessibilityIdentifier("model.download." + definition.id)
             }
             #if os(iOS)

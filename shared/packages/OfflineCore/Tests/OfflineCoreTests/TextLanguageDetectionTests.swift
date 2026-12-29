@@ -39,6 +39,28 @@ final class TextLanguageDetectionTests: XCTestCase {
         }
         XCTAssertEqual(TextLanguageDetection.sample("  Hello   world!\n" + link), "Hello world!")
     }
+    func testChatAndSubtitleTimecodesDoNotDecideLanguage() {
+        for prefix in ["[20:14, 29.12.2026] ", "2026-12-29T12:05:01Z ", "00:12:34,567 --> 00:12:39,950\n"] {
+            XCTAssertEqual(TextLanguageDetection.sample(prefix + "Доброе утро!"), "Доброе утро!")
+            XCTAssertEqual(TextLanguageDetection.detect(prefix + "Hola"), .spanish)
+            XCTAssertEqual(LanguagePair(.russian, .english)?.detect(prefix + "Привет!"), .russian)
+            XCTAssertNil(TextLanguageDetection.detect(prefix))
+        }
+        let mixed = "Версия 2.5 за $12.30, 2FA и 12:50UTC"
+        XCTAssertEqual(TextLanguageDetection.sample(mixed), mixed)
+        XCTAssertNil(LanguagePair(.russian, .english)?.detect("OK 12345"))
+    }
+    func testLabelsSurviveAdjacentURLsAndSubtitleNumbers() {
+        let link = "https://example.com/how-to-book-a-ticket"
+        XCTAssertEqual(TextLanguageDetection.sample("[Привет](" + link + ")"), "Привет")
+        XCTAssertEqual(TextLanguageDetection.sample("Смотри:" + link), "Смотри")
+        XCTAssertEqual(TextLanguageDetection.sample("你好，请看" + link), "你好，请看")
+        XCTAssertEqual(TextLanguageDetection.sample(link + String(repeating: "a", count: 4200) + " Bonjour"), "Bonjour")
+        XCTAssertEqual(TextLanguageDetection.sample("7\r\n00:00:01,000 --> 00:00:03,000\r\nДа"), "Да")
+        XCTAssertEqual(TextLanguageDetection.sample("7\nЗаказ"), "7 Заказ")
+        XCTAssertTrue(TextLanguageDetection.sample(String(repeating: "a", count: 8_100)).count <= 4_000)
+    }
+
     func testDetectsLanguagesBeyondRussianAndEnglish() {
         let examples: [(String, SpeechLanguage)] = [
             ("Доброго ранку! Підкажіть, будь ласка, де знаходиться найближча залізнична станція? Я хочу придбати квиток до Києва.", .lang_uk),

@@ -69,7 +69,7 @@ public enum AudioFileImport {
                 try file.read(into: buffer, frameCount: buffer.frameCapacity)
                 guard buffer.frameLength > 0 else { throw AudioFileImportError.unreadable }
                 if let normalizer {
-                    try normalizer.convert(buffer).withUnsafeBufferPointer(append)
+                    try normalizer.convert(buffer, consume: append)
                 } else {
                     // The file reader already supplies planar Float32. Copy
                     // mono 16 kHz directly before the buffer is reused.
