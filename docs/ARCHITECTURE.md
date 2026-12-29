@@ -2,6 +2,10 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**iOS camera, history and audio import.** Each frozen image gets a unique ID. HybridOCR retains the raw lines for one image on its serial queue. The key includes the source language, engine override, model URL and CPU setting. The reading order and target language can change without running recognition again. Live frames bypass this cache. Identical live blocks in the same direction preserve translation progress. A new position updates the overlay. The active page keeps its translations even above the normal 256-entry cache limit.
+
+History orders records on load and insertion, protects pending speech, and writes the index only for a change or repair. The preview stops at the first omitted character after collapsing whitespace. Copy uses the complete field. AudioFileImport reads mono 16 kHz Float32 directly, checks the decoded length before appending each block, and rejects nonfinite samples.
+
 **Text direction and model reuse on iOS.** Swapping a detected source sets a fixed reverse direction. Returning to Text and changing a pair both check the completed translation against the current direction. Cold read-aloud prepares voices alone. The first local translation can then load its own model. When a whole-document translation loses paragraph boundaries, the fallback translates byte-identical UTF-8 paragraphs once within the request.
 
 Auto may select another installed recognition profile if it covers all selected languages and supports the required conversation mode. Package refresh keeps TinyASR or Whisper ready only if the preference, resolved path and file metadata match. In Kat-chat, TinyASR EN/RU/UK skips leading zero samples in its decoder copy alone. The recording and sample cursor remain intact.

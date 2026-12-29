@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**iOS in development · 29 December 2026, fourth pass.** Copy a completed translation directly from a photo or screenshot. Changing the reading order reuses the recognized lines. Table mode handles right-aligned prices next to multiword item names. The gallery accepts the same picture again and resets the zoom for each new picture. History builds previews faster and still copies the full text. Cancelling speech keeps the previous saved text. Importing 16 kHz mono audio skips an extra conversion. [Test results in Russian](benchmarks/ios-audit-2026-12-29/README.ru.md).
+
 **iOS in development · 29 December 2026, third pass.** Swap uses the language detected in the draft. Changing direction clears an incompatible translation while keeping the original. Read-aloud only requires an installed voice. Auto considers installed recognition packages across all selected languages during setup. Speech preparation handles nonbreaking spaces in numbers. Kat-chat reduces the effect of leading digital silence on TinyASR recognition. [Test results in Russian](benchmarks/ios-audit-2026-12-29/README.ru.md).
 
 **iOS in development · 29 December 2026, second pass.** Fast typing keeps the second character. Editing a translated draft clears the previous result. Language detection ignores links and email addresses. Auto can reuse an installed Index 9B without requesting VoxNexus. Long dictations reuse the translator after Stop. Read-aloud starts preparing the first fragment before splitting the rest of a long paragraph.
