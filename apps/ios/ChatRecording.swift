@@ -272,6 +272,7 @@ private extension AppIntent {
     #if targetEnvironment(simulator)
     private var replay: Task<Void, Never>?
     private var firstTranslation: Double?
+    private var pollStarted: Double?
     #endif
 
     static func begin() async throws -> ChatRecording? {
@@ -449,7 +450,15 @@ private extension AppIntent {
                         #endif
                         if self.showingDraft { ChatDraftSnippet.reload() }
                     }
-                    if !more && !self.stopped { try await Task.sleep(for: .milliseconds(450)) }
+                    if !more && !self.stopped {
+                        #if targetEnvironment(simulator)
+                        self.pollStarted = ProcessInfo.processInfo.systemUptime
+                        defer { self.pollStarted = nil }
+                        #endif
+                        // Stop wakes the poller. Do not unload a warm recognizer
+                        // just because its idle timer was cancelled.
+                        try? await Task.sleep(for: .milliseconds(450))
+                    }
                 }
             } catch {
                 // Leave the cursor on the first unprocessed sample. Finish can
@@ -462,9 +471,9 @@ private extension AppIntent {
     private func stop() {
         guard !stopped else { return }
         stopped = true
-        // A rolling draft will be replaced by the final pass. Committed work
-        // keeps running while the microphone closes.
-        if stream.previewing { previewTask?.cancel() }
+        // Join only committed work. A draft or a pending poll must not
+        // delay the final pass over the microphone's remaining samples.
+        if !stream.committing { previewTask?.cancel() }
         monitor?.cancel()
         for observer in observers { NotificationCenter.default.removeObserver(observer) }
         observers.removeAll()
@@ -520,6 +529,16 @@ private extension AppIntent {
                         throw CancellationError()
                     }
                     await replay.value
+                    if mode == "idle" {
+                        // Catch a fresh poll so its natural expiry cannot pass the test.
+                        let deadline = ProcessInfo.processInfo.systemUptime + 30
+                        while ProcessInfo.processInfo.systemUptime < deadline {
+                            if let began = live.pollStarted,
+                               ProcessInfo.processInfo.systemUptime - began < 0.1 { return }
+                            try await Task.sleep(for: .milliseconds(10))
+                        }
+                        throw PipelineError.inference
+                    }
                     // A limit must release the waiter independently of a tap.
                     if mode == "limit" { throw PipelineError.inference }
                 }
@@ -527,6 +546,13 @@ private extension AppIntent {
                 let before = live.stream.cursor
                 let count = live.stream.parts
                 let stop = ProcessInfo.processInfo.systemUptime
+                if mode == "idle" {
+                    // Measure only the join. The last phrase may require slower ASR.
+                    live.stop()
+                    guard live.previewTask?.isCancelled == true else { throw PipelineError.inference }
+                    await live.previewTask?.value
+                    guard ProcessInfo.processInfo.systemUptime - stop < 0.3 else { throw PipelineError.inference }
+                }
                 let reply = try await live.finish()
                 let elapsed = ProcessInfo.processInfo.systemUptime - stop
                 guard let first, count > 0, before > 0, first < stop,

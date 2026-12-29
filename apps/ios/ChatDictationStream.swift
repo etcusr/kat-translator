@@ -19,7 +19,9 @@ struct RecordedReply {
     private var translationAvailable = true
     private var lastPreview = 0
     private var afterPause = false
-    private(set) var previewing = false
+    // Only a committed phrase must run through Stop, including its translation.
+    // Polling, model selection and speculative recognition are disposable.
+    private(set) var committing = false
     private var provisional = ""
     private(set) var cursor = 0
     private(set) var original = ""
@@ -52,6 +54,7 @@ struct RecordedReply {
     /// Return true if we may already have another complete chunk to process.
     func advance(_ sink: RecordingSink, update: () -> Void) async throws -> Bool {
         if selected == nil { selected = try await RussianDictation.selectedModel() }
+        try Task.checkCancellation()
         let window = await sink.dictationWindow(from: cursor)
         try Task.checkCancellation()
         let samples = window.samples
@@ -68,6 +71,8 @@ struct RecordedReply {
         }
         if let cut = DictationSegmenter.boundary(in: samples[...], final: false, pause: window.pause,
                                                   minimumSeconds: minimumSeconds) {
+            committing = true
+            defer { committing = false }
             try await accept(samples.prefix(cut.length), isPause: cut.isPause, update: update)
             return true
         }
@@ -77,8 +82,6 @@ struct RecordedReply {
         guard end - max(lastPreview, cursor) >= (whisper ? 48_000 : 12_800) else { return false }
         if whisper && (lastPreview > 0 || parts > 0) { return false }
         lastPreview = end
-        previewing = true
-        defer { previewing = false }
         let slice = samples.prefix(end - cursor).suffix(8 * 16_000)
         let text = try await recognize(slice) ?? ""
         if text != provisional { provisional = text; update() }
