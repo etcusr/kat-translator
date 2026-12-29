@@ -44,12 +44,48 @@ private struct MacShareAnchor: NSViewRepresentable {
     var scheme: String { self == .telegram ? "tg" : "whatsapp" }
     var applicationURL: URL? { NSWorkspace.shared.urlForApplication(toOpen: URL(string: "\(scheme)://")!) }
     func textURL(_ text: String) -> URL? {
+        // Check before percent-encoding a potentially very long translation.
+        // Telegram interprets a leading @ as a bot query.
+        guard text.utf16.prefix(4001).count <= 4000,
+              self != .telegram || text.first(where: { !$0.isWhitespace }) != "@" else { return nil }
         var components = URLComponents()
         components.scheme = scheme; components.host = self == .telegram ? "msg_url" : "send"
         // Telegram accepts a text-only share in the URL field and opens its chat picker.
         components.queryItems = [URLQueryItem(name: self == .telegram ? "url" : "text", value: text)]
         components.percentEncodedQuery = components.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         return components.url
+    }
+}
+
+/// Keep a recording and its text together after the History sheet closes.
+/// A copied file can inherit an old recording date. Expire the new transfer
+/// directory instead, so a second share cannot invalidate a recent one.
+enum MacShareHandoff {
+    static func attachments(file: URL, text: String?, in root: URL) throws -> [URL] {
+        let manager = FileManager.default
+        try manager.createDirectory(at: root, withIntermediateDirectories: true)
+        let keys: Set<URLResourceKey> = [.isDirectoryKey, .isSymbolicLinkKey, .contentModificationDateKey]
+        let previous = try? manager.contentsOfDirectory(at: root, includingPropertiesForKeys: Array(keys))
+        let cutoff = Date().addingTimeInterval(-86_400)
+        for directory in previous ?? [] where UUID(uuidString: directory.lastPathComponent) != nil {
+            guard let info = try? directory.resourceValues(forKeys: keys),
+                  info.isDirectory == true, info.isSymbolicLink == false,
+                  let date = info.contentModificationDate, date < cutoff else { continue }
+            try? manager.removeItem(at: directory)
+        }
+        let directory = root.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: directory, withIntermediateDirectories: false)
+        do {
+            let copy = directory.appendingPathComponent(file.lastPathComponent)
+            try manager.copyItem(at: file, to: copy)
+            guard let text, !text.isEmpty else { return [copy] }
+            let sidecar = directory.appendingPathComponent(UUID().uuidString + "-Kat-text.txt")
+            try text.write(to: sidecar, atomically: true, encoding: .utf8)
+            return [copy, sidecar]
+        } catch {
+            try? manager.removeItem(at: directory)
+            throw error
+        }
     }
 }
 
@@ -87,23 +123,9 @@ private struct MacShareAnchor: NSViewRepresentable {
     }
     private func handoff(to messenger: MacMessenger, application: URL) {
         if let file {
-            // Copy audio to a handoff-owned location: dismissing the share sheet removes
-            // the History export, while the receiving app may still be reading the file.
             do {
                 let root = FileManager.default.temporaryDirectory.appendingPathComponent("KatShare", isDirectory: true)
-                try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-                // Bound these disposable handoffs to 24 hours, without touching user files.
-                for url in (try? FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: [.contentModificationDateKey])) ?? [] {
-                    if let date = try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate, Date().timeIntervalSince(date) > 86400 { try? FileManager.default.removeItem(at: url) }
-                }
-                let copy = root.appendingPathComponent(UUID().uuidString + "-" + file.lastPathComponent)
-                try FileManager.default.copyItem(at: file, to: copy)
-                var attachments = [copy]
-                if let text, !text.isEmpty {
-                    let textFile = root.appendingPathComponent(UUID().uuidString + "-Kat-text.txt")
-                    try text.write(to: textFile, atomically: true, encoding: .utf8)
-                    attachments.append(textFile)
-                }
+                let attachments = try MacShareHandoff.attachments(file: file, text: text, in: root)
                 if messenger == .telegram, Bundle(url: application)?.bundleIdentifier == "com.tdesktop.Telegram" {
                     open(attachments, application: application)
                 } else {
@@ -112,7 +134,7 @@ private struct MacShareAnchor: NSViewRepresentable {
                     let board = NSPasteboard.general; board.clearContents(); board.writeObjects(attachments.map { $0 as NSURL })
                     let alert = NSAlert()
                     alert.messageText = L10n.text("Файл готов к отправке")
-                    alert.informativeText = text == nil ? L10n.text("В открывшемся мессенджере выберите чат и вставьте файл сочетанием ⌘V.") : L10n.text("Аудио и текстовый файл готовы. В открывшемся мессенджере выберите чат и вставьте их сочетанием ⌘V.")
+                    alert.informativeText = attachments.count == 1 ? L10n.text("В открывшемся мессенджере выберите чат и вставьте файл сочетанием ⌘V.") : L10n.text("Аудио и текстовый файл готовы. В открывшемся мессенджере выберите чат и вставьте их сочетанием ⌘V.")
                     alert.addButton(withTitle: L10n.text("Открыть") + " " + messenger.name)
                     alert.runModal()
                     NSWorkspace.shared.openApplication(at: application, configuration: .init()) { _, error in
@@ -120,9 +142,10 @@ private struct MacShareAnchor: NSViewRepresentable {
                     }
                 }
             } catch { Self.report(error) }
-        } else if let text, let url = messenger.textURL(text) {
-            if text.utf16.count > 4000 || (messenger == .telegram && text.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("@")) {
-                // Avoid truncating long translations or interpreting leading @ as a bot query.
+        } else if let text {
+            if let url = messenger.textURL(text) {
+                open([url], application: application)
+            } else {
                 let board = NSPasteboard.general; board.clearContents(); board.setString(text, forType: .string)
                 let alert = NSAlert()
                 alert.messageText = L10n.text("Текст скопирован целиком")
@@ -132,7 +155,7 @@ private struct MacShareAnchor: NSViewRepresentable {
                 NSWorkspace.shared.openApplication(at: application, configuration: .init()) { _, error in
                     if let error { Task { @MainActor in Self.report(error) } }
                 }
-            } else { open([url], application: application) }
+            }
         }
     }
     private func open(_ urls: [URL], application: URL) {

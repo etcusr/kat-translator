@@ -6,10 +6,11 @@ import libxml2
 /// change the general clipboard to acquire a selection.
 @MainActor enum MacSelectionPayload {
     private static let maximumRichBytes = 2 * 1024 * 1024
+    private static let nonWhitespace = CharacterSet.whitespacesAndNewlines.inverted
     private static let indent = try? NSRegularExpression(pattern: #"(?<=[。！？])(?:[\u0020\u0009\u00a0]*[\u3000\u2003]+|[\u0020\u00a0]{2,})"#)
 
     static func nonblank(_ value: String?) -> String? {
-        guard let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        guard let value, value.rangeOfCharacter(from: nonWhitespace) != nil else { return nil }
         return value
     }
 
@@ -42,23 +43,34 @@ import libxml2
     /// spacing from plain text. An HTML/RTF fragment with different content
     /// is not an eligible substitute for the selected text.
     static func best(plain: String?, candidates: [String]) -> String? {
-        let eligible = candidates.compactMap(nonblank).map(layout)
-        guard let base = nonblank(plain).map(layout) ?? eligible.first else { return nil }
+        let eligible = candidates.compactMap(nonblank)
+        guard let original = nonblank(plain) ?? eligible.first else { return nil }
+        let base = layout(original)
+        // Most selections are plain or repeated verbatim across formats. Avoid
+        // rebuilding the whole string and losing CRLF, tabs or indentation.
+        let alternatives = eligible.filter { $0 != original }.map(layout).filter { $0.contains(where: \.isNewline) }
+        guard !alternatives.isEmpty else { return base }
         let content = identity(base)
-        var boundaries = breaks(base)
-        let baseScore = (boundaries.count, boundaries.values.reduce(0, +))
-        let richest = eligible.filter { identity($0) == content }.map(breaks).max {
-            ($0.count, $0.values.reduce(0,+)) < ($1.count, $1.values.reduce(0,+))
+        let boundaries = breaks(base)
+        var bestScore = (boundaries.count, boundaries.values.reduce(0, +))
+        var richer: [Int:Int]?
+        for candidate in alternatives where identity(candidate) == content {
+            let candidateBreaks = breaks(candidate)
+            let score = (candidateBreaks.count, candidateBreaks.values.reduce(0, +))
+            if score > bestScore { bestScore = score; richer = candidateBreaks }
         }
-        if let richest, (richest.count, richest.values.reduce(0,+)) > baseScore {
-            for (offset, count) in richest { boundaries[offset] = max(count, boundaries[offset] ?? 0) }
-        }
-        guard !boundaries.isEmpty else { return base }
+        guard let richer else { return base }
         var result = "", gap = "", offset = 0
+        let lineBreak = base.first(where: \.isNewline).map { String($0) } ?? "\n"
+        result.reserveCapacity(base.utf8.count)
         for character in base {
             if character.isWhitespace { gap.append(character); continue }
-            if let count = boundaries[offset] { result += String(repeating: "\n", count: count) }
-            else { result += gap }
+            if let count = richer[offset] {
+                let existing = boundaries[offset] ?? 0
+                if existing == 0 { gap = "" }
+                if count > existing { result += String(repeating: lineBreak, count: count - existing) }
+            }
+            result += gap
             gap = ""; result.append(character); offset += 1
         }
         return result + gap
@@ -96,8 +108,10 @@ import libxml2
         func boundary(_ count: Int, repeatBreak: Bool = false) {
             while result.last == " " { result.removeLast() }
             guard !result.isEmpty else { return }
-            let existing = result.reversed().prefix(while: \.isNewline).count
-            let add = repeatBreak ? 1 : max(0, count - existing)
+            // A run of <br> must not rescan all preceding line breaks. Block
+            // boundaries need at most the last one or two characters.
+            if repeatBreak { result.append("\n"); return }
+            let add = count - result.suffix(count).reversed().prefix(while: \.isNewline).count
             result += String(repeating: "\n", count: add)
         }
         func append(_ text: String, preformatted: Bool) {

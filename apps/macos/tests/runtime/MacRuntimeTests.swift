@@ -1073,6 +1073,65 @@ final class MacRuntimeTests: XCTestCase {
         XCTAssertFalse(model.translation.ready)
     }
 
+    @MainActor func testSelectionKeepsOriginalLineEndingsAndIndentation() {
+        let plain = "Title\r\n\tItem one  Item two\n    Item three"
+        let variants: [[String]] = [[], [plain], ["Unrelated\n\nparagraph"], ["Title\nItem one Item two\nItem three"]]
+        for candidates in variants {
+            XCTAssertEqual(MacSelectionPayload.best(plain: plain, candidates: candidates), plain)
+        }
+        XCTAssertEqual(MacSelectionPayload.best(plain: nil, candidates: ["  ", plain]), plain)
+        let rich = "Title\nItem one\n\nItem two\nItem three"
+        XCTAssertEqual(MacSelectionPayload.best(plain: plain, candidates: [rich]),
+                       "Title\r\n\tItem one\r\n\r\nItem two\n    Item three")
+        XCTAssertEqual(MacSelectionPayload.best(plain: "A\r\n\tB", candidates: ["A\n\nB"]), "A\r\n\r\n\tB")
+    }
+
+    @MainActor func testHTMLSelectionPreservesRepeatedLineBreaksAcrossBlocks() {
+        let breaks = String(repeating: "<br>", count: 4096)
+        let html = "<p>A\(breaks)</p><p>B</p><p>C</p>"
+        XCTAssertEqual(MacSelectionPayload.htmlText(Data(html.utf8)),
+                       "A" + String(repeating: "\n", count: 4096) + "B\n\nC")
+    }
+
+    @MainActor func testMessengerHandoffExpiresWholeTransfersByExportDate() throws {
+        let manager = FileManager.default
+        let folder = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let root = folder.appendingPathComponent("KatShare", isDirectory: true)
+        try manager.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? manager.removeItem(at: folder) }
+        let source = folder.appendingPathComponent("recording.m4a")
+        let unrelated = root.appendingPathComponent("other.txt")
+        let bytes = Data([1, 2, 3])
+        let old = Date().addingTimeInterval(-172_800)
+        for file in [source, unrelated] {
+            try bytes.write(to: file)
+            try manager.setAttributes([.modificationDate: old], ofItemAtPath: file.path)
+        }
+        let first = try MacShareHandoff.attachments(file: source, text: "Перевод", in: root)
+        let second = try MacShareHandoff.attachments(file: source, text: "", in: root)
+        XCTAssertEqual(first.count, 2)
+        XCTAssertEqual(second.count, 1)
+        let audio = try XCTUnwrap(first.first)
+        XCTAssertEqual(try Data(contentsOf: audio), bytes)
+        XCTAssertEqual(try String(contentsOf: XCTUnwrap(first.last), encoding: .utf8), "Перевод")
+        try manager.setAttributes([.modificationDate: old], ofItemAtPath: audio.deletingLastPathComponent().path)
+        let missing = folder.appendingPathComponent("missing.m4a")
+        XCTAssertThrowsError(try MacShareHandoff.attachments(file: missing, text: "unused", in: root))
+        for file in first { XCTAssertFalse(manager.fileExists(atPath: file.path)) }
+        for file in [source, unrelated] + second { XCTAssertEqual(try Data(contentsOf: file), bytes) }
+        XCTAssertEqual(try manager.contentsOfDirectory(atPath: root.path).count, 2)
+    }
+
+    @MainActor func testMessengerLinksAvoidOversizedAndBotQueries() {
+        let limit = String(repeating: "🙂", count: 2000)
+        for messenger in MacMessenger.allCases {
+            XCTAssertNotNil(messenger.textURL(limit))
+            XCTAssertNil(messenger.textURL(limit + "x"))
+        }
+        XCTAssertNil(MacMessenger.telegram.textURL(" \n @example"))
+        XCTAssertNotNil(MacMessenger.whatsapp.textURL(" \n @example"))
+    }
+
     @MainActor func testMessengerLinksPreserveText() throws {
         let text = "Привет & 23:30 + 15% #ok\nSecond line?"
         for messenger in MacMessenger.allCases {
