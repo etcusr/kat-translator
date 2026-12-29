@@ -639,7 +639,7 @@ import OfflineCore
         defaults.removeObject(forKey: retry)
     }
     func load(resultMode: ConversationMode? = nil, localImport: Bool = false, quickMicrophone: Bool = false,
-              quickSelection: LanguageSelection? = nil) async {
+              quickSelection: LanguageSelection? = nil, detectingTextLanguage: Bool = false) async {
         await drainAdaptiveRecognitionCalibration()
         defer {
             if resultMode != .quick {
@@ -672,7 +672,14 @@ import OfflineCore
         }
         let asr = packages.primaryRecognition(for: recognitionPreference)
         if mode != .quick { message = nil }
-        await session.prepare(PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories, voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator, omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories, translationResolver: online ? nil : packages.translationResolver(selectingModel: mode != .quick)), memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), recognitionLanguage: recognitionSource, resultMode: mode)
+        let files = PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories,
+            voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator,
+            omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra,
+            recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories,
+            translationResolver: online ? nil : packages.translationResolver(selectingModel: mode != .quick))
+        await session.prepare(files, memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"),
+            recognitionLanguage: recognitionSource, resultMode: mode,
+            deferUntilTextDetection: detectingTextLanguage && !needsMicrophone)
         if mode != .quick, !online, UserDefaults.standard.string(forKey: "unfinishedAutomaticModelLoad") == pairTranslation.rawValue {
             UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoad")
             UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoadReducedMemory")
@@ -1130,7 +1137,13 @@ import OfflineCore
         // A real Translate action prepares the installed local model exactly
         // as on iOS, including after an intentional unload or memory warning.
         if !session.isReady || session.preparedForOnlineVoice {
+            #if os(macOS)
+            // Only a submitted text needs this. An idle warm-up should still
+            // prepare the default model while the user is typing.
+            await load(resultMode: resultMode, quickSelection: quickSelection, detectingTextLanguage: source == nil)
+            #else
             await load(resultMode: resultMode, quickSelection: quickSelection)
+            #endif
         }
         guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode),
               session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else {

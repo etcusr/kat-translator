@@ -74,6 +74,8 @@ private actor TestMT: TranslationBackend {
     func emitProgress(_ value: TranslationProgress) { progressCallback?(value) }
     var directions: [String] = []
     var loadedModels: [TranslationModel] = []
+    private var failNextLoad = false
+    func rejectNextLoad() { failNextLoad = true }
     var customText: String?
     func setText(_ text: String) { customText = text }
     let calls: Calls
@@ -87,6 +89,7 @@ private actor TestMT: TranslationBackend {
     init(_ calls: Calls) { self.calls = calls }
     func load(modelURL: URL) async throws {
         await calls.add("loadMT")
+        if failNextLoad { failNextLoad = false; throw PipelineError.modelLoad }
         if delayLoading { await withCheckedContinuation { loadingContinuation = $0 } }
     }
     func load(modelURL: URL, model: TranslationModel) async throws { loadedModels.append(model); try await load(modelURL: modelURL) }
@@ -2397,6 +2400,52 @@ private actor StreamingMT: TranslationBackend {
         let loaded = await mt.loadedModels
         XCTAssertEqual(loaded, [.voxNexus, .index9B, .voxNexus])
         XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.voxNexus.rawValue)
+    }
+
+    func testColdAutomaticTextSkipsOnlyTheSpeculativeLoadInBothWindows() async {
+        let initial = PipelineFiles(asr: nil, translation: URL(fileURLWithPath: "/vox"), voices: [:],
+            translationModel: .voxNexus, translationResolver: { source, target in
+                let model = try XCTUnwrap(VoxNexus.modelForPair(source: source, target: target))
+                return TranslationInstallation(model: model, url: URL(fileURLWithPath: model == .index9B ? "/index" : "/vox"))
+            })
+        for mode in [ConversationMode.text, .quick] {
+            for deferred in [false, true] {
+                let calls = Calls(), mt = TestMT(calls)
+                let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+                await pipeline.prepare(initial, memorySaving: false, resultMode: mode, deferUntilTextDetection: deferred)
+                XCTAssertTrue(pipeline.isReady)
+                let warmup = await mt.loadedModels
+                XCTAssertEqual(warmup, deferred ? [] : [.voxNexus])
+                for text in ["Juna Berliiniin lähtee huomenna klo 07:45.", "Поезд до Москвы отправится завтра в 07:45."] {
+                    await pipeline.run(audio: nil, text: text, source: nil, target: .english, speakResult: false,
+                        inputMode: "text", thermal: "nominal", resultMode: mode)
+                    XCTAssertNil(pipeline.fields(for: mode).error)
+                    XCTAssertTrue(pipeline.fields(for: mode).isCompletedTranslation)
+                }
+                let loaded = await mt.loadedModels
+                XCTAssertEqual(loaded, deferred ? [.index9B, .voxNexus] : [.voxNexus, .index9B, .voxNexus])
+                await pipeline.unload()
+            }
+        }
+    }
+
+    func testColdAutomaticTextReportsLoadFailureAndRetries() async {
+        let calls = Calls(), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let url = URL(fileURLWithPath: "/vox")
+        let initial = PipelineFiles(asr: nil, translation: url, voices: [:], translationModel: .voxNexus,
+            translationResolver: { _, _ in TranslationInstallation(model: .voxNexus, url: url) })
+        await mt.rejectNextLoad()
+        await pipeline.prepare(initial, memorySaving: false, resultMode: .quick, deferUntilTextDetection: true)
+        for attempt in 1...2 {
+            await pipeline.run(audio: nil, text: "Где находится железнодорожный вокзал?", source: nil,
+                target: .english, speakResult: false, inputMode: "text", thermal: "nominal", resultMode: .quick)
+            XCTAssertEqual(pipeline.quickFields.error, attempt == 1 ? PipelineError.modelLoad.localizedDescription : nil)
+            XCTAssertEqual(pipeline.quickFields.isCompletedTranslation, attempt == 2)
+            XCTAssertFalse(pipeline.isBusy)
+        }
+        let loaded = await mt.loadedModels
+        XCTAssertEqual(loaded, [.voxNexus, .voxNexus])
     }
 
     func testAutomaticModelResolvesAfterTextDetectionAndSwitchesBack() async {

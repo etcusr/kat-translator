@@ -402,7 +402,8 @@ public struct ConversationFields: Sendable {
         loadedASRURL = recognition
     }
 
-    public func prepare(_ files: PipelineFiles, memorySaving: Bool, recognitionLanguage: SpeechLanguage? = nil, resultMode: ConversationMode? = nil) async {
+    public func prepare(_ files: PipelineFiles, memorySaving: Bool, recognitionLanguage: SpeechLanguage? = nil,
+                        resultMode: ConversationMode? = nil, deferUntilTextDetection: Bool = false) async {
         guard !isBusy, unloading == nil else { return }
         if let resultMode { activeMode = resultMode }
         recognitionNeeded = resultMode == nil || resultMode == .voice
@@ -457,7 +458,15 @@ public struct ConversationFields: Sendable {
                     if !asrLoaded { stage = L10n.text("Загружаю распознавание…"); try await asr.load(modelURL: selectedASR); asrLoaded = true; loadedASRURL = selectedASR }
                 }
                 try check(id)
-                if files.translation != nil, !memorySaving, !mtLoaded { stage = L10n.text("Загружаю перевод…"); try await translator.load(modelURL: files.localTranslation(), model: files.translationModel); mtLoaded = true }
+                // With a pending automatic text request the seed only reflects
+                // the target. run() loads the resolved model after detection.
+                let pendingDetection = deferUntilTextDetection && files.translationResolver != nil &&
+                    (resultMode == .text || resultMode == .quick)
+                if files.translation != nil, !memorySaving, !mtLoaded, !pendingDetection {
+                    stage = L10n.text("Загружаю перевод…")
+                    try await translator.load(modelURL: files.localTranslation(), model: files.translationModel)
+                    mtLoaded = true
+                }
                 await releaseRecognitionIfRequested()
                 try check(id); preparationSeconds = now - start; isReady = true
             } catch is CancellationError {} catch { if id == generation { self.error = error.localizedDescription } }

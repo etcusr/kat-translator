@@ -58,7 +58,14 @@ enum CompactPack: String {
                         sha256: VoxNexus.digest)
     }
     static let available = Bundle.main.url(forResource: "KatCompact", withExtension: "plist") != nil
+    #if os(macOS)
+    // The signed executable and its bundled resources do not change while
+    // running. Do not query their file metadata on every language picker update.
+    static let voxAvailable = available && VoxNexus.binary != nil && terms != nil
+    static let bundledVoxURL = CompactPack.vox.bundledURL?.absoluteURL
+    #else
     static var voxAvailable: Bool { available && VoxNexus.binary != nil && terms != nil }
+    #endif
     static let terms: String? = {
         var documents = [String]()
         for name in ["NOTICE", "LICENSE", "GEMMA_TERMS", "ENGINE", "JSON"] {

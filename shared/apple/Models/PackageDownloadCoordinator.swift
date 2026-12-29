@@ -65,7 +65,7 @@ import OfflineCore
         // The signed Mac bundle already contains the verified GGUF. Older
         // installations may have their own copy, which remains usable.
         if choice == .voxNexus {
-            return vox.installedURL ?? Bundle.main.url(forResource: VoxNexus.filename, withExtension: nil)
+            return vox.installedURL ?? CompactPack.bundledVoxURL
         }
         if choice == .index9B { return indexMLX.directory }
         #endif
@@ -137,7 +137,9 @@ import OfflineCore
         return { [weak self] source, target in
             guard let self, let model = self.resolvedTranslation(source: source, target: target),
                   let url = self.translationURL(for: model) else { throw PipelineError.modelLanguageUnavailable }
-            if selectingModel && self.autoTranslation { self.selectTranslation(model) }
+            if selectingModel && self.autoTranslation && self.selectedTranslation != model {
+                self.selectTranslation(model)
+            }
             return TranslationInstallation(model: model, url: url)
         }
     }

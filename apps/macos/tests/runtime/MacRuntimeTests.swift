@@ -504,6 +504,57 @@ final class MacRuntimeTests: XCTestCase {
         try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         return file
     }
+    @MainActor func testIndexDownloadCallbacksReuseVerifiedPackageAndRepairChanges() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = PackageStore(root: root.appendingPathComponent("Packages"))
+        let file = PackageFile(path: "weights", byteCount: 3,
+            sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        let package = ModelPackage(id: "test-index", archiveRoot: "test-index", files: [file])
+        let source = root.appendingPathComponent("part.bin")
+        let files = [file.path: source]
+        let bytes = Data("abc".utf8)
+        try bytes.write(to: source)
+        let first = try await MacIndexPackage.resolveInstallation(in: store, package: package, files: files)
+        XCTAssertTrue(first.didInstall)
+        let installed = first.directory.appendingPathComponent(file.path)
+        let repeated = try await MacIndexPackage.resolveInstallation(in: store, package: package, files: files)
+        XCTAssertFalse(repeated.didInstall)
+        XCTAssertEqual(repeated.directory, first.directory)
+        try Data("xyz".utf8).write(to: installed, options: .atomic)
+        let repaired = try await MacIndexPackage.resolveInstallation(in: store, package: package, files: files)
+        XCTAssertTrue(repaired.didInstall)
+        XCTAssertEqual(try Data(contentsOf: installed), bytes)
+    }
+
+    @MainActor func testAutoRoutingPublishesOnlyWhenModelChanges() throws {
+        let packages = PackageDownloadCoordinator.shared
+        let defaults = UserDefaults.standard
+        let oldAuto = packages.autoTranslation
+        let oldSelection = packages.selectedTranslation
+        let oldKeys = ["selectedTranslationModel", AutoTranslation.preferenceKey].map { ($0, defaults.object(forKey: $0)) }
+        defer {
+            packages.selectTranslation(oldSelection)
+            packages.setAutoTranslation(oldAuto)
+            for (name, value) in oldKeys { defaults.set(value, forKey: name) }
+        }
+        packages.setAutoTranslation(true)
+        packages.selectTranslation(.index9B)
+        let bundled = try XCTUnwrap(CompactPack.bundledVoxURL)
+        XCTAssertEqual(bundled, Bundle.main.url(forResource: VoxNexus.filename, withExtension: nil))
+        let resolver = try XCTUnwrap(packages.translationResolver)
+        let quick = try XCTUnwrap(packages.translationResolver(selectingModel: false))
+        var updates: [TranslationModel] = []
+        let observer = packages.$selectedTranslation.dropFirst().sink { updates.append($0) }
+        defer { observer.cancel() }
+        XCTAssertEqual(try quick(.english, .russian).model, .voxNexus)
+        XCTAssertTrue(updates.isEmpty)
+        XCTAssertEqual(try resolver(.english, .russian).model, .voxNexus)
+        XCTAssertEqual(try resolver(.russian, .english).model, .voxNexus)
+        XCTAssertEqual(updates, [.voxNexus])
+    }
+
     @MainActor func testAutomaticDetectedTextSwitchesRealVoxAndIndexModels() async throws {
         guard ProcessInfo.processInfo.environment["KAT_AUTO_ROUTING_INTEGRATION"] == "1" else { throw XCTSkip("Opt-in installed VoxNexus and Index models") }
         let packages = PackageDownloadCoordinator.shared
@@ -517,7 +568,7 @@ final class MacRuntimeTests: XCTestCase {
                 let model = try XCTUnwrap(AutoTranslation.resolve(source: source, target: target, strongDevice: false,
                     installed: { [.voxNexus, .index9B].contains($0) }))
                 return TranslationInstallation(model: model, url: model == .voxNexus ? vox : index)
-            }), memorySaving: false)
+            }), memorySaving: false, resultMode: .text, deferUntilTextDetection: true)
         XCTAssertTrue(pipeline.isReady, pipeline.error ?? "Preparation failed")
         for (text, language, expectedModel) in [
             ("Juna Berliiniin lähtee huomenna klo 07:45.", SpeechLanguage.lang_fi, TranslationModel.index9B),
@@ -530,6 +581,14 @@ final class MacRuntimeTests: XCTestCase {
             XCTAssertTrue(pipeline.translatedText.localizedCaseInsensitiveContains("train"), pipeline.translatedText)
             XCTAssertTrue(pipeline.translatedText.contains("07:45") || pipeline.translatedText.contains("7:45"), pipeline.translatedText)
             print("AUTO_REAL_MODEL", expectedModel.rawValue, pipeline.translatedText)
+        }
+        for (text, expected) in [("Juna on tyttäreni nimi.", "Juna"),
+                                 ("Lumi peittää tiet ja pellot.", "snow"),
+                                 ("Kuusi kasvaa pihalla.", "spruce")] {
+            await pipeline.run(audio: nil, text: text, source: .lang_fi, target: .english,
+                speakResult: false, inputMode: "test", thermal: "nominal")
+            XCTAssertNil(pipeline.error)
+            XCTAssertTrue(pipeline.translatedText.localizedCaseInsensitiveContains(expected), pipeline.translatedText)
         }
         await pipeline.unload()
     }
