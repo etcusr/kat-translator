@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · [Mac source changes](benchmarks/mac-quick-2026-12-29/README.ru.md).** Editing a draft in Quick Input hides the previous translation and copy indicator. Automatic translation can wait for language detection before loading a model. Kat also ignores late speech previews and keeps the first audio buffer after resuming. Index now uses the Finnish source language to help distinguish names from common nouns when translating into English. These changes are pending release.
+
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
 
 **29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.
