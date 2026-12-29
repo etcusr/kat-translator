@@ -6,7 +6,7 @@
 #gallery:is([data-device=mac],[data-device=windows]), #gallery[data-device=ipad], #gallery[data-device=iphone-duo] { grid-template-columns: 1fr 1fr }
 #gallery .still {
   border-radius: 18px; width: 100%; padding: 8% 12%;
-  background: radial-gradient(ellipse at center, #30342b 0, var(--surface) 72%);
+  background: var(--media-bg);
 }
 #gallery img { width: 100%; border-radius: 12% / 5.5%; outline: 1px solid #494b4e; box-shadow: 0 16px 31px #0005 }
 #gallery[data-device=android] img { border-radius: 7% / 3.2% }

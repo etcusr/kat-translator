@@ -2,15 +2,37 @@
 /* Landing · the two phones share one continuous waveform. */
 .intro {
   position: relative; isolation: isolate; overflow: clip;
-  background: radial-gradient(ellipse at 82% 55%, #242922, transparent 46%);
+  background: radial-gradient(ellipse at 82% 55%, var(--glow), transparent 46%);
 }
 .sound {
   position: absolute; z-index: -1; width: 75%; height: 110%; right: -6%; top: -4%;
-  fill: none; stroke: var(--signal); stroke-width: .95;
-  mask-image: linear-gradient(to right, transparent, black 25%);
-  animation: breathe 10s ease-in-out infinite alternate;
+  fill: none; stroke: var(--signal); stroke-width: 1; pointer-events: none;
+  mask-image: linear-gradient(to right, transparent 6%, #0006 19%, black 31%);
 }
-@keyframes breathe { to { transform: translate3d(1.6%, 1.8%, 0) scaleY(.93) } }
+.sound path { vector-effect: non-scaling-stroke }
+.sound use { animation: speech 4.8s ease-in-out infinite }
+.sound.paused use, body:has(dialog[open], video) .sound use { animation-play-state: paused }
+/* Syllables build into short phrases with a quieter gap between them. */
+@keyframes speech {
+  0%, 100% { transform: scaleY(.4) }
+  5% { transform: scaleY(.83) }
+  9% { transform: scaleY(.53) }
+  15% { transform: scaleY(1) }
+  21% { transform: scaleY(.54) }
+  24% { transform: scaleY(.76) }
+  30%, 37% { transform: scaleY(.32) }
+  42% { transform: scaleY(.96) }
+  46% { transform: scaleY(.53) }
+  52% { transform: scaleY(.82) }
+  58% { transform: scaleY(.42) }
+  61% { transform: scaleY(.59) }
+  65% { transform: scaleY(.36) }
+  71% { transform: scaleY(.97) }
+  76% { transform: scaleY(.58) }
+  81% { transform: scaleY(.86) }
+  89%, 96% { transform: scaleY(.31) }
+}
+
 .opening {
   position: relative; display: flex; align-items: center;
   min-height: max(605px, min(965px, calc(100svh - var(--head))));
@@ -75,7 +97,7 @@
   .screens .front { position: relative; width: 48%; right: auto; transform: rotate(-8deg) translateX(-30%) }
   .screens .rear { width: 44%; right: 9%; top: 5%; transform: rotate(11deg) }
   .platforms { position: static; margin-bottom: 20px }
-  .sound { height: 75%; top: 33%; width: 155%; right: -23% }
+  .sound { stroke-width: .7; height: 75%; top: 33%; width: 155%; right: -23% }
   .split { grid-template-columns: 100%; gap: 35px }
   .frame .link { margin-top: 14px }
   .split p { max-width: 34em; margin-top: 16px }
@@ -120,7 +142,7 @@
 .spotlight .clips { margin-top: 22px }
 .examples {
   display: flex; justify-content: center; align-items: start; gap: 6%; padding: 6%;
-  background: radial-gradient(ellipse at 50% 40%, #263833, var(--surface) 80%);
+  background: var(--media-bg);
   border-radius: 20px;
 }
 .examples .shot { width: 100% }

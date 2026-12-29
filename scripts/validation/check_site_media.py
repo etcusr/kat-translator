@@ -36,6 +36,29 @@ def check_readme(path):
         assert (ROOT / p).is_file(), p
 
 
+def check_wave(page, base):
+    page.goto(f"{base}/?platform=iphone")
+    wave = page.locator(".sound")
+    assert wave.get_attribute("aria-hidden") == "true"
+    assert wave.locator("use").count() > 1
+    assert wave.evaluate("svg => !svg.getAnimations({subtree: true}).length")
+    page.emulate_media(reduced_motion="no-preference")
+    page.wait_for_function("""() => {
+        const peaks = [...document.querySelectorAll('.sound use')];
+        return peaks.every(p => p.getAnimations().some(a => a.playState === 'running'))
+            && new Set(peaks.map(p => getComputedStyle(p).transform)).size > 1;
+    }""", timeout=3000)
+    initial = wave.evaluate("svg => [...svg.querySelectorAll('use')].map(p => getComputedStyle(p).transform)")
+    page.wait_for_function("""initial => [...document.querySelectorAll('.sound use')]
+        .some((p, i) => getComputedStyle(p).transform !== initial[i])""", arg=initial, timeout=3000)
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_function("""() => document.querySelector('.sound')
+        .getAnimations({subtree: true}).every(a => a.playState === 'paused')""", timeout=3000)
+    page.emulate_media(reduced_motion="reduce")
+    assert wave.evaluate("svg => !svg.getAnimations({subtree: true}).length")
+
+
+
 def check_route(page, base, lang, route):
     page.goto(f"{base}/{route}?language={lang}&platform=windows")
     assert set(page.locator("[data-platform]").evaluate_all(
@@ -89,6 +112,7 @@ def main():
                 page = browser.new_page(reduced_motion="reduce")
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                check_wave(page, f"http://127.0.0.1:{server.server_port}")
                 for lang in ("en", "ru", "es", "tr"):
                     for width in (390, 1366):
                         page.set_viewport_size({"width": width, "height": 844})

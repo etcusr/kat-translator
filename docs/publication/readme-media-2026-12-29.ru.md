@@ -9,7 +9,7 @@
 | Mac Direct — выделение, область и диктовка | [18 с](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-ru.mp4?v=2) | [18s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-en.mp4?v=2) | 1920 × 1080, 60 fps |
 | Диктовка в чате на Mac | [11 с](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-chat-ru.mp4) | [11s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-chat-en.mp4) | 1920 × 1080, 60 fps |
 | Диктовка в чате на Android | [9 с](https://etcusr.github.io/kat-translator/assets/readme/kat-android-dictation-ru.mp4) | [9s](https://etcusr.github.io/kat-translator/assets/readme/kat-android-dictation-en.mp4) | 1080 × 1728, 60 fps |
-| Билет, платформа и ответ в чате | [16 с](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-ru.mp4) | [16 s](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-en.mp4) | 1600 × 900, 30 fps |
+| Билет, платформа и ответ в чате | [16 с](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-ru.mp4?v=2) | [16 s](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-en.mp4?v=2) | 1600 × 900, 30 fps |
 | Перевод черновика в клавиатуре | [8 с](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard-ru.mp4) | [8 s](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4) | 1080 × 2400, 30 fps |
 | Выделение в Windows | [8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-windows-ru.mp4) | [8s](https://etcusr.github.io/kat-translator/assets/demos/kat-windows-en.mp4) | 1280 × 1080, 60 fps |
 | Голос на iPhone | [8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-ru.mp4) | [8s](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-en.mp4) | 960 × 1840, 30 fps |
@@ -34,6 +34,10 @@
 - **iPhone, iPhone Duo и iPad.** Снимки голосового и текстового режимов взяты из [галереи сайта](../../site/assets/tour), опубликованной 26 декабря. Номер сборки для этих кадров не установлен.
 
 ## Сайт и проверка
+
+На главной странице у iPhone и Android рядом с первым примером видны оригинал и перевод текста. В [галерее iPhone](https://etcusr.github.io/kat-translator/screenshots/index.html?language=ru&platform=iphone#screen) и гиде показан текстовый результат перевода объявления. Для [Android](https://etcusr.github.io/kat-translator/screenshots/index.html?language=ru&platform=android#camera) мы пересняли тёмное табло в Kat на русском и английском языках. Белые подложки под отдельными словами рисует приложение. В ролике о поездке перевод продублирован крупно рядом с телефоном.
+
+На первом экране девять участков волны меняют высоту в ритме речи. Анимация работает без звука и доступа к микрофону. Она приостанавливается за пределами экрана, при просмотре видео и открытии снимка. Если в системе включено уменьшение движения, волна остаётся неподвижной.
 
 [Главная](https://etcusr.github.io/kat-translator/?language=ru#demo) и [галерея](https://etcusr.github.io/kat-translator/screenshots/index.html?language=ru&platform=windows) используют общий список [медиа](../../site/media.js). Выбранная платформа сохраняется при смене языка. Для iPhone, iPhone Duo и iPad ролики доступны на четырёх языках. Для Mac, Windows и Android при выборе испанского и турецкого открываются английские ролики с пометкой EN. Общий видеогид на 44 секунды доступен в [инструкции](https://etcusr.github.io/kat-translator/guide/ru.html).
 

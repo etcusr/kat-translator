@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/4e2abae7-6958-47d4-a11e-645ffa52ce21
 
 **On a trip** · Catching a train · 16s
 
-https://github.com/user-attachments/assets/bfd2ebed-49ee-4485-a960-a9e7a64b3163
+https://github.com/user-attachments/assets/8a59c8a5-94b3-4fe5-8bd8-798c43c4ceb4
 
 Shortcuts and dictation are animated using examples translated by Kat. [How we made the demos](docs/publication/readme-media-2026-12-29.md)
 
@@ -71,13 +71,13 @@ Shortcuts and dictation are animated using examples translated by Kat. [How we m
 **iPhone Duo**
 
 <p align="center">
-<a href="site/assets/tour/iphone-duo-en-open.webp"><img src="site/assets/tour/iphone-duo-en-open.webp" width="80%" alt="Voice translation on the inner screen of iPhone Duo"></a>
+<a href="site/assets/tour/iphone-duo-en-open.webp"><img src="site/assets/readme/en-iphone-duo-screen.webp" width="80%" alt="Voice translation on the inner screen of iPhone Duo"></a>
 </p>
 
 **iPad**
 
 <p align="center">
-<a href="site/assets/tour/ipad-en-voice.webp"><img src="site/assets/tour/ipad-en-voice.webp" width="42%" alt="Transcription and translation on iPad"></a><a href="site/assets/tour/ipad-en-text.webp"><img src="site/assets/tour/ipad-en-text.webp" width="42%" alt="Original and translated text on iPad"></a>
+<a href="site/assets/tour/ipad-en-voice.webp"><img src="site/assets/readme/en-ipad-voice-screen.webp" width="42%" alt="Transcription and translation on iPad"></a><a href="site/assets/tour/ipad-en-text.webp"><img src="site/assets/readme/en-ipad-text-screen.webp" width="42%" alt="Original and translated text on iPad"></a>
 </p>
 
 **Mac**

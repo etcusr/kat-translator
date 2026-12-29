@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/d4ce9649-37b7-43f2-a350-f8658fd7222b
 
 **В поездке** · На вокзале · 16 с
 
-https://github.com/user-attachments/assets/0d426a62-6d9f-461d-b128-2c8b6b40f6e9
+https://github.com/user-attachments/assets/378a074b-18c2-483c-bed3-3594169143e9
 
 Шорткаты и диктовка показаны в анимации на примерах перевода Kat. [Как сделаны демо](docs/publication/readme-media-2026-12-29.ru.md)
 
@@ -71,13 +71,13 @@ https://github.com/user-attachments/assets/0d426a62-6d9f-461d-b128-2c8b6b40f6e9
 **iPhone Duo**
 
 <p align="center">
-<a href="site/assets/tour/iphone-duo-ru-open.webp"><img src="site/assets/tour/iphone-duo-ru-open.webp" width="80%" alt="Перевод голосового вопроса на внутреннем экране iPhone Duo"></a>
+<a href="site/assets/tour/iphone-duo-ru-open.webp"><img src="site/assets/readme/ru-iphone-duo-screen.webp" width="80%" alt="Перевод голосового вопроса на внутреннем экране iPhone Duo"></a>
 </p>
 
 **iPad**
 
 <p align="center">
-<a href="site/assets/tour/ipad-ru-voice.webp"><img src="site/assets/tour/ipad-ru-voice.webp" width="42%" alt="Распознанная речь и перевод на iPad"></a><a href="site/assets/tour/ipad-ru-text.webp"><img src="site/assets/tour/ipad-ru-text.webp" width="42%" alt="Исходный и переведённый текст на iPad"></a>
+<a href="site/assets/tour/ipad-ru-voice.webp"><img src="site/assets/readme/ru-ipad-voice-screen.webp" width="42%" alt="Распознанная речь и перевод на iPad"></a><a href="site/assets/tour/ipad-ru-text.webp"><img src="site/assets/readme/ru-ipad-text-screen.webp" width="42%" alt="Исходный и переведённый текст на iPad"></a>
 </p>
 
 **Mac**

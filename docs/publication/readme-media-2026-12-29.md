@@ -9,7 +9,7 @@ Each README includes 13 interface screenshots and nine short silent demos. Open 
 | Mac Direct selection, screen region and dictation | [18s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-en.mp4?v=2) | [18 с](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-ru.mp4?v=2) | 1920 × 1080, 60 fps |
 | Dictating a chat reply on Mac | [11s](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-chat-en.mp4) | [11 с](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-chat-ru.mp4) | 1920 × 1080, 60 fps |
 | Dictating a chat reply on Android | [9s](https://etcusr.github.io/kat-translator/assets/readme/kat-android-dictation-en.mp4) | [9 с](https://etcusr.github.io/kat-translator/assets/readme/kat-android-dictation-ru.mp4) | 1080 × 1728, 60 fps |
-| Buying a ticket, finding the platform and replying in a chat | [16s](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-en.mp4) | [16 с](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-ru.mp4) | 1600 × 900, 30 fps |
+| Buying a ticket, finding the platform and replying in a chat | [16s](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-en.mp4?v=2) | [16 с](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-ru.mp4?v=2) | 1600 × 900, 30 fps |
 | Translating a draft with the keyboard | [8s](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4) | [8 с](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard-ru.mp4) | 1080 × 2400, 30 fps |
 | Windows selection | [8s](https://etcusr.github.io/kat-translator/assets/demos/kat-windows-en.mp4) | [8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-windows-ru.mp4) | 1280 × 1080, 60 fps |
 | iPhone voice | [8s](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-en.mp4) | [8 с](https://etcusr.github.io/kat-translator/assets/demos/kat-iphone-ru.mp4) | 960 × 1840, 30 fps |
@@ -34,6 +34,10 @@ Each README includes 13 interface screenshots and nine short silent demos. Open 
 - **iPhone, iPhone Duo and iPad.** Voice and text screens come from the [site gallery](../../site/assets/tour) published on 26 December. The build number for these captures is unknown.
 
 ## Site and checks
+
+On the home page, the second iPhone and Android example shows both the original and the translated text. The [iPhone gallery](https://etcusr.github.io/kat-translator/screenshots/index.html?language=en&platform=iphone#screen) and guide show the text view of the translated library notice. We captured the dark airport train sign in [Kat for Android](https://etcusr.github.io/kat-translator/screenshots/index.html?language=en&platform=android#camera) in English and Russian. The app draws a white label behind each translation. The train video repeats the translation in large type beside the phone.
+
+The nine peaks on the home page follow a simulated speech rhythm. The animation uses no sound or microphone. It pauses off screen and while a video or enlarged screenshot is open. It stays still when reduced motion is enabled.
 
 The [home page](https://etcusr.github.io/kat-translator/?language=en#demo) and [gallery](https://etcusr.github.io/kat-translator/screenshots/index.html?language=en&platform=windows) share a [media list](../../site/media.js). Changing the language keeps the selected platform. The iPhone, iPhone Duo and iPad videos come in all four languages. For Mac, Windows and Android the Spanish and Turkish pages label English videos with EN. The [guide](https://etcusr.github.io/kat-translator/guide/index.html) retains the 44-second walkthrough.
 

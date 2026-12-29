@@ -39,7 +39,7 @@
 .media-links { display: flex; flex-wrap: wrap; column-gap: 24px }
 .shortcut-note { margin: -8px 0 16px; font-size: var(--body) }
 kbd { white-space: nowrap; font: 520 .86em Onest, system-ui, sans-serif; background: var(--panel); color: var(--ink); padding: 1px 5px; border: 1px solid #47484c; border-radius: 5px }
-.illustration { position: relative; justify-content: center; display: flex; width: 100%; padding: 45px 15px; cursor: zoom-in; min-height: 310px; border-radius: 18px; background: radial-gradient(ellipse at 42% 42%, #30342b 0, var(--surface) 72%) }
+.illustration { position: relative; justify-content: center; display: flex; width: 100%; padding: 45px 15px; cursor: zoom-in; min-height: 310px; border-radius: 18px; background: var(--media-bg) }
 .illustration .phone { width: min(60%, 265px); height: auto }
 #android .phone { border-radius: 9% / 4% }
 .illustration .desktop { width: 100%; height: auto; box-shadow: 0 20px 34px #0006; border-radius: 2% }

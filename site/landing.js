@@ -149,15 +149,49 @@ document.querySelectorAll('.faq details').forEach((item,i) => {
   item.querySelector('p').textContent = copy.questions[i][1];
 });
 
-// The wave is decorative. Keep the curves fixed when the user requests less motion.
-const wave = document.querySelector('.sound');
-for (let i = 0; i < 56; i++) {
-  const t = i / 55;
-  const line = document.createElementNS(wave.namespaceURI, 'path');
-  line.setAttribute('d', `M-20 447 C160 ${470-120*t} 217 ${420+90*t} 300 ${387-145*t} S 517 ${210+624*t} 681 ${415-67*t} S 894 ${100-65*t} 1110 ${270+235*t}`);
-  line.setAttribute('opacity', String(.16 + .48*t));
-  wave.append(line);
+// Draw the strands once and reuse them for each peak. Staggering the
+// envelope simulates travelling speech without accessing a microphone.
+function voiceWave(wave) {
+  const svg = tag => document.createElementNS(wave.namespaceURI, tag);
+  const defs = svg('defs');
+  const strands = svg('g');
+  strands.id = 'voice-peak';
+  for (let i = 0; i < 40; i++) {
+    const t = i / 39;
+    const x = 59 - 19 * t;
+    const y = 165 * t - 65;
+    const line = svg('path');
+    line.setAttribute('d', `M0 0 C${x-22} 0 ${x-24} ${y} ${x} ${y} S${x+22} 0 100 0`);
+    line.setAttribute('opacity', .16 + .46 * t);
+    strands.append(line);
+  }
+  defs.append(strands);
+
+  const ribbon = svg('g');
+  ribbon.setAttribute('transform', 'translate(0 452) rotate(-7)');
+  let x = 0;
+  // Width and signed amplitude in viewBox units.
+  const peaks = [[129,21], [70,-48], [79,108], [150,-226], [118,151],
+    [182,-254], [72,120], [218,-291], [102,160]];
+  peaks.forEach(([width, height], index) => {
+    const group = svg('g');
+    group.setAttribute('transform', `translate(${x} 0) scale(${width / 100} ${height / 100})`);
+    const pulse = svg('use');
+    pulse.setAttribute('href', '#voice-peak');
+    pulse.style.animationDelay = (index * 0.124 - 4.34) + 's';
+    group.append(pulse);
+    ribbon.append(group);
+    x += width;
+  });
+  wave.append(defs, ribbon);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      wave.classList.toggle('paused', !entry.isIntersecting);
+    });
+    observer.observe(wave);
+  }
 }
+voiceWave(document.querySelector('.sound'));
 
 KatMedia.mount((device, name, items, movie) => {
   const phones = device === 'android' || device === 'iphone';
@@ -173,6 +207,8 @@ KatMedia.mount((device, name, items, movie) => {
 
   const examples = document.querySelector('.examples');
   examples.dataset.device = device;
-  const indices = phones ? [0, 2] : [0];
+  // Keep the original and the translation readable at thumbnail size.
+  const detail = device === 'iphone' ? 'text' : 'result';
+  const indices = phones ? [0, items.findIndex(item => item.key === detail)] : [0];
   examples.replaceChildren(...indices.map(index => KatMedia.screenshot(items, index, true)));
 });

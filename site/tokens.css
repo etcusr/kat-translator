@@ -4,6 +4,8 @@
   color-scheme: dark;
   --bg: #0b0c0e;
   --surface: #151619;
+  --glow: #243b36;
+  --media-bg: radial-gradient(ellipse at 50% 42%, var(--glow), var(--surface) 80%);
   --panel: #1d1f22;
   --stroke: #303236;
   --muted: #aaacb2;

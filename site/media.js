@@ -10,7 +10,7 @@ const KatMedia = (() => {
   const labels = {
     voice: local('Voice translation','Голосовой перевод','Traducción de voz','Sesli çeviri'),
     text: local('Text translation','Перевод текста','Traducción de texto','Metin çevirisi'),
-    screen: local('Translated screenshot','Перевод на снимке экрана','Captura traducida','Ekran görüntüsü çevirisi'),
+    screen: local('Text from a screenshot','Текст со снимка экрана','Texto de una captura','Ekran görüntüsündeki metin'),
     open: local('Voice on the inner screen','Голос на внутреннем экране','Voz en la pantalla interior','İç ekranda sesli çeviri'),
     start: local('Language pair','Выбор языков','Par de idiomas','Dil çifti'),
     settings: local('Settings','Настройки','Ajustes','Ayarlar'),
@@ -56,11 +56,11 @@ const KatMedia = (() => {
       return { key, src, width, height, title: labels[key] + suffix };
     }
     const tour = (key, w, h) => photo(key, Kat.asset(device + '-@-' + key), w, h);
-    const shot = (key, file, w, h) => photo(key, root + 'assets/readme/' + ui + '-' + file + '.png', w, h, fallback);
+    const shot = (key, file, w, h) => photo(key, root + 'assets/readme/' + ui + '-' + file + '.png?v=voice1', w, h, fallback);
     switch (device) {
       case 'iphone':
         return [tour('voice',922,2005), tour('text',922,2005),
-          photo('screen', Kat.asset('iphone-screen'),922,2005, lang === 'en' ? '' : ' · EN'),
+          photo('screen', Kat.asset('iphone-screen') + '?v=2',922,2005, lang === 'en' ? '' : ' · EN'),
           tour('start',922,2005), tour('settings',922,2005)];
       case 'ipad':
         return ['text','voice','start','settings'].map(key => tour(key,1472,2136));
