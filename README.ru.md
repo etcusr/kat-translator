@@ -4,22 +4,26 @@
 
 Kat переводит речь, текст и надписи на фото. Заранее скачайте нужные языки и голоса, чтобы пользоваться переводчиком без интернета.
 
-**[Скачать Kat](https://etcusr.github.io/kat-translator/?language=ru#download)** · [▶ Клавиатура в действии · 18 с](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4) · [Видеообзор · 44 с](https://etcusr.github.io/kat-translator/?language=ru#demo)
+**[Скачать Kat](https://etcusr.github.io/kat-translator/?language=ru#download)** · [▶ Mac — ⌥1, ⌥2 и диктовка · 14 с](https://etcusr.github.io/kat-translator/assets/readme/kat-mac-ru.mp4) · [▶ В поездке · 16 с](https://etcusr.github.io/kat-translator/assets/readme/kat-tour-ru.mp4) · [▶ Клавиатура · 8 с](https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard-ru.mp4)
 
 <p align="center">
-<a href="site/assets/readme/ru-camera.png"><img src="site/assets/readme/ru-camera.png" width="31%" alt="Режим камеры Kat с расписанием аэроэкспресса"></a>
-<a href="https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard.mp4"><img src="site/assets/readme/keyboard.gif" width="31%" alt="Видео. Клавиатура Kat переводит вопрос и заменяет текст в поле ввода"></a>
-<a href="site/assets/readme/ru-shortcuts.png"><img src="site/assets/readme/ru-shortcuts.png" width="32%" alt="Быстрые команды Kat на iPhone"></a>
+<a href="site/assets/readme/ru-before.png"><img src="site/assets/readme/ru-photo.png" width="33%" alt="Табло с номером платформы и временем отправления в режиме камеры Kat"></a><a href="https://etcusr.github.io/kat-translator/assets/readme/kat-keyboard-ru.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/assets/readme/ru-keyboard.png"><img src="site/assets/readme/ru-keyboard.gif" width="33%" alt="Клавиатура Kat переводит ответ с русского на английский и заменяет черновик в тестовом чате"></picture></a><a href="site/assets/readme/ru-apple.png"><img src="site/assets/readme/ru-iphone.png" width="33%" alt="Настройка перевода экрана на iPhone"></a>
 </p>
 
 <details>
-<summary>Ещё три снимка экрана — перевод текста, замена черновика и выбор языка</summary>
+<summary>Снимки экрана · Android, iPhone, Mac, Windows</summary>
+
+[Фото до перевода](site/assets/readme/ru-before.png) · [Фото с переводом](site/assets/readme/ru-after.png) · [Ответ в чате](site/assets/readme/ru-chat.png) · [Перевод экрана на iPhone](site/assets/readme/ru-apple.png)
 
 <p align="center">
-<a href="site/assets/readme/ru-text.png"><img src="site/assets/readme/ru-text.png" width="31%" alt="Офлайн-перевод текста на Android"></a>
-<a href="site/assets/readme/ru-preview.png"><img src="site/assets/readme/ru-preview.png" width="31%" alt="Оригинал и перевод перед заменой текста в клавиатуре"></a>
-<a href="site/assets/readme/ru-languages.png"><img src="site/assets/readme/ru-languages.png" width="32%" alt="Выбор языка на iPhone"></a>
+<a href="site/assets/readme/ru-windows.png"><img src="site/assets/readme/ru-windows.png" width="56%" alt="Офлайн-перевод текста в главном окне Kat для Windows"></a> <a href="site/assets/readme/ru-quick.png"><img src="site/assets/readme/ru-quick.png" width="41%" alt="Быстрый ввод в Windows с переводом вопроса о билете"></a>
 </p>
+
+<p align="center">
+<a href="site/assets/readme/ru-mac.png"><img src="site/assets/readme/ru-mac.png" width="66%" alt="Быстрое окно Mac после диктовки и перевода"></a>
+</p>
+
+Паузы сокращены. В ролике для Mac сочетания клавиш показаны в титрах, а для диктовки использована тестовая запись. [Как сняты ролики](docs/publication/readme-media-2026-12-29.ru.md)
 
 </details>
 
