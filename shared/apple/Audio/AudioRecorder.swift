@@ -490,7 +490,7 @@ private struct RecordingEngineStartup: @unchecked Sendable {
 extension AudioRecorder {
     static func replayFixture(_ url: URL,
                               started: @MainActor (@escaping RecordingPreviewCoordinator.Snapshot) -> Void,
-                              boundary: @escaping @MainActor (Int, Bool) -> Void) async throws -> (CapturedAudio, Int) {
+                              boundary: @escaping @MainActor @Sendable (Int, Bool) -> Void) async throws -> (CapturedAudio, Int) {
         guard let vadURL = Bundle.main.url(forResource: "silero_vad", withExtension: "onnx") else { throw PipelineError.modelLoad }
         let file = try AVAudioFile(forReading: url)
         let format = file.processingFormat

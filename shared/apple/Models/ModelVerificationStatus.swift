@@ -9,7 +9,7 @@ import Combine
     private var restoring = false
     func beginRestoration() { restoring = true; active = false }
     func endRestoration() { restoring = false; active = false }
-    nonisolated static func changed(_ checking: Bool) {
+    nonisolated static let changed: @Sendable (Bool) -> Void = { checking in
         guard checking else { return }
         DispatchQueue.main.async {
             guard shared.restoring, !shared.active else { return }
