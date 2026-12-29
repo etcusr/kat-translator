@@ -945,7 +945,9 @@ final class MacRuntimeTests: XCTestCase {
         let copy = await history.imageURL(entry.id)
         let file = try XCTUnwrap(copy)
         defer { try? FileManager.default.removeItem(at: file) }
-        XCTAssertNotNil(NSImage(contentsOf: file))
+        let stored = try XCTUnwrap(NSBitmapImageRep(data: Data(contentsOf: file)))
+        XCTAssertEqual(stored.pixelsWide, Int(preview.size.width))
+        XCTAssertEqual(stored.pixelsHigh, Int(preview.size.height))
         let host = NSHostingView(rootView: HistoryView(history: history).preferredColorScheme(.dark))
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 960, height: 850), styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false; window.contentView = host; window.makeKeyAndOrderFront(nil)
@@ -1099,6 +1101,52 @@ final class MacRuntimeTests: XCTestCase {
         for (hint, destination) in routes {
             XCTAssertEqual(SettingsPage.initialPath(page: .history, focus: hint), [.models, destination])
         }
+    }
+
+    @MainActor func testHistoryRefreshPublishesOnlyChangedRows() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let suite = "history-refresh-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = TranslationHistory(root: root)
+        let model = HistoryModel(store: store, defaults: defaults, temporary: root.appendingPathComponent("exports"))
+        var updates = 0
+        let subscription = model.objectWillChange.sink { updates += 1 }
+        defer { subscription.cancel() }
+        _ = try await store.save(original: "one", translation: "один", source: .english)
+        await model.refresh()
+        XCTAssertEqual(updates, 1)
+        await model.refresh()
+        XCTAssertEqual(updates, 1)
+        let first = try XCTUnwrap(model.entries.first)
+        await model.remove(first)
+        XCTAssertTrue(model.entries.isEmpty)
+        XCTAssertEqual(updates, 2)
+    }
+
+    @MainActor func testHistoryPlaybackIgnoresSupersededCopyAndDeletesFailedExports() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let model = HistoryModel(store: TranslationHistory(root: root), temporary: root.appendingPathComponent("exports"))
+        let entry = HistoryEntry(id: UUID(), createdAt: Date(), source: .english, text: nil, hasAudio: true)
+        await model.play(entry) {
+            model.stopPlayback()
+            throw HistoryError.missing
+        }
+        XCTAssertNil(model.error)
+        XCTAssertNil(model.playingID)
+        let export = root.appendingPathComponent("invalid.m4a")
+        try Data([0, 1]).write(to: export)
+        await model.play(entry) { model.stopPlayback(); return export }
+        XCTAssertNil(model.error)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: export.path))
+        try Data([0, 1]).write(to: export)
+        await model.play(entry) { export }
+        XCTAssertNotNil(model.error)
+        XCTAssertNil(model.playingID)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: export.path))
     }
 
     @MainActor func testHistoryPreviewsPreserveFullPairOnReopen() async throws {
