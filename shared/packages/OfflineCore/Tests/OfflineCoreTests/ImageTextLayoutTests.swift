@@ -42,6 +42,17 @@ final class ImageTextLayoutTests: XCTestCase {
             XCTAssertEqual(result.count, 2)
         }
     }
+    func testListMarkersSurviveOCRWithoutSpaces() {
+        for (first, second) in [("•Кофе", "•Чай"), ("А) Кофе", "Б) Чай"), ("1)Coffee", "2)Tea"), ("– Кофе", "– Чай")] {
+            let result = ImageTextLayout.paragraphs([line(first, 0.2), line(second, 0.4)])
+            XCTAssertEqual(result.map(\.text), [first, second])
+        }
+        for amount in ["−2.50 °C", "-3.5 °C", "1.25 EUR"] {
+            let result = ImageTextLayout.paragraphs([line("Value:", 0.2), line(amount, 0.4)])
+            XCTAssertEqual(result.map(\.text), ["Value: " + amount])
+        }
+    }
+
     func testFontSizeChangeDoesNotAbsorbHeading() {
         XCTAssertEqual(ImageTextLayout.paragraphs([line("A heading", 0.1, height: 0.15), line("Body text", 0.27, height: 0.07)]).count, 2)
     }
@@ -153,6 +164,29 @@ final class ImageTextLayoutTests: XCTestCase {
         XCTAssertNil(ImageTextLayout.shortGridRows(misaligned))
         misaligned[3] = line("Coffee", 0.40, x: 0.60, width: 0.19, height: 0.055)
         XCTAssertNil(ImageTextLayout.shortGridRows(misaligned))
+    }
+
+    func testExplicitTableRetainsMultiwordNamesWithRightAlignedPrices() {
+        let grid = [
+            line("Напиток", 0.10, x: 0.06, width: 0.22, height: 0.05),
+            line("Цена", 0.09, x: 0.74, width: 0.16, height: 0.05),
+            line("Кофе с молоком", 0.31, x: 0.06, width: 0.43, height: 0.05),
+            line("1 200 ₽", 0.30, x: 0.62, width: 0.28, height: 0.05),
+            line("Зелёный чай", 0.51, x: 0.06, width: 0.37, height: 0.05),
+            line("90 ₽", 0.50, x: 0.72, width: 0.18, height: 0.05)
+        ]
+        for input in [grid, Array(grid.reversed()), [grid[3],grid[1],grid[0],grid[5],grid[4],grid[2]]] {
+            XCTAssertEqual(ImageTextLayout.structuredBlocks(input, order: .table), grid)
+            XCTAssertNil(ImageTextLayout.structuredBlocks(input, order: .standard))
+            XCTAssertNil(ImageTextLayout.shortGridRows(input))
+        }
+        var invalid = grid
+        invalid[5] = line("A second article", 0.50, x: 0.72, width: 0.18, height: 0.05)
+        XCTAssertNil(ImageTextLayout.structuredBlocks(invalid, order: .table))
+        invalid[5] = line("90 ₽", 0.50, x: 0.55, width: 0.18, height: 0.05)
+        XCTAssertNil(ImageTextLayout.structuredBlocks(invalid, order: .table))
+        invalid[5] = line("90 ₽", 0.50, x: 0.35, width: 0.55, height: 0.05)
+        XCTAssertNil(ImageTextLayout.structuredBlocks(invalid, order: .table))
     }
 
     func testStructuredLayoutRejectsAmbiguousGeometry() {
