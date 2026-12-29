@@ -1514,8 +1514,10 @@ import SwiftUI
         integration.quickMicrophoneAccess.status = { .authorized }
         integration.quickMicrophoneAccess.request = { XCTFail("No system prompt"); return false }
         var copied = [String]()
+        var revision = 1
+        integration.quickPasteboardRevision = { revision }
         integration.quickCopy = { copied.append($0); return true }
-        for cancel in [true, false] {
+        for (cancel, newerCopy) in [(true, false), (false, true), (false, false)] {
             let capture = QuickSegmentCapture()
             integration.quickRecorderFactory = { capture }
             integration.openQuickInput()
@@ -1545,12 +1547,14 @@ import SwiftUI
                 XCTAssertTrue(pipeline.quickFields.displayedTranslation.isEmpty)
                 XCTAssertTrue(copied.isEmpty)
             } else {
+                if newerCopy { revision += 1 }
                 integration.toggleQuickMicrophone()
                 for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
                 XCTAssertNil(state.error)
                 XCTAssertEqual(state.draft, "Opening. Tail.")
                 XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
-                XCTAssertEqual(copied, ["Translated: Opening. Translated: Tail."])
+                XCTAssertEqual(state.copied, !newerCopy)
+                XCTAssertEqual(copied, newerCopy ? [] : ["Translated: Opening. Translated: Tail."])
             }
             XCTAssertFalse(capture.isRecording)
             XCTAssertNil(capture.onBoundary)
@@ -1558,6 +1562,92 @@ import SwiftUI
             XCTAssertTrue(pipeline.voiceFields.sourceText.isEmpty)
             XCTAssertTrue(pipeline.textFields.sourceText.isEmpty)
         }
+        await pipeline.unload()
+    }
+
+    func testQuickKeysRespectCompositionAndHeldEscape() {
+        let state = MacQuickTranslationState(source: "", manual: true)
+        func key(_ code: UInt16, _ flags: NSEvent.ModifierFlags = [], repeated: Bool = false,
+                 composing: Bool = false) -> MacQuickTranslationPanel.KeyAction? {
+            MacQuickTranslationPanel.keyAction(code, modifiers: flags, repeated: repeated,
+                                               markedText: composing, state: state)
+        }
+        XCTAssertNil(key(53, composing: true))
+        XCTAssertNil(key(36, composing: true))
+        XCTAssertNil(key(76, composing: true))
+        XCTAssertNil(key(36, .shift))
+        XCTAssertNil(key(36, .command))
+        XCTAssertEqual(key(36), .submit)
+        XCTAssertEqual(key(76), .submit)
+        XCTAssertEqual(key(36, repeated: true), .consume)
+        state.languageSide = .target
+        XCTAssertNil(key(53, composing: true))
+        XCTAssertNil(key(36))
+        XCTAssertEqual(key(53), .back)
+        state.languageSide = nil
+        XCTAssertEqual(key(53, repeated: true), .consume)
+        XCTAssertEqual(key(53), .close)
+        state.microphonePhase = .starting
+        XCTAssertEqual(key(36), .consume)
+        state.microphonePhase = .recording
+        XCTAssertEqual(key(36), .stopRecording)
+        state.microphonePhase = .finishing
+        XCTAssertEqual(key(36), .consume)
+    }
+
+    func testQuickAutoCopyPreservesNewerClipboardAndAllowsExplicitCopy() async throws {
+        let suite = "kat.quick.copy." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let preferences = MacQuickWindowPreferences(defaults: defaults)
+        let selection = LanguageSelection(sourceID: "en", targetID: "ru")
+        preferences.save(selection)
+        preferences.saveAutomaticSpeech(false)
+        let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(),
+                                            speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: pipeline)
+        let integration = MacIntegration(model: model, quickPreferences: preferences)
+        model.integration = integration
+        defer { integration.cancel() }
+        try XCTSkipIf(model.chatAccount.router.enabled, "Requires offline test defaults")
+        await model.packages.restore()
+        try XCTSkipUnless(model.quickTranslationReady(selection), "Requires English to Russian translation")
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:],
+                                             translationModel: .index9B), memorySaving: false, resultMode: .text)
+        var revision = 1, writes: [String] = []
+        integration.quickPasteboardRevision = { revision }
+        integration.quickCopy = { writes.append($0); revision += 1; return true }
+        integration.openQuickInput()
+        let input = try XCTUnwrap(integration.quickResult)
+        input.draft = "The library is open."
+        integration.submitQuickInput()
+        revision += 1 // Another app copied before the request finished.
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertTrue(writes.isEmpty)
+        XCTAssertFalse(input.copied)
+        integration.copyQuickResult()
+        XCTAssertEqual(writes, [pipeline.quickFields.translatedText])
+        XCTAssertTrue(input.copied)
+
+        input.draft = "The train is late."
+        integration.submitQuickInput()
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(input.copied)
+        XCTAssertEqual(writes.count, 2)
+        XCTAssertEqual(writes.last, pipeline.quickFields.translatedText)
+
+        integration.acceptSelection("The library is closed.")
+        let selected = try XCTUnwrap(integration.quickResult)
+        revision += 1
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertFalse(selected.copied)
+        XCTAssertEqual(writes.count, 2)
+        integration.copyQuickResult()
+        XCTAssertTrue(selected.copied)
+        XCTAssertEqual(writes.count, 3)
+        XCTAssertEqual(writes.last, pipeline.quickFields.translatedText)
         await pipeline.unload()
     }
 
