@@ -1,6 +1,7 @@
 using Kat.Core;
 using Kat.Desktop;
 using System.Diagnostics;
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Automation;
@@ -195,6 +196,41 @@ internal static class Program
         Console.WriteLine($"QUICK_ROUTE_PASS remote={remoteCalls} setup={requests.Count}");
     }
 
+    static void RecordingHistory()
+    {
+        var root=Directory.CreateTempSubdirectory("kat-history-test-");
+        try{
+            var store=new HistoryFileStore(root.FullName);
+            var samples=new float[65537];
+            float[] levels=[-1f,-0.75f,-0.25f,0f,0.5f,1f];
+            for(int i=0;i<samples.Length;i++)samples[i]=levels[i%levels.Length];
+            var options=new HistoryOptions(Voice:true,RetainAudio:true,RetainTranslatedAudio:true);
+            store.SaveOptions(options);
+            var saved=store.RecordVoiceAsync("ru","en","Тест","Test",samples).GetAwaiter().GetResult();
+            var entry=store.Entries().Single();
+            Check(saved.saved&&saved.id==entry.Id&&entry.Payload?.Bytes==44+2*samples.Length,"Voice history id or WAV length changed.");
+            var audio=store.ReadPayload(entry.Id);
+            Check(audio.SequenceEqual(HistoryMedia.Audio(samples))&&BitConverter.ToInt32(audio,24)==16000&&
+                BitConverter.ToInt16(audio,44)==short.MinValue&&BitConverter.ToInt16(audio,54)==short.MaxValue,
+                "Streamed WAV differs from local playback.");
+            samples[^1]=float.NaN;
+            var broken=store.RecordVoiceAsync("ru","en","Ошибка","Error",samples).GetAwaiter().GetResult();
+            Check(!broken.saved&&store.Entries().Single(e=>e.Original=="Ошибка").Payload==null&&
+                root.GetFiles("*.part",SearchOption.AllDirectories).Length==0&&root.GetFiles("*.wav",SearchOption.AllDirectories).Length==1,
+                "Interrupted WAV commit leaked a partial or discarded the text.");
+            store.SaveOptions(options with{RetainAudio=false,RetainTranslatedAudio=false});
+            var disabled=store.RecordVoiceAsync("ru","en","Только текст","Text only",samples).GetAwaiter().GetResult();
+            Check(disabled.saved&&disabled.id==null&&store.Entries().Single(e=>e.Original=="Только текст").Payload==null,
+                "Disabled audio retention attempted to encode the recording.");
+            var longClip=new float[16000*60];
+            long start=GC.GetAllocatedBytesForCurrentThread();
+            var payload=HistoryMedia.WriteAudio(Stream.Null,longClip);
+            long allocated=GC.GetAllocatedBytesForCurrentThread()-start;
+            Check(payload.Bytes==1920044&&allocated<128*1024,"History allocated a recording-sized WAV.");
+            Console.WriteLine($"HISTORY_WAV_PASS bytes={payload.Bytes} allocated_bytes={allocated}");
+        }finally{root.Delete(true);}
+    }
+
     static void Editors()
     {
         // Only a dedicated fixture build may create both windows. It cannot
@@ -254,7 +290,7 @@ internal static class Program
             for(int i=0;i<200;i++)AdaptiveRecognition.Current("ru");
             Console.WriteLine($"PROFILE_CHECK 200 ru ms={timer.Elapsed.TotalMilliseconds:F1}");
             Picker();
-            if(VoxPackage.IsolatedPackageFixture)Editors();
+            if(VoxPackage.IsolatedPackageFixture){RecordingHistory();Editors();}
             Console.WriteLine("UI_PASS");
             return 0;
         }

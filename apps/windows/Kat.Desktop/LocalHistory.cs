@@ -82,9 +82,18 @@ internal sealed class HistoryFileStore
         Atomic(p,data);
     }
     internal static void Atomic(string path,byte[] data)
+        =>Atomic(path,file=>{file.Write(data);return true;});
+    private static T Atomic<T>(string path,Func<FileStream,T> write)
     {
         string temporary=path+"."+Guid.NewGuid().ToString("N")+".part";
-        try{using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None)){file.Write(data);file.Flush(true);}File.Move(temporary,path,true);}
+        try{
+            T value;
+            using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+                value=write(file);file.Flush(true);
+            }
+            File.Move(temporary,path,true);
+            return value;
+        }
         finally{if(File.Exists(temporary))File.Delete(temporary);}
     }
     private List<HistoryEntry> Prune(List<HistoryEntry> entries)
@@ -135,9 +144,21 @@ internal sealed class HistoryFileStore
     }
     internal bool Record(string mode,string source,string target,string original,string result,Func<byte[]>? media=null)
         =>Record(mode,source,target,original,result,media,out _);
+    // The full transaction stays on one worker thread, including ownership
+    // of the cross-process mutex. The UI awaits it before starting playback.
+    internal Task<(bool saved,Guid? id)> RecordVoiceAsync(string source,string target,string original,string result,float[] samples)
+        =>Task.Run<(bool saved,Guid? id)>(()=>{
+            try{
+                bool saved=Record("Voice",source,target,original,result,null,out var id,samples);
+                return (saved,id);
+            }catch(Exception e) when(e is IOException or UnauthorizedAccessException or InvalidDataException or JsonException or CryptographicException){
+                return (false,null);
+            }
+        });
+
     // Return an eligible ID only when the matching translated media was opted
     // in at completion. A later preference change does not capture an earlier result.
-    internal bool Record(string mode,string source,string target,string original,string result,Func<byte[]>? media,out Guid? translatedMediaId)
+    internal bool Record(string mode,string source,string target,string original,string result,Func<byte[]>? media,out Guid? translatedMediaId,float[]? inputAudio=null)
     {
         translatedMediaId=null;
         lock(gate){
@@ -153,14 +174,22 @@ internal sealed class HistoryFileStore
                 if(keep)
                 {
                     try{
-                        byte[] bytes=media?.Invoke()??throw new InvalidDataException("Missing history payload.");
-                        string kind=mode=="Voice"?"wav":"png";
-                        long cap=kind=="wav"?AudioMax:ImageMax;
-                        if(bytes.Length==0||bytes.LongLength>cap||UsedMedia(entries)>PayloadBudget-bytes.LongLength)throw new InvalidDataException("History media exceeds configured bound.");
-                        CheckMediaDirectory(true);
-                        var withMedia=entry with{Payload=new(kind,bytes.LongLength,Convert.ToHexString(SHA256.HashData(bytes)))};
-                        Atomic(PayloadPath(withMedia),bytes);entry=withMedia;
-                    }catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException){mediaFailure=true;}
+                        if(mode=="Voice"&&inputAudio!=null){
+                            long size=44+2L*inputAudio.Length;
+                            if(size<=44||size>AudioMax||UsedMedia(entries)>PayloadBudget-size)throw new InvalidDataException("History media exceeds configured bound.");
+                            CheckMediaDirectory(true);
+                            var path=Path.Combine(MediaRoot,entry.Id.ToString("N")+".wav");
+                            entry=entry with{Payload=Atomic(path,file=>HistoryMedia.WriteAudio(file,inputAudio))};
+                        }else{
+                            byte[] bytes=media?.Invoke()??throw new InvalidDataException("Missing history payload.");
+                            string kind=mode=="Voice"?"wav":"png";
+                            long cap=kind=="wav"?AudioMax:ImageMax;
+                            if(bytes.Length==0||bytes.LongLength>cap||UsedMedia(entries)>PayloadBudget-bytes.LongLength)throw new InvalidDataException("History media exceeds configured bound.");
+                            CheckMediaDirectory(true);
+                            var withMedia=entry with{Payload=new(kind,bytes.LongLength,Convert.ToHexString(SHA256.HashData(bytes)))};
+                            Atomic(PayloadPath(withMedia),bytes);entry=withMedia;
+                        }
+                    }catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or CryptographicException){mediaFailure=true;}
                 }
                 entries.Add(entry);var current=Prune(entries);Write(EntriesPath,current);committed=true;
                 if((mode=="Image"&&Options.RetainTranslatedImage||entry.SpeechOptedIn)&&current.Any(e=>e.Id==entry.Id))translatedMediaId=entry.Id;

@@ -344,7 +344,7 @@ public partial class QuickWindow : Window
                 }
                 void Preview(LiveVoiceResult draft)
                 {
-                    if(closing||active!=token||token.IsCancellationRequested)return;
+                    if(committed||closing||active!=token||token.IsCancellationRequested)return;
                     QuickSourcePanel.IsExpanded=true;QuickCancel.Visibility=Visibility.Visible;
                     QuickSourceText.Text=draft.Speech.Text;QuickSourceText.ScrollToEnd();
                     if(!string.IsNullOrEmpty(draft.Translation)){
@@ -461,9 +461,15 @@ public partial class QuickWindow : Window
             if(actualSpeech!=null)QuickStatus.Text+=" · "+actualSpeech;
             if(automatic||automaticSpeechLanguage)QuickStatus.Text+=" · "+source.Code+" → "+target.Code;
             reportPipeline?.Invoke(trace.Complete("Quick",actualSpeech is null?backend:actualSpeech+" · "+backend,fellBack,input,result));
-            if(!LocalHistory.RecordResult(capture is null?"Text":"Voice",source.Code,target.Code,input,result,retainedPcm==null?null:()=>HistoryMedia.Audio(retainedPcm),out finalSpeechHistoryId))QuickStatus.Text+=UiText.T(" · History unavailable");
             finalSourceChoice=(QuickSourceLanguage.SelectedItem as Language)?.Code;
             committed=true;
+            if(retainedPcm!=null){
+                ++previewVersion;QuickCancel.IsEnabled=false;
+                var history=await LocalHistory.Store.RecordVoiceAsync(source.Code,target.Code,input,result,retainedPcm);
+                finalSpeechHistoryId=history.id;
+                if(!history.saved)QuickStatus.Text+=UiText.T(" · History unavailable");
+            }else if(!LocalHistory.RecordResult("Text",source.Code,target.Code,input,result,null,out finalSpeechHistoryId))
+                QuickStatus.Text+=UiText.T(" · History unavailable");
         }
         catch (OperationCanceledException)
         {

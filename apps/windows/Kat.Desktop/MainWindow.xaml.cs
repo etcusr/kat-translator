@@ -1481,7 +1481,7 @@ public partial class MainWindow : Window
             LiveVoiceResult? completed=null;
             void Preview(LiveVoiceResult draft)
             {
-                if(closing||active!=token||token.IsCancellationRequested)return;
+                if(committed||closing||active!=token||token.IsCancellationRequested)return;
                 originalExpanded=true;
                 SourceLabel.Text=LanguageCode(draft.Speech.Language);
                 SourceText.Text=draft.Speech.Text;SourceText.ScrollToEnd();
@@ -1576,9 +1576,14 @@ public partial class MainWindow : Window
             StatusText.Text+=" · "+actualSpeech+" · "+backend+(automaticLanguage?" · "+source.Code+" → "+target.Code:"");
             RememberPipeline(trace.Complete("Voice",actualSpeech+" · "+backend,false,transcript,result));
             originalAudio=captured.Samples;originalExpanded=true;RefreshWorkspace();
-            if(!LocalHistory.RecordResult("Voice",source.Code,target.Code,transcript,result,()=>HistoryMedia.Audio(captured.Samples),out finalSpeechHistoryId))StatusText.Text+=UiText.T(" · History unavailable");
             finalSource=new(source.Code,CurrentSourceCode,CurrentTargetCode);
+            // A completed result is final. Invalidate queued partials before
+            // yielding the dispatcher for optional WAV encoding and disk I/O.
+            ++version;CancelButton.IsEnabled=false;
             committed=true;
+            var history=await LocalHistory.Store.RecordVoiceAsync(source.Code,target.Code,transcript,result,captured.Samples);
+            finalSpeechHistoryId=history.id;
+            if(!history.saved)StatusText.Text+=UiText.T(" · History unavailable");
         } catch (OperationCanceledException) {
             RestorePrevious(); StatusText.Text = UiText.T("Voice translation cancelled.");
         } catch (AutoSpeechUnavailableException) {
