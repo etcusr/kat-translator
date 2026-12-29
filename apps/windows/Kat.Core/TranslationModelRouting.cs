@@ -45,7 +45,7 @@ public static class TranslationModelRouting
         }
         bool unchanged=local!=null&&local.Code==target.Code&&IndexLanguages.Supports(target.Code);
         if(unchanged)ValidatePassthrough(input);
-        if(unchanged||!VoxPackage.Supports(target.Code)||(local!=null&&!VoxPackage.Supports(local.Code)))
+        if(unchanged||!PlanLanguages.Supports(target.Code)||(local!=null&&!PlanLanguages.Supports(local.Code)))
             access=TranslationAccess.Offline;
         return new(access,local,unchanged);
     }

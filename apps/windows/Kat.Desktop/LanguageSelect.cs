@@ -143,7 +143,7 @@ public sealed class LanguageSelect : Button
         AutomationProperties.SetAutomationId(search,"LanguagePickerSearch");
         AutomationProperties.SetName(search,UiText.T("Language name or code"));
         DockPanel.SetDock(search,Dock.Top);body.Children.Add(search);
-        var support=new TextBlock{Text=ItemsSource.Any(l=>l.Code!="auto"&&!VoxPackage.Supports(l.Code))?UiText.T("Index-Translate · 9B · 150 catalog languages"):UiText.T("VoxNexus · 0.6B · 31 offline text languages"),Margin=new Thickness(14,3,14,8),Foreground=Muted,FontSize=12};
+        var support=new TextBlock{Text=ItemsSource.Any(l=>l.Code!="auto"&&!PlanLanguages.Supports(l.Code))?UiText.T("Index-Translate · 9B · 150 catalog languages"):UiText.T("VoxNexus · 0.6B · 31 offline text languages"),Margin=new Thickness(14,3,14,8),Foreground=Muted,FontSize=12};
         DockPanel.SetDock(support,Dock.Top);body.Children.Add(support);
         // Snapshot inexpensive local presence once per popup; never load or
         // hash a model, open the microphone, or fetch anything while searching.

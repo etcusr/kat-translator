@@ -90,7 +90,7 @@ public static class TextLanguageDetector
             // must ask for manual source rather than lower-confidence guessing.
             token.ThrowIfCancellationRequested();
             if(code=="nb")code="no";
-            return (includeIndex?IndexLanguages.All:VoxPackage.Languages).FirstOrDefault(l=>l.Code==code);
+            return (includeIndex?IndexLanguages.All:PlanLanguages.All).FirstOrDefault(l=>l.Code==code);
         },token);
     }
 }

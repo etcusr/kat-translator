@@ -18,7 +18,7 @@ public static class VoiceTranslationAccess
     {
         if(string.IsNullOrWhiteSpace(transcript))throw new ArgumentException("Recognized speech text required.");
         return PlanRouting.TextAsync(Effective(requested),transcriptApproved,t=>{
-            if(!VoxPackage.Supports(source.Code)||!VoxPackage.Supports(target.Code))throw new PlanException(PlanProblem.Unavailable);
+            if(!PlanLanguages.Supports(source.Code)||!PlanLanguages.Supports(target.Code))throw new PlanException(PlanProblem.Unavailable);
             return network(transcript,source,target,t);
         },local,null,token);
     }

@@ -206,10 +206,10 @@ public partial class MainWindow : Window
         var work = SystemParameters.WorkArea;
         Width = Math.Max(MinWidth, Math.Min(Width, work.Width - 24));
         Height = Math.Max(MinHeight, Math.Min(Height, work.Height - 24));
-        SourceLanguage.ItemsSource = TextLanguageDetector.Available ? new[]{TextLanguageDetector.Automatic}.Concat(VoxPackage.Languages) : VoxPackage.Languages;
-        TargetLanguage.ItemsSource = VoxPackage.Languages;
-        SourceLanguage.SelectedItem = VoxPackage.Languages.First(l => l.Code == "en");
-        TargetLanguage.SelectedItem = VoxPackage.Languages.First(l => l.Code == "ru");
+        SourceLanguage.ItemsSource = TextLanguageDetector.Available ? new[]{TextLanguageDetector.Automatic}.Concat(PlanLanguages.All) : PlanLanguages.All;
+        TargetLanguage.ItemsSource = PlanLanguages.All;
+        SourceLanguage.SelectedItem = PlanLanguages.All.First(l => l.Code == "en");
+        TargetLanguage.SelectedItem = PlanLanguages.All.First(l => l.Code == "ru");
         if (File.Exists(VoxPackage.InstalledPath))
             StatusText.Text = UiText.T("Offline model available. Verified on first use.");
         SourceText.GotKeyboardFocus+=(_,_)=>lastKatTextBox=SourceText;
@@ -285,7 +285,7 @@ public partial class MainWindow : Window
         TranslationModelRouting.Resolve(preference??translationPreference,source,target,TranslationAvailability);
     private TranslationModelDecision? CurrentTranslation=>ResolveTranslation(CurrentSourceCode,CurrentTargetCode);
     private bool UseAccurate=>CurrentTranslation?.Backend==TranslationBackend.Index9B;
-    private static bool RemotePair(string source,string target)=>(source=="auto"||VoxPackage.Supports(source))&&VoxPackage.Supports(target);
+    private static bool RemotePair(string source,string target)=>(source=="auto"||PlanLanguages.Supports(source))&&PlanLanguages.Supports(target);
     private bool CurrentRemotePair=>RemotePair(CurrentSourceCode,CurrentTargetCode);
     internal bool ChangeTranslationPreference(TranslationModelPreference requested)
     {
@@ -314,7 +314,7 @@ public partial class MainWindow : Window
         if(broad==indexLanguageScope&&allowAuto==sourceAllowsAuto&&SourceLanguage.ItemsSource!=null)return;
         var current=(SourceLanguage.SelectedItem as Language,TargetLanguage.SelectedItem as Language);
         indexLanguageScope=broad;sourceAllowsAuto=allowAuto;
-        IReadOnlyList<Language> languages=broad?IndexLanguages.All:VoxPackage.Languages;
+        IReadOnlyList<Language> languages=broad?IndexLanguages.All:PlanLanguages.All;
         SourceLanguage.ItemsSource=allowAuto?new[]{TextLanguageDetector.Automatic}.Concat(languages):languages;
         TargetLanguage.ItemsSource=languages;
         Language Pick(Language? requested,string fallback)=>languages.FirstOrDefault(l=>l.Code==requested?.Code)??languages.Single(l=>l.Code==fallback);
@@ -675,7 +675,7 @@ public partial class MainWindow : Window
     internal bool ApplySetupPair(string source,string target,bool accurate,bool preserveMode=false,bool modelChoiceChanged=false)
     {
         if(active!=null||closing||source==target)return false;
-        var list=HasIndexRuntime?IndexLanguages.All:VoxPackage.Languages;
+        var list=HasIndexRuntime?IndexLanguages.All:PlanLanguages.All;
         if(list.All(x=>x.Code!=source)||list.All(x=>x.Code!=target))return false;
         var requested=modelChoiceChanged?(accurate?TranslationModelPreference.Index9B:TranslationModelPreference.VoxNexus):translationPreference;
         if(LocalTranslationRequired&&ResolveTranslation(source,target,requested) is not {Ready:true})return false;
@@ -1046,7 +1046,7 @@ public partial class MainWindow : Window
             useIndex=false;
             StatusText.Text=UiText.T("Translating with ChatGPT…");
             int version=++previewVersion;using var network=trace.Measure("Online request");online=await plan.TranslateTextAsync(original,source,target,d=>Draft(d,version),cancel);
-            source=VoxPackage.Languages.Single(l=>l.Code==online.Language);
+            source=PlanLanguages.All.Single(l=>l.Code==online.Language);
             return online.Translation;
         }
         try
@@ -1415,7 +1415,7 @@ public partial class MainWindow : Window
             if(snapshot.Remote)
             {
                 if(!imageApproved||!plan.Connected||snapshot.Document.Lines.Count>24)throw new PlanException(PlanProblem.Unavailable);
-                var remoteSource=VoxPackage.Languages.Single(l=>l.Code==snapshot.Source);var remoteTarget=VoxPackage.Languages.Single(l=>l.Code==snapshot.Target);
+                var remoteSource=PlanLanguages.All.Single(l=>l.Code==snapshot.Source);var remoteTarget=PlanLanguages.All.Single(l=>l.Code==snapshot.Target);
                 var labels=new List<string>();string? model=null;
                 foreach(var line in snapshot.Document.Lines)
                 {
@@ -1596,13 +1596,13 @@ public partial class MainWindow : Window
                     transcript=completed.Speech.Text;
                     if(automaticLanguage){
                         actualSpeech=UiText.T("Whisper · automatic speech language");
-                        source=VoxPackage.Languages.Single(l=>l.Code==completed.Speech.Language);
+                        source=PlanLanguages.All.Single(l=>l.Code==completed.Speech.Language);
                     }else if(twoWay&&completed.Speech.Language==target.Code)(source,target)=(target,source);
                 }else if(automaticLanguage){
                     actualSpeech=UiText.T("Whisper · automatic speech language");
                     StatusText.Text=UiText.T("Recognizing speech on this device…")+" · "+actualSpeech;
                     var detected=await RecognitionRoute.RunAutomaticLanguage(runtimePrefs.Recognition,recognizer,tinyRecognizer,nemoRecognizer,captured,token.Token);
-                    if(detected!=null)source=VoxPackage.Languages.Single(l=>l.Code==detected.Language);
+                    if(detected!=null)source=PlanLanguages.All.Single(l=>l.Code==detected.Language);
                     transcript=detected?.Text;
                 }else transcript=await Recognize(source);
             }

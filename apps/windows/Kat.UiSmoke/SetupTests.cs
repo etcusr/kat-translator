@@ -9,9 +9,35 @@ using System.Windows.Controls.Primitives;
 
 internal static partial class Program
 {
+    static void Ukrainian(MainWindow main)
+    {
+        const string text="Сьогодні ми їдемо до Києва. Підкажіть, будь ласка, о котрій годині відправляється наступний потяг?";
+        var ru=IndexLanguages.All.Single(x=>x.Code=="ru");
+        var uk=IndexLanguages.All.Single(x=>x.Code=="uk");
+        Check(main.SourceLanguage.ItemsSource.Contains(uk)&&main.TargetLanguage.ItemsSource.Contains(uk),"Missing Ukrainian selector.");
+        Check(RecognitionRoute.Supports("Auto","uk")&&RecognitionRoute.Supports("Whisper","uk")&&
+            RecognitionRoute.Supports("TinyASR","uk")&&SpeechVoicePackage.Supports("uk")&&
+            OcrPackages.ForLanguage("uk")==OcrPackages.Russian,"Missing Ukrainian media route.");
+        var available=new TranslationModelAvailability(true,true,true,true);
+        foreach(var (from,to) in new[]{(uk,ru),(ru,uk)}){
+            Check(TranslationModelRouting.Resolve(TranslationModelPreference.Auto,from.Code,to.Code,available)
+                is {Backend:TranslationBackend.Index9B,Ready:true},"Wrong Ukrainian translation model.");
+            Check(PlanWire.Request(text,from,to,new PlanChoice("fixture",false)).Length>0,"Ukrainian online request rejected.");
+        }
+        var plan=LanguageSetupPlan.Build("uk",["ru"],true,true,true,true,"Whisper",true,true,false,true,true);
+        Check(plan.Unsupported.Count==0&&plan.Requirements.Any(x=>x.Id=="index")&&
+            plan.Requirements.Count(x=>x.Id==OcrPackages.Russian.Id)==1,"Ukrainian setup omitted or duplicated packages.");
+        if(TextLanguageDetector.Available){
+            var automatic=Task.Run(()=>TextLanguageDetector.DetectAsync(text,default)).GetAwaiter().GetResult();
+            Check(automatic?.Code=="uk","Ukrainian auto detection failed.");
+        }
+        Console.WriteLine("UKRAINIAN_PASS selectors, both directions, automatic source, local setup, online request, ASR and speech routes.");
+    }
+
     static void SetupInteractions(MainWindow main)
     {
-        foreach(var (locale,expected) in new[]{("es-MX","es"),("sr-Latn-RS","sr-Latn"),
+        Ukrainian(main);
+        foreach(var (locale,expected) in new[]{("uk-UA","uk"),("es-MX","es"),("sr-Latn-RS","sr-Latn"),
             ("uz-Cyrl-UZ","uz-Cyrl"),("zh-Hant-TW","zh"),("nb-NO","no"),("fil-PH","tl"),("und","ru")})
             Check(SetupSelection.InitialPrimary(locale,"ru-RU")==expected,"Wrong setup language for "+locale);
         // Enter from Settings. This path is editable and never auto-starts a
@@ -55,6 +81,10 @@ internal static partial class Program
             Pair("es","ru");
             var saveLanguages=Find<Button>("SetupSaveLanguages");
             Check(!saveLanguages.IsEnabled&&source.Caption==UiText.T("Your main language"),"Saved primary language was not restored.");
+            Choose(source,"uk");Pair("uk","ru");
+            Click(saveLanguages);Flush();
+            Check(profile.Load() is {Primary:"uk",Targets:["ru"]},"Ukrainian main language not saved.");
+            Choose(source,"es");Pair("es","ru");
             Choose(source,"ru");Pair("ru","es");
             Check(saveLanguages.IsEnabled,"Choosing the only target must allow saving the exchanged pair.");
             Click(saveLanguages);Flush();
