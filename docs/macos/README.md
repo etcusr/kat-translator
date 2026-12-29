@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**Main language in the development build.** Open Settings → Quick setup, select a language and click “Save main language”. In Online mode, expand “Your main language” to search. You can save the choice without downloading models or changing the active pair. The next picture in “To primary language” uses the saved choice. To translate a Spanish caption offline, select Auto → Russian or Spanish ↔ Russian in Image.
+
 **Quick Setup in 1.6.6.** Scroll through languages and models below the title. In a short window, scroll to the end of the form to reach the Wi-Fi and download controls. The close button stays at the top.
 
 **Shortcuts and sharing.** Open a changed or disabled shortcut and click Restore to return just that action to its default, including Esc. If the combination is taken, Kat identifies the conflicting action. Selected text keeps its original line endings and indentation. A fresh copy of an old recording remains available when you share another one.
