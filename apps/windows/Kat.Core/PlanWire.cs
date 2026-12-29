@@ -93,8 +93,9 @@ internal static class PlanWire
             if(blocks.Length!=Parts.Length||blocks.Any(string.IsNullOrWhiteSpace))throw new PlanException(PlanProblem.Invalid);
             var result=new StringBuilder();
             for(int i=0;i<blocks.Length;i++){if(i>0)result.Append(Separators[i-1]);result.Append(blocks[i].Trim());}
-            if(StrictUtf8.GetByteCount(result.ToString())>256_000)throw new PlanException(PlanProblem.TooLarge);
-            return result.ToString();
+            string text=result.ToString();
+            if(StrictUtf8.GetByteCount(text)>256_000)throw new PlanException(PlanProblem.TooLarge);
+            return text;
         }
     }
     internal static byte[] Request(string input,Language source,Language target,PlanChoice choice)
@@ -115,7 +116,7 @@ internal static class PlanWire
     }
     // A best-effort display of valid JSON prefixes. Only translation properties
     // inside blocks array can appear; a draft is never authoritative.
-    internal static string? Preview(string json)
+    internal static string? Preview(string json,IReadOnlyList<string>? separators=null)
     {
         if(StrictUtf8.GetByteCount(json)>65536)return null;
         byte[] bytes=StrictUtf8.GetBytes(json);var parts=new List<string>();
@@ -168,8 +169,12 @@ internal static class PlanWire
                     parts.Add(JsonSerializer.Deserialize<string>(prefix)??"");
                 }
             }
-            string text=string.Join("\n\n",parts);
-            return string.IsNullOrEmpty(text)?null:text;
+            var text=new StringBuilder();
+            for(int i=0;i<parts.Count;i++){
+                if(i>0)text.Append(separators!=null&&i<=separators.Count?separators[i-1]:"\n\n");
+                text.Append(parts[i]);
+            }
+            return text.Length==0?null:text.ToString();
         }catch(JsonException){return null;}catch(DecoderFallbackException){return null;}catch(EncoderFallbackException){return null;}
     }
     internal sealed class StreamResult(string input,Language source,PlanChoice model,Action<string?>? draft)
@@ -178,7 +183,9 @@ internal static class PlanWire
         private bool done;
         private bool previewStopped;
         private string? identity;
+        private readonly Paragraphs paragraphs=new(input);
         private readonly StringBuilder prefix=new();
+        private int prefixBytes;
         private string? shown;
         private long lastCheck=-1000;
         private readonly System.Diagnostics.Stopwatch timer=System.Diagnostics.Stopwatch.StartNew();
@@ -209,7 +216,11 @@ internal static class PlanWire
                 if(draft==null||previewStopped)return;
                 string next=Property(e,"item_id").ToString()+"|"+Property(e,"output_index").ToString()+"|"+Property(e,"content_index").ToString();
                 if(identity!=null&&identity!=next){previewStopped=true;draft(null);return;}identity=next;
-                if(StrictUtf8.GetByteCount(delta)>65536-StrictUtf8.GetByteCount(prefix.ToString())){previewStopped=true;return;}
+                // Each parsed JSON delta is a complete .NET string. Count its
+                // UTF-8 bytes once instead of copying the entire prefix per token.
+                int bytes=StrictUtf8.GetByteCount(delta);
+                if(bytes>65536-prefixBytes){previewStopped=true;return;}
+                prefixBytes+=bytes;
                 prefix.Append(delta);
                 if(timer.ElapsedMilliseconds-lastCheck>=100){lastCheck=timer.ElapsedMilliseconds;Publish();}
             }
@@ -232,7 +243,7 @@ internal static class PlanWire
             completed=text.ToString();if(completed.Length==0)throw new PlanException(PlanProblem.Invalid);
             if(!previewStopped&&draft!=null)Publish();
         }
-        private void Publish(){string? next=Preview(prefix.ToString());if(next!=shown){shown=next;draft?.Invoke(next);}}
+        private void Publish(){string? next=Preview(prefix.ToString(),paragraphs.Separators);if(next!=shown){shown=next;draft?.Invoke(next);}}
         internal PlanTextResult Finish()
         {
             if(completed==null)throw new PlanException(PlanProblem.Invalid);
@@ -243,7 +254,7 @@ internal static class PlanWire
             if(!VoxPackage.Supports(code))throw new PlanException(PlanProblem.Invalid);
             var blocks=Property(answer,"blocks");
             if(blocks.ValueKind!=JsonValueKind.Array||blocks.GetArrayLength() is <1 or >256)throw new PlanException(PlanProblem.Invalid);
-            string translation=new Paragraphs(input).Restore(blocks.EnumerateArray().Select(b=>String(b,"translation")??throw new PlanException(PlanProblem.Invalid)).ToArray());
+            string translation=paragraphs.Restore(blocks.EnumerateArray().Select(b=>String(b,"translation")??throw new PlanException(PlanProblem.Invalid)).ToArray());
             return new(code,translation,model.Model,model.Low,first??0,timer.Elapsed.TotalSeconds);
         }
     }

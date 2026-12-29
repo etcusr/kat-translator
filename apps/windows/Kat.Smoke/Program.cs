@@ -79,6 +79,7 @@ if(args.SequenceEqual(new[]{"--index-route-self-test"})){await IndexAcceptance.R
 if(args.Length==2&&args[0]=="--index-mini"){await IndexAcceptance.Mini(args[1]);return;}
 if(args.Length==2&&args[0]=="--index-bench"){await IndexAcceptance.Bench(args[1]);return;}
 if(args.Length==3&&args[0]=="--index"){await IndexAcceptance.Run(args[1],args[2]);return;}
+if(args.SequenceEqual(new[]{"--stream-fragments"})){PlanProtocolAcceptance.Fragments();return;}
 if(args.SequenceEqual(new[]{"--plan-self-test"})){await PlanProtocolAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--download-self-test"})){await DownloadAcceptance.Run();return;}
 if(args.Length==2&&args[0]=="--detect-only")

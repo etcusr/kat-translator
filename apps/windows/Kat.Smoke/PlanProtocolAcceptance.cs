@@ -7,6 +7,39 @@ using System.Text.Json;
 
 internal static class PlanProtocolAcceptance
 {
+    internal static void Fragments()
+    {
+        var source=VoxPackage.Languages.Single(l=>l.Code=="en");
+        static string Event(object frame)=>"data: "+JsonSerializer.Serialize(frame);
+        static string Delta(string text)=>Event(new{type="response.output_text.delta",delta=text});
+        static string Done(string json)=>Event(new{type="response.completed",response=new{status="completed",
+            output=new[]{new{type="message",role="assistant",content=new[]{new{type="output_text",text=json}}}}}});
+        const string start="{\"language\":\"en\",\"blocks\":[{\"translation\":\"";
+        const string end="\"}]}";
+        const string slice="перевод ";
+        const int count=2048;
+        var body=string.Concat(Enumerable.Repeat(slice,count));
+        string? preview=null;
+        var stream=new PlanWire.StreamResult("Test",source,new("fixture",true),value=>preview=value);
+        stream.Line(Delta(start));
+        string frame=Delta(slice);
+        long bytes=GC.GetAllocatedBytesForCurrentThread();
+        var timer=System.Diagnostics.Stopwatch.StartNew();
+        for(int i=0;i<count;i++)stream.Line(frame);
+        Console.WriteLine($"STREAM frames={count} ms={timer.Elapsed.TotalMilliseconds:F1} allocated_bytes={GC.GetAllocatedBytesForCurrentThread()-bytes}");
+        stream.Line(Delta(end));
+        stream.Line(Done(start+body+end));
+        if(preview!=body||stream.Finish().Translation!=body.TrimEnd())throw new Exception("Fragmented UTF-8 draft changed.");
+
+        string blocks=start+"один\"},{\"translation\":\"два\"},{\"translation\":\"три"+end;
+        var lines=new PlanWire.StreamResult("one\r\ntwo\n\n\nthree",source,new("fixture",false),x=>preview=x);
+        lines.Line(Delta(blocks));
+        lines.Line(Done(blocks));
+        if(preview!="один\nдва\n\n\nтри"||preview!=lines.Finish().Translation)
+            throw new Exception("Hard line spacing differs between preview and final.");
+        Console.WriteLine("STREAM_PASS fragmented text, mixed line spacing and final output.");
+    }
+
     internal static async Task Run()
     {
         var from=VoxPackage.Languages.Single(l=>l.Code=="en");var to=VoxPackage.Languages.Single(l=>l.Code=="ru");
@@ -65,7 +98,7 @@ internal static class PlanProtocolAcceptance
             Event(new{type="response.output_text.delta",item_id="synthetic",output_index=0,content_index=0,delta=complete[prefix.Length..]})+
             Event(new{type="response.completed",response=new{status="completed",output=new[]{new{type="message",role="assistant",content=new[]{new{type="output_text",text=complete}}}}}})+"data: [DONE]\n\n";
         string payload=success;
-        bool force401=false,force503=false;
+        bool force401=false,force503=false,fragmented=false;
         using var connection=new PlanConnection(state,new Fake(async request=>{
             string url=request.RequestUri!.AbsoluteUri;
             if(url==PlanLogin.Auth+"/.well-known/jwks.json")return Response(jwks);
@@ -96,7 +129,8 @@ internal static class PlanProtocolAcceptance
                    e.GetProperty("reasoning").GetProperty("effort").GetString()!="low"||
                    e.GetProperty("input")[0].GetProperty("content")[0].GetProperty("text").GetString()!=input)
                     throw new Exception("Fast translation request did not preserve source/stream/no-store");
-                return Response(Encoding.UTF8.GetBytes(payload));
+                var encoded=Encoding.UTF8.GetBytes(payload);
+                return fragmented?new HttpResponseMessage(HttpStatusCode.OK){Content=new StreamContent(new ByteStream(encoded))}:Response(encoded);
             }
             if(url==PlanLogin.Auth+"/api/accounts/oauth/revoke")return new(HttpStatusCode.OK);
             throw new Exception("Unapproved route used");
@@ -107,6 +141,12 @@ internal static class PlanProtocolAcceptance
         var actual=await connection.TranslateTextAsync(input,from,to,text=>preview??=text,CancellationToken.None);
         if(actual.Translation!=output||actual.Model!="gpt-6-luna"||!actual.Low||preview==null||!preview.StartsWith("Библиотека",StringComparison.Ordinal))
             throw new Exception("Streaming preview/final shape gate");
+        // A UTF-8 code point, CRLF and the final event may all cross reads.
+        fragmented=true;
+        payload=success.Replace("\n","\r\n").TrimEnd('\r','\n').Replace("\\u0411","Б");
+        actual=await connection.TranslateTextAsync(input,from,to,null,CancellationToken.None);
+        if(actual.Translation!=output)throw new Exception("Byte-at-a-time SSE output changed.");
+        fragmented=false;payload=success;
         force401=true;actual=await connection.TranslateTextAsync(input,from,to,_=>{},CancellationToken.None);
         if(actual.Translation!=output||exchanges!=2||modelCalls!=2)throw new Exception("Single 401 refresh gate");
         foreach(string bad in new[]{Event(new{type="response.output_text.delta",delta=prefix}),Event(new{type="response.refusal.done"}),success+Event(new{type="response.completed"}),success.Replace("response.completed","response.incomplete")})
@@ -145,6 +185,11 @@ internal static class PlanProtocolAcceptance
         Console.WriteLine("PASS: synthetic OAuth PKCE/state/RS256 nonce/audience/signature, same-user DPAPI, model catalog fast, strict SSE draft/final/EOF/refusal/cancel, single 401 refresh, consent/fallback and sign-out. Real IPv4 loopback callback tested with synthetic state; no browser, real account, or external network used.");
     }
     private static HttpResponseMessage Response(byte[] bytes)=>new(HttpStatusCode.OK){Content=new ByteArrayContent(bytes)};
+    private sealed class ByteStream(byte[] data):MemoryStream(data)
+    {
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer,CancellationToken token=default)=>
+            base.ReadAsync(buffer[..Math.Min(1,buffer.Length)],token);
+    }
     private sealed class MemoryStore:IPlanStore
     {
         private PlanRecord record=new();public PlanRecord Read()=>record;public void Write(PlanRecord value)=>record=value;

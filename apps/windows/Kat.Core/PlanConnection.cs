@@ -194,13 +194,22 @@ public sealed class PlanConnection : IDisposable
                 if(deadline.Elapsed>TimeSpan.FromMinutes(5))throw new PlanException(PlanProblem.Network);
                 int n=await Read(stream,chunk,token);if(n==0)break;
                 total+=n;if(total>PlanWire.MaximumResponse)throw new PlanException(PlanProblem.TooLarge);
-                for(int i=0;i<n;i++)
+                int offset=0;
+                while(offset<n)
                 {
-                    if(chunk[i]==10){result.Line(utf8.GetString(line.ToArray()).TrimEnd('\r'));line.SetLength(0);}
-                    else line.WriteByte(chunk[i]);
+                    token.ThrowIfCancellationRequested();
+                    int end=Array.IndexOf(chunk,(byte)'\n',offset,n-offset);
+                    if(end<0){line.Write(chunk,offset,n-offset);break;}
+                    if(line.Length==0)result.Line(utf8.GetString(chunk,offset,end-offset).TrimEnd('\r'));
+                    else{
+                        line.Write(chunk,offset,end-offset);
+                        result.Line(utf8.GetString(line.GetBuffer(),0,(int)line.Length).TrimEnd('\r'));
+                        line.SetLength(0);
+                    }
+                    offset=end+1;
                 }
             }
-            if(line.Length!=0)result.Line(utf8.GetString(line.ToArray()).TrimEnd('\r'));
+            if(line.Length!=0)result.Line(utf8.GetString(line.GetBuffer(),0,(int)line.Length).TrimEnd('\r'));
         }catch(DecoderFallbackException){throw new PlanException(PlanProblem.Invalid);}
         token.ThrowIfCancellationRequested();return result.Finish();
     }
