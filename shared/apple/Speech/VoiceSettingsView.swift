@@ -10,13 +10,14 @@ import OfflineCore
         stop(); error = nil
         do {
             guard let url = Bundle.main.url(forResource: id, withExtension: "m4a") else { throw PipelineError.invalidAudio }
+            // Opening a corrupt or unsupported sample can throw. Take ownership
+            // of the shared playback session only once the player is ready.
+            let player = try AVAudioPlayer(contentsOf: url)
         #if os(iOS)
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-        #endif
-        #if os(iOS)
             try AVAudioSession.sharedInstance().setActive(true)
         #endif
-            let player = try AVAudioPlayer(contentsOf: url); self.player = player; player.delegate = self; playing = id
+            self.player = player; player.delegate = self; playing = id
             guard player.play() else { throw PipelineError.invalidAudio }
         } catch { self.error = error.localizedDescription; stop() }
     }
@@ -27,7 +28,14 @@ import OfflineCore
         #endif
     }
     nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        Task { @MainActor [weak self] in if self?.player === player { self?.stop() } }
+        Task { @MainActor [weak self] in
+            guard let self, self.player === player else { return }
+            if !flag { self.error = PipelineError.invalidAudio.localizedDescription }
+            self.stop()
+        }
+    }
+    nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+        audioPlayerDidFinishPlaying(player, successfully: false)
     }
 }
 struct VoiceSettingsView: View {
@@ -224,7 +232,8 @@ private struct VoiceChoiceRow: View {
             if let previewID {
                 Button { preview.play(previewID) } label: {
                     Label(preview.playing == previewID ? L10n.text("Остановить образец") : L10n.text("Послушать образец"), systemImage: preview.playing == previewID ? "stop.fill" : "play.fill")
-                }.buttonStyle(.borderless).accessibilityIdentifier("voices.preview." + language.rawValue + "." + item.model.id)
+                }.buttonStyle(.borderless).disabled(modelBusy && preview.playing != previewID)
+                    .accessibilityIdentifier("voices.preview." + language.rawValue + "." + item.model.id)
             }
             if item === packages.wayuVoice {
                 Link("Wayu Kokoro · Apache 2.0", destination: URL(string: "https://huggingface.co/kunato/wayu-kokoro-thai-v1/tree/50d7f60e41ac118e5bb92b0ba52c30bb7830103c")!).font(AppPlatform.panelCaption)
@@ -252,7 +261,7 @@ private struct VoiceChoiceRow: View {
                 Link("Supertonic 3 · OpenRAIL-M", destination: URL(string: "https://huggingface.co/Supertone/supertonic-3")!).font(AppPlatform.panelCaption)
             }
             if packages.voiceDirectories[item.model.id] != nil {
-                Button(L10n.text("Использовать этот голос")) { Task { await apply() } }.disabled(applying || packages.selectedVoice(language) === item || !packages.canSelectVoice(item)).buttonStyle(.borderless)
+                Button(L10n.text("Использовать этот голос")) { Task { await apply() } }.disabled(applying || modelBusy || packages.selectedVoice(language) === item || !packages.canSelectVoice(item)).buttonStyle(.borderless)
             } else if packages.components(item).count > 1 && groupedDownloadActive {
                 downloadProgress
                 Button(L10n.text("Пауза")) { Task { await packages.pauseVoice(item) } }.buttonStyle(.borderless)

@@ -68,8 +68,11 @@ public enum RussianSpeechText {
         700: "семисот", 800: "восьмисот", 900: "девятисот"
     ]
     private static let stressed: Set<Int> = [2, 6, 7, 8, 40]
+    // Pasted text may use a hyphen or a non-breaking hyphen (U+2010/2011).
+    // Never rewrite part of a product code, decimal, numeric date or range.
     private static let pattern = try! NSRegularExpression(
-        pattern: "(?<![0-9.,])([0-9]{1,4})-(" + endings.map(\.0).joined(separator: "|") + ")(?![А-Яа-яЁё0-9])")
+        pattern: #"(?<![-\u2010-\u2014\p{L}\p{N}_.,/])([0-9]{1,4})[-\u2010\u2011]("#
+            + endings.map(\.0).joined(separator: "|") + #")(?![-\u2010-\u2014\p{L}\p{N}_/])"#)
 
     // A deliberately bounded vocabulary: suffix-only guesses misclassify words such as
     // "линии" (feminine oblique or plural) and indeclinable street names such as "авеню".

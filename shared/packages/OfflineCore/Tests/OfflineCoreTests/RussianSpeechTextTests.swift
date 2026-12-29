@@ -2,6 +2,15 @@ import XCTest
 @testable import OfflineCore
 
 final class RussianSpeechTextTests: XCTestCase {
+    func testTypographicHyphensAndIdentifierBoundaries() {
+        XCTAssertEqual(RussianSpeechText.expandOrdinals("С 15\u{2011}го на 16\u{2010}е октября, в 2026\u{2011}м году."),
+                       "С пятнадцатого на шестнадцатое октября, в две тысячи двадцать шестом году.")
+        for text in ["ID16-го", "код 15-гоX", "SU_10-му", "SU-10\u{2011}му", "№ 2,5\u{2011}го", "1\u{2011}й",
+                     "1–3 дня", "1–3\u{2011}го", "15-го–16-го", "2026-10-15-го", "10/15\u{2011}го", "15.10.2026"] {
+            XCTAssertEqual(RussianSpeechText.expandOrdinals(text), text)
+        }
+    }
+
     func testHyphenatedOrdinalsAreSpelledOut() {
         XCTAssertEqual(RussianSpeechText.expandOrdinals("Измените дату приезда с 15-го на 16-е октября."),
                        "Измените дату приезда с пятнадцатого на шестнадцатое октября.")

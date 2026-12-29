@@ -5,17 +5,20 @@ public enum SpeechLoudness {
     /// Ignore silent windows when choosing gain and soften peaks below -1 dBFS to leave AAC encoding headroom.
     public static func normalize(_ pcm: SpeechPCM) -> SpeechPCM {
         guard let gain = gain(for: pcm.samples, sampleRate: pcm.sampleRate) else { return pcm }
+        if gain == 1, pcm.samples.allSatisfy({ abs($0) <= 0.75 }) { return pcm }
         return SpeechPCM(samples: pcm.samples.map { adjusted($0, gain: gain) }, sampleRate: pcm.sampleRate)
     }
     /// One gain for the entire recording prevents audible changes between encoding buffers.
     /// Split analysis from application so long microphone recordings need no full-size output copy.
     static func gain(for samples: [Float], sampleRate: Int) -> Double? {
-        guard sampleRate > 0, !samples.isEmpty, samples.allSatisfy(\.isFinite) else { return nil }
+        guard sampleRate > 0, !samples.isEmpty else { return nil }
         let window = max(1, sampleRate / 50)
         var energy = 0.0, activeSamples = 0
         for start in stride(from: 0, to: samples.count, by: window) {
             let end = min(samples.count, start + window)
             let sum = samples[start..<end].reduce(0.0) { $0 + Double($1) * Double($1) }
+            // Invalid samples also make the sum of squares non-finite.
+            guard sum.isFinite else { return nil }
             if sum / Double(end-start) > 0.000025 { energy += sum; activeSamples += end-start }
         }
         guard activeSamples > 0, energy > 0 else { return nil }

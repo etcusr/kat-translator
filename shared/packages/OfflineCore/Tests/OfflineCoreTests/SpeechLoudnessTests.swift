@@ -19,7 +19,23 @@ final class SpeechLoudnessTests: XCTestCase {
     func testSilenceRemainsSilentAndAlreadyLoudAudioIsNotAmplified() {
         XCTAssertEqual(SpeechLoudness.normalize(SpeechPCM(samples: [Float](repeating: 0, count: 1000), sampleRate: 24000)).samples, [Float](repeating: 0, count: 1000))
         let loud = [Float](repeating: 0.3, count: 1000)
-        XCTAssertEqual(SpeechLoudness.normalize(SpeechPCM(samples: loud, sampleRate: 24000)).samples, loud)
+        let result = SpeechLoudness.normalize(SpeechPCM(samples: loud, sampleRate: 24000))
+        XCTAssertEqual(result.samples, loud)
+        loud.withUnsafeBufferPointer { input in
+            result.samples.withUnsafeBufferPointer { output in XCTAssertEqual(input.baseAddress, output.baseAddress) }
+        }
+    }
+    func testUnityGainStillLimitsHighPeaksAndRejectsInvalidWindows() {
+        var samples = [Float](repeating: 0.3, count: 1000)
+        samples[600] = -0.97
+        let result = SpeechLoudness.normalize(SpeechPCM(samples: samples, sampleRate: 24000))
+        XCTAssertEqual(result.samples[0], 0.3)
+        XCTAssertGreaterThanOrEqual(result.samples[600], -0.89)
+        XCTAssertLessThan(result.samples[600], -0.75)
+        for invalid: Float in [.nan, .infinity, -.infinity] {
+            samples[999] = invalid
+            XCTAssertNil(SpeechLoudness.gain(for: samples, sampleRate: 24000))
+        }
     }
     func testRecordingGainCoversQuietLevelsAndPreservesRelativeDynamics() throws {
         for amplitude: Float in [0.002, 0.006, 0.025, 0.1] {

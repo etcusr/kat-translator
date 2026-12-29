@@ -57,7 +57,22 @@ final class SpeechSilenceLimiterTests: XCTestCase {
     }
     func testNaturalPauseAndQuietButAudibleSpeechArePreserved() {
         let source = [Float](repeating: 0.004, count: 2000) + [Float](repeating: 0, count: 600) + [Float](repeating: 0.1, count: 1000)
-        XCTAssertEqual(SpeechSilenceLimiter.compact(SpeechPCM(samples: source, sampleRate: 1000)).samples, source)
+        let result = SpeechSilenceLimiter.compact(SpeechPCM(samples: source, sampleRate: 1000))
+        XCTAssertEqual(result.samples, source)
+        source.withUnsafeBufferPointer { input in
+            result.samples.withUnsafeBufferPointer { output in XCTAssertEqual(input.baseAddress, output.baseAddress) }
+        }
+    }
+    func testMultipleCutsKeepBothSidesAndTheLastPartialFrame() {
+        let leading = [Float](repeating: 0.0001, count: 100)
+        let voice = [Float](repeating: 0.2, count: 100)
+        let pause = [Float](repeating: -0.0002, count: 700) + [Float](repeating: 0.0003, count: 700)
+        let tail = [Float](repeating: -0.001, count: 151)
+        let source = leading + voice + pause + voice + tail
+        let result = SpeechSilenceLimiter.compact(SpeechPCM(samples: source, sampleRate: 1000))
+        let middle = Array(pause.prefix(500)) + Array(pause.suffix(500))
+        let expected = Array(leading.prefix(80)) + voice + middle + voice + Array(tail.suffix(80))
+        XCTAssertEqual(result.samples, expected)
     }
     func testEdgePaddingIsBoundedForConsecutiveFragments() {
         let source = [Float](repeating: 0, count: 2000) + [Float](repeating: 0.2, count: 1000) + [Float](repeating: 0, count: 2000)
