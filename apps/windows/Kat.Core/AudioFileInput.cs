@@ -17,7 +17,12 @@ public static class AudioFileInput
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     private static extern void kat_media_release(nint pcm);
 
-    public static async Task<float[]> ReadAsync(string path, CancellationToken token)
+    // Include local path checks, container parsing and conversion in the worker.
+    // Even an async file read can complete inline on a warm cache.
+    public static Task<float[]> ReadAsync(string path, CancellationToken token) =>
+        Task.Run(() => Read(path, token), token);
+
+    private static float[] Read(string path, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
         // Reject URIs, UNC, mapped network drives, devices and reparse components
@@ -36,23 +41,34 @@ public static class AudioFileInput
             ".wav" => 1, ".mp3" => 2, ".m4a" => 3,
             _ => throw new InvalidDataException("Supported audio: WAV, MP3 and M4A.")
         };
-        await using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, true);
+        using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536);
         if (file.Length < 12 || file.Length > MaxInput) throw new InvalidDataException("Maximum audio file size is 64 MiB.");
+        var wave = format == 1 ? WaveInput.Inspect(file, default, token) : default;
+        if (wave.Direct) return WaveInput.ReadPcm(file, wave, token);
+        file.Position = 0;
         byte[] bytes = new byte[checked((int)file.Length)];
-        await file.ReadExactlyAsync(bytes, token);
-        if (format == 1) {
-            ValidateWaveContainer(bytes);
-            // Keep the accepted PCM16/16k route byte-exact. Only other valid WAV
-            // formats use the operating-system resampling path.
-            try { return WaveInput.Parse(bytes); }
-            catch (InvalidDataException) {}
+        for (int at = 0; at < bytes.Length; at += 65536)
+        {
+            token.ThrowIfCancellationRequested();
+            file.ReadExactly(bytes.AsSpan(at, Math.Min(65536, bytes.Length - at)));
+        }
+        if (wave.FloatBytes != 0) {
+            // Validate before Media Foundation quantizes float samples to
+            // PCM16. Invalid input would otherwise become plausible audio.
+            for (int i = 0; i < wave.Size; i += wave.FloatBytes) {
+                if ((i & 65535) == 0) token.ThrowIfCancellationRequested();
+                var sample = bytes.AsSpan(wave.Offset + i, wave.FloatBytes);
+                if (wave.FloatBytes == 4 ? !float.IsFinite(BinaryPrimitives.ReadSingleLittleEndian(sample))
+                    : !double.IsFinite(BinaryPrimitives.ReadDoubleLittleEndian(sample)))
+                    throw new InvalidDataException("Invalid WAV floating-point sample.");
+            }
         } else if (format == 2) {
             if (!bytes.AsSpan(0,3).SequenceEqual("ID3"u8) &&
                 !(bytes[0] == 0xff && (bytes[1] & 0xe0) == 0xe0))
                 throw new InvalidDataException("Invalid MP3 signature.");
-        } else ValidateM4a(bytes);
+        } else if (format == 3) ValidateM4a(bytes, token);
         token.ThrowIfCancellationRequested();
-        return await Task.Run(() => Decode(bytes, format, token), token);
+        return Decode(bytes, format, token);
     }
 
     // Bundled public voice samples only: decode bounded verified in-memory
@@ -61,8 +77,7 @@ public static class AudioFileInput
     {
         token.ThrowIfCancellationRequested();
         if(bytes.Length is <12 or >1048576)throw new InvalidDataException("Voice sample bounds.");
-        ValidateM4a(bytes);
-        return Task.Run(()=>Decode(bytes,3,token),token);
+        return Task.Run(()=>{ValidateM4a(bytes,token);return Decode(bytes,3,token);},token);
     }
 
     private static float[] Decode(byte[] bytes, int format, CancellationToken token)
@@ -83,39 +98,14 @@ public static class AudioFileInput
         } finally { if (output != 0) kat_media_release(output); }
     }
 
-    private static void ValidateWaveContainer(ReadOnlySpan<byte> bytes)
-    {
-        if (bytes.Length < 44 || !bytes[..4].SequenceEqual("RIFF"u8) ||
-            !bytes.Slice(8,4).SequenceEqual("WAVE"u8) ||
-            BinaryPrimitives.ReadUInt32LittleEndian(bytes.Slice(4,4)) != bytes.Length-8)
-            throw new InvalidDataException("Invalid WAV container.");
-        int formatCount=0, dataCount=0;
-        for (int p=12;p<bytes.Length;) {
-            if (bytes.Length-p<8) throw new InvalidDataException("Truncated WAV chunk.");
-            uint n=BinaryPrimitives.ReadUInt32LittleEndian(bytes.Slice(p+4,4));
-            if (n>bytes.Length-p-8) throw new InvalidDataException("Truncated WAV chunk.");
-            var id=bytes.Slice(p,4); var payload=bytes.Slice(p+8,(int)n);
-            if (id.SequenceEqual("fmt "u8)) {
-                if (++formatCount != 1 || n<16) throw new InvalidDataException("Invalid WAV format.");
-                uint channels=BinaryPrimitives.ReadUInt16LittleEndian(payload.Slice(2));
-                uint rate=BinaryPrimitives.ReadUInt32LittleEndian(payload.Slice(4));
-                if (channels is <1 or >8 || rate is <8000 or >192000) throw new InvalidDataException("Unsupported WAV audio format.");
-            } else if (id.SequenceEqual("data"u8)) {
-                if (++dataCount != 1 || n==0) throw new InvalidDataException("Invalid WAV data.");
-            }
-            p=checked(p+8+(int)n+((int)n&1));
-            if (p>bytes.Length) throw new InvalidDataException("Missing WAV padding.");
-        }
-        if (formatCount!=1 || dataCount!=1) throw new InvalidDataException("Missing WAV format/data.");
-    }
-
     // M4A must be a self-contained ISO base media file. Check each declared
     // track's standard data references before giving bytes to Media Foundation.
     // External-reference MOV/MP4, fragments and malformed boxes are rejected.
-    private static void ValidateM4a(ReadOnlySpan<byte> bytes)
+    private static void ValidateM4a(ReadOnlySpan<byte> bytes, CancellationToken token)
     {
         int ftyp=0, moov=0, mdat=0, tracks=0;
         for (int p=0;p<bytes.Length;) {
+            token.ThrowIfCancellationRequested();
             var box=Box(bytes,ref p,out uint tag);
             if (tag==Tag("ftyp"u8)) { if (++ftyp!=1 || box.Length<8) throw new InvalidDataException("Invalid M4A file type."); }
             else if (tag==Tag("mdat"u8)) { if (++mdat!=1 || box.Length==0) throw new InvalidDataException("Unsupported M4A data layout."); }
@@ -123,9 +113,10 @@ public static class AudioFileInput
             else if (tag==Tag("moov"u8)) {
                 if (++moov!=1) throw new InvalidDataException("Invalid M4A movie box.");
                 for (int q=0;q<box.Length;) {
+                    token.ThrowIfCancellationRequested();
                     var track=Box(box,ref q,out uint type);
                     if (type!=Tag("trak"u8)) continue;
-                    ++tracks;
+                    if (++tracks != 1) throw new InvalidDataException("Use a self-contained single-track M4A file.");
                     var mdia=FindUnique(track,Tag("mdia"u8)); var minf=FindUnique(mdia,Tag("minf"u8));
                     var dinf=FindUnique(minf,Tag("dinf"u8)); var dref=FindUnique(dinf,Tag("dref"u8));
                     if (dref.Length<8 || BinaryPrimitives.ReadUInt32BigEndian(dref[..4])!=0)
