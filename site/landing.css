@@ -33,31 +33,7 @@
 .front { width: min(18.9vw, max(207px, 32svh), 320px); right: 17%; transform: rotate(-8deg) translateY(-2%); z-index: 1 }
 .rear { width: min(17vw, max(191px, 29svh), 290px); right: 0; transform: rotate(11deg) translateY(3%); opacity: .89 }
 .platforms { font-size: 14px; position: absolute; bottom: 20px; color: var(--muted) }
-.feature, .movie, .split { display: grid; align-items: center; grid-template-columns: 1fr 1.18fr; gap: 7%; border-top: 1px solid var(--stroke); padding-block: var(--space) }
-.feature h2 { margin-bottom: clamp(20px, 3.2vw, 54px) }
-.modes { border-bottom: 1px solid var(--stroke) }
-.modes h3 { font-weight: 550; font-size: clamp(23px, 2.15vw, 34px) }
-.modes button { border-top: 1px solid var(--stroke); padding-block: .66em; width: 100%; justify-content: space-between }
-.modes [data-icon] { font-size: .73em; transform: rotate(45deg); color: var(--muted) }
-.modes [aria-expanded=true] { color: var(--signal) }
-.modes [aria-expanded=true] [data-icon] { transform: none; color: currentColor }
-.modes p { font-size: var(--body); max-width: 28em; padding-block: 0 26px }
-.frame .link { margin-top: 24px; font-size: 17px }
-.show-shot {
-  height: clamp(535px, 48vw, 740px); width: 100%; position: relative; justify-content: center;
-  background: radial-gradient(ellipse at 45% 45%, #30342b 0, var(--surface) 72%);
-  border-radius: calc(var(--radius) * 1.5); cursor: zoom-in;
-}
-.show-shot img { width: auto; height: auto }
-.show-shot .phone { height: 81%; max-width: 69% }
-.show-shot .android { border-radius: 9% / 4% }
-.show-shot .window { width: 84%; border-radius: 2%; box-shadow: 0 28px 50px #0005, 0 0 0 1px #ffffff42 }
-.show-shot .round { position: absolute; bottom: 18px; right: 18px }
-.movie { grid-template-columns: 1.32fr 1fr; align-items: end }
-.movie h2 { margin-bottom: clamp(27px, 3.5vw, 54px) }
-.chapters a { display: flex; gap: 22px; align-items: center; padding: 14px 0; min-height: 48px; font-size: var(--body); border-bottom: 1px solid var(--stroke) }
-.chapters time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .82em }
-.chapters [data-icon] { font-size: .65em; color: var(--signal); margin-left: auto }
+.split { display: grid; gap: 7%; border-top: 1px solid var(--stroke); padding-block: var(--space) }
 .split { grid-template-columns: .87fr 1.26fr; align-items: start }
 .split p { font-size: var(--body); margin-top: 24px; max-width: 26em }
 .downloads > a { display: grid; align-items: center; column-gap: .73em; grid-template-columns: auto 1fr auto auto; font-size: clamp(20px, 1.75vw, 28px); padding: 22px 0; border-top: 1px solid var(--stroke) }
@@ -75,7 +51,7 @@
 .faq details[open] svg { transform: rotate(45deg) }
 .faq p { max-width: 39em; margin: 16px 0 4px }
 @media (hover: hover) {
-  .modes button:hover, .downloads > a:hover, .chapters a:hover, .watch:hover, .faq summary:hover { color: var(--signal) }
+  .downloads > a:hover, .watch:hover, .faq summary:hover { color: var(--signal) }
   .watch:hover .play { color: var(--bg); background-color: var(--signal); border-color: var(--signal) }
 }
 @media (max-width: 1100px) {
@@ -83,8 +59,6 @@
   .watch time { display: none }
   .watch, .action .btn { font-size: 15px }
   .action .btn { padding-inline: 18px; min-height: 54px }
-  .movie { grid-template-columns: 1.14fr 1fr; align-items: center }
-  .chapters a { padding-block: 10px; gap: 12px }
   .split { grid-template-columns: .85fr 1.15fr; gap: 4% }
   .downloads > a { column-gap: .55em }
 }
@@ -100,13 +74,9 @@
   .screens { position: relative; width: min(100%, 520px); margin: clamp(52px, 13vw, 74px) 0 62px }
   .screens .front { position: relative; width: 48%; right: auto; transform: rotate(-8deg) translateX(-30%) }
   .screens .rear { width: 44%; right: 9%; top: 5%; transform: rotate(11deg) }
-  .platforms { display: none }
+  .platforms { position: static; margin-bottom: 20px }
   .sound { height: 75%; top: 33%; width: 155%; right: -23% }
-  .feature, .movie, .split { grid-template-columns: 100%; gap: 35px }
-  .show-shot { height: clamp(455px, 80vw, 590px) }
-  .show-shot:has(.window) { height: 60vw; max-height: 369px }
-  .show-shot .round { width: 38px; height: 38px; right: 10px; bottom: 10px }
-  .modes button { padding-block: .61em }
+  .split { grid-template-columns: 100%; gap: 35px }
   .frame .link { margin-top: 14px }
   .split p { max-width: 34em; margin-top: 16px }
   .downloads > a { grid-template-columns: auto 1fr auto; row-gap: 4px; column-gap: 16px }
@@ -128,5 +98,45 @@
   .watch, .action .btn { gap: 6px; font-size: 13px }
   .action .btn { padding-inline: 12px }
   .pitch h1 { font-size: 11.6vw }
-  .show-shot .phone { max-width: 67%; height: auto }
+}
+
+/* The first screen follows the device selected in the demo. */
+.platforms { display: inline-flex; gap: .55em; align-items: center; min-height: 36px }
+.platforms svg { transform: rotate(90deg); color: var(--signal) }
+.screens[data-device=android] img { border-radius: 8% / 3.6% }
+.screens:not([data-device=android],[data-device=iphone]) .front {
+  width: 46%; right: 0; transform: none; border-radius: 12px;
+  box-shadow: 0 0 0 1px #ffffff38, 0 26px 65px #0008;
+}
+.screens[data-device=ipad] .front { width: min(34%, 44svh); right: 5%; border-radius: 5% / 3.5% }
+.screens[data-device=iphone-duo] .front { border-radius: 5% / 7% }
+.screens .rear:not([src]) { display: none }
+.showcase { padding-block: calc(.6 * var(--space)); border-top: 1px solid var(--stroke) }
+.spotlight {
+  display: grid; grid-template-columns: 2fr 3fr; align-items: center;
+  gap: 6%; margin-top: clamp(24px, 3.3vw, 50px);
+}
+.spotlight .link { margin-top: 25px; font-size: 17px }
+.spotlight .clips { margin-top: 22px }
+.examples {
+  display: flex; justify-content: center; align-items: start; gap: 6%; padding: 6%;
+  background: radial-gradient(ellipse at 50% 40%, #263833, var(--surface) 80%);
+  border-radius: 20px;
+}
+.examples .shot { width: 100% }
+.examples img { object-fit: contain; width: auto; max-height: min(50vh, 500px); border-radius: 9px; box-shadow: 0 0 0 1px #ffffff47, 0 14px 23px #0005 }
+.examples[data-device=iphone] img { border-radius: 13% / 6% }
+.examples[data-device=android] img { border-radius: 8% / 3.6% }
+.examples[data-device=ipad] img { border-radius: 5% / 3.5% }
+.examples[data-device=iphone-duo] img { border-radius: 5% / 7% }
+.examples .shot-label { margin-top: 18px; text-align: center; font-size: clamp(14px, 1.2vw, 18px); font-weight: 530; line-height: 1.25 }
+@media (max-width: 860px) {
+  .screens:not([data-device=android],[data-device=iphone]) .front { width: 100%; right: auto }
+  .screens[data-device=ipad] .front { width: 74% }
+  .screens:not([data-device=android],[data-device=iphone]) { margin: 36px 0 18px }
+  .spotlight { grid-template-columns: 100%; gap: 20px }
+  .spotlight .clips { margin-top: 12px }
+  .spotlight .link { margin-top: 10px }
+  .examples { padding: 5%; border-radius: 14px }
+  .examples .shot-label { margin-top: 12px }
 }

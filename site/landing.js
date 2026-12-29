@@ -6,40 +6,11 @@ const translations = {
     "accent": "translator",
     "description": "Translate speech, text and photos on your device. Download your languages before you leave.",
     "download": "Download Kat",
-    "film": "Video guide",
     "platform": "iPhone, iPad, Mac and Android",
     "withWindows": "iPhone, iPad, Mac, Android and Windows",
     "windowsBuild": "Windows build",
     "windowsNote": "This preview installer has no Windows code signature. Windows may show an unknown publisher warning or block installation.",
-    "steps": "Kat in 44 seconds",
-    "chapters": [
-      "Get ready to go offline",
-      "Ask a question out loud",
-      "Play the translation",
-      "Translate a message",
-      "Show it full screen",
-      "Quick input on Mac"
-    ],
-    "guide": "Read the guide",
-    "inside": "Inside Kat",
-    "modes": [
-      [
-        "Speech",
-        "Ask which platform you need and play the translation. On Mac and Windows, follow the translation while you speak."
-      ],
-      [
-        "Text",
-        "Paste a message or type a reply. Copy the translation straight into your chat."
-      ],
-      [
-        "Photos",
-        "Take a picture of a sign or open a screenshot. Read the translation on the image."
-      ],
-      [
-        "On Mac",
-        "In the direct download, select text and press ⌥1. Press ⌥2 to translate part of your screen."
-      ]
-    ],
+    "inside": "Kat in action",
     "gallery": "All screenshots",
     "mac": "Mac · Direct",
     "verify": "Release notes and SHA-256",
@@ -69,40 +40,11 @@ const translations = {
     "accent": "без интернета",
     "description": "Переводите речь, текст и фотографии прямо на устройстве. Скачайте нужные языки до поездки.",
     "download": "Скачать Kat",
-    "film": "Видеогид",
     "platform": "iPhone, iPad, Mac и Android",
     "withWindows": "iPhone, iPad, Mac, Android и Windows",
     "windowsBuild": "Windows, сборка",
     "windowsNote": "Установщик тестовой версии пока без цифровой подписи Windows. Система может показать предупреждение о неизвестном издателе или заблокировать установку.",
-    "steps": "Kat за 44 секунды",
-    "chapters": [
-      "Подготовка к поездке",
-      "Как задать вопрос голосом",
-      "Озвучка перевода",
-      "Перевод сообщения",
-      "Текст на весь экран",
-      "Быстрый ввод на Mac"
-    ],
-    "guide": "Открыть инструкцию",
-    "inside": "Как работает Kat",
-    "modes": [
-      [
-        "Голос",
-        "Спросите, с какой платформы идёт поезд, и включите озвучку. На Mac и Windows можно читать перевод, пока вы говорите."
-      ],
-      [
-        "Текст",
-        "Вставьте сообщение из переписки или напишите ответ. Готовый перевод можно сразу скопировать в чат."
-      ],
-      [
-        "Фото",
-        "Сфотографируйте вывеску или откройте скриншот. Перевод можно прочитать прямо на снимке."
-      ],
-      [
-        "На Mac",
-        "В версии с сайта выделите текст и нажмите ⌥1. Чтобы перевести часть экрана, нажмите ⌥2 и обведите нужную область."
-      ]
-    ],
+    "inside": "Kat в действии",
     "gallery": "Все скриншоты",
     "mac": "Mac · С сайта",
     "verify": "Что нового и SHA-256",
@@ -132,40 +74,11 @@ const translations = {
     "accent": "sin conexión",
     "description": "Traduce voz, texto y fotos en tu dispositivo. Descarga los idiomas que necesites antes de viajar.",
     "download": "Descargar Kat",
-    "film": "Videoguía",
     "platform": "iPhone, iPad, Mac y Android",
     "withWindows": "iPhone, iPad, Mac, Android y Windows",
     "windowsBuild": "Windows, compilación",
     "windowsNote": "El instalador de esta versión preliminar no tiene firma digital de Windows. El sistema puede avisar de un editor desconocido o bloquear la instalación.",
-    "steps": "Kat en 44 segundos",
-    "chapters": [
-      "Antes de viajar",
-      "Hacer una pregunta por voz",
-      "Escuchar la traducción",
-      "Traducir un mensaje",
-      "Mostrar a pantalla completa",
-      "Entrada rápida en Mac"
-    ],
-    "guide": "Leer la guía",
-    "inside": "Cómo funciona Kat",
-    "modes": [
-      [
-        "Voz",
-        "Pregunta de qué andén sale el tren y reproduce la traducción. En Mac y Windows puedes leer la traducción mientras hablas."
-      ],
-      [
-        "Texto",
-        "Pega un mensaje o escribe una respuesta. Copia la traducción y pégala en el chat."
-      ],
-      [
-        "Fotos",
-        "Haz una foto de un cartel o abre una captura. Lee la traducción sobre la imagen."
-      ],
-      [
-        "En Mac",
-        "En la versión de descarga directa, selecciona texto y pulsa ⌥1. Usa ⌥2 para traducir una parte de la pantalla."
-      ]
-    ],
+    "inside": "Kat en acción",
     "gallery": "Ver las capturas",
     "mac": "Mac · Descarga directa",
     "verify": "Novedades y SHA-256",
@@ -195,40 +108,11 @@ const translations = {
     "accent": "çevirmen",
     "description": "Konuşmaları, metinleri ve fotoğrafları cihazınızda çevirin. Yola çıkmadan önce gerekli dilleri indirin.",
     "download": "Kat’ı indir",
-    "film": "Video rehberi",
     "platform": "iPhone, iPad, Mac ve Android",
     "withWindows": "iPhone, iPad, Mac, Android ve Windows",
     "windowsBuild": "Windows derlemesi",
     "windowsNote": "Bu önizleme sürümünün yükleyicisinde Windows kod imzası yoktur. Windows bilinmeyen yayımcı uyarısı gösterebilir veya kurulumu engelleyebilir.",
-    "steps": "44 saniyede Kat",
-    "chapters": [
-      "Yola çıkmadan önce",
-      "Sesli soru sorma",
-      "Çeviriyi dinleme",
-      "Mesaj çevirme",
-      "Tam ekranda gösterme",
-      "Mac’te hızlı giriş"
-    ],
-    "guide": "Rehberi aç",
     "inside": "Kat nasıl çalışır?",
-    "modes": [
-      [
-        "Ses",
-        "Trenin hangi perondan kalktığını sorun ve çeviriyi dinletin. Mac ve Windows’ta konuşurken çeviriyi okuyabilirsiniz."
-      ],
-      [
-        "Metin",
-        "Gelen mesajı yapıştırın veya bir yanıt yazın. Çeviriyi kopyalayıp sohbete yapıştırın."
-      ],
-      [
-        "Fotoğraf",
-        "Bir tabelanın fotoğrafını çekin veya ekran görüntüsü açın. Çeviriyi görselin üzerinde okuyun."
-      ],
-      [
-        "Mac’te",
-        "Siteden indirilen sürümde metni seçip ⌥1 tuşlarına basın. Ekranın bir bölümünü çevirmek için ⌥2 kullanın."
-      ]
-    ],
     "gallery": "Tüm ekran görüntüleri",
     "mac": "Mac · Doğrudan indir",
     "verify": "Sürüm notları ve SHA-256",
@@ -259,12 +143,7 @@ const copy = translations[Kat.lang];
 document.title = 'Kat translator — ' + copy.title + ' ' + copy.accent;
 document.querySelector('[name=description]').content = copy.description;
 document.querySelectorAll('[data-word]').forEach(node => node.textContent = copy[node.dataset.word]);
-if (document.querySelector('#windows')) document.querySelector('.platforms').textContent = copy.withWindows;
-document.querySelectorAll('[data-shot]').forEach(img => img.src = Kat.asset(img.dataset.shot));
-document.querySelectorAll('.chapters a').forEach((a,i) => a.querySelector('span').textContent = copy.chapters[i]);
-const cover = document.querySelector('.showreel img');
-cover.src = Kat.poster;
-cover.alt = copy.film;
+if (document.querySelector('#windows')) document.querySelector('.platforms span').textContent = copy.withWindows;
 document.querySelectorAll('.faq details').forEach((item,i) => {
   item.querySelector('summary span').textContent = copy.questions[i][0];
   item.querySelector('p').textContent = copy.questions[i][1];
@@ -280,29 +159,20 @@ for (let i = 0; i < 56; i++) {
   wave.append(line);
 }
 
-const features = [
-  ['iphone-@-voice','iphone'], ['android-@-result','android'],
-  ['iphone-screen','iphone'], ['mac-@-quick','mac']
-].map(([id,platform], i) => ({ id, platform, title: copy.modes[i][0] }));
-const modes = [...document.querySelectorAll('[data-mode]')];
-const shot = document.querySelector('.show-shot');
-const photo = shot.querySelector('img');
-function select(index) {
-  const active = features[index];
-  modes.forEach((button, i) => {
-    button.setAttribute('aria-expanded', String(i === index));
-    document.getElementById('info-' + i).hidden = i !== index;
-  });
-  photo.src = Kat.asset(active.id);
-  photo.alt = active.title;
-  photo.className = active.platform === 'mac' ? 'window' : 'phone ' + active.platform;
-  shot.setAttribute('aria-label', Kat.zoom + ' · ' + active.title);
-  shot.onclick = () => Kat.lightbox(features, index);
-  document.querySelector('.feature .link').href = Kat.url.gallery + '&platform=' + active.platform;
-}
-modes.forEach((button, i) => {
-  button.querySelector('span').textContent = copy.modes[i][0];
-  document.getElementById('info-' + i).textContent = copy.modes[i][1];
-  button.onclick = () => select(i);
+KatMedia.mount((device, name, items, movie) => {
+  const phones = device === 'android' || device === 'iphone';
+  document.querySelector('.watch').replaceWith(KatMedia.watch(movie, name, 'watch'));
+  const hero = document.querySelector('.screens');
+  hero.dataset.device = device;
+  const front = hero.querySelector('.front');
+  const rear = hero.querySelector('.rear');
+  const main = device === 'windows' ? items[1] : items[0];
+  Object.assign(front, { src: main.src, width: main.width, height: main.height });
+  if (phones) Object.assign(rear, { src: items[1].src, width: items[1].width, height: items[1].height });
+  else rear.removeAttribute('src');
+
+  const examples = document.querySelector('.examples');
+  examples.dataset.device = device;
+  const indices = phones ? [0, 2] : [0];
+  examples.replaceChildren(...indices.map(index => KatMedia.screenshot(items, index, true)));
 });
-select(0);

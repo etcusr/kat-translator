@@ -8,9 +8,11 @@
   <title>Kat translator — Offline translator</title>
   <link rel="icon" href="assets/brand/kat-132.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="landing.css">
-  <script defer src="kat.js"></script>
-  <script defer src="landing.js"></script>
+  <link rel="stylesheet" href="landing.css?v=media2">
+  <link rel="stylesheet" href="media.css">
+  <script defer src="kat.js?v=media2"></script>
+  <script defer src="media.js"></script>
+  <script defer src="landing.js?v=media2"></script>
 </head>
 <body data-page="home">
   <a class="skip" href="#main">Skip</a>
@@ -24,56 +26,29 @@
           <p data-word="description">Translate speech, text and photos on your device. Download your languages before you leave.</p>
           <div class="action">
             <a class="btn" href="#download"><span data-icon="down"></span><span data-word="download">Download Kat</span></a>
-            <a class="watch" href="assets/film/kat-en.mp4" data-play><span class="play" data-icon="play"></span><span data-word="film">Video guide</span><time datetime="PT44S">0:44</time></a>
+            <a class="watch" href="#demo">Watch Kat</a>
           </div>
         </div>
         <div class="screens" aria-hidden="true">
-          <img class="phone front" width="922" height="2005" fetchpriority="high" data-shot="iphone-@-voice" alt="">
-          <img class="phone rear" width="922" height="2005" data-shot="iphone-@-text" alt="">
+          <img class="phone front" width="922" height="2005" fetchpriority="high" alt="">
+          <img class="phone rear" width="922" height="2005" alt="">
           <noscript><img class="phone front" src="assets/tour/iphone-en-voice.webp" alt=""></noscript>
         </div>
-        <div class="platforms" data-word="platform">iPhone, iPad, Mac and Android</div>
+        <a class="platforms" href="#demo"><span data-word="platform">iPhone, iPad, Mac and Android</span><span data-icon="arrow"></span></a>
       </div>
     </section>
-    <section class="frame feature" id="inside">
-      <div>
-        <h2 data-word="inside">Inside Kat</h2>
-        <div class="modes">
-          <h3><button data-mode="0" id="mode-0" aria-expanded="true" aria-controls="info-0"><span>Speech</span><span data-icon="arrow"></span></button></h3>
-          <p id="info-0" >Ask which platform you need and play the translation. On Mac and Windows, follow the translation while you speak.</p>
-          <h3><button data-mode="1" id="mode-1" aria-expanded="false" aria-controls="info-1"><span>Text</span><span data-icon="arrow"></span></button></h3>
-          <p id="info-1" hidden>Paste a message or type a reply. Copy the translation straight into your chat.</p>
-          <h3><button data-mode="2" id="mode-2" aria-expanded="false" aria-controls="info-2"><span>Photos</span><span data-icon="arrow"></span></button></h3>
-          <p id="info-2" hidden>Take a picture of a sign or open a screenshot. Read the translation on the image.</p>
-          <h3><button data-mode="3" id="mode-3" aria-expanded="false" aria-controls="info-3"><span>On Mac</span><span data-icon="arrow"></span></button></h3>
-          <p id="info-3" hidden>In the direct download, select text and press ⌥1. Press ⌥2 to translate part of your screen.</p>
+    <section id="demo" class="frame showcase" aria-labelledby="inside">
+      <h2 id="inside" data-word="inside">Kat in action</h2>
+      <div id="platform" role="group" aria-label="Device"></div>
+      <div class="spotlight">
+        <div>
+          <p id="status" role="status"></p>
+          <div class="clips"></div>
+          <a class="link" data-to="gallery" href="screenshots/index.html"><span data-word="gallery">All screenshots</span><span data-icon="arrow"></span></a>
         </div>
-        <a class="link" data-to="gallery" href="screenshots/index.html"><span data-word="gallery">All screenshots</span><span data-icon="arrow"></span></a>
+        <div class="examples"></div>
       </div>
-      <button class="show-shot">
-        <img loading="lazy" width="922" height="2005" id="detail-shot" class="phone" alt="">
-        <span class="round" data-icon="expand"></span>
-      </button>
-    </section>
-    <section id="demo" class="frame movie">
-      <div>
-        <h2 data-word="steps">Kat in 44 seconds</h2>
-        <a class="showreel" data-play href="assets/film/kat-en.mp4">
-          <img loading="lazy" width="1440" height="810" alt="Video guide">
-          <span class="play" data-icon="play"></span><time datetime="PT44S">0:44</time>
-        </a>
-      </div>
-      <div>
-        <div class="chapters">
-          <a data-play="3" href="assets/film/kat-en.mp4#t=3"><time>0:03</time><span>Get ready to go offline</span><span data-icon="play"></span></a>
-          <a data-play="8.5" href="assets/film/kat-en.mp4#t=8.5"><time>0:08</time><span>Ask a question out loud</span><span data-icon="play"></span></a>
-          <a data-play="14" href="assets/film/kat-en.mp4#t=14"><time>0:14</time><span>Play the translation</span><span data-icon="play"></span></a>
-          <a data-play="20" href="assets/film/kat-en.mp4#t=20"><time>0:20</time><span>Translate a message</span><span data-icon="play"></span></a>
-          <a data-play="25.5" href="assets/film/kat-en.mp4#t=25.5"><time>0:25</time><span>Show it full screen</span><span data-icon="play"></span></a>
-          <a data-play="31" href="assets/film/kat-en.mp4#t=31"><time>0:31</time><span>Quick input on Mac</span><span data-icon="play"></span></a>
-        </div>
-        <a class="link" data-to="guide" href="guide/index.html"><span data-word="guide">Read the guide</span><span data-icon="arrow"></span></a>
-      </div>
+      <noscript><a class="link" href="guide/index.html">Video guide</a></noscript>
     </section>
     <section id="download" class="frame split">
       <div>

@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="Browse Kat on iPhone, iPad, Android and Mac.">
+  <meta name="description" content="See Kat in action on iPhone, iPhone Duo, iPad, Android, Mac and Windows.">
   <title>Screenshots · Kat translator</title>
   <link rel="icon" href="../assets/brand/kat-132.png">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="../kat.js"></script>
-  <script defer src="gallery.js"></script>
+  <link rel="stylesheet" href="gallery.css?v=media2">
+  <link rel="stylesheet" href="../media.css">
+  <script defer src="../kat.js?v=media2"></script>
+  <script defer src="../media.js"></script>
+  <script defer src="gallery.js?v=media2"></script>
 </head>
 <body data-page="gallery">
   <a class="skip" href="#main">Skip</a>
@@ -21,14 +23,9 @@
         <h1>Screenshots</h1>
         <a class="link" data-to="guide" href="../guide/index.html"><span>Guide</span><span data-icon="arrow"></span></a>
       </div>
-      <div id="platform" role="group" aria-label="Device">
-        <button data-platform="iphone" aria-pressed="true">iPhone</button>
-        <button data-platform="iphone-duo">iPhone Duo</button>
-        <button data-platform="ipad">iPad</button>
-        <button data-platform="android">Android</button>
-        <button data-platform="mac">Mac</button>
-      </div>
-      <p class="caption" id="status" role="status"></p>
+      <div id="platform" role="group" aria-label="Device"></div>
+      <p id="status" role="status"></p>
+      <div class="clips"></div>
       <div id="gallery"></div>
       <noscript><img src="../assets/tour/iphone-en-voice.webp" alt="Voice translation on iPhone"></noscript>
     </div>

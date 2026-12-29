@@ -46,7 +46,7 @@ const Kat = (() => {
     android:'<path d="M2 18a10 10 0 0 1 20 0ZM5 4l3 5m11-5-3 5M7 14h.1m9.8 0h.1"/>'
   };
   const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${art[name]}</svg>`;
-  const link = (to, label) => `<a href="${url[to]}"${page === to ? ' aria-current="page"' : ''}>${label}</a>`;
+  const link = (to, label) => `<a data-to="${to}" href="${url[to]}"${page === to ? ' aria-current="page"' : ''}>${label}</a>`;
   const brand = `<a class="brand" href="${url.home}" aria-label="Kat translator · ${back}"><img width="44" height="44" src="${root}assets/brand/kat-132.png" alt="">Kat <span>translator</span></a>`;
   const languages = Object.entries(labels).map(([code, name]) => {
     const target = new URL(location.href);
@@ -82,7 +82,8 @@ const Kat = (() => {
     picker.querySelectorAll('a').forEach(a => {
       const target = new URL(a.href);
       target.hash = page === 'privacy' ? (a.dataset.language === 'ru' ? 'ru' : 'en') : location.hash;
-      if (page === 'gallery') target.searchParams.set('platform', document.querySelector('[data-platform][aria-pressed="true"]').dataset.platform);
+      const active = document.querySelector('[data-platform][aria-pressed="true"]');
+      if (active) target.searchParams.set('platform', active.dataset.platform);
       a.href = target;
     });
   };
@@ -114,15 +115,27 @@ const Kat = (() => {
   }
   dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
   dialog.onclose = () => {
-    dialog.querySelector('video')?.pause();
+    if (dialog.open) return;
+    const player = dialog.querySelector('video');
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
     dialog.replaceChildren();
     dialog.onkeydown = null;
   };
-  function play(start = 0) {
-    const portrait = matchMedia('(orientation: portrait) and (max-width: 860px)').matches;
-    const src = portrait ? root + 'assets/film/portrait-' + lang + '.mp4' : url.film;
-    show(`<video id="kat-demo" controls playsinline preload="auto" poster="${src.replace('.mp4', '.webp')}" aria-label="${video}" src="${src}"></video>`, video, portrait ? 'player portrait' : 'player');
+  function play(start = 0, clip = null) {
+    const portrait = !clip && matchMedia('(orientation: portrait) and (max-width: 860px)').matches;
+    const src = clip ? clip.src : portrait ? root + 'assets/film/portrait-' + lang + '.mp4' : url.film;
+    const label = clip ? clip.title : video;
+    show('<video id="kat-demo" controls playsinline preload="metadata"></video>', label,
+      clip ? 'player demo-player' : portrait ? 'player portrait' : 'player');
     const movie = dialog.querySelector('video');
+    movie.setAttribute('aria-label', label);
+    if (clip) movie.style.setProperty('--ratio', clip.width / clip.height);
+    else movie.poster = src.replace('.mp4', '.webp');
+    movie.src = src;
     if (start) movie.currentTime = start;
     movie.play().catch(() => { /* Keep the native play button available. */ });
   }
@@ -152,7 +165,7 @@ const Kat = (() => {
       index = (index + by + items.length) % items.length;
       const item = items[index];
       img.alt = item.title;
-      img.src = asset(item.id);
+      img.src = item.src || asset(item.id);
       dialog.querySelector('span').textContent = (index + 1) + ' / ' + items.length + ' · ' + item.title;
     }
     dialog.querySelector('.prev').onclick = () => step(-1);
@@ -171,5 +184,5 @@ const Kat = (() => {
     };
     step(0);
   }
-  return { lang, url, asset, icon, poster, play, lightbox, zoom, download, gallery, guide, video };
+  return { root, lang, url, asset, icon, poster, play, lightbox, zoom, download, gallery, guide, video };
 })();

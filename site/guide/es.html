@@ -8,9 +8,9 @@
   <title>Cómo usar Kat · Kat translator</title>
   <link rel="icon" href="../assets/brand/kat-132.png">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="guide.css">
-  <script defer src="../kat.js"></script>
-  <script defer src="guide.js"></script>
+  <link rel="stylesheet" href="guide.css?v=media2">
+  <script defer src="../kat.js?v=media2"></script>
+  <script defer src="guide.js?v=media2"></script>
 </head>
 <body data-page="guide">
   <a class="skip" href="#main">Skip</a>
@@ -32,6 +32,7 @@
       <a href="#ios">iPhone y iPad</a>
       <a href="#android">Android</a>
       <a href="#mac">Mac</a>
+      <a href="#windows">Windows</a>
     </nav>
     <div class="frame instructions">
       <section id="all">
@@ -44,12 +45,14 @@
             <li><h3>Reproduce la traducción</h3><p>Toca el altavoz junto a la traducción. Si no oyes nada, comprueba que tienes instalada una voz para ese idioma. Toca las flechas entre los idiomas para traducir la respuesta.</p></li>
             <li><h3>Traduce texto o fotos</h3><p>En Texto, pega un mensaje y toca Traducir. Para entender un cartel o una carta, abre Cámara en el móvil. En Mac, abre un archivo en Imagen.</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=es&amp;platform=iphone">Ver las capturas <span data-icon="arrow"></span></a>
+          <a class="link" href="../screenshots/index.html?language=es&amp;platform=iphone">Capturas y vídeos de iPhone <span data-icon="arrow"></span></a>
         </div>
-        <button class="illustration" data-id="iphone-@-voice" aria-label="Primeros pasos">
-          <img alt="En cualquier dispositivo" loading="lazy" src="../assets/tour/iphone-es-voice.webp" class="phone" width="922" height="2005">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Una pregunta por voz sobre el tren al aeropuerto y su traducción en iPhone" loading="lazy" src="../assets/tour/iphone-es-voice.webp" class="phone" width="922" height="2005">
+            <span class="round" data-icon="expand"></span>
+          </button>
+        </figure>
       </section>
       <section id="ios">
         <div>
@@ -61,12 +64,18 @@
             <li><h3>Configura el botón de acción</h3><p>En un iPhone compatible, abre Ajustes → Botón de acción. Desliza hasta Atajo y elige Kat-preview. Mantén pulsado el botón para ver la traducción de la pantalla.</p></li>
             <li><h3>Traduce un mensaje de voz</h3><p>Añade Kat-voice en Atajos en los ajustes de Kat. Si tu app de mensajería permite compartir archivos de audio, toca Compartir en el mensaje y elige Kat-voice.</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=es&amp;platform=iphone">Ver las capturas <span data-icon="arrow"></span></a>
+          <div class="media-links">
+            <a class="link" href="../screenshots/index.html?language=es&amp;platform=iphone">Capturas y vídeos de iPhone <span data-icon="arrow"></span></a>
+            <a class="link" href="../screenshots/index.html?language=es&amp;platform=ipad">Capturas y vídeos de iPad <span data-icon="arrow"></span></a>
+          </div>
         </div>
-        <button class="illustration" data-id="iphone-@-settings" aria-label="iPhone y iPad">
-          <img alt="Texto seleccionado, pantalla y audio" loading="lazy" src="../assets/tour/iphone-es-settings.webp" class="phone" width="922" height="2005">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Traducción de un aviso de la biblioteca en una captura de iPhone · EN" loading="lazy" src="../assets/tour/iphone-screen.webp" class="phone" width="922" height="2005">
+            <span class="round" data-icon="expand"></span>
+          </button>
+          <figcaption class="caption">Interfaz en inglés · EN</figcaption>
+        </figure>
       </section>
       <section id="android">
         <div>
@@ -76,13 +85,18 @@
             <li><h3>Prepara la traducción sin conexión</h3><p>El APK incluye VoxNexus para 31 idiomas. Elige los idiomas en Configuración rápida y descarga los archivos que falten para el reconocimiento y la voz. También puedes iniciar la prueba del dispositivo desde ahí.</p></li>
             <li><h3>Muestra la traducción</h3><p>Traduce un mensaje en Texto. Toca las flechas diagonales sobre el resultado para verlo a pantalla completa. Toca Contraer para volver al original.</p></li>
             <li><h3>Copia o escucha</h3><p>Las traducciones largas pueden aparecer por partes. Espera a que termine la traducción y toca el icono de copiar o el altavoz.</p></li>
+            <li><h3>Traduce una respuesta en el chat</h3><p>En Kat, abre Ajustes → Teclado Kat. Activa el teclado en los ajustes de Android y selecciónalo en el chat. Escribe una respuesta, toca Traducir todo y revisa la traducción. Toca Sustituir para actualizar el borrador.</p></li>
+            <li><h3>Dicta una respuesta</h3><p>Toca el micrófono del teclado Kat. Cuando termines, toca Parar y luego el original o la traducción para insertarlo en el mensaje. Envíalo cuando quieras.</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=es&amp;platform=android">Ver las capturas <span data-icon="arrow"></span></a>
+          <a class="link" href="../screenshots/index.html?language=es&amp;platform=android">Capturas y vídeos de Android <span data-icon="arrow"></span></a>
         </div>
-        <button class="illustration" data-id="android-@-result" aria-label="Android">
-          <img alt="Traducción en el móvil" loading="lazy" src="../assets/tour/android-es-result.webp" class="phone" width="922" height="2049">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Borrador de una respuesta y su traducción en el teclado Kat · EN" loading="lazy" src="../assets/readme/en-chat.png" class="phone" width="1080" height="2400">
+            <span class="round" data-icon="expand"></span>
+          </button>
+          <figcaption class="caption">Interfaz en inglés · EN</figcaption>
+        </figure>
       </section>
       <section id="mac">
         <div>
@@ -93,12 +107,35 @@
             <li><h3>Escribe una respuesta</h3><p>En la versión de descarga directa, pulsa <kbd>⌥1</kbd> sin seleccionar texto. Escribe y pulsa <kbd>Enter</kbd> o haz clic en el micrófono antes y después de dictar. Kat copia la traducción para pegarla en el chat.</p><p>Para ver la traducción sin conexión mientras hablas, activa «Traducir durante la grabación» y desactiva «Ahorro de memoria» en los ajustes de Kat.</p></li>
             <li><h3>Traduce una parte de la pantalla</h3><p>En la versión de descarga directa, pulsa <kbd>⌥2</kbd> y marca la zona que te interesa. macOS puede pedir permiso para grabar la pantalla. Si ya tienes una captura, ábrela en Imagen.</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=es&amp;platform=mac">Ver las capturas <span data-icon="arrow"></span></a>
+          <a class="link" href="../screenshots/index.html?language=es&amp;platform=mac">Capturas y vídeos de Mac <span data-icon="arrow"></span></a>
         </div>
-        <button class="illustration" data-id="mac-@-quick-entry" aria-label="Mac">
-          <img alt="Traducir desde otra aplicación" loading="lazy" src="../assets/tour/mac-es-quick-entry.webp" class="mac" width="1160" height="480">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Horario de una biblioteca y su traducción en Mac · EN" loading="lazy" src="../assets/readme/en-mac-image.png" class="desktop" width="2872" height="1798">
+            <span class="round" data-icon="expand"></span>
+          </button>
+          <figcaption class="caption">Interfaz en inglés · EN</figcaption>
+        </figure>
+      </section>
+      <section id="windows">
+        <div>
+          <p class="accent">Windows</p>
+          <h2>Entrada rápida y traducción de pantalla</h2>
+          <ol>
+            <li><h3>Traduce el texto seleccionado</h3><p>Deja Kat abierto. Selecciona texto en otra aplicación y pulsa <kbd>Alt+1</kbd>. Si Kat no puede leer la selección, copia el texto, pégalo en Entrada rápida y pulsa <kbd>Enter</kbd>.</p></li>
+            <li><h3>Escribe o dicta una respuesta</h3><p>Pulsa <kbd>Alt+1</kbd> sin seleccionar texto. Escribe una respuesta y pulsa <kbd>Enter</kbd> o usa el micrófono para dictarla. Haz clic en Copiar y pega la traducción en el chat.</p></li>
+            <li><h3>Traduce una parte de la pantalla</h3><p>Cierra Entrada rápida. En Configuración rápida, descarga los modelos de reconocimiento de texto para el idioma de origen. Pulsa <kbd>Alt+2</kbd> y arrastra el ratón para seleccionar la zona.</p></li>
+          </ol>
+          <p class="shortcut-note">Para cambiar los atajos predeterminados, abre Ajustes → Atajos de teclado.</p>
+          <a class="link" href="../screenshots/index.html?language=es&amp;platform=windows">Capturas y vídeos de Windows <span data-icon="arrow"></span></a>
+        </div>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Traducción de una pregunta sobre billetes de tren en Entrada rápida de Windows · EN" loading="lazy" src="../assets/readme/en-quick.png" class="desktop" width="1080" height="860">
+            <span class="round" data-icon="expand"></span>
+          </button>
+          <figcaption class="caption">Interfaz en inglés · EN</figcaption>
+        </figure>
       </section>
       <a class="link questions" href="../index.html?language=es#faq">Preguntas sobre el modo sin conexión<span data-icon="arrow"></span></a>
     </div>

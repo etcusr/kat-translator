@@ -8,9 +8,9 @@
   <title>Гид по Kat · Kat translator</title>
   <link rel="icon" href="../assets/brand/kat-132.png">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="guide.css">
-  <script defer src="../kat.js"></script>
-  <script defer src="guide.js"></script>
+  <link rel="stylesheet" href="guide.css?v=media2">
+  <script defer src="../kat.js?v=media2"></script>
+  <script defer src="guide.js?v=media2"></script>
 </head>
 <body data-page="guide">
   <a class="skip" href="#main">Skip</a>
@@ -32,6 +32,7 @@
       <a href="#ios">iPhone и iPad</a>
       <a href="#android">Android</a>
       <a href="#mac">Mac</a>
+      <a href="#windows">Windows</a>
     </nav>
     <div class="frame instructions">
       <section id="all">
@@ -44,12 +45,14 @@
             <li><h3>Дайте собеседнику послушать</h3><p>Нажмите на динамик рядом с готовым переводом. Если звука нет, проверьте, установлен ли голос для этого языка. Для ответа поменяйте языки местами кнопкой со стрелками.</p></li>
             <li><h3>Переведите текст или фото</h3><p>На вкладке «Текст» вставьте сообщение и нажмите «Перевести». Для вывески или меню откройте «Камеру» на телефоне. На Mac откройте файл на вкладке «Изображение».</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=iphone">Все скриншоты <span data-icon="arrow"></span></a>
+          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=iphone">Скриншоты и видео для iPhone <span data-icon="arrow"></span></a>
         </div>
-        <button class="illustration" data-id="iphone-@-voice" aria-label="Первые шаги">
-          <img alt="На всех устройствах" loading="lazy" src="../assets/tour/iphone-ru-voice.webp" class="phone" width="922" height="2005">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Голосовой вопрос о поезде в аэропорт и перевод на iPhone" loading="lazy" src="../assets/tour/iphone-ru-voice.webp" class="phone" width="922" height="2005">
+            <span class="round" data-icon="expand"></span>
+          </button>
+        </figure>
       </section>
       <section id="ios">
         <div>
@@ -61,12 +64,18 @@
             <li><h3>Назначьте кнопку действия</h3><p>На поддерживаемом iPhone откройте «Настройки» → «Кнопка действия». Смахните до «Быстрой команды» и выберите Kat-preview. Удерживайте кнопку на нужном экране, чтобы увидеть перевод.</p></li>
             <li><h3>Переведите голосовое сообщение</h3><p>В разделе «Быстрые команды» добавьте Kat-voice. Если мессенджер позволяет делиться аудиофайлами, откройте меню «Поделиться» у сообщения и выберите Kat-voice.</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=iphone">Все скриншоты <span data-icon="arrow"></span></a>
+          <div class="media-links">
+            <a class="link" href="../screenshots/index.html?language=ru&amp;platform=iphone">Скриншоты и видео для iPhone <span data-icon="arrow"></span></a>
+            <a class="link" href="../screenshots/index.html?language=ru&amp;platform=ipad">Скриншоты и видео для iPad <span data-icon="arrow"></span></a>
+          </div>
         </div>
-        <button class="illustration" data-id="iphone-@-settings" aria-label="iPhone и iPad">
-          <img alt="Выделенный текст, экран и аудио" loading="lazy" src="../assets/tour/iphone-ru-settings.webp" class="phone" width="922" height="2005">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Перевод объявления библиотеки на снимке экрана iPhone · EN" loading="lazy" src="../assets/tour/iphone-screen.webp" class="phone" width="922" height="2005">
+            <span class="round" data-icon="expand"></span>
+          </button>
+          <figcaption class="caption">Интерфейс на английском · EN</figcaption>
+        </figure>
       </section>
       <section id="android">
         <div>
@@ -76,13 +85,17 @@
             <li><h3>Настройте офлайн-перевод</h3><p>В APK уже есть VoxNexus для 31 языка. В «Быстрой настройке» выберите языки и скачайте недостающие файлы для распознавания и озвучки. Там же можно вручную запустить проверку устройства.</p></li>
             <li><h3>Покажите перевод</h3><p>Переведите сообщение на вкладке «Текст». Нажмите на диагональные стрелки над результатом, чтобы развернуть его на весь экран. Кнопка «Свернуть» вернёт вас к оригиналу.</p></li>
             <li><h3>Скопируйте или озвучьте</h3><p>Длинный перевод может появляться частями. Дождитесь окончания перевода, затем нажмите на значок копирования или динамика.</p></li>
+            <li><h3>Переведите ответ в чате</h3><p>В Kat откройте «Настройки» → «Клавиатура Kat». Включите клавиатуру в настройках Android и выберите её в чате. Наберите ответ, нажмите «Перевести всё» и проверьте перевод. Нажмите «Заменить», чтобы обновить черновик.</p></li>
+            <li><h3>Продиктуйте ответ</h3><p>Нажмите на микрофон на клавиатуре Kat. Закончив диктовку, нажмите «Стоп». Коснитесь оригинала или перевода, чтобы вставить его в поле сообщения. Отправьте ответ, когда будете готовы.</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=android">Все скриншоты <span data-icon="arrow"></span></a>
+          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=android">Скриншоты и видео для Android <span data-icon="arrow"></span></a>
         </div>
-        <button class="illustration" data-id="android-@-result" aria-label="Android">
-          <img alt="Перевод на телефоне" loading="lazy" src="../assets/tour/android-ru-result.webp" class="phone" width="922" height="2049">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Черновик ответа и его перевод в клавиатуре Kat" loading="lazy" src="../assets/readme/ru-chat.png" class="phone" width="1080" height="2400">
+            <span class="round" data-icon="expand"></span>
+          </button>
+        </figure>
       </section>
       <section id="mac">
         <div>
@@ -93,12 +106,33 @@
             <li><h3>Подготовьте ответ</h3><p>В версии с сайта нажмите <kbd>⌥1</kbd> без выделения. Введите ответ и нажмите <kbd>Enter</kbd>. Можно и надиктовать текст, нажав на микрофон до и после записи. Kat скопирует перевод, останется вставить его в переписку.</p><p>Чтобы видеть перевод во время диктовки, в настройках Kat включите «Переводить во время записи» и выключите «Экономия памяти».</p></li>
             <li><h3>Переведите область экрана</h3><p>В версии с сайта нажмите <kbd>⌥2</kbd> и обведите нужный фрагмент. macOS может попросить разрешение на запись экрана. Если у вас уже есть снимок, откройте его на вкладке «Изображение».</p></li>
           </ol>
-          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=mac">Все скриншоты <span data-icon="arrow"></span></a>
+          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=mac">Скриншоты и видео для Mac <span data-icon="arrow"></span></a>
         </div>
-        <button class="illustration" data-id="mac-@-quick-entry" aria-label="Mac">
-          <img alt="Перевод из другого приложения" loading="lazy" src="../assets/tour/mac-ru-quick-entry.webp" class="mac" width="1160" height="480">
-          <span class="round" data-icon="expand"></span>
-        </button>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Часы работы библиотеки и перевод на Mac" loading="lazy" src="../assets/readme/ru-mac-image.png" class="desktop" width="2872" height="1798">
+            <span class="round" data-icon="expand"></span>
+          </button>
+        </figure>
+      </section>
+      <section id="windows">
+        <div>
+          <p class="accent">Windows</p>
+          <h2>Быстрый ввод и перевод с экрана</h2>
+          <ol>
+            <li><h3>Переведите выделенный текст</h3><p>Оставьте Kat запущенным. Выделите текст в другом приложении и нажмите <kbd>Alt+1</kbd>. Если Kat не видит выделение, скопируйте текст, вставьте его в окно быстрого ввода и нажмите <kbd>Enter</kbd>.</p></li>
+            <li><h3>Напишите или продиктуйте ответ</h3><p>Нажмите <kbd>Alt+1</kbd> без выделения. Введите ответ и нажмите <kbd>Enter</kbd> или продиктуйте его с помощью микрофона. Нажмите «Копировать» и вставьте перевод в чат.</p></li>
+            <li><h3>Переведите область экрана</h3><p>Закройте окно быстрого ввода. В «Быстрой настройке» скачайте модели распознавания текста для исходного языка. Нажмите <kbd>Alt+2</kbd> и обведите нужную область мышью.</p></li>
+          </ol>
+          <p class="shortcut-note">Чтобы изменить сочетания клавиш, откройте «Настройки» → «Горячие клавиши».</p>
+          <a class="link" href="../screenshots/index.html?language=ru&amp;platform=windows">Скриншоты и видео для Windows <span data-icon="arrow"></span></a>
+        </div>
+        <figure>
+          <button type="button" class="illustration">
+            <img alt="Перевод вопроса о покупке билета в окне быстрого ввода на Windows" loading="lazy" src="../assets/readme/ru-quick.png" class="desktop" width="1080" height="860">
+            <span class="round" data-icon="expand"></span>
+          </button>
+        </figure>
       </section>
       <a class="link questions" href="../index.html?language=ru#faq">Вопросы об офлайн-режиме<span data-icon="arrow"></span></a>
     </div>

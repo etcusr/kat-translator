@@ -1,0 +1,42 @@
+/* Shared platform switcher, clip links and native video player. */
+#platform {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(18px, 3.2vw, 50px);
+  margin-top: clamp(18px, 2.4vw, 40px); border-bottom: 1px solid var(--stroke);
+}
+#platform button {
+  min-height: 46px; padding: 14px 0; color: var(--copy); font-size: clamp(16px, 1.6vw, 24px);
+  letter-spacing: -.025em; font-weight: 560;
+}
+#platform [aria-pressed=true] { color: var(--signal); box-shadow: inset 0 -3px var(--signal) }
+.shot { flex-direction: column; min-width: 0; width: 100%; cursor: zoom-in }
+.still { width: 100% }
+.still, .shot-label { display: flex; justify-content: center; align-items: center }
+.shot-label { gap: .5em; text-align: center; color: var(--copy); text-wrap: balance }
+.shot-label svg { width: 1em; height: 1em; color: var(--signal) }
+#status { font-size: var(--body) }
+.clip {
+  display: flex; align-items: center; gap: 14px; min-height: 66px; padding-block: 10px;
+  font-size: var(--body); font-weight: 580; line-height: 1.22; border-bottom: 1px solid var(--stroke);
+}
+.clip time { margin-left: auto; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--muted) }
+.clip:first-child .play { color: var(--bg); background: var(--signal); border-color: var(--signal) }
+.demo-player video:not(:fullscreen) {
+  width: min(98vw, 1560px, calc((100dvh - 82px) * var(--ratio)));
+  max-height: calc(100dvh - 82px); aspect-ratio: var(--ratio);
+}
+.album #status { margin-block: 22px 10px }
+.album .clips { display: flex; flex-wrap: wrap; gap: 0 36px; margin-bottom: clamp(26px, 3vw, 50px) }
+.album .clip { border-bottom: 0 }
+.album .clip time { margin-left: 0 }
+@media (hover: hover) {
+  #platform button:hover, .clip:hover, .platforms:hover, .shot:hover .shot-label { color: var(--signal) }
+  .clip:hover .play { box-shadow: 0 0 0 4px #caff3822 }
+}
+@media (max-width: 620px) {
+  #platform { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 6px; border-bottom: none }
+  #platform button { padding: 9px 0; justify-content: center; font-size: 15px; border-bottom: 1px solid var(--stroke) }
+  .clip { font-size: 16px; gap: 11px; min-height: 56px }
+  .clip .play { width: 34px; height: 34px }
+  .album .clip { border-bottom: 1px solid var(--stroke); width: 100% }
+  .album .clip time { margin-left: auto }
+}

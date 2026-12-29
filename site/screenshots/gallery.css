@@ -2,41 +2,28 @@
 .album { padding: calc(.67 * var(--space)) 0 var(--space) }
 .gallery-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap }
 .gallery-head h1 { font-size: clamp(42px, 5.85vw, 94px) }
-#platform { display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(18px, 3.2vw, 50px); border-bottom: 1px solid var(--stroke); margin-top: 40px }
-#platform button { padding: 14px 0; min-height: 46px; font-size: clamp(16px, 1.6vw, 24px); color: var(--copy); font-weight: 560; letter-spacing: -.025em }
-#platform [aria-pressed=true] { color: var(--signal); box-shadow: inset 0 -3px var(--signal) }
-#status { margin: 20px 0 42px }
 #gallery { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 5vw, 72px) var(--gutter) }
-#gallery[data-device=mac], #gallery[data-device=ipad], #gallery[data-device=iphone-duo] { grid-template-columns: 1fr 1fr }
-#gallery button {
-  position: relative; justify-content: center; border-radius: 18px; width: 100%; padding: 8% 12%;
-  background: radial-gradient(ellipse at center, #30342b 0, var(--surface) 72%); cursor: zoom-in;
+#gallery:is([data-device=mac],[data-device=windows]), #gallery[data-device=ipad], #gallery[data-device=iphone-duo] { grid-template-columns: 1fr 1fr }
+#gallery .still {
+  border-radius: 18px; width: 100%; padding: 8% 12%;
+  background: radial-gradient(ellipse at center, #30342b 0, var(--surface) 72%);
 }
 #gallery img { width: 100%; border-radius: 12% / 5.5%; outline: 1px solid #494b4e; box-shadow: 0 16px 31px #0005 }
 #gallery[data-device=android] img { border-radius: 7% / 3.2% }
 #gallery:is([data-device=ipad], [data-device=iphone-duo]) img { max-width: 430px; border-radius: 5% / 3.5% }
-#gallery[data-device=mac] img, #gallery #open img { border-radius: 7px; max-width: none }
-#gallery[data-device=mac] button, #gallery #open button { padding: 6% }
+#gallery:is([data-device=mac],[data-device=windows]) img, #gallery #open img { border-radius: 7px; max-width: none }
+#gallery:is([data-device=mac],[data-device=windows]) .still, #gallery #open .still { padding: 6% }
 #gallery[data-device=mac] #image, #gallery #open { grid-column: 1 / -1; width: min(100%, 980px); justify-self: center }
-#gallery button .round { width: 39px; height: 39px; position: absolute; right: 12px; bottom: 12px; background: #191b1eeb }
-figcaption { margin-top: 17px; font-size: clamp(17px, 1.47vw, 24px); font-weight: 550; letter-spacing: -.03em }
-@media (hover: hover) {
-  #platform button:hover, #gallery button:hover .round { color: var(--signal) }
-  #gallery button:hover .round { border-color: var(--signal) }
-}
+.shot-label { margin-top: 17px; font-size: clamp(17px, 1.47vw, 24px); font-weight: 550; letter-spacing: -.03em }
 @media (max-width: 920px) {
   #gallery { grid-template-columns: 1fr 1fr }
-  #gallery[data-device=mac] { grid-template-columns: 1fr }
+  #gallery:is([data-device=mac],[data-device=windows]) { grid-template-columns: 1fr }
 }
 @media (max-width: 620px) {
   .gallery-head { display: block }
   .gallery-head .link { margin-top: 8px }
-  #platform { margin-top: 14px; gap: 0 16px }
-  #platform button { padding-block: 10px; font-size: 15px }
-  #status { margin: 16px 0 28px }
   #gallery { column-gap: 16px }
-  #gallery button { border-radius: 12px; padding: 10% 6% }
+  #gallery .still { border-radius: 12px; padding: 10% 6% }
   #gallery:is([data-device=ipad],[data-device=iphone-duo]) { grid-template-columns: 1fr }
-  #gallery button .round { width: 28px; height: 28px; bottom: 5px; right: 5px; font-size: 12px }
-  figcaption { margin-top: 10px; font-size: 15px; line-height: 1.3 }
+  .shot-label { margin-top: 10px; font-size: 15px; line-height: 1.3 }
 }
