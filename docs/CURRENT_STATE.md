@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**iOS in development · 29 December 2026.** Auto checks installed speech packages for the current language pair. Quick setup follows the selected recognizer. Text identifies a draft after a short typing pause. With automatic playback off, optional voice downloads are under Additional options. Stop in Kat-chat skips the idle wait and preserves translations in progress. Installing another package preserves downloaded Piper voices. [iPhone test report in Russian](benchmarks/ios-audit-2026-12-29/README.ru.md).
+
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
 
 **29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.
