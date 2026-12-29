@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**29 December 2026 · Android development build.** Auto now chooses the offline model from the detected language. Editing a draft cancels its pending translation. Opening Voices requires less work. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
+**29 December 2026 · Android development build.** Auto now chooses the offline model from the detected language. Editing a draft cancels its pending translation. Search Voices by language name or code. Keyboard translations preserve paragraphs. Long-text splitting now accounts for numbers, dates and times. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
 
 **29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
 

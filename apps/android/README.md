@@ -20,7 +20,11 @@ Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings 
 
 In Text, choose Detect language to translate with VoxNexus when it supports both languages. For other supported offline pairs, Kat uses an installed Index 9B or offers its download. A manual Index choice stays active. Editing a draft cancels the pending translation. Clear a language search with × to get back to the full list.
 
-Automatic speech recognition can use another installed TinyASR pack for English. A missing transcript on a calibration clip counts against that model, so comparison can continue. Kat also handles Russian ordinals with nonbreaking hyphens and checks negative amounts more carefully.
+Automatic speech recognition can use another installed TinyASR pack for English. For short English clips with speech before the first recognized word, the EN–RU–UK pack can run one extra pass to recover a missing opening. A missing transcript on a calibration clip counts against that model, so comparison can continue. If the usual fallback for Fluid fails calibration, Auto can use another installed model that passed the test. Kat also handles Russian ordinals with nonbreaking hyphens and checks negative amounts more carefully.
+
+Voices lists the current language pair first. Search by language name or code to find a voice. The bulk download action is hidden during search. If an old voice disappears from the catalog, Kat picks a compatible alternative. A valid manual choice keeps priority even if the voice needs downloading again.
+
+The keyboard preserves paragraphs and indentation in translated selections. If the editor changes the draft while finishing composition, Kat cancels the replacement. When Fluid Speech returns uncertain text, the keyboard displays the transcript for review.
 
 [Pixel 9 Pro results and build checks (Russian)](../../docs/benchmarks/android-quality-2026-12-29/README.ru.md)
 
