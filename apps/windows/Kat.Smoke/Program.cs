@@ -53,11 +53,14 @@ if(args.SequenceEqual(new[]{"--voice-translation-access"})){await Kat.Smoke.Voic
 if(args.SequenceEqual(new[]{"--overlay-palette"})){Kat.Smoke.OverlayPaletteAcceptance.Run();return;}
 if(args.SequenceEqual(new[]{"--image-overlay-policy"})){ImageQualityAcceptance.Policy();return;}
 if(args.SequenceEqual(new[]{"--image-quality-compare"})){await ImageQualityAcceptance.Compare();return;}
+if(args.SequenceEqual(new[]{"--speech-overlap"})){Kat.Smoke.BoundaryAcceptance.Overlap();return;}
 if(args.SequenceEqual(new[]{"--auto-asr-policy"})){AutoSpeechAcceptance.Policy();return;}
 if(args.SequenceEqual(new[]{"--adaptive-asr-policy"})){AdaptiveSpeechAcceptance.Policy();return;}
 if(args.Length==2&&args[0]=="--adaptive-asr-fast"){await AdaptiveSpeechAcceptance.Actual(args[1]);return;}
 if(args.Length==2&&args[0]=="--adaptive-asr-full"){await AdaptiveSpeechAcceptance.Actual(args[1],true);return;}
 if(args.Length==2&&args[0]=="--auto-asr-route"){await AutoSpeechAcceptance.Route(args[1]);return;}
+if(args.Length==2&&args[0]=="--asr-compare-ru"){await AutoSpeechAcceptance.CompareRussian(args[1]);return;}
+if(args.Length==2&&args[0]=="--auto-asr-specialists"){await AutoSpeechAcceptance.PublicSubset(args[1],specialists:true);return;}
 if(args.Length==2&&args[0]=="--auto-asr-whisper"){await AutoSpeechAcceptance.PublicSubset(args[1]);return;}
 if(args.Length==2&&args[0]=="--auto-asr-tiny-qualification"){await AutoSpeechAcceptance.PublicSubset(args[1],true);return;}
 if(args.Length==3&&args[0]=="--asr-memory"){await AsrMemoryAcceptance.Run(args[1],args[2]);return;}
