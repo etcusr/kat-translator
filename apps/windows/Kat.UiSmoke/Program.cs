@@ -95,7 +95,25 @@ internal static class Program
         Check(!Descendants(lastPopup.Child).Any(c=>AutomationProperties.GetAutomationId(c)=="LanguageChoice.ru"),"Old result survived empty search.");
         box.Text="русский";Flush();
         Check(viewer.VerticalOffset==0&&VisibleRows((FrameworkElement)lastPopup.Child)==1,"Filtered results not reachable.");
+        var single=list.ItemsSource;
+        box.Text="русски";Flush();
+        Check(ReferenceEquals(single,list.ItemsSource),"Rebuilt identical search results.");
+        box.Text="РУССКИЙ";Flush();
+        Check(ReferenceEquals(single,list.ItemsSource),"Rebuilt results after a case-only edit.");
         lastPopup.IsOpen=false;
+        // The visible results stay the same here. Enter must become active
+        // only after the name is unambiguous, even without rebuilding rows.
+        select.ItemsSource=new Language[]{new("de","German","Deutsch"),new("en","German examples","Example")};
+        open.Invoke(select,null);Flush();
+        var exactPopup=(Popup)field.GetValue(select)!;
+        var edit=Descendants(exactPopup.Child).OfType<TextBox>().Single();
+        edit.Text="Germa";Flush();
+        var ambiguous=new KeyEventArgs(Keyboard.PrimaryDevice,PresentationSource.FromVisual(edit)!,0,Key.Enter){RoutedEvent=Keyboard.PreviewKeyDownEvent};
+        edit.RaiseEvent(ambiguous);Flush();
+        Check(exactPopup.IsOpen&&changes==6,"Selected an ambiguous substring.");
+        edit.Text="German";Flush();
+        Press(edit,Key.Enter);
+        Check(!exactPopup.IsOpen&&changes==7&&select.SelectedItem is Language{Code:"de"},"Full language name not selected.");
         window.Close();
         Check(visible>=3&&realized<50,"Compact window hides language choices or builds the entire catalog.");
     }
@@ -151,7 +169,12 @@ internal static class Program
         popup.QuickAutoCopy.IsChecked=false;
         popup.QuickSourceLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="en");
         popup.QuickTargetLanguage.SelectedItem=VoxPackage.Languages.Single(l=>l.Code=="ru");
-        void Run(){Click(popup.QuickTranslate);Flush();}
+        void Run(){
+            Click(popup.QuickTranslate);
+            var timer=Stopwatch.StartNew();
+            do{Flush();if(timer.ElapsedMilliseconds>10000)throw new TimeoutException("Quick retry did not finish.");}
+            while(!popup.QuickTranslate.IsEnabled);
+        }
         Run();
         Check(popup.QuickCopy.IsEnabled&&popup.QuickResultText.Text=="Привет","No quick fixture result.");
         fail=true;Run();
@@ -196,6 +219,9 @@ internal static class Program
             do{Flush();if(clock.Elapsed>TimeSpan.FromSeconds(15))throw new TimeoutException("Automatic text route did not finish.");}
             while(!popup.QuickTranslate.IsEnabled);
         }
+        Run("https://example.org/invoice?order=42\r\nbill@example.org\t00042");
+        Check(remoteCalls==0&&requests.Count==0&&!engine.IsLoaded&&popup.QuickCopy.IsEnabled&&
+            popup.QuickResultText.Text==popup.QuickSourceText.Text,"Data-only list invoked a model, setup or network.");
         Run("  Please tell me where to find the nearest railway station.\r\n");
         Check(remoteCalls==0&&requests.Count==0&&!engine.IsLoaded&&popup.QuickCopy.IsEnabled&&
             popup.QuickResultText.Text==popup.QuickSourceText.Text,"Same-language input was changed, sent or requested a model.");
@@ -297,12 +323,43 @@ internal static class Program
         }finally{root.Delete(true);}
     }
 
+    static void FallbackPlayback()
+    {
+        // No sound device. The first Stop deliberately arrives before the
+        // simulated native player has begun consuming the WAV.
+        using var cancel=new CancellationTokenSource();
+        using var entered=new ManualResetEventSlim();
+        using var stopped=new ManualResetEventSlim();
+        int attempts=0,plays=0;
+        var playing=VoiceOutput.PlaySynchronous(()=>{
+            entered.Set();
+            if(!stopped.Wait(4000))throw new TimeoutException("Missed playback stop.");
+        },()=>{if(Interlocked.Increment(ref attempts)>1)stopped.Set();},cancel.Token);
+        Check(entered.Wait(4000),"Missing playback start.");
+        cancel.Cancel();
+        try{playing.GetAwaiter().GetResult();throw new Exception("Stop was ignored.");}
+        catch(OperationCanceledException){}
+        Check(attempts>=2&&stopped.IsSet,"Stop did not wait for playback to exit.");
+        try{VoiceOutput.PlaySynchronous(()=>plays++,()=>{},cancel.Token).GetAwaiter().GetResult();}
+        catch(OperationCanceledException){}
+        Check(plays==0,"Started cancelled playback.");
+        VoiceOutput.PlaySynchronous(()=>plays++,()=>throw new Exception("Stopped a completed fragment."),default).GetAwaiter().GetResult();
+        Check(plays==1,"Lost uninterrupted playback.");
+        Console.WriteLine("FALLBACK_PLAYBACK_PASS early stop, prior cancellation and normal completion.");
+    }
+
     static void Editors()
     {
         // Only a dedicated fixture build may create both windows. It cannot
         // change normal shortcuts, open the tray, or save user preferences.
         var main=new MainWindow();
         main.Show();Flush();
+        HistoryBrowserTests.Run(main);
+        ImageInputTests.Run(main);
+        main.StatusText.Text=UiText.T("Image translation complete · Offline")+" · VoxNexus"+UiText.T(" · History unavailable");
+        Flush();
+        Check(main.StatusText.Opacity>0&&main.StatusText.Height!=0,"Lost image history warning.");
+        main.StatusText.Text="";
         Click(main.TextModeButton);
         main.SourceText.Text="   ";
         Check(!main.TranslateButton.IsEnabled,"Whitespace accepted.");
@@ -355,6 +412,14 @@ internal static class Program
         LanguageSelect Selector(string id)=>pickers.Single(p=>AutomationProperties.GetAutomationId(p)==id);
         Check(Selector("SetupPrimary").SelectedItem is Language{Code:"auto"}&&
             Selector("SetupTarget").SelectedItem is Language{Code:"en"},"Quick setup changed Auto → English.");
+        container.Measure(new Size(380,310));
+        container.Arrange(new Rect(0,0,380,310));
+        container.UpdateLayout();
+        var body=Descendants(container).OfType<ScrollViewer>().First();
+        var download=Descendants(container).OfType<Button>().Single(b=>AutomationProperties.GetAutomationId(b)=="SetupDownloadMissing");
+        Check(body.ScrollableHeight>0&&download.ActualWidth<=body.ViewportWidth+1&&download.Content is TextBlock{TextWrapping:TextWrapping.Wrap},
+            "Small setup window clips its download action or cannot scroll.");
+        Console.WriteLine("SETUP_VIEW_PASS 380x310, scrollable content and wrapped actions.");
         setup.Close();CloseDuringWork(main);
         Console.WriteLine("CLOSE_PASS inline cancellation in both windows.");
         Console.WriteLine("EDITORS_PASS main, quick, character count, empty input, shortcut and missing voice.");
@@ -373,7 +438,7 @@ internal static class Program
             for(int i=0;i<200;i++)AdaptiveRecognition.Current("ru");
             Console.WriteLine($"PROFILE_CHECK 200 ru ms={timer.Elapsed.TotalMilliseconds:F1}");
             Picker();
-            if(VoxPackage.IsolatedPackageFixture){RecordingHistory();Editors();}
+            if(VoxPackage.IsolatedPackageFixture){RecordingHistory();FallbackPlayback();Editors();}
             Console.WriteLine("UI_PASS");
             return 0;
         }
