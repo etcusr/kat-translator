@@ -660,6 +660,20 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
     }
 }
 
+/** Keep the action panel pinned only if the form still has room to scroll.
+ * In split screen or with a large font, give the form and actions one scroll range. */
+@Composable private fun SetupViewport(content: @Composable ColumnScope.(Modifier) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val scroll = rememberScrollState()
+        val together = maxHeight < 360.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val scrolling = Modifier.verticalScroll(scroll)
+        Column(Modifier.fillMaxSize().then(if (together) scrolling else Modifier)) {
+            content(if (together) Modifier.fillMaxWidth() else Modifier.weight(1f).then(scrolling))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun LanguageSetupSheet(state:TranslatorState,done:()->Unit) {
     DisposableEffect(state) {
         state.enterCalibrationSetup()
@@ -681,8 +695,8 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
         started=true
     }
-    Column(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
+    SetupViewport { form ->
+        Column(form.padding(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
             DeviceCheck(state,plan,started)
             if(state.probing)return@Column
             if(setup.recognition && recognizer=="automatic" && !started) {
@@ -781,28 +795,31 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         }
         // Leave space for search matches above the keyboard. Selecting a row clears focus.
         val searching = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-        if(!state.probing && !state.calibrating && (started || !searching))Column(Modifier.fillMaxWidth().background(Grouped).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            if(started)CatProgress(progress.fraction)
-            // Everything for this plan is installed and no download was started: Download is inactive.
-            val alreadyInstalled=restored && !started && progress.ready
-            val maximum = remember(plan.ids, restored, states) {
-                if (restored && !progress.busy && !progress.ready) state.packages.maximumDownloadBytes(plan.ids) else 0L
-            }
-            Text(if(!restored)tr("Проверяю модели…") else if(alreadyInstalled)tr("Всё нужное уже скачано","Everything needed is already downloaded")
-                else if(maximum > 0 && maximum != progress.remainingBytes)tr("Будет скачано до ", "Download up to ")+bytes(maximum)
-                else tr("Осталось скачать: ")+bytes(progress.remainingBytes)+" · "+tr("всего: ","total: ")+bytes(progress.totalBytes),modifier=Modifier.testTag("setup.bytes"))
-            Note(tr("Уже установленные файлы не скачиваются повторно."))
-            if(progress.busy)TextButton(contentPadding=GroupActionPadding,onClick={plan.ids.forEach(state.packages::pause)}) { Text(tr("Приостановить скачивание")) }
-            else if(alreadyInstalled)Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                Pill(tr("Скачать"),"setup.download",false) {}
-                Pill(tr("Готово"),"setup.done",plan.isValid && !state.busy && !state.probing) {
-                    state.applyLanguageSetup(setup, recognizer);state.chooseLanguage(setup.primaryId,true)
-                    setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
-                    done()
+        if(!state.probing && !state.calibrating && (started || !searching))Column(Modifier.fillMaxWidth().background(Grouped)) {
+            HorizontalDivider(color=Muted.copy(alpha=.35f))
+            Column(Modifier.fillMaxWidth().padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                if(started)CatProgress(progress.fraction)
+                // Everything for this plan is installed and no download was started: Download is inactive.
+                val alreadyInstalled=restored && !started && progress.ready
+                val maximum = remember(plan.ids, restored, states) {
+                    if (restored && !progress.busy && !progress.ready) state.packages.maximumDownloadBytes(plan.ids) else 0L
                 }
+                Text(if(!restored)tr("Проверяю модели…") else if(alreadyInstalled)tr("Всё нужное уже скачано","Everything needed is already downloaded")
+                    else if(maximum > 0 && maximum != progress.remainingBytes)tr("Будет скачано до ", "Download up to ")+bytes(maximum)
+                    else tr("Осталось скачать: ")+bytes(progress.remainingBytes)+" · "+tr("всего: ","total: ")+bytes(progress.totalBytes),modifier=Modifier.testTag("setup.bytes"))
+                Note(tr("Уже установленные файлы не скачиваются повторно."))
+                if(progress.busy)TextButton(contentPadding=GroupActionPadding,onClick={plan.ids.forEach(state.packages::pause)}) { Text(tr("Приостановить скачивание")) }
+                else if(alreadyInstalled)FlowRow(horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Pill(tr("Скачать"),"setup.download",false) {}
+                    Pill(tr("Готово"),"setup.done",plan.isValid && !state.busy && !state.probing) {
+                        state.applyLanguageSetup(setup, recognizer);state.chooseLanguage(setup.primaryId,true)
+                        setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
+                        done()
+                    }
+                }
+                else if(started && progress.ready)Pill(tr("Готово"),"setup.download",plan.isValid && restored && !state.busy && !state.probing,done)
+                else SetupDownloadButton(download, plan.ids, maximum, plan.isValid && restored && !state.busy && !state.probing)
             }
-            else if(started && progress.ready)Pill(tr("Готово"),"setup.download",plan.isValid && restored && !state.busy && !state.probing,done)
-            else SetupDownloadButton(download, plan.ids, maximum, plan.isValid && restored && !state.busy && !state.probing)
         }
     }
 }
