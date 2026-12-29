@@ -105,6 +105,23 @@ public sealed class LanguageSelect : Button
         catch(IOException){}catch(UnauthorizedAccessException){}
         finally {try {if(File.Exists(tmp))File.Delete(tmp);}catch(IOException){}catch(UnauthorizedAccessException){}}
     }
+    // Create controls only as the viewport reaches a row. Keeping the factories
+    // scoped to this popup also keeps its owner, selection and voice state current.
+    private sealed class LanguageResults : ItemsControl
+    {
+        protected override void PrepareContainerForItemOverride(DependencyObject element,object item)
+        {
+            base.PrepareContainerForItemOverride(element,item);
+            if(element is ContentPresenter presenter&&item is Func<FrameworkElement> create)
+                presenter.Content=create();
+        }
+        internal void ResetScroll()
+        {
+            if(VisualTreeHelper.GetChildrenCount(this)>0&&VisualTreeHelper.GetChild(this,0) is ScrollViewer scroll)
+                scroll.ScrollToTop();
+        }
+    }
+
     protected override void OnClick()
     {
         base.OnClick();
@@ -112,7 +129,7 @@ public sealed class LanguageSelect : Button
         var owner=Window.GetWindow(this);
         if(owner is null)return;
         var body=new DockPanel{LastChildFill=true,Width=Math.Min(540,owner.ActualWidth-34),
-            MaxHeight=Math.Min(620,owner.ActualHeight-35),Background=Surface};
+            MaxHeight=Math.Min(620,Math.Max(200,SystemParameters.WorkArea.Height-48)),Background=Surface};
         var header=new DockPanel{Margin=new Thickness(14,8,14,4)};
         var close=new Button{Content="×",FontSize=18,MinWidth=32,Padding=new Thickness(6),Margin=new Thickness(0)};
         AutomationProperties.SetAutomationId(close,"LanguagePickerClose");
@@ -161,9 +178,8 @@ public sealed class LanguageSelect : Button
         if(owner is MainWindow)legendRows.Children.Add(new TextBlock{Text=UiText.T("Select the speaker icon to open offline voice settings."),TextWrapping=TextWrapping.Wrap,Foreground=Muted,Margin=new Thickness(0,4,0,4)});
         legend.Content=legendRows;
         DockPanel.SetDock(legend,Dock.Top);body.Children.Add(legend);
-        var rows=new StackPanel{Margin=new Thickness(9,0,9,10)};
-        var scroll=new ScrollViewer{Content=rows,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
-        body.Children.Add(scroll);
+        var rows=new LanguageResults{Style=(Style)FindResource("LanguageResults"),Margin=new Thickness(9,0,9,10)};
+        body.Children.Add(rows);
         var border=new Border{Child=body,CornerRadius=new CornerRadius(14),Background=Surface,
             BorderBrush=new SolidColorBrush(Color.FromRgb(65,65,65)),BorderThickness=new Thickness(1),Padding=new Thickness(2)};
         var pop=new Popup{Placement=PlacementMode.Center,PlacementTarget=owner,StaysOpen=false,AllowsTransparency=true,Child=border};
@@ -174,65 +190,86 @@ public sealed class LanguageSelect : Button
         string NativeLabel(Language l)=>l.Code=="auto"?UiText.T("Automatic detection"):l.NativeName;
         var catalog=ItemsSource.Select(l=>(Language:l,Search:new[]{l.Code,l.Name,NativeLabel(l),Display(l)}))
             .OrderBy(x=>x.Search[3],StringComparer.Create(CultureInfo.GetCultureInfo(UiText.Current),true)).ToArray();
+        Language? keyboardChoice=null;
+        void Choose(Language language)
+        {
+            SelectedItem=language;
+            pop.IsOpen=false;
+            UserSelected?.Invoke(this,EventArgs.Empty);
+        }
+        FrameworkElement Row(Language l)
+        {
+            var row=new DockPanel{Margin=new Thickness(3,0,3,1)};
+            var star=new Button{Content=Favorites.Contains(l.Code)?"★":"☆",FontSize=18,Foreground=Accent,
+                Padding=new Thickness(7,2,7,2),Margin=new Thickness(2),ToolTip=UiText.T("Toggle favorite")};
+            AutomationProperties.SetAutomationId(star,"LanguageFavorite."+l.Code);
+            AutomationProperties.SetName(star,UiText.T("Favorite")+" "+Display(l));
+            star.Click+=(_,_)=>{if(!Favorites.Add(l.Code))Favorites.Remove(l.Code);SaveFavorites();Render();};
+            if(l.Code!="auto"){
+                DockPanel.SetDock(star,Dock.Right);row.Children.Add(star);
+                bool hasVoice=voiceRuntime&&SpeechVoicePackage.Supports(l.Code);
+                string voiceLabel=!hasVoice?voiceUnavailable:voiceFiles?voicePresent:voiceMissing;
+                var voice=Symbol("\uE767",hasVoice?Supported:Muted,voiceLabel,"LanguageVoiceStatus."+l.Code,hasVoice&&!voiceFiles,!hasVoice);
+                if(hasVoice&&owner is MainWindow main){
+                    var action=new Button{Content=voice,MinHeight=36,Width=34,Margin=new Thickness(1),Padding=new Thickness(0),Background=Surface,
+                        ToolTip=voiceLabel+" · "+UiText.T("Offline voices")};
+                    AutomationProperties.SetAutomationId(action,"LanguageVoice."+l.Code);
+                    AutomationProperties.SetName(action,voiceLabel+" · "+UiText.T("Offline voices"));
+                    action.Click+=(_,_)=>{pop.IsOpen=false;main.OpenOfflineVoiceSettings(l.Code);};
+                    DockPanel.SetDock(action,Dock.Right);row.Children.Add(action);
+                }else{DockPanel.SetDock(voice,Dock.Right);row.Children.Add(voice);}
+                bool recognizes=RecognitionRoute.Supports(recognition,l.Code);
+                var mic=Symbol("\uE720",recognizes?Supported:Muted,recognizes?speechSupported:speechUnsupported,"LanguageSpeechStatus."+l.Code);
+                DockPanel.SetDock(mic,Dock.Right);row.Children.Add(mic);
+            }
+            var line=new DockPanel();
+            if((selected as Language)?.Code==l.Code){
+                var check=new TextBlock{Text="✓",Foreground=Accent,FontSize=18,VerticalAlignment=VerticalAlignment.Center};DockPanel.SetDock(check,Dock.Right);line.Children.Add(check);
+            }
+            var flag=Flag(l.Code,28);flag.Margin=new Thickness(2,0,10,0);DockPanel.SetDock(flag,Dock.Left);line.Children.Add(flag);
+            var names=new StackPanel{VerticalAlignment=VerticalAlignment.Center};
+            names.Children.Add(new TextBlock{Text=Display(l),Foreground=Brushes.White,FontSize=15,TextTrimming=TextTrimming.CharacterEllipsis});
+            names.Children.Add(new TextBlock{Text=NativeLabel(l)+" · "+l.Code,Foreground=Muted,FontSize=12,TextTrimming=TextTrimming.CharacterEllipsis});
+            line.Children.Add(names);
+            var choice=new Button{Content=line,HorizontalContentAlignment=HorizontalAlignment.Stretch,Background=Surface,
+                Padding=new Thickness(4),Margin=new Thickness(0),MinHeight=46};
+            AutomationProperties.SetAutomationId(choice,"LanguageChoice."+l.Code);
+            AutomationProperties.SetName(choice,Accessible(l));
+            choice.Click+=(_,_)=>Choose(l);
+            row.Children.Add(choice);
+            return new Border{Child=row,BorderThickness=new Thickness(0,0,0,1),BorderBrush=new SolidColorBrush(Color.FromRgb(57,57,57))};
+        }
         void Render()
         {
-            rows.Children.Clear();
             string q=search.Text.Trim();
             var all=catalog.Where(x=>string.IsNullOrEmpty(q)||x.Search.Any(v=>CultureInfo.InvariantCulture.CompareInfo.IndexOf(v,q,CompareOptions.IgnoreCase|CompareOptions.IgnoreNonSpace)>=0)).Select(x=>x.Language).ToArray();
+            keyboardChoice=q.Length==0?null:all.Length==1?all[0]:all.FirstOrDefault(l=>l.Code.Equals(q,StringComparison.OrdinalIgnoreCase));
+            var items=new List<Func<FrameworkElement>>();
             void Group(string title,IEnumerable<Language> values)
             {
-                var entries=values.ToArray();if(entries.Length==0)return;
-                rows.Children.Add(new TextBlock{Text=title,FontSize=11,Foreground=Muted,FontWeight=FontWeights.SemiBold,Margin=new Thickness(7,10,7,4)});
-                foreach(var l in entries)
+                bool header=false;
+                foreach(var language in values)
                 {
-                    var row=new DockPanel{Margin=new Thickness(3,0,3,1)};
-                    var star=new Button{Content=Favorites.Contains(l.Code)?"★":"☆",FontSize=18,Foreground=Accent,
-                        Padding=new Thickness(7,2,7,2),Margin=new Thickness(2),ToolTip=UiText.T("Toggle favorite")};
-                    AutomationProperties.SetAutomationId(star,"LanguageFavorite."+l.Code);
-                    AutomationProperties.SetName(star,UiText.T("Favorite")+" "+Display(l));
-                    star.Click+=(_,_)=>{if(!Favorites.Add(l.Code))Favorites.Remove(l.Code);SaveFavorites();Render();};
-                    if(l.Code!="auto"){
-                        DockPanel.SetDock(star,Dock.Right);row.Children.Add(star);
-                        bool hasVoice=voiceRuntime&&SpeechVoicePackage.Supports(l.Code);
-                        string voiceLabel=!hasVoice?voiceUnavailable:voiceFiles?voicePresent:voiceMissing;
-                        var voice=Symbol("\uE767",hasVoice?Supported:Muted,voiceLabel,"LanguageVoiceStatus."+l.Code,hasVoice&&!voiceFiles,!hasVoice);
-                        if(hasVoice&&owner is MainWindow main){
-                            var action=new Button{Content=voice,MinHeight=36,Width=34,Margin=new Thickness(1),Padding=new Thickness(0),Background=Surface,
-                                ToolTip=voiceLabel+" · "+UiText.T("Offline voices")};
-                            AutomationProperties.SetAutomationId(action,"LanguageVoice."+l.Code);
-                            AutomationProperties.SetName(action,voiceLabel+" · "+UiText.T("Offline voices"));
-                            action.Click+=(_,_)=>{pop.IsOpen=false;main.OpenOfflineVoiceSettings(l.Code);};
-                            DockPanel.SetDock(action,Dock.Right);row.Children.Add(action);
-                        }else{DockPanel.SetDock(voice,Dock.Right);row.Children.Add(voice);}
-                        bool recognizes=RecognitionRoute.Supports(recognition,l.Code);
-                        var mic=Symbol("\uE720",recognizes?Supported:Muted,recognizes?speechSupported:speechUnsupported,"LanguageSpeechStatus."+l.Code);
-                        DockPanel.SetDock(mic,Dock.Right);row.Children.Add(mic);
-                    }
-                    var line=new DockPanel();
-                    if((selected as Language)?.Code==l.Code){
-                        var check=new TextBlock{Text="✓",Foreground=Accent,FontSize=18,VerticalAlignment=VerticalAlignment.Center};DockPanel.SetDock(check,Dock.Right);line.Children.Add(check);
-                    }
-                    var flag=Flag(l.Code,28);flag.Margin=new Thickness(2,0,10,0);DockPanel.SetDock(flag,Dock.Left);line.Children.Add(flag);
-                    var names=new StackPanel{VerticalAlignment=VerticalAlignment.Center};
-                    names.Children.Add(new TextBlock{Text=Display(l),Foreground=Brushes.White,FontSize=15,TextTrimming=TextTrimming.CharacterEllipsis});
-                    names.Children.Add(new TextBlock{Text=NativeLabel(l)+" · "+l.Code,Foreground=Muted,FontSize=12,TextTrimming=TextTrimming.CharacterEllipsis});
-                    line.Children.Add(names);
-                    var choice=new Button{Content=line,HorizontalContentAlignment=HorizontalAlignment.Stretch,Background=Surface,
-                        Padding=new Thickness(4),Margin=new Thickness(0),MinHeight=46};
-                    AutomationProperties.SetAutomationId(choice,"LanguageChoice."+l.Code);
-                    AutomationProperties.SetName(choice,Accessible(l));
-                    choice.Click+=(_,_)=>{SelectedItem=l;pop.IsOpen=false;UserSelected?.Invoke(this,EventArgs.Empty);};
-                    row.Children.Add(choice);rows.Children.Add(row);
-                    rows.Children.Add(new Border{Height=1,Background=new SolidColorBrush(Color.FromRgb(57,57,57)),Margin=new Thickness(7,0,7,0)});
+                    if(!header)items.Add(()=>new TextBlock{Text=title,FontSize=11,Foreground=Muted,FontWeight=FontWeights.SemiBold,Margin=new Thickness(7,10,7,4)});
+                    header=true;
+                    items.Add(()=>Row(language));
                 }
             }
             Group(UiText.T("Automatic detection"),all.Where(l=>l.Code=="auto"));
             Group(UiText.T("Favorites"),all.Where(l=>l.Code!="auto"&&Favorites.Contains(l.Code)));
             Group(UiText.T("All languages"),all.Where(l=>l.Code!="auto"&&!Favorites.Contains(l.Code)));
-            if(all.Length==0)rows.Children.Add(new TextBlock{Text=UiText.T("No matching languages"),Foreground=Muted,Margin=new Thickness(8)});
+            if(all.Length==0)items.Add(()=>new TextBlock{Text=UiText.T("No matching languages"),Foreground=Muted,Margin=new Thickness(8)});
+            rows.ItemsSource=items;
+            rows.ResetScroll();
         }
         close.Click+=(_,_)=>pop.IsOpen=false;
         body.PreviewKeyDown+=(_,e)=>{if(e.Key==Key.Escape){pop.IsOpen=false;e.Handled=true;}};
+        search.PreviewKeyDown+=(_,e)=>{
+            if(e.Key==Key.Enter&&Keyboard.Modifiers==ModifierKeys.None&&keyboardChoice is {} language){
+                e.Handled=true;
+                Choose(language);
+            }
+        };
         search.TextChanged+=(_,_)=>Render();
         pop.Closed+=(_,_)=>{if(ReferenceEquals(picker,pop))picker=null;};
         pop.Opened+=(_,_)=>{search.Focus();Keyboard.Focus(search);};

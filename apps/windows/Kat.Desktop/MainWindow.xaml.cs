@@ -216,8 +216,8 @@ public partial class MainWindow : Window
         TargetLanguage.SelectionChanged+=(_,_)=>{UpdateLanguageLabels();UpdateDirection();RefreshVoiceOutput();if(!updatingAccuracy)UpdateAccuracy();};
         SourceLanguage.UserSelected+=(_,_)=>{ClearDirectionRetry();OfferSetupForSelection();};
         TargetLanguage.UserSelected+=(_,_)=>{ClearDirectionRetry();OfferSetupForSelection();};
-        SourceText.TextChanged+=(_,_)=>{UpdateCounts();RefreshWorkspace();RefreshPrimaryAction();};
-        ResultText.TextChanged+=(_,_)=>{UpdateCounts();RefreshWorkspace();};
+        SourceText.TextChanged+=(_,_)=>EditorChanged();
+        ResultText.TextChanged+=(_,_)=>EditorChanged();
         translationPreference=TranslationModelRouting.Restore(ReadPreference(TranslationPreferencePath),ReadPreference(AccuracyPreferencePath));
         lastExplicitSource=SourceLanguage.SelectedItem as Language;UpdateLanguageLabels();UpdateDirection();UpdateAccess();UpdateCounts();RefreshWorkspace();
         SetMode(hasSpeechRuntime);
@@ -426,6 +426,18 @@ public partial class MainWindow : Window
         if(SourceLanguage.SelectedItem is Language from)SourceLabel.Text=LanguageCode(from.Code);
         if(active==null&&TargetLanguage.SelectedItem is Language to)ResultLabel.Text=LanguageCode(to.Code);
     }
+    private (bool hasSource,bool canSubmit,bool hasResult) editorState;
+    private void EditorChanged()
+    {
+        // Draft text changes many times a second. Only transitions between empty,
+        // whitespace and usable content affect layout and voice/share controls.
+        var next=(SourceText.Text.Length!=0,!string.IsNullOrWhiteSpace(SourceText.Text),ResultText.Text.Length!=0);
+        UpdateCounts();
+        if(next==editorState)return;
+        editorState=next;
+        RefreshWorkspace();
+        RefreshPrimaryAction();
+    }
     private void UpdateCounts(){
         SourceCount.Text=UiText.T("Characters:")+" "+SourceText.Text.Length;
         ResultCount.Text=UiText.T("Characters:")+" "+ResultText.Text.Length;
@@ -438,7 +450,8 @@ public partial class MainWindow : Window
         var source=(SourceLanguage.SelectedItem as Language)?.Code??"";
         var target=(TargetLanguage.SelectedItem as Language)?.Code??"";
         AutoSpeak.Visibility=imageMode?Visibility.Collapsed:Visibility.Visible;
-        AutoSpeak.IsEnabled=active==null&&!imageMode&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Installed&&SpeechVoicePackage.Supports(target);
+        bool runtime=SpeechService.RuntimeAvailable;
+        AutoSpeak.IsEnabled=active==null&&!imageMode&&runtime&&SpeechVoicePackage.Supports(target)&&SpeechVoicePackage.Installed;
         bool originalPlaying=voiceOutput.Playing&&speakingField=="source",resultPlaying=voiceOutput.Playing&&speakingField=="target";
         if(OriginalPlaybackButton!=null){
             bool recorded=voiceOutput.Playing&&speakingField=="recording";
@@ -447,9 +460,13 @@ public partial class MainWindow : Window
             KatIcon.Set(OriginalPlaybackButton,recorded?"Stop":"Play",22);
             System.Windows.Automation.AutomationProperties.SetName(OriginalPlaybackButton,UiText.T(recorded?"Stop original recording":"Play original recording"));
         }
-        SpeakSourceButton.IsEnabled=originalPlaying||!voiceOutput.Playing&&active==null&&!string.IsNullOrWhiteSpace(SourceText.Text)&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Supports(source);
-        SpeakResultButton.IsEnabled=resultPlaying||!voiceOutput.Playing&&active==null&&finalText!=null&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Supports(finalLanguage??"");
+        SpeakSourceButton.IsEnabled=originalPlaying||!voiceOutput.Playing&&active==null&&!string.IsNullOrWhiteSpace(SourceText.Text)&&runtime&&SpeechVoicePackage.Supports(source);
+        SpeakResultButton.IsEnabled=resultPlaying||!voiceOutput.Playing&&active==null&&finalText!=null&&runtime&&SpeechVoicePackage.Supports(finalLanguage??"");
         KatIcon.Set(SpeakSourceButton,originalPlaying?"SpeakerOff":"Speaker",23);KatIcon.Set(SpeakResultButton,resultPlaying?"SpeakerOff":"Speaker",23);
+        SpeakSourceButton.ToolTip=UiText.T(originalPlaying?"Stop pronunciation":"Speak original locally");
+        SpeakResultButton.ToolTip=UiText.T(resultPlaying?"Stop pronunciation":"Speak complete translation locally");
+        System.Windows.Automation.AutomationProperties.SetName(SpeakSourceButton,SpeakSourceButton.ToolTip.ToString());
+        System.Windows.Automation.AutomationProperties.SetName(SpeakResultButton,UiText.T(resultPlaying?"Stop pronunciation":"Speak translation locally"));
         SpeakSourceButton.Visibility=voiceMode?Visibility.Collapsed:Visibility.Visible;
         SourceSizeButton.Visibility=voiceMode?Visibility.Collapsed:Visibility.Visible;
         var control=voiceOutput.Controls;
@@ -660,6 +677,8 @@ public partial class MainWindow : Window
         modal=true;
         try
         {
+            if(page=="Quick setup"&&quickSetup==null&&CurrentSourceCode=="auto")
+                quickSetup=new("auto",CurrentTargetCode,voiceMode,UseAccurate,LocalTranslationRequired);
             panel=new DesktopPanels(this,page,voiceLanguage:voiceLanguage,quickSetup:quickSetup);
             panel.ShowDialog();
         }
@@ -988,6 +1007,8 @@ public partial class MainWindow : Window
             if(!plan.Connected)throw new PlanException(PlanProblem.SignedOut);
             await ResolveLocal(false,cancel);
             if(!RemotePair(source.Code,target.Code))throw new PlanException(PlanProblem.Unavailable);
+            // The local Index preview preference must not hide online drafts.
+            useIndex=false;
             StatusText.Text=UiText.T("Translating with ChatGPT…");
             int version=++previewVersion;using var network=trace.Measure("Online request");online=await plan.TranslateTextAsync(original,source,target,d=>Draft(d,version),cancel);
             source=VoxPackage.Languages.Single(l=>l.Code==online.Language);
@@ -1024,6 +1045,7 @@ public partial class MainWindow : Window
         if (active is not null || quickWindow is not null || (voice && !hasSpeechRuntime) || (image && !hasOcrRuntime)) return;
         int old=ModeKey,next=voice?0:image?2:1;
         if(old!=next){
+            voiceOutput.Stop();
             ClearDirectionRetry();modeStates[old]=new(SourceText.Text,ResultText.Text,finalText,ResultLabel.Text,finalLanguage,finalSpeechHistoryId);
             if(old!=2)automaticSourceRequested=(SourceLanguage.SelectedItem as Language)?.Code=="auto";
             voiceMode=voice;imageMode=image;
@@ -1539,7 +1561,7 @@ public partial class MainWindow : Window
         lastModelUse=DateTime.UtcNow;
         if (active == token) { active = null; ++generation; }
         token.Dispose();
-        Busy(false);RefreshVoiceOutput();RefreshWorkspace();RefreshPrimaryAction();UpdateStatusPresentation();
+        Busy(false);RefreshWorkspace();RefreshPrimaryAction();UpdateStatusPresentation();
         if (closing) Close();
     }
     private void SetRecordingIcon(bool recordingActive){
@@ -1549,7 +1571,7 @@ public partial class MainWindow : Window
     private void RefreshPrimaryAction(){
         if(TranslateButton==null)return;
         TranslateButton.Content=UiText.T("Translate");
-        TranslateButton.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(SourceText.Text);
+        TranslateButton.IsEnabled=active==null&&quickWindow==null&&!string.IsNullOrWhiteSpace(SourceText.Text);
         RefreshActionSpacing();
     }
     private void RefreshActionSpacing(){
@@ -1577,7 +1599,7 @@ public partial class MainWindow : Window
         CancelButton.IsEnabled=false;RecordButton.IsEnabled=false;StatusText.Text=UiText.T("Cancelling…");
         token.Cancel();
     }
-    private void ClearSource(object sender, RoutedEventArgs e) { if (active == null){ClearDirectionRetry();if(voiceMode){voiceOutput.Stop();originalAudio=null;}SourceText.Clear();RefreshWorkspace();} }
+    private void ClearSource(object sender, RoutedEventArgs e) { if (active == null){ClearDirectionRetry();if(voiceMode||speakingField=="source")voiceOutput.Stop();if(voiceMode)originalAudio=null;SourceText.Clear();RefreshWorkspace();} }
     private void CopyResult(object sender, RoutedEventArgs e)
     {
         if (active != null || finalText is null) return;
@@ -1724,7 +1746,8 @@ public partial class MainWindow : Window
         {
             if (ReferenceEquals(quickWindow, popup)) quickWindow = null;
             lastModelUse=DateTime.UtcNow;
-            ModelButton.IsEnabled = TranslateButton.IsEnabled = active is null;
+            ModelButton.IsEnabled = active is null;
+            RefreshPrimaryAction();
             if (closing) Dispatcher.BeginInvoke((Action)Close);
         };
         popup.Show();

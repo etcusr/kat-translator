@@ -8,6 +8,21 @@
   <SolidColorBrush x:Key="Muted" Color="#A9ACA6"/>
   <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="#22261F"/>
   <FontFamily x:Key="KatFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <Style x:Key="LanguageResults" TargetType="ItemsControl">
+   <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+   <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+   <Setter Property="VirtualizingPanel.CacheLength" Value="0.5"/>
+   <Setter Property="ItemsPanel"><Setter.Value>
+    <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+   </Setter.Value></Setter>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="ItemsControl">
+     <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <ItemsPresenter/>
+     </ScrollViewer>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
   <Style TargetType="Window"><Setter Property="FontFamily" Value="{StaticResource KatFont}"/><Setter Property="FontSize" Value="16"/></Style>
   <Style TargetType="Button">
    <Setter Property="FontFamily" Value="{StaticResource KatFont}"/><Setter Property="FontSize" Value="16"/><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Foreground" Value="#C9FA33"/><Setter Property="Background" Value="#202020"/><Setter Property="Padding" Value="14,8"/><Setter Property="Margin" Value="4"/><Setter Property="MinHeight" Value="36"/><Setter Property="BorderThickness" Value="0"/>

@@ -35,7 +35,7 @@ internal sealed class DesktopPanels : Window
     private readonly Brush muted=new SolidColorBrush(Color.FromRgb(167,174,160));
     internal DesktopPanels(MainWindow owner,string page,HistoryAudioPlayback? playback=null,string? voiceLanguage=null,VoiceSamplePlayback? sample=null,HistoryFileStore? history=null,QuickSetupRequest? quickSetup=null)
     {
-        main=owner;setupForCurrentPair=page=="Quick setup";this.quickSetup=quickSetup;historyStore=history??LocalHistory.Store;historyAudio=playback??new(read:id=>historyStore.ReadPayload(id),readSpeech:historyStore.ReadSpeechPayload);historyAudio.Changed+=RefreshHistoryAudio;
+        main=owner;setupForCurrentPair=page=="Quick setup"||quickSetup!=null;this.quickSetup=quickSetup;historyStore=history??LocalHistory.Store;historyAudio=playback??new(read:id=>historyStore.ReadPayload(id),readSpeech:historyStore.ReadSpeechPayload);historyAudio.Changed+=RefreshHistoryAudio;
         voiceSample=sample??new();initialVoiceLanguage=voiceLanguage;voiceSample.Changed+=RefreshVoiceSample;
         Owner=owner;Title=UiText.T(page);Width=860;Height=720;MinWidth=380;MinHeight=300;WindowStyle=WindowStyle.None;ResizeMode=ResizeMode.NoResize;FontFamily=(FontFamily)FindResource("KatFont");FontSize=16;
         Width=Math.Min(Width,owner.ActualWidth-24);Height=Math.Min(Height,owner.ActualHeight-24);
@@ -549,7 +549,9 @@ internal sealed class DesktopPanels : Window
         var languages=IndexLanguages.All;var saved=setupForCurrentPair?null:SetupSelection.Load();
         var primary=new LanguageSelect{ItemsSource=languages,PickerTitle=UiText.T("Source language"),Caption=UiText.T("Source language")};
         var target=new LanguageSelect{ItemsSource=languages,PickerTitle=UiText.T("Target language"),Caption=UiText.T("Target language")};
-        var first=languages.FirstOrDefault(l=>l.Code==(saved?.Primary??quickSetup?.Source??main.CurrentSourceCode))??languages.Single(l=>l.Code=="en");
+        string sourceCode=saved?.Primary??quickSetup?.Source??main.CurrentSourceCode;
+        var first=quickSetup!=null&&sourceCode=="auto"?TextLanguageDetector.Automatic:
+            languages.FirstOrDefault(l=>l.Code==sourceCode)??languages.Single(l=>l.Code=="en");
         var second=languages.FirstOrDefault(l=>l.Code==(saved?.Targets.FirstOrDefault()??quickSetup?.Target??main.CurrentTargetCode)&&l.Code!=first.Code)??languages.First(l=>l.Code==(first.Code=="ru"?"en":"ru"));
         var targets=saved?.Targets.Select(code=>languages.Single(l=>l.Code==code)).ToList()??new List<Language>{second};
         primary.SelectedItem=first;target.SelectedItem=second;
@@ -576,8 +578,16 @@ internal sealed class DesktopPanels : Window
         foreach(string choice in choices){var item=new ComboBoxItem{Tag=choice,Content=RecognitionRoute.Label(choice)};routePicker.Items.Add(item);}
         routePicker.SelectedItem=routePicker.Items.OfType<ComboBoxItem>().FirstOrDefault(i=>(string)i.Tag==recognitionDraft)??routePicker.Items[0];
         AutomationProperties.SetAutomationId(routePicker,"SetupRecognition");rows.Children.Add(routePicker);
-        if(recognitionDraft=="Auto"&&!LocalHistory.Options.Diagnostics){routeLabel.Visibility=routePicker.Visibility=Visibility.Collapsed;Note(UiText.T("Auto speech model selected. Test speed and quality for your chosen languages."));}
-        ActionRow(UiText.T("Test speech speed and quality")+" ›","SetupSpeechCalibration",()=>{
+        // The quick window resumes its existing request. Done never applies
+        // language or runtime preferences, so do not offer edits it would ignore.
+        if(quickSetup!=null){
+            pair.IsEnabled=false;
+            selectedList.Visibility=add.Visibility=twoWay.Visibility=autoVoice.Visibility=Visibility.Collapsed;
+            routeLabel.Visibility=routePicker.Visibility=Visibility.Collapsed;
+            image.Visibility=speech.Visibility=index.Visibility=Visibility.Collapsed;
+        }
+        else if(recognitionDraft=="Auto"&&!LocalHistory.Options.Diagnostics){routeLabel.Visibility=routePicker.Visibility=Visibility.Collapsed;Note(UiText.T("Auto speech model selected. Test speed and quality for your chosen languages."));}
+        if(quickSetup==null)ActionRow(UiText.T("Test speech speed and quality")+" ›","SetupSpeechCalibration",()=>{
             if(activeDownload==null){
                 string primaryCode=(primary.SelectedItem as Language)?.Code??first.Code;
                 string[] scope=twoWay.IsChecked==true?new[]{primaryCode}.Concat(targets.Select(l=>l.Code)).ToArray():new[]{primaryCode};
@@ -722,7 +732,9 @@ internal sealed class DesktopPanels : Window
                 if(openingPage!=pageGeneration)return;
                 await Work(false);
                 if(openingPage==pageGeneration&&verified&&LanguageSetupPlan.CanDownloadAutomatically(missing,ModelSetupConsent.Load(),ModelSetupConsent.IsUnrestricted()))await Work(true,true);
-                if(openingPage==pageGeneration&&verified&&missing.Count==0&&plan?.Unsupported.Count==0&&activeDownload==null)Close();
+                // Verified files alone do not qualify Index. Keep the benchmark
+                // action visible until the same gate as the Apply button passes.
+                if(openingPage==pageGeneration&&verified&&apply.IsEnabled&&activeDownload==null)Close();
             };
         }
     }

@@ -75,6 +75,7 @@ public partial class QuickWindow : Window
         startedWithSelection = !string.IsNullOrWhiteSpace(selected);
         preferences = QuickPreferences.Load(this.useIndex);
         InitializeComponent();
+        QuickShortcutHint.Text=this.shortcuts.Submit is {} submit?"Ctrl+V · "+submit:"Ctrl+V";
         holdRecording=new(this,QuickMic,()=>this.holdToRecord,()=>recording!=null,
             ()=>RecordClicked(QuickMic,new RoutedEventArgs()),()=>RecordClicked(QuickMic,new RoutedEventArgs()),()=>CancelClicked(QuickMic,new RoutedEventArgs()));
         automaticSpeech=preferences.AutomaticSpeech??true;initialAutomaticSpeech=automaticSpeech;
@@ -99,7 +100,7 @@ public partial class QuickWindow : Window
         QuickTranslate.IsEnabled=!string.IsNullOrWhiteSpace(QuickSourceText.Text);
         RefreshSpeak();
         UpdateMic(false);RefreshQuickAccess();
-        QuickTargetLanguage.SelectionChanged+=(_,_)=>UpdateMic(active!=null);
+        QuickTargetLanguage.SelectionChanged+=(_,_)=>{UpdateMic(active!=null);RefreshSpeak();};
         QuickTargetLanguage.UserSelected+=async(_,_)=>{if(!QuickSourcePanel.IsExpanded)await Run();};
         QuickSourceLanguage.UserSelected+=async(_,_)=>{if(!QuickSourcePanel.IsExpanded)await Run();};
         QuickSourceLanguage.SelectionChanged+=(_,_)=>{UpdateMic(active!=null);QuickSwap.IsEnabled=active==null&&(QuickSourceLanguage.SelectedItem as Language)?.Code!="auto";};
@@ -193,14 +194,19 @@ public partial class QuickWindow : Window
 
     private void RefreshSpeak()
     {
-        QuickSpeak.IsEnabled=voiceOutput!=null&&(active==null||finalText!=null);
-        KatIcon.Set(QuickSpeak,automaticSpeech?"Speaker":"SpeakerOff",19);
-        QuickSpeak.Foreground=automaticSpeech?(System.Windows.Media.Brush)FindResource("Accent"):(System.Windows.Media.Brush)FindResource("Muted");
-        System.Windows.Automation.AutomationProperties.SetItemStatus(QuickSpeak,automaticSpeech?UiText.T("Enabled"):UiText.T("Disabled"));
+        var target=(QuickTargetLanguage.SelectedItem as Language)?.Code??"";
+        bool supported=voiceOutput!=null&&SpeechService.RuntimeAvailable&&SpeechVoicePackage.Supports(target);
+        bool ready=supported&&SpeechVoicePackage.Installed;
+        bool enabled=automaticSpeech&&ready;
+        QuickSpeak.IsEnabled=ready||voiceOutput?.Playing==true;
+        KatIcon.Set(QuickSpeak,enabled?"Speaker":"SpeakerOff",19);
+        QuickSpeak.Foreground=(System.Windows.Media.Brush)FindResource(enabled?"Accent":"Muted");
+        QuickSpeak.ToolTip=UiText.T(!supported?"Offline voice unavailable":!ready?"Install verified offline voices in Settings":"Speak automatically");
+        System.Windows.Automation.AutomationProperties.SetItemStatus(QuickSpeak,enabled?UiText.T("Enabled"):UiText.T("Disabled"));
     }
     private void QuickSpeakClicked(object sender,RoutedEventArgs e)
     {
-        if(voiceOutput==null||active!=null&&finalText==null)return;
+        if(voiceOutput==null||!QuickSpeak.IsEnabled)return;
         automaticSpeech=!automaticSpeech;if(!automaticSpeech)voiceOutput.Stop();RefreshSpeak();
     }
     private void QuickCloseClicked(object sender,RoutedEventArgs e)=>Close();
@@ -210,7 +216,7 @@ public partial class QuickWindow : Window
         QuickSourceLanguage.IsEnabled = QuickTargetLanguage.IsEnabled = !busy;
         QuickSwap.IsEnabled=!busy&&(QuickSourceLanguage.SelectedItem as Language)?.Code!="auto";
         QuickSourceText.IsReadOnly = busy;
-        QuickAutoCopy.IsEnabled=!busy;QuickTranslate.IsEnabled=!busy&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);
+        QuickAutoCopy.IsEnabled=!busy;QuickTranslate.Visibility=busy?Visibility.Collapsed:Visibility.Visible;QuickTranslate.IsEnabled=!busy&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);
         QuickCancel.IsEnabled = busy;QuickCancel.Visibility=busy&&QuickSourcePanel.IsExpanded?Visibility.Visible:Visibility.Collapsed;if(busy)QuickCopied.Visibility=Visibility.Collapsed;
         RefreshQuickAccess();UpdateMic(busy);
         QuickCopy.IsEnabled = !busy && finalText is not null;QuickCopy.Visibility=QuickCopy.IsEnabled?Visibility.Visible:Visibility.Collapsed;QuickShare.IsEnabled=!busy&&NativeShare.Available&&finalText!=null;
@@ -239,7 +245,7 @@ public partial class QuickWindow : Window
         setupRunning=true;UpdateMic(true);QuickTranslate.IsEnabled=false;
         try{await requestSetup(new(from.Code,to.Code,voice,local&&Resolve(from.Code,to.Code,voice?speechUseIndex:useIndex)?.Backend==TranslationBackend.Index9B,local));}
         catch(Exception){QuickStatus.Text=UiText.T("Could not open Quick setup.");}
-        finally{setupRunning=false;UpdateMic(false);QuickTranslate.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);}
+        finally{setupRunning=false;UpdateMic(false);RefreshSpeak();QuickTranslate.IsEnabled=active==null&&!string.IsNullOrWhiteSpace(QuickSourceText.Text);}
     }
     private void UpdateMic(bool busy)
     {
@@ -465,7 +471,7 @@ public partial class QuickWindow : Window
             Busy(false);RefreshSpeak();
             if (closing) Close();
         }
-        if(!closing&&automaticSpeech&&voiceOutput!=null&&committed&&finalText!=null&&finalLanguage!=null)
+        if(!closing&&automaticSpeech&&voiceOutput!=null&&committed&&finalText!=null&&finalLanguage!=null&&SpeechService.ReadyFor(finalLanguage))
         {try{if(!await voiceOutput.Toggle(finalText,finalLanguage,()=>index?.UnloadAsync()??Task.CompletedTask,finalSpeechHistoryId))QuickStatus.Text+=UiText.T(" · History unavailable");}catch(Exception){QuickStatus.Text=UiText.T("Local voice unavailable. Verify offline voices.");}}
     }
 
@@ -475,7 +481,7 @@ public partial class QuickWindow : Window
         try { Clipboard.SetText(finalText); QuickCopied.Visibility=Visibility.Visible; QuickStatus.Text = UiText.T("Translation copied · ")+(lastOnline?UiText.T("Online"):UiText.T("Offline")); }
         catch (System.Runtime.InteropServices.COMException) { QuickStatus.Text = UiText.T("Clipboard busy. Try Copy again."); }
     }
-    private async void Swap(object sender, RoutedEventArgs e)
+    private void Swap(object sender, RoutedEventArgs e)
     {
         if (active is not null) return;
         object? from = QuickSourceLanguage.SelectedItem;
