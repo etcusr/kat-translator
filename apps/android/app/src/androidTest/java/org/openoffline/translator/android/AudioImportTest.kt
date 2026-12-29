@@ -18,7 +18,7 @@ import kotlin.math.sin
 class AudioImportTest {
     private val context get()=InstrumentationRegistry.getInstrumentation().targetContext
     @Test fun decodesAndResamplesAcrossCodecPacketBoundaries() {
-        for(rate in listOf(8000,16000,48000)) {
+        for(rate in listOf(8000,16000,44100,48000)) {
             val file=File.createTempFile("import-fixture-",".wav",context.cacheDir)
             try {
                 val source=FloatArray(rate/2) { (.5*sin(2*PI*440*it/rate)).toFloat() }
