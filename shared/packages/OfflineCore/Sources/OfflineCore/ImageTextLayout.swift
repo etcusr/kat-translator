@@ -3,6 +3,36 @@ import Foundation
 /// Reconstruct paragraphs for still images. Coordinates alone cannot identify arbitrary
 /// document structure; use conservative line adjacency and keep lists/columns separate.
 public enum ImageTextLayout {
+    /// Case-sensitive identification can miss headlines among mixed-case UI labels.
+    /// Normalize only the bounded detector input. Translation and export retain the OCR text.
+    public static func language(in blocks: [ImageTextBlock], pair: LanguagePair?) -> SpeechLanguage? {
+        let sample = TextLanguageDetection.sample(blocks.map(\.text).joined(separator: "\n"))
+        var capitals = 0, letters = 0
+        for c in sample where c.isLetter {
+            letters += 1
+            if c.isUppercase { capitals += 1 }
+        }
+        let text = capitals >= 6 && capitals * 3 >= letters * 2 ? sample.lowercased() : sample
+        if let pair { return pair.detectSample(text) }
+        return TextLanguageDetection.detectSample(text)
+    }
+
+    /// Centred captions can wrap with different left margins. Reject columns,
+    /// body copy, separate headings and lines of different sizes.
+    private static func continuesCaption(_ top: ImageTextBlock, _ bottom: ImageTextBlock) -> Bool {
+        let a = top.box, b = bottom.box
+        let height = min(a.height, b.height), gap = b.y - a.y - a.height
+        let center = a.x + a.width / 2
+        guard max(a.height, b.height) <= 1.25 * height,
+              gap >= -0.1 * height, gap <= 0.35 * height,
+              min(a.width, b.width) >= 0.32, abs(center - 0.5) <= 0.06,
+              abs(center - (b.x + b.width / 2)) <= 0.015,
+              top.text.last?.isLetter == true, bottom.text.first?.isLetter == true else { return false }
+        return [top.text, bottom.text].allSatisfy {
+            $0.contains(" ") && $0.contains(where: \.isUppercase) && !$0.contains(where: \.isLowercase)
+        }
+    }
+
     public static func paragraphs(_ input: [ImageTextBlock]) -> [ImageTextBlock] {
         let lines = input.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.box.width > 0 && $0.box.height > 0 }
             .sorted { $0.box.y == $1.box.y ? $0.box.x < $1.box.x : $0.box.y < $1.box.y }
@@ -20,7 +50,8 @@ public enum ImageTextLayout {
                 // nearly half as tall without representing a different font size.
                 let similarHeight = max(a.height, b.height) <= min(a.height, b.height) * 2
                 let shortLineBeforeWiderLine = a.width < b.width * 0.6
-                if abs(a.x - b.x) < 0.0125, gap >= -min(a.height, b.height) * 0.3,
+                if abs(a.x - b.x) < 0.0125 || continuesCaption(previous, line),
+                   gap >= -min(a.height, b.height) * 0.3,
                    gap < min(a.height, b.height) * 0.65, similarHeight,
                    !shortLineBeforeWiderLine, !startsListItem(text) {
                     let p = paragraph.box
@@ -86,6 +117,49 @@ public enum ImageTextLayout {
         pattern: #"^(?:[•●▪◦‣]|[*–—-]\s|(?:\d+|[A-Za-z\u0410-\u044F\u0401\u0451])(?:\.\s|\)(?=\s|\p{L})))"#)
     private static func startsListItem(_ text: String) -> Bool {
         listMarker?.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
+    }
+}
+
+/// A short attribution and two or more centred headings can disambiguate each
+/// other. Keep counters, grids, dense pages and ordinary paragraphs out.
+struct ImageCaptionGroup {
+    let originals: [String]
+    let input: String
+
+    init?(_ blocks: [ImageTextBlock]) {
+        guard (3...12).contains(blocks.count) else { return nil }
+        let rows = blocks.filter { $0.text.lazy.filter(\.isLetter).prefix(4).count == 4 }
+        guard (3...5).contains(rows.count), let label = rows.first,
+              label.text.contains(where: \.isLowercase), label.text.contains(where: \.isUppercase),
+              rows.allSatisfy({ !$0.text.contains(where: \.isNewline) && $0.text.count <= 100 }),
+              Set(rows.map(\.text)).count == rows.count else { return nil }
+        var previous = label.box
+        var lines = [label.text]
+        for row in rows.dropFirst() {
+            let b = row.box
+            guard b.y >= previous.y + previous.height, b.width >= 0.32,
+                  abs(b.x + b.width / 2 - 0.5) <= 0.06, b.height >= label.box.height,
+                  row.text.split(separator: " ").count >= 3, row.text.contains(where: \.isUppercase),
+                  !row.text.contains(where: \.isLowercase) else { return nil }
+            lines.append(row.text.prefix(1) + row.text.dropFirst().lowercased())
+            previous = b
+        }
+        originals = rows.map(\.text)
+        input = lines.joined(separator: "\n")
+    }
+
+    /// Reject missing or duplicate lines and digits moved between lines. Neither the originals nor the
+    /// overlay rectangles change. Fall back to independent blocks on rejection.
+    func aligned(_ output: String) -> [String]? {
+        let lines = output.trimmingCharacters(in: .whitespacesAndNewlines)
+            .split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        guard lines.count == originals.count, Set(lines.map { $0.lowercased() }).count == lines.count else { return nil }
+        for (original, line) in zip(originals, lines) {
+            guard line.contains(where: \.isLetter),
+                  original.filter(\.isNumber) == line.filter(\.isNumber) else { return nil }
+        }
+        return [lines[0]] + lines.dropFirst().map { $0.uppercased() }
     }
 }
 

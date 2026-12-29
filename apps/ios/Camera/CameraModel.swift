@@ -259,8 +259,9 @@ import OfflineCore
                     emptyFrames = 0
                     let resolved: SpeechLanguage
                     if automatic {
-                        let text = result.blocks.map(\.text).joined(separator: "\n")
-                        guard let detected = pair == nil ? TextLanguageDetection.detect(text) : pair?.detect(text) else { throw PipelineError.textNeedsLanguage }
+                        guard let detected = ImageTextLayout.language(in: result.blocks, pair: pair) else {
+                            throw PipelineError.textNeedsLanguage
+                        }
                         resolved = detected
                     } else { resolved = language }
                     if let pair {

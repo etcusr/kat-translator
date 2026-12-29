@@ -167,8 +167,9 @@ import OfflineCore
                 readingOrderFallback = result.appliedReadingOrder != order
                 let detected: SpeechLanguage
                 if automatic {
-                    let text = result.blocks.map(\.text).joined(separator: "\n")
-                    guard let language = pair == nil ? TextLanguageDetection.detect(text) : pair?.detect(text) else { throw PipelineError.textNeedsLanguage }
+                    guard let language = ImageTextLayout.language(in: result.blocks, pair: pair) else {
+                        throw PipelineError.textNeedsLanguage
+                    }
                     detected = language
                 } else { detected = source }
                 if let pair {
@@ -207,7 +208,8 @@ import OfflineCore
                 }
                 translation.showsTranslationPartials = MacTranslationOptions.chunksEnabled()
                 translation.usesDocumentContext = MacTranslationOptions.glossaryEnabled() && translationModel == .index9B && detected == .russian && target == .english
-                translation.submit(result.blocks, source: detected, target: target, recognitionSeconds: result.processingSeconds)
+                translation.submit(result.blocks, source: detected, target: target,
+                                   recognitionSeconds: result.processingSeconds, contextualCaptions: order == .standard)
             } catch PipelineError.textNeedsLanguage where pair != nil {
                 if revision == id { needsDirection = true }
             } catch is CancellationError {} catch { if revision == id { self.error = error.localizedDescription } }
@@ -661,7 +663,7 @@ struct CameraView: View {
                         .disabled(model.opening || model.recognizing || translation.working)
                 } else if model.detectsForPrimary {
                     Label((translation.complete ? TranslationLanguage.name(model.source.rawValue) : L10n.text("Авто")) +
-                          " → " + TranslationLanguage.name(model.primaryLanguage.rawValue), systemImage: "globe")
+                          " → " + TranslationLanguage.name((translation.complete ? model.target : model.primaryLanguage).rawValue), systemImage: "globe")
                         .foregroundStyle(.secondary).accessibilityIdentifier("image.detectedDirection")
                 } else if !router.enabled {
                     Picker(L10n.text("Порядок чтения"), selection: $model.readingOrder) {

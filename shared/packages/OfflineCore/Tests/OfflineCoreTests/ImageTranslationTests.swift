@@ -56,6 +56,87 @@ private actor CameraMT: TranslationBackend {
 @MainActor final class ImageTranslationTests: XCTestCase {
 
 
+    private var captionBlocks: [ImageTextBlock] {
+        [ImageTextBlock(text: "Travel News 15h", box: .init(x: 0.02, y: 0.02, width: 0.20, height: 0.03)),
+         ImageTextBlock(text: "THE FIRST FLIGHT", box: .init(x: 0.2, y: 0.12, width: 0.60, height: 0.06)),
+         ImageTextBlock(text: "THE LAST TRAIN", box: .init(x: 0.22, y: 0.5, width: 0.56, height: 0.07))]
+    }
+
+    func testCaptionGroupRejectsLostLinesMovedNumbersAndUnsupportedLayouts() throws {
+        let group = try XCTUnwrap(ImageCaptionGroup(captionBlocks))
+        XCTAssertEqual(group.input, "Travel News 15h\nThe first flight\nThe last train")
+        XCTAssertEqual(group.aligned("Новости 15 ч\nПервый рейс\nПоследний поезд"),
+                       ["Новости 15 ч", "ПЕРВЫЙ РЕЙС", "ПОСЛЕДНИЙ ПОЕЗД"])
+        XCTAssertNil(group.aligned("Новости 15 ч\nПервый рейс и последний поезд"))
+        XCTAssertNil(group.aligned("Новости\nПервый рейс 15 ч\nПоследний поезд"))
+        XCTAssertNil(group.aligned("Новости 15 ч\n\nПоследний поезд"))
+        XCTAssertNil(group.aligned("Новости 15 ч\nПервый рейс\nПервый рейс"))
+        XCTAssertNil(ImageCaptionGroup(Array(captionBlocks.reversed())))
+        XCTAssertNil(ImageCaptionGroup(captionBlocks + [captionBlocks[1]]))
+    }
+
+    func testCaptionGroupPreservesBoxesAndDoesNotLeakAcrossScenes() async throws {
+        let backend = CameraMT()
+        await backend.finish()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/synthetic"))
+        session.submit(captionBlocks, source: .english, target: .russian, contextualCaptions: true)
+        await session.waitForIdle()
+        XCTAssertTrue(session.complete)
+        XCTAssertEqual(session.translated.map(\.original), captionBlocks.map(\.text))
+        XCTAssertEqual(session.translated.map(\.box), captionBlocks.map(\.box))
+        let first = await backend.inputs
+        XCTAssertEqual(first, ["en:Travel News 15h\nThe first flight\nThe last train"])
+        session.submit(captionBlocks, source: .english, target: .russian)
+        await session.waitForIdle()
+        let all = await backend.inputs
+        XCTAssertEqual(all.count, 4)
+        XCTAssertEqual(session.translated.last?.translation, "translated THE LAST TRAIN")
+        await session.close()
+    }
+
+    func testSupersededCaptionGroupCannotFillNewImage() async {
+        let backend = CameraMT()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/synthetic"))
+        session.submit(captionBlocks, source: .english, target: .russian, contextualCaptions: true)
+        while !(await backend.waiting) { await Task.yield() }
+        session.submit([captionBlocks[1]], source: .english, target: .spanish)
+        await backend.finish()
+        await session.waitForIdle()
+        XCTAssertTrue(session.complete)
+        XCTAssertEqual(session.translated.map(\.translation), ["translated THE FIRST FLIGHT"])
+        let targets = await backend.targets
+        XCTAssertEqual(targets, [.russian, .spanish])
+        await session.close()
+    }
+
+    func testCaptionContextIsOptInAndIndexOnly() async {
+        let backend = CameraMT()
+        await backend.finish()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/synthetic"), model: .voxNexus)
+        session.submit(captionBlocks, source: .english, target: .russian, contextualCaptions: true)
+        await session.waitForIdle()
+        let requests = await backend.inputs
+        XCTAssertEqual(requests, captionBlocks.map { "en:" + $0.text })
+        await session.close()
+    }
+
+    func testCaptionGroupFallsBackAfterTranslationFailure() async {
+        let backend = CameraMT()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/synthetic"))
+        session.submit(captionBlocks, source: .english, target: .russian, contextualCaptions: true)
+        while !(await backend.waiting) { await Task.yield() }
+        await backend.fail(PipelineError.inference)
+        await session.waitForIdle()
+        XCTAssertTrue(session.complete)
+        XCTAssertNil(session.error)
+        XCTAssertEqual(session.translated.map(\.translation), captionBlocks.map { "translated " + $0.text })
+        await session.close()
+    }
+
     func testDenseDisplayKeepsFirstExactDuplicateAndIndependentPositions() async {
         let session = ImageTranslationSession(backend: CameraMT())
         let boxes = (0..<80).map { i in ImageTextBox(x: Double(i % 10)/10, y: Double(i / 10)/10, width: 0.05, height: 0.05) }
