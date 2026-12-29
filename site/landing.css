@@ -1,36 +1,13 @@
 /* Hallmark · macrostructure: Workbench · tone: direct · anchor hue: lime (#caff38) */
-/* Landing · the two phones share one continuous waveform. */
+/* One voice trace behind the device, clear of the headline. */
 .intro {
   position: relative; isolation: isolate; overflow: clip;
-  background: radial-gradient(ellipse at 82% 55%, var(--glow), transparent 46%);
+  background: radial-gradient(ellipse at 76% 48%, #1a2a23, transparent 46%);
 }
 .sound {
-  position: absolute; z-index: -1; width: 75%; height: 110%; right: -6%; top: -4%;
-  fill: none; stroke: var(--signal); stroke-width: 1; pointer-events: none;
-  mask-image: linear-gradient(to right, transparent 6%, #0006 19%, black 31%);
-}
-.sound path { vector-effect: non-scaling-stroke }
-.sound use { animation: speech 4.8s ease-in-out infinite }
-.sound.paused use, body:has(dialog[open], video) .sound use { animation-play-state: paused }
-/* Syllables build into short phrases with a quieter gap between them. */
-@keyframes speech {
-  0%, 100% { transform: scaleY(.4) }
-  5% { transform: scaleY(.83) }
-  9% { transform: scaleY(.53) }
-  15% { transform: scaleY(1) }
-  21% { transform: scaleY(.54) }
-  24% { transform: scaleY(.76) }
-  30%, 37% { transform: scaleY(.32) }
-  42% { transform: scaleY(.96) }
-  46% { transform: scaleY(.53) }
-  52% { transform: scaleY(.82) }
-  58% { transform: scaleY(.42) }
-  61% { transform: scaleY(.59) }
-  65% { transform: scaleY(.36) }
-  71% { transform: scaleY(.97) }
-  76% { transform: scaleY(.58) }
-  81% { transform: scaleY(.86) }
-  89%, 96% { transform: scaleY(.31) }
+  z-index: -1; pointer-events: none;
+  flex: none; width: calc(100% + max(6vw, 50vw - 725px)); height: clamp(162px, 16vw, 248px);
+  mask-image: linear-gradient(to right, transparent 6px, black min(9%, 80px), black 97%, #0004);
 }
 
 .opening {
@@ -38,7 +15,7 @@
   min-height: max(605px, min(965px, calc(100svh - var(--head))));
   padding-block: 36px 118px;
 }
-.pitch { z-index: 1; position: relative; width: 56% }
+.pitch { z-index: 1; position: relative; width: max-content; max-width: 56% }
 .pitch h1 { font-size: clamp(54px, 6.15vw, 104px); line-height: 1.01; font-weight: 680; letter-spacing: -.052em }
 .pitch h1 span { white-space: nowrap }
 .pitch p {
@@ -49,11 +26,11 @@
 .action { gap: clamp(22px, 2.2vw, 36px) }
 .watch { gap: 11px; min-height: 52px; font-size: 17px; font-weight: 610; line-height: 1.2 }
 .watch time { color: var(--copy); font-size: 14px; letter-spacing: 0; font-weight: 500 }
-.screens { display: flex; justify-content: center; align-items: center }
+.screens { display: flex; align-items: center; flex: 1; min-width: 0 }
 .screens img { position: absolute; height: auto }
 .screens img:not([src]) { visibility: hidden }
 .front { width: min(18.9vw, max(207px, 32svh), 320px); right: 17%; transform: rotate(-8deg) translateY(-2%); z-index: 1 }
-.rear { width: min(17vw, max(191px, 29svh), 290px); right: 0; transform: rotate(11deg) translateY(3%); opacity: .89 }
+.rear { width: min(17vw, max(191px, 29svh), 290px); right: 0; transform: rotate(11deg) translateY(3%) }
 .platforms { font-size: 14px; position: absolute; bottom: 20px; color: var(--muted) }
 .split { display: grid; gap: 7%; border-top: 1px solid var(--stroke); padding-block: var(--space) }
 .split { grid-template-columns: .87fr 1.26fr; align-items: start }
@@ -86,18 +63,21 @@
 }
 @media (max-width: 860px) {
   .opening { flex-direction: column; min-height: auto; padding: 48px 0 0 }
-  .pitch { width: 100% }
+  .pitch { width: 100%; max-width: none }
   .pitch h1 { font-size: clamp(39px, 12vw, 79px); letter-spacing: -.058em }
   .pitch p { max-width: 23em; margin: 21px 0 23px; font-size: clamp(17px, 3.8vw, 21px); line-height: 1.42 }
   .action { gap: 20px }
   .watch { gap: 8px }
   .watch .play { width: 34px; height: 34px }
   .watch .play svg { width: 14px }
-  .screens { position: relative; width: min(100%, 520px); margin: clamp(52px, 13vw, 74px) 0 62px }
+  .screens { position: relative; flex: none; justify-content: center; width: min(100%, 520px); margin: clamp(52px, 13vw, 74px) 0 62px }
   .screens .front { position: relative; width: 48%; right: auto; transform: rotate(-8deg) translateX(-30%) }
   .screens .rear { width: 44%; right: 9%; top: 5%; transform: rotate(11deg) }
   .platforms { position: static; margin-bottom: 20px }
-  .sound { stroke-width: .7; height: 75%; top: 33%; width: 155%; right: -23% }
+  .sound {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 100vw; height: clamp(106px, 28vw, 180px); mask-image: none;
+  }
   .split { grid-template-columns: 100%; gap: 35px }
   .frame .link { margin-top: 14px }
   .split p { max-width: 34em; margin-top: 16px }

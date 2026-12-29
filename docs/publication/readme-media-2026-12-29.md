@@ -37,7 +37,7 @@ Each README includes 13 interface screenshots and nine short silent demos. Open 
 
 On the home page, the second iPhone and Android example shows both the original and the translated text. The [iPhone gallery](https://etcusr.github.io/kat-translator/screenshots/index.html?language=en&platform=iphone#screen) and guide show the text view of the translated library notice. We captured the dark airport train sign in [Kat for Android](https://etcusr.github.io/kat-translator/screenshots/index.html?language=en&platform=android#camera) in English and Russian. The app draws a white label behind each translation. The train video repeats the translation in large type beside the phone.
 
-The nine peaks on the home page follow a simulated speech rhythm. The animation uses no sound or microphone. It pauses off screen and while a video or enlarged screenshot is open. It stays still when reduced motion is enabled.
+The lime bars behind the device form a sound wave. Each rises and falls in time with simulated speech. The animation uses no sound or microphone. It pauses off screen and while a video or enlarged screenshot is open. It stays still when reduced motion is enabled.
 
 The [home page](https://etcusr.github.io/kat-translator/?language=en#demo) and [gallery](https://etcusr.github.io/kat-translator/screenshots/index.html?language=en&platform=windows) share a [media list](../../site/media.js). Changing the language keeps the selected platform. The iPhone, iPhone Duo and iPad videos come in all four languages. For Mac, Windows and Android the Spanish and Turkish pages label English videos with EN. The [guide](https://etcusr.github.io/kat-translator/guide/index.html) retains the 44-second walkthrough.
 

@@ -8,18 +8,17 @@
   <title>Kat translator — Offline translator</title>
   <link rel="icon" href="assets/brand/kat-132.png">
   <link rel="stylesheet" href="style.css?v=voice1">
-  <link rel="stylesheet" href="landing.css?v=voice1">
+  <link rel="stylesheet" href="landing.css?v=wave2">
   <link rel="stylesheet" href="media.css?v=inline1">
   <script defer src="kat.js?v=inline1"></script>
   <script defer src="media.js?v=voice1"></script>
-  <script defer src="landing.js?v=voice1"></script>
+  <script defer src="landing.js?v=wave2"></script>
 </head>
 <body data-page="home">
   <a class="skip" href="#main">Skip</a>
   <header class="site-head"><a href="index.html?language=en">Kat translator</a></header>
   <main id="main">
     <section class="intro" aria-labelledby="headline">
-      <svg class="sound" viewBox="0 0 1060 740" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="frame opening">
         <div class="pitch">
           <h1 id="headline"><span data-word="title">Offline</span><br><span class="accent" data-word="accent">translator</span></h1>
@@ -30,6 +29,7 @@
           </div>
         </div>
         <div class="screens" aria-hidden="true">
+          <canvas class="sound" aria-hidden="true"></canvas>
           <img class="phone front" width="922" height="2005" fetchpriority="high" alt="">
           <img class="phone rear" width="922" height="2005" alt="">
           <noscript><img class="phone front" src="assets/tour/iphone-en-voice.webp" alt=""></noscript>

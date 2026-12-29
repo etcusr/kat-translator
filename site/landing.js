@@ -149,49 +149,89 @@ document.querySelectorAll('.faq details').forEach((item,i) => {
   item.querySelector('p').textContent = copy.questions[i][1];
 });
 
-// Draw the strands once and reuse them for each peak. Staggering the
-// envelope simulates travelling speech without accessing a microphone.
-function voiceWave(wave) {
-  const svg = tag => document.createElementNS(wave.namespaceURI, tag);
-  const defs = svg('defs');
-  const strands = svg('g');
-  strands.id = 'voice-peak';
-  for (let i = 0; i < 40; i++) {
-    const t = i / 39;
-    const x = 59 - 19 * t;
-    const y = 165 * t - 65;
-    const line = svg('path');
-    line.setAttribute('d', `M0 0 C${x-22} 0 ${x-24} ${y} ${x} ${y} S${x+22} 0 100 0`);
-    line.setAttribute('opacity', .16 + .46 * t);
-    strands.append(line);
-  }
-  defs.append(strands);
+// A decorative voice trace. The bars stay in place as speech-shaped
+// pulses move along them, so even quiet passages keep a steady baseline.
+function voiceWave(canvas) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx || !window.ResizeObserver || !window.IntersectionObserver) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const player = document.getElementById('inline-player');
+  const dialog = document.querySelector('dialog');
+  let width, height, step, frame, last;
+  let visible = false, time = 0;
 
-  const ribbon = svg('g');
-  ribbon.setAttribute('transform', 'translate(0 452) rotate(-7)');
-  let x = 0;
-  // Width and signed amplitude in viewBox units.
-  const peaks = [[129,21], [70,-48], [79,108], [150,-226], [118,151],
-    [182,-254], [72,120], [218,-291], [102,160]];
-  peaks.forEach(([width, height], index) => {
-    const group = svg('g');
-    group.setAttribute('transform', `translate(${x} 0) scale(${width / 100} ${height / 100})`);
-    const pulse = svg('use');
-    pulse.setAttribute('href', '#voice-peak');
-    pulse.style.animationDelay = (index * 0.124 - 4.34) + 's';
-    group.append(pulse);
-    ribbon.append(group);
-    x += width;
-  });
-  wave.append(defs, ribbon);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      wave.classList.toggle('paused', !entry.isIntersecting);
-    });
-    observer.observe(wave);
+  function paint() {
+    ctx.clearRect(0, 0, width, height);
+    const mid = height / 2;
+    const rhythm = .92 + .08 * Math.cos(11 * time) + .05 * Math.sin(17 * time);
+    ctx.beginPath();
+    for (let x = step / 2; x < width; x += step) {
+      const phase = x / step * .46 - time * 4.7;
+      const phrase = .53 + .24 * Math.sin(phase * .52 + 1.3) + .17 * Math.cos(.79 * phase - .9);
+      const pulse = .55 + .45 * Math.sin(phase * 1.31 + .65 * Math.cos(phase * .85));
+      const detail = .83 + .11 * Math.sin(2.65 * phase + time) + .06 * Math.cos(5.8 * phase);
+      const edge = Math.min(1, x / (step * 9), (width - x) / (step * 5));
+      const taper = edge * edge * (3 - 2 * edge);
+      const h = Math.max(.25, mid * rhythm * phrase * pulse * detail * taper);
+      ctx.moveTo(x, mid - h);
+      ctx.lineTo(x, mid + h);
+    }
+    ctx.lineWidth = step * .51;
+    ctx.globalAlpha = .9;
+    ctx.stroke();
+    // A very light second stroke softens the edges without a blur filter.
+    ctx.lineWidth = step * 1.6;
+    ctx.globalAlpha = .034;
+    ctx.stroke();
   }
+
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    if (last && now - last < 15) return;
+    if (last) time += Math.min(50, now - last) / 1000;
+    last = now;
+    paint();
+  }
+
+  function update() {
+    const active = visible && !document.hidden && !reduced.matches && player.hidden && !dialog.open;
+    if (active && !frame) frame = requestAnimationFrame(tick);
+    if (!active && frame) {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+    }
+  }
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const scale = Math.min(2, devicePixelRatio);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.scale(scale, scale);
+    step = Math.min(8, Math.max(4, width / 121));
+    const signal = getComputedStyle(canvas).getPropertyValue('--signal');
+    const ink = ctx.createLinearGradient(0, 0, 0, height);
+    ink.addColorStop(0, '#67c884');
+    ink.addColorStop(.46, signal);
+    ink.addColorStop(.54, signal);
+    ink.addColorStop(1, '#67c884');
+    ctx.strokeStyle = ink;
+    ctx.lineCap = 'round';
+    paint();
+  }
+
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(canvas);
+  const observer = new MutationObserver(update);
+  observer.observe(player, { attributeFilter: ['hidden'] });
+  observer.observe(dialog, { attributeFilter: ['open'] });
+  reduced.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
 }
-voiceWave(document.querySelector('.sound'));
 
 KatMedia.mount((device, name, items, movie) => {
   const phones = device === 'android' || device === 'iphone';
@@ -212,3 +252,5 @@ KatMedia.mount((device, name, items, movie) => {
   const indices = phones ? [0, items.findIndex(item => item.key === detail)] : [0];
   examples.replaceChildren(...indices.map(index => KatMedia.screenshot(items, index, true)));
 });
+
+voiceWave(document.querySelector('.sound'));

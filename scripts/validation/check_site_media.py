@@ -38,25 +38,38 @@ def check_readme(path):
 
 def check_wave(page, base):
     page.goto(f"{base}/?platform=iphone")
-    wave = page.locator(".sound")
+    wave = page.locator("canvas.sound")
     assert wave.get_attribute("aria-hidden") == "true"
-    assert wave.locator("use").count() > 1
-    assert wave.evaluate("svg => !svg.getAnimations({subtree: true}).length")
-    page.emulate_media(reduced_motion="no-preference")
     page.wait_for_function("""() => {
-        const peaks = [...document.querySelectorAll('.sound use')];
-        return peaks.every(p => p.getAnimations().some(a => a.playState === 'running'))
-            && new Set(peaks.map(p => getComputedStyle(p).transform)).size > 1;
+        const c = document.querySelector('.sound');
+        const row = c.getContext('2d').getImageData(0, c.height / 2, c.width, 1);
+        return row.data.some(channel => channel > 0);
     }""", timeout=3000)
-    initial = wave.evaluate("svg => [...svg.querySelectorAll('use')].map(p => getComputedStyle(p).transform)")
-    page.wait_for_function("""initial => [...document.querySelectorAll('.sound use')]
-        .some((p, i) => getComputedStyle(p).transform !== initial[i])""", arg=initial, timeout=3000)
-    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_function("""() => document.querySelector('.sound')
-        .getAnimations({subtree: true}).every(a => a.playState === 'paused')""", timeout=3000)
-    page.emulate_media(reduced_motion="reduce")
-    assert wave.evaluate("svg => !svg.getAnimations({subtree: true}).length")
+    assert page.locator(".rear").evaluate("img => getComputedStyle(img).opacity === '1'")
 
+    def snapshot():
+        return wave.evaluate("c => c.toDataURL()")
+
+    def expect_motion():
+        page.wait_for_function("before => document.querySelector('.sound').toDataURL() !== before",
+                               arg=snapshot(), timeout=3000)
+
+    def expect_still():
+        # Let the visibility observer run before comparing two frames.
+        page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+        before = snapshot()
+        page.wait_for_timeout(150)
+        assert before == snapshot()
+
+    expect_still()
+    page.emulate_media(reduced_motion="no-preference")
+    expect_motion()
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    expect_still()
+    page.evaluate("window.scrollTo(0, 0)")
+    expect_motion()
+    page.emulate_media(reduced_motion="reduce")
+    expect_still()
 
 
 def check_route(page, base, lang, route):
