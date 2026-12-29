@@ -39,6 +39,7 @@ class KatInputMethodService : InputMethodService() {
     private class Action {
         @Volatile var engine: KatImeEngine? = null
         @Volatile var mic: PcmRecorder? = null
+        var trimmed = false // inference executor only
         @Volatile var stopping = false
         val cuts = KatImeSpeechCuts()
         val transcript = KatImeTranscript()
@@ -87,6 +88,17 @@ class KatInputMethodService : InputMethodService() {
     override fun onFinishInput() {
         clearAction()
         super.onFinishInput()
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        val current = active ?: return
+        if (!inference.isShutdown) inference.execute {
+            if (active === current) {
+                current.trimmed = true
+                current.engine?.trimMemory()
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -176,7 +188,11 @@ class KatInputMethodService : InputMethodService() {
     // Only invoked on the inference executor. The engine is shared by previews and final decoding.
     private fun Action.engine(): KatImeEngine {
         check(active === this)
-        return engine ?: KatImeEngine(application).also { engine = it; check(active === this) }
+        return engine ?: KatImeEngine(application).also {
+            engine = it
+            check(active === this)
+            if (trimmed) it.trimMemory()
+        }
     }
 
     private fun listen(action: Action) {

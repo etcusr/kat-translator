@@ -44,6 +44,48 @@ class TranslationRoutingTest {
         assertEquals(listOf("engine","lease"), events.takeLast(2))
     }
 
+    @Test fun oneDictationReusesItsCompactTranslatorUntilPressureOrClose() {
+        val events = mutableListOf<String>()
+        val resources = TranslationResources<Resource, Resource>()
+        fun use(retain: Boolean) = resources.withVox(retain,
+            { events += "acquire"; Resource("release", events) },
+            { events += "load"; Resource("unload", events) }, {}) { it }
+        val first = use(true)
+        repeat(5) { assertSame(first, use(true)) }
+        assertEquals(listOf("acquire", "load"), events)
+        resources.close()
+        assertEquals(listOf("unload", "release"), events.takeLast(2))
+        assertNotSame(first, use(false))
+        assertNull(resources.vox)
+        assertNull(resources.voxLease)
+        resources.close()
+        assertEquals(2, events.count { it == "release" })
+    }
+
+    @Test fun interruptedVoiceTranslationCannotLeaveTheModelOrPackageLocked() {
+        for (failAt in listOf("acquire", "load", "cancel", "run")) {
+            val events = mutableListOf<String>()
+            val resources = TranslationResources<Resource, Resource>()
+            assertThrows(IllegalStateException::class.java) {
+                resources.withVox(true, {
+                    check(failAt != "acquire")
+                    Resource("release", events)
+                }, {
+                    check(failAt != "load")
+                    Resource("unload", events)
+                }, { check(failAt != "cancel" || resources.vox == null) }) { check(failAt != "run") }
+            }
+            resources.close()
+            assertNull(resources.vox)
+            assertNull(resources.voxLease)
+            assertEquals(when (failAt) {
+                "acquire" -> emptyList()
+                "load" -> listOf("release")
+                else -> listOf("unload", "release")
+            }, events)
+        }
+    }
+
     @Test fun sameLanguagePassesThroughWithoutResolvingOrLoadingAnyModel() {
         assertEquals("Hello", TranslationRouting.translate("Hello", "en", "en") { error("Must not load a model") })
         assertEquals("Привет", TranslationRouting.translate("Hello", "en", "ru") { "Привет" })

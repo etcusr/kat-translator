@@ -24,9 +24,44 @@ internal class TranslationResources<I : AutoCloseable, O : AutoCloseable> : Auto
             throw failure
         }
     }
-    fun useIndex() { vox?.close(); vox = null; voxLease?.close(); voxLease = null }
-    fun useVox() { index?.close(); index = null; indexLease?.close(); indexLease = null }
-    override fun close() { useIndex(); useVox() }
+    /** The keyboard owns a single model per dictation. Keep its file leased
+     * only while the matching runtime is alive. Never cache an interrupted run. */
+    fun <R> withVox(retain: Boolean, acquire: () -> AutoCloseable, load: () -> O,
+                    checkActive: () -> Unit, run: (O) -> R): R {
+        useVox()
+        var completed = false
+        try {
+            checkActive()
+            if (vox == null) {
+                voxLease = acquire()
+                checkActive()
+                vox = load()
+                checkActive()
+            }
+            val result = run(checkNotNull(vox))
+            checkActive()
+            completed = true
+            return result
+        } finally {
+            if (!completed || !retain) useIndex()
+        }
+    }
+
+    fun useIndex() {
+        val old = vox
+        vox = null
+        val lease = voxLease
+        voxLease = null
+        try { old?.close() } finally { lease?.close() }
+    }
+    fun useVox() {
+        val old = index
+        index = null
+        val lease = indexLease
+        indexLease = null
+        try { old?.close() } finally { lease?.close() }
+    }
+    override fun close() { try { useIndex() } finally { useVox() } }
 }
 
 internal object TranslationRouting {
