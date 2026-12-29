@@ -48,6 +48,7 @@ private actor CameraMT: TranslationBackend {
         return TranslationResult(text: "translated " + text, firstTokenSeconds: nil, processingSeconds: 0.25, fragments: 1)
     }
     func finish() { shouldWait = false; pending?.resume(returning: TranslationResult(text: "old translation", firstTokenSeconds: nil, processingSeconds: 0.25, fragments: 1)); pending = nil }
+    func fail(_ error: Error) { shouldWait = false; pending?.resume(throwing: error); pending = nil }
     var waiting: Bool { pending != nil }
     nonisolated func cancel() {}
     func unload() async { unloaded = true }
@@ -239,6 +240,59 @@ private actor CameraMT: TranslationBackend {
         XCTAssertEqual(active.timing?.recognitionSeconds, 0.2)
         XCTAssertEqual(active.timing?.translationSeconds, 0.25)
         await active.close()
+    }
+
+    func testSupersededImageFailureCannotBlockNextImport() async {
+        for failure: Error in [PipelineError.inference, CancellationError()] {
+            let backend = CameraMT()
+            let session = ImageTranslationSession(backend: backend)
+            await session.prepare(URL(fileURLWithPath: "/fixture"))
+            session.submit([block("previous")], source: .english)
+            while !(await backend.waiting) { await Task.yield() }
+            session.clearScene()
+            session.submit([block("current")], source: .english)
+            await backend.fail(failure)
+            await session.waitForIdle()
+            XCTAssertNil(session.error)
+            XCTAssertTrue(session.complete)
+            XCTAssertEqual(session.translated.map(\.translation), ["translated current"])
+            await session.close()
+        }
+    }
+
+    func testCompletedReplacementImageDoesNotRunAnExtraRequest() async {
+        let backend = CameraMT()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/fixture"))
+        session.submit([block("previous")], source: .english)
+        while !(await backend.waiting) { await Task.yield() }
+        session.submit([block("current")], source: .english, target: .english)
+        await backend.finish()
+        await session.waitForIdle()
+        XCTAssertEqual(session.translated.map(\.translation), ["current"])
+        let inputs = await backend.inputs
+        XCTAssertEqual(inputs, ["en:previous"])
+        await session.close()
+    }
+
+    func testLargePageKeepsAllLabelsAndReleasesOldestAfterClear() async {
+        let backend = CameraMT()
+        await backend.finish()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/fixture"))
+        let page = (0..<264).map { block("label-\($0)") }
+        session.submit(page, source: .english)
+        await session.waitForIdle()
+        XCTAssertTrue(session.complete)
+        XCTAssertEqual(session.translated.count, page.count)
+        session.clearScene()
+        session.submit([page[0], page[263]], source: .english)
+        await session.waitForIdle()
+        let inputs = await backend.inputs
+        XCTAssertEqual(inputs.count, page.count + 1)
+        XCTAssertEqual(inputs.last, "en:label-0")
+        XCTAssertTrue(session.complete)
+        await session.close()
     }
 
     func testAlreadyInTargetLanguageDoesNotRunTranslation() async {
