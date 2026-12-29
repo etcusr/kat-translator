@@ -24,6 +24,21 @@ final class TextLanguageDetectionTests: XCTestCase {
             XCTAssertNil(TextLanguageDetection.detect(word), word)
         }
     }
+    func testLinksAndEmailAddressesDoNotDetermineLanguage() {
+        let link = "https://www.example.com/best-places-to-visit-and-travel"
+        XCTAssertEqual(TextLanguageDetection.detect("Привет! " + link), .russian)
+        XCTAssertEqual(TextLanguageDetection.detect("Bonjour https://example.com/another/time"), .french)
+        XCTAssertEqual(TextLanguageDetection.detect("first.last@example.com Спасибо!"), .russian)
+        XCTAssertEqual(TextLanguageDetection.detect("Привіт! https://example.com/hello-user"), .lang_uk)
+        let pair = LanguagePair(.russian, .english)
+        XCTAssertEqual(pair?.detect("Привет! " + link), .russian)
+        XCTAssertNil(pair?.detect("Bonjour " + link))
+        for address in [link, "www.example.com", "(WWW.example.com)", "user@example.com"] {
+            XCTAssertNil(TextLanguageDetection.detect(address), address)
+            XCTAssertNil(pair?.detect(address), address)
+        }
+        XCTAssertEqual(TextLanguageDetection.sample("  Hello   world!\n" + link), "Hello world!")
+    }
     func testDetectsLanguagesBeyondRussianAndEnglish() {
         let examples: [(String, SpeechLanguage)] = [
             ("Доброго ранку! Підкажіть, будь ласка, де знаходиться найближча залізнична станція? Я хочу придбати квиток до Києва.", .lang_uk),

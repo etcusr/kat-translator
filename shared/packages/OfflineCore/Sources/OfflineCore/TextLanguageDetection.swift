@@ -6,10 +6,24 @@ public enum TextLanguageDetection {
         guard let url = Bundle.module.url(forResource: "LanguageIdentification-NOTICE", withExtension: "txt") else { return "" }
         return (try? String(contentsOf: url, encoding: .utf8)) ?? ""
     }
+    /// URLs and email addresses often contain many English words even
+    /// when the sender wrote in a different language. Only the detector
+    /// sees this bounded sample. Translation still receives the full input.
+    static func sample(_ input: String) -> String {
+        input.prefix(4_000).split(whereSeparator: \.isWhitespace).filter { word in
+            if word.utf8.contains(UInt8(ascii: "@")) { return false }
+            if word.utf8.contains(UInt8(ascii: ":")), word.contains("://") { return false }
+            guard word.utf8.contains(UInt8(ascii: ".")) else { return true }
+            let start = word.drop(while: { $0.isPunctuation || $0.isSymbol })
+            return start.prefix(4).lowercased() != "www."
+        }.joined(separator: " ")
+    }
     /// Bundled, offline identification. Apple resolves close alternatives,
     /// but cannot override a confident fastText result (notably Belarusian versus Kazakh).
     public static func detect(_ text: String) -> SpeechLanguage? {
-        let collapsed = String(text.prefix(4_000)).components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.joined(separator: " ")
+        detectSample(sample(text))
+    }
+    static func detectSample(_ collapsed: String) -> SpeechLanguage? {
         // A full-width comma alone can outweigh the letters in a short
         // non-CJK greeting. Normalize it before comparing the two predictions.
         let shortInput = collapsed.prefix(41).count <= 40
@@ -48,7 +62,8 @@ public enum TextLanguageDetection {
                 // Apple can split its votes between unrelated languages for
                 // short Cyrillic phrases. Both fastText passes must agree and
                 // the normalized result must independently clear the strong bar.
-                if folded != normalized, code == primary, short.confidence >= 0.60,
+                let strongNormalizedMatch = short.confidence >= 0.75 && normalized.prefix(4).count == 4
+                if (folded != normalized || strongNormalizedMatch), code == primary, short.confidence >= 0.60,
                    (apple.first?.value ?? 0) < 0.8 { return mapped(code) }
             }
         }

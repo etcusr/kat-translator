@@ -28,24 +28,23 @@ public struct LanguagePair: Sendable, Equatable {
 
     /// Keep a third language out of a two-way request, even with a fixed target.
     public func detect(_ input: String) -> SpeechLanguage? {
-        let sample = String(input.prefix(4000)).trimmingCharacters(in: .whitespacesAndNewlines)
-        let words = sample.split(whereSeparator: \.isWhitespace).filter {
-            !$0.contains("://") && !$0.hasPrefix("www.") && !$0.contains("@")
+        let text = TextLanguageDetection.sample(input)
+        var count = 0, latin = 0, cyrillic = 0
+        for scalar in text.unicodeScalars where CharacterSet.letters.contains(scalar) {
+            count += 1
+            if scalar.value < 0x0250 || (0x1e00...0x1eff).contains(scalar.value) { latin += 1 }
+            else if (0x0400...0x052f).contains(scalar.value) { cyrillic += 1 }
         }
-        let text = words.joined(separator: " ")
-        let letters = text.unicodeScalars.filter { CharacterSet.letters.contains($0) }
-        guard letters.count >= 2, letters.count > 3 || !text.contains(where: \.isNumber) else { return nil }
-        let latin = letters.filter { $0.value < 0x0250 || (0x1e00...0x1eff).contains($0.value) }.count
-        let cyrillic = letters.filter { (0x0400...0x052f).contains($0.value) }.count
-        if latin > 0 && cyrillic > 0 && 10 * max(latin, cyrillic) < 7 * letters.count { return nil }
-        if let source = TextLanguageDetection.detect(text) {
+        guard count >= 2, count > 3 || !text.contains(where: \.isNumber) else { return nil }
+        if latin > 0 && cyrillic > 0 && 10 * max(latin, cyrillic) < 7 * count { return nil }
+        if let source = TextLanguageDetection.detectSample(text) {
             return other(than: source) != nil ? source : nil
         }
         // Only use the single-word tie breaker for the tested script pairs.
         guard let partner = other(than: .russian), partner == .english || partner.rawValue == "vi" else { return nil }
         let hint = NLLanguageRecognizer.dominantLanguage(for: text)?.rawValue
-        if cyrillic == letters.count && hint == "ru" { return .russian }
-        if latin == letters.count && hint == partner.rawValue { return partner }
+        if cyrillic == count && hint == "ru" { return .russian }
+        if latin == count && hint == partner.rawValue { return partner }
         return nil
     }
 }
