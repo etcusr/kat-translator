@@ -89,12 +89,17 @@ public sealed class VoxTranslator : IDisposable
         // Preserve exact structural whitespace between paragraphs. Native status
         // 5 means either input or output cap; retry smaller natural units, never truncate.
         bool pending=false;
-        foreach (var piece in Paragraphs(input))
+        var pieces=Paragraphs(input);
+        var repeats=RepeatedParagraphs.Plan(pieces);
+        foreach (var piece in pieces)
         {
             token.ThrowIfCancellationRequested();
             pending=Verbatim(piece);
             if (pending) { complete.Append(piece); continue; }
+            if(repeats?.Append(piece,complete)==true){pending=true;continue;}
+            int start=complete.Length;
             TranslatePiece(piece, from, to, complete, draft, token);
+            repeats?.Remember(piece,complete,start);
         }
         token.ThrowIfCancellationRequested();
         string result = complete.ToString();

@@ -140,7 +140,15 @@ public sealed class IndexTranslator:IDisposable
         // TranslationRuntime::prompt tokenizes these three fields separately.
         // Count the fixed wrapper once and the source only once per preflight.
         int wrapper=0;
-        foreach(string piece in VoxTranslator.Paragraphs(input))await Piece(piece);
+        var pieces=VoxTranslator.Paragraphs(input);
+        var repeats=RepeatedParagraphs.Plan(pieces);
+        foreach(string piece in pieces){
+            token.ThrowIfCancellationRequested();
+            if(repeats?.Append(piece,done)==true)continue;
+            int start=done.Length;
+            await Piece(piece);
+            repeats?.Remember(piece,done,start);
+        }
         token.ThrowIfCancellationRequested();
         string result=done.ToString();
         // Short completions can finish between two polls. Also restore the

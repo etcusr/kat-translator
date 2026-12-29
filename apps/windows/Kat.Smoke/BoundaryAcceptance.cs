@@ -69,6 +69,20 @@ internal static class BoundaryAcceptance
 
     internal static async Task Detect()
     {
+        const string line="Pay 12 €.";
+        var plan=RepeatedParagraphs.Plan(VoxTranslator.Paragraphs(line+"\n\n"+line))??throw new Exception("Missed duplicate.");
+        var textBuffer=new System.Text.StringBuilder("one\n\n");
+        int start=textBuffer.Length;
+        if(plan.Append(line,textBuffer))throw new Exception("Used uncommitted text.");
+        textBuffer.Append("Оплатите 12 €.");
+        plan.Remember(line,textBuffer,start);
+        foreach(string value in new[]{"pay 12 €.","Pay 13 €.","Pay 12 €!","Pay 12 $."})
+            if(plan.Append(value,textBuffer))throw new Exception("Reused a different amount, case or punctuation.");
+        textBuffer.Append("\r\n\r\n");
+        if(!plan.Append(line,textBuffer)||textBuffer.ToString()!="one\n\nОплатите 12 €.\r\n\r\nОплатите 12 €."||
+           RepeatedParagraphs.Plan(VoxTranslator.Paragraphs(line+"\n"+line))!=null||
+           RepeatedParagraphs.Plan(new[]{line,"\n\n",line})!.Append(line,textBuffer))
+            throw new Exception("Paragraph content, boundaries or request isolation changed.");
         var sample=TextLanguageDetector.Sample(new string('a',3999)+"😀 text",CancellationToken.None);
         if(sample.Length!=3999||sample.Any(char.IsSurrogate))throw new Exception("Cut a surrogate in the language sample.");
         if(TextLanguageDetector.Sample("Встреча\n<HTTPS://example.org>\tзавтра",CancellationToken.None)!="Встреча завтра")
