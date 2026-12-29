@@ -48,9 +48,29 @@ internal static class RecordingPolicyAcceptance
         if(slices.Count!=3||slices[0].End!=110*rate||slices[1].Start!=110*rate||slices[1].End!=217*rate||slices.Any(x=>x.Overlap||x.End-x.Start>WaveInput.MaximumSamples))throw new Exception("Long recording quiet partition mismatch.");
         var forced=LongRecordingRecognition.Partition(250*rate,null);
         if(forced.Count!=3||forced[1].Start!=120*rate-rate/2||!forced[1].Overlap||forced[0].Overlap)throw new Exception("Bounded overlap partition mismatch.");
+        foreach(int length in new[]{120*rate+1,121*rate,239*rate+rate/2+1,RecordingSession.MaximumSamples}){
+            var parts=LongRecordingRecognition.Partition(length,null);
+            if(parts[0].Start!=0||parts[^1].End!=length||parts.Any(p=>p.End-p.Start>WaveInput.MaximumSamples))
+                throw new Exception("Forced recording bounds changed.");
+            for(int i=1;i<parts.Count;i++)
+                if(!parts[i].Overlap||parts[i-1].End-parts[i].Start!=rate/2||parts[i].End-parts[i-1].End<3*rate)
+                    throw new Exception("Forced tail has too little new audio or incorrect overlap.");
+        }
         var clip=new CapturedSpeech(new float[125*rate],false,QuietBoundaries:new[]{110*rate});int calls=0;
         var joined=await LongRecordingRecognition.Run(clip,(data,t)=>Task.FromResult<string?>(++calls==1?"one repeated":"repeated two"),CancellationToken.None);
         if(calls!=2||joined!="one repeated repeated two")throw new Exception("Intentional repeated words lost at quiet boundary.");
+        var continuous=new CapturedSpeech(new float[250*rate],false);
+        foreach(string? middle in new string?[]{null,"   ","two"}){
+            calls=0;
+            var transcript=await LongRecordingRecognition.Run(continuous,(data,t)=>Task.FromResult<string?>(
+                (++calls) switch {1=>"one",2=>middle,_=>"one two three"}),CancellationToken.None);
+            string expected=middle=="two"?"one two one two three":"one one two three";
+            if(calls!=3||transcript!=expected)throw new Exception("Deduplication reached beyond the adjacent recording segment.");
+        }
+        calls=0;
+        var adjacent=await LongRecordingRecognition.Run(continuous,(data,t)=>Task.FromResult<string?>(
+            (++calls) switch {1=>"one two",2=>"two three",_=>"three four"}),CancellationToken.None);
+        if(calls!=3||adjacent!="one two three four")throw new Exception("Real adjacent overlap was duplicated.");
         var shortClip=new CapturedSpeech(new float[rate],false);
         using var late=new CancellationTokenSource();
         int reads=0;

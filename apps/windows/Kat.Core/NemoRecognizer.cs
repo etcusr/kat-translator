@@ -51,8 +51,25 @@ public sealed class NemoRecognizer:IDisposable
             token.ThrowIfCancellationRequested();loaded=pack.Id;return started;
         }catch{Stop();token.ThrowIfCancellationRequested();throw;}
     }
-    // Same exact overlap rule as Android RecordedSpeechSegments: intentional
-    // repeated words at VAD-selected pauses must never be deduplicated.
+    // Compare at most twelve tokens on either side of a forced PCM cut.
+    // Punctuation at sentence edges may change between decodes, but signs,
+    // units and internal punctuation are evidence (e.g. −5, 5%, 1.2, A-12).
+    private static readonly Regex TailToken=new(@"\S+",RegexOptions.RightToLeft);
+    private static readonly Regex HeadToken=new(@"\S+");
+    private const string SentenceEdges=".,!?;:…。、！？«»“”„()[]{}\"";
+    private static string Key(Match token) => token.ValueSpan.TrimStart("«“„([{\"").TrimEnd(SentenceEdges).ToString()
+        .Normalize(NormalizationForm.FormC).ToLowerInvariant();
+
+    private static IEnumerable<Match> Edge(Regex regex,string input,int limit)
+    {
+        // MatchCollection.Count scans the entire utterance. Don't request
+        // the size of the collection for a bounded comparison.
+        for(var match=regex.Match(input);match.Success;match=match.NextMatch()){
+            yield return match;
+            if(--limit==0)yield break;
+        }
+    }
+
     internal static string Append(string previous,string next,bool overlap)
     {
         string addition=NewWords(previous,next,overlap);
@@ -63,12 +80,16 @@ public sealed class NemoRecognizer:IDisposable
     {
         if(string.IsNullOrWhiteSpace(previous)||!overlap)return next.Trim();
         if(string.IsNullOrWhiteSpace(next))return "";
-        string[] a=Regex.Split(previous.Trim(),@"\s+"),b=Regex.Split(next.Trim(),@"\s+");
-        static string Key(string value)=>new(value.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
-        var aa=a.Select(Key).ToArray();var bb=b.Select(Key).ToArray();int n;
-        for(n=Math.Min(12,Math.Min(a.Length,b.Length));n>0;n--)
-            if(aa.TakeLast(n).SequenceEqual(bb.Take(n))&&bb.Take(n).Any(x=>x.Length!=0))break;
-        return string.Join(" ",b.Skip(n));
+        var left=Edge(TailToken,previous,12).Select(Key).Reverse().ToArray();
+        var right=Edge(HeadToken,next,left.Length).ToArray();
+        var keys=right.Select(Key).ToArray();
+        for(int n=keys.Length;n>0;n--){
+            if(!left.AsSpan(left.Length-n).SequenceEqual(keys.AsSpan(0,n)))continue;
+            // Punctuation alone cannot establish a repeated word.
+            if(!keys.Take(n).Any(k=>k.EnumerateRunes().Any(Rune.IsLetterOrDigit)))continue;
+            return next[(right[n-1].Index+right[n-1].Length)..].Trim();
+        }
+        return next.Trim();
     }
     public async Task<string?> RecognizeAsync(NemoModelPack pack,float[] samples,string language,CancellationToken token)
     {
@@ -84,7 +105,7 @@ public sealed class NemoRecognizer:IDisposable
             var input=p.StandardInput.BaseStream;var output=p.StandardOutput.BaseStream;
             await input.WriteAsync(Header(Request,(uint)samples.Length),timeout.Token);
             await input.WriteAsync(raw,timeout.Token);await input.FlushAsync(timeout.Token);
-            int total=0,segments=0;string text="";byte[] h=new byte[16];
+            int total=0,segments=0;var transcript=new RecordingTranscript();byte[] h=new byte[16];
             while(true){
                 await output.ReadExactlyAsync(h,timeout.Token);
                 uint kind=BinaryPrimitives.ReadUInt32LittleEndian(h),final=BinaryPrimitives.ReadUInt32LittleEndian(h.AsSpan(4)),
@@ -93,9 +114,9 @@ public sealed class NemoRecognizer:IDisposable
                 if(final==1){if(length!=0||overlap!=0||segments==0)throw new InvalidDataException("Invalid NeMo completion.");break;}
                 if(++segments>9||segments==1&&overlap!=0)throw new InvalidDataException("Invalid NeMo segments.");
                 byte[] block=new byte[length];await output.ReadExactlyAsync(block,timeout.Token);
-                text=Append(text,StrictUtf8.GetString(block),overlap!=0);
+                transcript.Add(StrictUtf8.GetString(block),overlap!=0);
             }
-            timeout.Token.ThrowIfCancellationRequested();return string.IsNullOrWhiteSpace(text)?null:text;
+            timeout.Token.ThrowIfCancellationRequested();return transcript.Text.Length==0?null:transcript.Text;
         }catch{Stop();token.ThrowIfCancellationRequested();throw;}
         finally{operation.Release();}
     }
