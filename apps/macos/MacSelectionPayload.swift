@@ -2,8 +2,7 @@ import AppKit
 import Foundation
 import libxml2
 
-/// Read only the pasteboard the source app gives Kat via Services. Never read or
-/// change the general clipboard to acquire a selection.
+/// The Services route reads only the pasteboard provided by the source app.
 @MainActor enum MacSelectionPayload {
     private static let maximumRichBytes = 2 * 1024 * 1024
     private static let nonWhitespace = CharacterSet.whitespacesAndNewlines.inverted
