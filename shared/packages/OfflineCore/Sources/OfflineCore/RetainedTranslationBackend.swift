@@ -44,7 +44,11 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
         let base: any TranslationBackend
         var selected: (URL, TranslationModel)?
         var loaded = false, busy = false
-        var waiters: [CheckedContinuation<Void, Never>] = []
+        struct Waiter {
+            let id: UUID
+            let continuation: CheckedContinuation<Bool, Never>
+        }
+        var waiters: [Waiter] = []
         var timer: Task<Void, Never>?
         var epoch = 0
         var seconds: Double
@@ -67,13 +71,36 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
             guard value != seconds else { return }
             seconds = value; schedule()
         }
-        func acquire() async {
-            if busy { await withCheckedContinuation { waiters.append($0) } }
-            else { busy = true }
-            stopTimer()
+        // A cancelled request must not wait for a long inference to finish,
+        // nor cancel the inference that currently owns the engine. Unloading
+        // is mandatory, including when its caller has already been cancelled.
+        func acquire(cancellable: Bool = true) async -> Bool {
+            if !busy {
+                busy = true
+                stopTimer()
+                return true
+            }
+            let id = UUID()
+            return await withTaskCancellationHandler {
+                await withCheckedContinuation { continuation in
+                    if cancellable && Task.isCancelled {
+                        continuation.resume(returning: false)
+                    } else {
+                        waiters.append(Waiter(id: id, continuation: continuation))
+                    }
+                }
+            } onCancel: {
+                if cancellable { Task { await self.removeWaiter(id) } }
+            }
+        }
+        func removeWaiter(_ id: UUID) {
+            // If release won the race, the caller owns the lease and will
+            // observe cancellation after installing its release defer.
+            guard let index = waiters.firstIndex(where: { $0.id == id }) else { return }
+            waiters.remove(at: index).continuation.resume(returning: false)
         }
         func release() {
-            if !waiters.isEmpty { waiters.removeFirst().resume() }
+            if !waiters.isEmpty { waiters.removeFirst().continuation.resume(returning: true) }
             else { busy = false; schedule() }
         }
         func expire(_ ticket: Int) async {
@@ -84,19 +111,29 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
             release()
         }
         func load(_ url: URL, _ model: TranslationModel) async throws {
-            await acquire(); defer { release() }
+            guard await acquire() else { throw CancellationError() }
+            defer { release() }
             try Task.checkCancellation()
             if let selected, selected.0 == url, selected.1 == model, loaded { return }
             if loaded { await base.unload(); loaded = false }
             selected = nil
-            do { try await base.load(modelURL: url, model: model) }
-            catch { await base.unload(); throw error }
+            try Task.checkCancellation()
+            do {
+                try await base.load(modelURL: url, model: model)
+                // A native model loader can finish despite cancellation.
+                // Discard the abandoned selection before handing on the lease.
+                try Task.checkCancellation()
+            } catch {
+                await base.unload()
+                throw error
+            }
             selected = (url, model); loaded = true
         }
         func translate(_ text: String, _ source: SpeechLanguage, _ target: SpeechLanguage,
                        _ progress: @escaping @Sendable (TranslationProgress) -> Void,
                        _ partial: (@Sendable (String) -> Void)?, document: TranslationDocument? = nil, provisional: Bool = false) async throws -> TranslationResult {
-            await acquire(); defer { release() }
+            guard await acquire() else { throw CancellationError() }
+            defer { release() }
             try Task.checkCancellation()
             guard let selected else { throw PipelineError.modelLoad }
             return try await withTaskCancellationHandler {
@@ -116,7 +153,8 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
         func translateReady(_ texts: [String], _ source: SpeechLanguage, _ target: SpeechLanguage,
                             _ progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
                             _ completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
-            await acquire(); defer { release() }
+            guard await acquire() else { throw CancellationError() }
+            defer { release() }
             try Task.checkCancellation()
             guard let selected else { throw PipelineError.modelLoad }
             return try await withTaskCancellationHandler {
@@ -129,7 +167,8 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
             } onCancel: { base.cancel() }
         }
         func unload() async {
-            await acquire(); defer { release() }
+            _ = await acquire(cancellable: false)
+            defer { release() }
             await base.unload(); loaded = false; selected = nil
         }
         deinit { timer?.cancel() }
