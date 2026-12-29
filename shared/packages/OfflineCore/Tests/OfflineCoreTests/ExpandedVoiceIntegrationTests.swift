@@ -33,6 +33,8 @@ final class ExpandedVoiceIntegrationTests: XCTestCase {
         }
         let reports = ProcessInfo.processInfo.environment["OT_TTS_REPORTS"].map { URL(fileURLWithPath: $0) }
             ?? root.appendingPathComponent(".build/tts-round2")
+        let assets = ProcessInfo.processInfo.environment["OFFLINE_ASSET_TEST_ROOT"]
+            .map { URL(fileURLWithPath: $0) } ?? root
         for voice in voices where voice.kind == .files && voice.id.hasPrefix("mms-tts-") {
             let code = voice.id.replacingOccurrences(of: "mms-tts-", with: "").replacingOccurrences(of: "-onnx", with: "")
             let report = reports.appendingPathComponent(voice.language + "-result.json")
@@ -43,7 +45,7 @@ final class ExpandedVoiceIntegrationTests: XCTestCase {
             XCTAssertEqual(sample.status, "ok", voice.id)
             XCTAssertTrue(sample.missingLetters.isEmpty, voice.id)
             XCTAssertFalse(sample.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, voice.id)
-            let file = root.appendingPathComponent("model-store/downloads/tts-round2/mms-" + code + "/tokens.txt")
+            let file = assets.appendingPathComponent("model-store/downloads/tts-round2/mms-" + code + "/tokens.txt")
             let data = try Data(contentsOf: file)
             let part = try XCTUnwrap(voice.parts.first { $0.path == "tokens.txt" })
             XCTAssertEqual(SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined(), part.sha256, voice.id)
