@@ -72,6 +72,19 @@ class TinySpeechRoutingTest {
         assertThrows(IllegalArgumentException::class.java) { TinySpeechPack.EAST.decoderCode("zh") }
     }
 
+    @Test fun anExistingEnglishPackCanDecodeBeforeTheSharedPackIsDownloaded() {
+        val whisper = RecognitionRouting.whisperIds
+        fun fallback(lang: String, available: Set<String>, full: Boolean = false) =
+            RecognitionRouting.installedFallback(catalog, lang, east, east, full, available::contains)
+        assertEquals(latin, fallback("en", setOf(latin)))
+        assertEquals(latin, fallback("en", setOf(latin, whisper.first())))
+        assertNull(fallback("ru", setOf(latin)))
+        assertNull(fallback("en", setOf(whisper.last())))
+        assertEquals(whisper.last(), fallback("en", setOf(whisper.last()), full = true))
+        assertEquals(whisper.first(), fallback("ru", whisper.toSet(), full = true))
+        assertNull(fallback("ky", whisper.toSet(), full = true))
+    }
+
     @Test fun automaticManualAndLegacySelectionsStayDistinct() {
         val explicit = setup.copy(targetIds = listOf("en")).plan(catalog + PackageCatalog.voxPackage, translationId = PackageCatalog.VOX_ID)
         assertTrue(explicit.isValid)

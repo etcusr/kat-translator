@@ -1,9 +1,49 @@
 package org.openoffline.translator.android
+import java.io.File
+import java.util.concurrent.CancellationException
 import org.junit.Assert.*
 import org.junit.Test
+import org.openoffline.translator.android.packages.PackageCatalog
+import org.openoffline.translator.inference.NoSpeechDetected
+import org.openoffline.translator.inference.TinySpeechPack
 class RecognitionCalibrationPolicyTest {
     private fun score(id:String,edits:Int,cost:Long,critical:Int=0,complete:Int=4)=
         CalibrationPolicy.Score(id,edits,100,critical,complete,4,cost,100)
+    @Test fun noSpeechIsAMeasuredMissWhileInterruptedOrFailedTrialsAbort() {
+        val miss=CalibrationPolicy.measuredText { throw NoSpeechDetected() }
+        assertEquals("",miss)
+        assertEquals("Нет.",CalibrationPolicy.measuredText { "Нет." })
+        val words=CalibrationPolicy.tokens(miss)
+        assertEquals(2,CalibrationPolicy.edits(listOf("не","разрешено"),words))
+        val bad=score("missed",2,10,complete=3)
+        assertEquals("complete",CalibrationPolicy.choose(listOf(bad,score("complete",3,300)),"missed"))
+        assertThrows(CancellationException::class.java) {
+            CalibrationPolicy.measuredText { throw CancellationException() }
+        }
+        assertThrows(IllegalStateException::class.java) {
+            CalibrationPolicy.measuredText { error("Decoder failed") }
+        }
+    }
+
+    @Test fun realGigaPackageAndSavedMeasurementsUseTheRussianQualityFloor() {
+        var root=File(System.getProperty("user.dir")!!)
+        while(!File(root,"assets/catalogs/models.json").exists()) root=root.parentFile ?: error("No catalog")
+        val catalog=PackageCatalog.load { File(root,"assets/catalogs/$it").readText() }
+        val giga=catalog.single { it.id=="gigaam-v3-int8" }
+        val tiny=catalog.single { it.id==TinySpeechPack.EAST.id }
+        val models=listOf(giga,tiny)
+        assertEquals(mapOf(giga.id to 61.0/786,tiny.id to 58.0/786),CalibrationPolicy.broadQuality("ru",models))
+        val scores=listOf(score(giga.id,0,290),score(tiny.id,0,300))
+        val previous=CalibrationResult("existing",giga.id,scores)
+        assertEquals(previous.copy(winner=tiny.id),CalibrationPolicy.ranked("ru",models,previous))
+        for(i in giga.parts.indices) {
+            val changed=giga.parts.toMutableList()
+            changed[i]=changed[i].copy(sha256="0".repeat(64))
+            val different=listOf(giga.copy(parts=changed),tiny)
+            assertEquals(setOf(tiny.id),CalibrationPolicy.broadQuality("ru",different).keys)
+            assertEquals(previous,CalibrationPolicy.ranked("ru",different,previous))
+        }
+    }
     @Test fun incompleteExecutionsCannotPublishANewComparison() {
         val expected=listOf("tiny","fluid")
         assertTrue(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4,"fluid" to 4),4))

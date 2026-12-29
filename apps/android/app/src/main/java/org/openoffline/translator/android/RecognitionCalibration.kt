@@ -6,6 +6,7 @@ import android.os.SystemClock
 import org.json.JSONObject
 import org.openoffline.translator.android.packages.*
 import org.openoffline.translator.inference.FluidSpeechExperiment
+import org.openoffline.translator.inference.NoSpeechDetected
 import org.openoffline.translator.inference.OfflineMedia
 import org.openoffline.translator.inference.TinySpeechPack
 import java.io.File
@@ -45,7 +46,7 @@ internal object CalibrationPolicy {
             giga to setOf(
                 "0ec54e5f130a91c0f228d21795ede10b31c992a1f73e45dcd827e843a71a9b50",
                 "5d1cfef155d8e07f213bd2f3229b5f6c5c29355c7fa5c1b9eb62cb1925725254",
-                "fd1d02f45c2ad3d6b67cc149811ad794ab4b020ed49a0e2790a8619d1cddd8",
+                "fd1d02f45c2ad3d6b67cc149811ad794ab4b020ed49a0a9e2790a8619d1cddd8",
                 "17cc514451bcceac9c280068c71502f8448f99e9fb1456b8d0761651fd0392f2",
                 "f00de6715714c7a63d08639cdbfaa40224eefc407302614bd19f1a8b98c875aa"))
         val qualified=when(language) {
@@ -53,7 +54,10 @@ internal object CalibrationPolicy {
             "uk"->mapOf(tiny to 14.0/200,fluid to 9.0/200)
             else->emptyMap()
         }
-        return qualified.filterKeys { id->models.any { it.id==id && it.parts.map{p->p.sha256}.toSet()==pins[id] } }
+        return qualified.filterKeys { id->
+            val expected=pins.getValue(id)
+            models.any { it.id==id && it.parts.size==expected.size && it.parts.map{p->p.sha256}.toSet()==expected }
+        }
     }
     private fun errorRate(s:Score)=s.errors.toDouble()/s.words
     private fun first(s:Score)=s.warmMillis+s.coldMillis
@@ -94,6 +98,14 @@ internal object CalibrationPolicy {
         val representative=chooseGroup(matched,baseline){maxOf(errorRate(it),broad.getValue(it.id))}
         return chooseGroup(safe.filter { it.id !in broad }+representative,baseline,::errorRate).id
     }
+    /** Reuse the measurements from verified profiles, including those saved before the
+     * GigaAM pin correction. Keep the previous winner as the tie-breaker. */
+    fun ranked(language:String,models:List<OfflinePackage>,result:CalibrationResult):CalibrationResult =
+        result.copy(winner=choose(result.scores,result.winner,broadQuality(language,models)))
+
+    /** Offline decoders report silence with a typed exception. On a verified speech
+     * fixture this is a measured miss. Native errors and cancellations must still abort. */
+    fun measuredText(decode:()->String):String = try { decode() } catch (_:NoSpeechDetected) { "" }
     /** An interrupted/failed execution is not a quality measurement. A returned empty
      * transcript is still an observed outcome; it is rejected by the score's quality gate. */
     fun completedComparison(expectedModels:List<String>, observedRuns:List<Pair<String,Int>>, clipCount:Int):Boolean =
@@ -127,22 +139,29 @@ internal class RecognitionCalibration(private val context:Context,private val pa
     private val runtimeContract="android-whisper1.9.6-sherpa1.13.8-ort1.28.2-tiny10-fluid-a4-v1"
     fun key(language:String,memory:Long,models:List<OfflinePackage>,repair:Boolean)=
         CalibrationPolicy.signature(language,memory,Build.FINGERPRINT,runtimeContract,models,repair)
-    private data class Lookup(val key:String,val stored:String?,val result:CalibrationResult?)
+    private data class Lookup(val memory:Long,val models:List<OfflinePackage>,val repair:Boolean,
+                              val stored:String,val result:CalibrationResult?)
     private val lookup=java.util.concurrent.ConcurrentHashMap<String,Lookup>()
     fun cachedCompatible(language:String,memory:Long,models:List<OfflinePackage>,repair:Boolean):CalibrationResult? {
+        // The app and keyboard use separate instances. Check the persisted profile on
+        // every call, but avoid rebuilding and hashing its signature on each UI refresh.
+        val stored=cache.getString(language,null) ?: return null
+        lookup[language]?.takeIf { it.memory==memory && it.repair==repair && it.stored==stored &&
+            it.models==models }?.let{return it.result}
         val signature=key(language,memory,models,repair)
-        val stored=cache.getString(language,null)
-        lookup[language]?.takeIf{it.key==signature && it.stored==stored}?.let{return it.result}
-        val result=(cached(language,signature) ?: listOf("36","35").firstNotNullOfOrNull { prior ->
+        val result=(decode(stored,signature) ?: listOf("36","35").firstNotNullOfOrNull { prior ->
             // Builds 35/36 shipped precisely this runtime and revision-2 policy.
-            cached(language,CalibrationPolicy.signature(language,memory,Build.FINGERPRINT,prior,models,repair))?.copy(key=signature)
+            decode(stored,CalibrationPolicy.signature(language,memory,Build.FINGERPRINT,prior,models,repair))?.copy(key=signature)
         })?.takeIf { it.scores.map { score->score.id }.sorted()==models.map { model->model.id }.sorted() }
-        lookup[language]=Lookup(signature,stored,result)
+            ?.let { CalibrationPolicy.ranked(language,models,it) }
+        lookup[language]=Lookup(memory,models.toList(),repair,stored,result)
         return result
     }
-    fun cached(language:String,key:String):CalibrationResult? {
+    fun cached(language:String,key:String):CalibrationResult? =
+        cache.getString(language,null)?.let { decode(it,key) }
+    private fun decode(stored:String,key:String):CalibrationResult? {
         return try {
-            val json=JSONObject(cache.getString(language,null) ?: return null)
+            val json=JSONObject(stored)
             if(json.getString("key")!=key)return null
             val a=json.getJSONArray("scores")
             val scores=(0 until a.length()).map { i ->
@@ -217,26 +236,22 @@ internal class RecognitionCalibration(private val context:Context,private val pa
                             if(abort() || SystemClock.elapsedRealtime()-started>=budget)return null
                             deadline=minOf(started+budget,SystemClock.elapsedRealtime()+6_000L)
                             val tick=SystemClock.elapsedRealtime()
-                            try {
-                                val result=when(pack.backend) {
+                            val text=CalibrationPolicy.measuredText {
+                                when(pack.backend) {
                                     FluidExperimentPackage.BACKEND->media.transcribeFluidSpeechPro(model.path,input,language,::stopped)
                                     "tinyasr"->media.transcribeTiny(TinySpeechPack.fromId(pack.id),model.path,{detector},input,language,::stopped)
                                     "gigaam"->media.transcribeGigaAM(model.path,input,vad.path,::stopped)
                                     "parakeet"->media.transcribeParakeet(model.path,input,vad.path,language,::stopped)
                                     "whisper"->media.transcribe(model.path,input,pack.runtimeLanguage(language),repair,false,::stopped)
                                     else->error("Unsupported calibration backend")
-                                }
-                                if(stopped())return null
-                                samples+=Sample(result.text,SystemClock.elapsedRealtime()-tick,true)
-                            } catch(_:Exception) {
-                                if(abort())return null
-                                samples+=Sample("",SystemClock.elapsedRealtime()-tick,false)
-                                if(stopped())break
+                                }.text
                             }
+                            if(stopped())return null
+                            samples+=Sample(text,SystemClock.elapsedRealtime()-tick,true)
                         }
                     }
                 }
-            } catch(_:Exception) { if(abort())return null }
+            } catch(_:Exception) { return null }
             if(abort() || SystemClock.elapsedRealtime()-started>=budget)return null
             outcomes+=Raw(pack.id,cold,samples)
         }

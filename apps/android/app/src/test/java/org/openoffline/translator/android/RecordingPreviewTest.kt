@@ -5,6 +5,24 @@ import org.junit.Test
 
 class RecordingPreviewTest {
     private fun session()=RecordingPreview("ru","en",true,true)
+    @Test fun quotedAndNonLatinEndingsCommitWithoutAnExtraPeriod() {
+        for(phrase in listOf("Он ответил «Да!»","She said “Go.”","「はい。」","هل أنت جاهز؟","ठीक है।","یہ ٹھیک ہے۔")) {
+            val preview=session()
+            val range=preview.next(48000,32000)!!
+            assertTrue(phrase,preview.commit(range,"$phrase  ","ok","en"))
+            assertEquals(phrase,preview.prepared().sourceText)
+            assertEquals(phrase,RecordingPreview.sentence(phrase))
+        }
+    }
+    @Test fun ellipsisWaitsForMoreSpeechAndSurvivesFinalFormatting() {
+        for(fragment in listOf("Начало...","Начало…","Он сказал «Я...»")) {
+            assertFalse(session().accepts(fragment))
+            assertEquals(fragment,RecordingPreview.sentence(fragment))
+        }
+        assertFalse(session().accepts("«Да»"))
+        assertFalse(session().accepts("  "))
+        assertTrue(session().accepts("Я... вернусь."))
+    }
     @Test fun silenceAndMinimumDurationMatchIosBoundary() {
         val s=session()
         assertNull(s.next(32000,24000))
