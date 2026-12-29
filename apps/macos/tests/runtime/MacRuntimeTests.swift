@@ -504,6 +504,97 @@ final class MacRuntimeTests: XCTestCase {
         try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         return file
     }
+    private func transferFixture() -> ModelDescriptor {
+        ModelDescriptor(id: "mac-restore-" + UUID().uuidString.lowercased(),
+            title: "Test", remoteURL: URL(string: "https://example.invalid/fixture.bin")!,
+            byteCount: 3, sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
+
+    @MainActor func testIdleCatalogEntryStaysLocalUntilFirstImport() async throws {
+        let model = transferFixture()
+        let item = ModelDownloader(model: model)
+        let fm = FileManager.default
+        let root = item.transferRoot
+        let record = root.appendingPathComponent("transfer.json")
+        let fixture = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: fixture); try? fm.removeItem(at: root) }
+        XCTAssertFalse(item.hasBackgroundSession)
+        XCTAssertFalse(fm.fileExists(atPath: root.path))
+        // Two callers must both see completed restoration.
+        let first = Task { @MainActor in await item.restore(); return item.restored }
+        let second = Task { @MainActor in await item.restore(); return item.restored }
+        let ready = await (first.value, second.value)
+        XCTAssertTrue(ready.0 && ready.1)
+        XCTAssertEqual(item.state.phase, .idle)
+        XCTAssertFalse(item.hasBackgroundSession)
+        XCTAssertFalse(fm.fileExists(atPath: root.path))
+
+        try Data("abc".utf8).write(to: fixture)
+        await item.importFile(fixture)
+        for _ in 0..<500 where item.state.phase == .checking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(item.state.phase, .installed, item.state.error ?? "")
+        XCTAssertNotNil(item.installedURL)
+        XCTAssertTrue(fm.fileExists(atPath: record.path))
+        XCTAssertFalse(item.hasBackgroundSession)
+        XCTAssertGreaterThanOrEqual(getxattr(root.path, ModelDownloader.backupExclusionAttribute, nil, 0, 0, 0), 0)
+
+        // A previously installed model is readable without rewriting transfer.json.
+        let stamp = Date(timeIntervalSince1970: 1_700_000_000)
+        try fm.setAttributes([.modificationDate: stamp], ofItemAtPath: record.path)
+        let reopened = ModelDownloader(model: model)
+        await reopened.restore()
+        XCTAssertEqual(reopened.installedURL, item.installedURL)
+        XCTAssertEqual(reopened.state.phase, .installed)
+        XCTAssertFalse(reopened.hasBackgroundSession)
+        XCTAssertEqual(try fm.attributesOfItem(atPath: record.path)[.modificationDate] as? Date, stamp)
+
+        // Installed assets are discovered independently of download metadata.
+        try fm.removeItem(at: root)
+        let recovered = ModelDownloader(model: model)
+        await recovered.restore()
+        XCTAssertEqual(recovered.installedURL, item.installedURL)
+        XCTAssertEqual(recovered.state.phase, .installed)
+        XCTAssertFalse(recovered.hasBackgroundSession)
+        XCTAssertTrue(fm.fileExists(atPath: record.path))
+        await recovered.remove()
+        XCTAssertNil(recovered.installedURL)
+        let idle = ModelDownloader(model: model)
+        await idle.restore()
+        XCTAssertEqual(idle.state.phase, .idle)
+        XCTAssertEqual(idle.state.generation, recovered.state.generation)
+        XCTAssertFalse(idle.hasBackgroundSession)
+    }
+
+    @MainActor func testInterruptedMacDownloadReattachesAndKeepsResumeData() async throws {
+        let model = transferFixture()
+        let fm = FileManager.default
+        let root = ModelDownloader.root.appendingPathComponent("Downloads/" + model.id)
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        var state = TransferState(expectedBytes: model.byteCount)
+        state.start()
+        let record = root.appendingPathComponent("transfer.json")
+        let transfer: [String: Any] = [
+            "state": try JSONSerialization.jsonObject(with: JSONEncoder().encode(state)),
+            "taskID": 23, "allowCellular": false
+        ]
+        try JSONSerialization.data(withJSONObject: transfer).write(to: record)
+        let resume = root.appendingPathComponent("resume.data")
+        let bytes = Data("resume fixture".utf8)
+        try bytes.write(to: resume)
+        let item = ModelDownloader(model: model)
+        XCTAssertTrue(item.hasBackgroundSession)
+        await item.restore()
+        XCTAssertEqual(item.state.phase, .paused)
+        XCTAssertEqual(item.state.generation, state.generation)
+        XCTAssertEqual(try Data(contentsOf: resume), bytes)
+        let paused = ModelDownloader(model: model)
+        await paused.restore()
+        XCTAssertEqual(paused.state.phase, .paused)
+        XCTAssertFalse(paused.hasBackgroundSession)
+        XCTAssertEqual(try Data(contentsOf: resume), bytes)
+    }
+
     @MainActor func testIndexDownloadCallbacksReuseVerifiedPackageAndRepairChanges() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
