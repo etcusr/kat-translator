@@ -673,12 +673,12 @@ public partial class MainWindow : Window
     internal bool ApplySetupPair(string source,string target,bool accurate,bool preserveMode=false,bool modelChoiceChanged=false)
     {
         if(active!=null||closing||source==target)return false;
+        var list=HasIndexRuntime?IndexLanguages.All:VoxPackage.Languages;
+        if(list.All(x=>x.Code!=source)||list.All(x=>x.Code!=target))return false;
         var requested=modelChoiceChanged?(accurate?TranslationModelPreference.Index9B:TranslationModelPreference.VoxNexus):translationPreference;
         if(LocalTranslationRequired&&ResolveTranslation(source,target,requested) is not {Ready:true})return false;
         if(requested!=translationPreference&&!ChangeTranslationPreference(requested))return false;
         if(!preserveMode){textAccess=TranslationAccess.Offline;SetMode(false);}
-        var list=HasIndexRuntime?IndexLanguages.All:VoxPackage.Languages;
-        if(list.All(x=>x.Code!=source)||list.All(x=>x.Code!=target))return false;
         SourceLanguage.SelectedItem=list.Single(x=>x.Code==source);
         TargetLanguage.SelectedItem=list.Single(x=>x.Code==target);
         UpdateAccess();StatusText.Text=UiText.T("Offline setup language pair applied.");return true;

@@ -91,7 +91,7 @@ public static class LanguageSetupPlan
             Add(File(ModelDownload.Detector,"ocr-detector"));
             Add(File(ModelDownload.OcrRecognitionModels.Single(x=>x.Path==m.Path),m.Id));
         }
-        if(voices)foreach(string l in (requiredCurrentPair?languages.Skip(1):languages))
+        if(voices)foreach(string l in (requiredCurrentPair&&!includeReverse?languages.Skip(1):languages))
         {
             if(!voiceRuntime||!SpeechVoicePackage.Supports(l)){unsupported.Add("TTS: "+l);continue;}
             Add(new(SpeechVoicePackage.Id,SpeechVoicePackage.Download.Name,SpeechVoicePackage.ArchiveBytes,SpeechVoicePackage.VerifyAsync,(p,t)=>SpeechVoicePackage.DownloadAndInstallAsync(p,t),TransferIdentity(new[]{SpeechVoicePackage.Download}),PausableDownload:(p,t,c)=>SpeechVoicePackage.DownloadAndInstallAsync(p,t,c)));

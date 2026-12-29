@@ -76,10 +76,17 @@ internal sealed class DesktopPanels : Window
     private void RefreshVoiceSample()=>refreshVoiceSample?.Invoke();
     private void Start(string title){beforeLeave=null;pageGeneration++;historySearch?.Cancel();historyTools.Visibility=Visibility.Collapsed;historyTools.Children.Clear();rows.IsEnabled=true;voiceSample.Stop();refreshVoiceSample=null;historyAudio.Stop();historyAudioControls.Clear();heading.Text=UiText.T(title);Title=heading.Text;rows.Children.Clear();scroll.ScrollToTop();back.Visibility=pages.Count==0?Visibility.Collapsed:Visibility.Visible;}
     private void Note(string text){rows.Children.Add(new TextBlock{Text=UiText.T(text),Foreground=muted,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8,7,8,7)});}
+    private static void WrapLabel(ContentControl control)
+    {
+        if(control.Content is not string label)return;
+        AutomationProperties.SetName(control,label);
+        control.Content=new TextBlock{Text=label,TextWrapping=TextWrapping.Wrap,
+            TextAlignment=control.HorizontalContentAlignment==HorizontalAlignment.Center?TextAlignment.Center:TextAlignment.Left};
+    }
     private void ActionRow(string text,string id,Action action)
     {
         var b=new Button{Content=UiText.T(text),HorizontalContentAlignment=HorizontalAlignment.Left,MinHeight=44};
-        AutomationProperties.SetAutomationId(b,id);b.Click+=(_,_)=>action();rows.Children.Add(b);
+        WrapLabel(b);AutomationProperties.SetAutomationId(b,id);b.Click+=(_,_)=>action();rows.Children.Add(b);
     }
     private void Navigate(Action from,Action to){if(activeDownload!=null)return;pages.Push(from);to();}
     private void CategoryGroup(params (string title,string id,string icon,Color color,Action action)[] entries)
@@ -576,10 +583,12 @@ internal sealed class DesktopPanels : Window
         AutomationProperties.SetAutomationId(primary,"SetupPrimary");AutomationProperties.SetAutomationId(target,"SetupTarget");
         var device=string.Format(UiText.T("Device: {0} · {1} logical processors · {2:0.#} GiB RAM"),System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture,Environment.ProcessorCount,IndexCapability.TotalUsableMemory/1073741824d);
         Note(device);
-        var pair=new Grid();pair.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});pair.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
-        pair.Children.Add(primary);Grid.SetColumn(target,1);pair.Children.Add(target);rows.Children.Add(pair);
+        var pair=new System.Windows.Controls.Primitives.UniformGrid{Columns=2};
+        pair.SizeChanged+=(_,e)=>pair.Columns=e.NewSize.Width<480?1:2;
+        pair.Children.Add(primary);pair.Children.Add(target);rows.Children.Add(pair);
         var selectedList=new WrapPanel{Margin=new Thickness(9)};rows.Children.Add(selectedList);
-        var add=new Button{Content=UiText.T("Add target language")};AutomationProperties.SetAutomationId(add,"SetupAddTarget");rows.Children.Add(add);
+        var add=new LanguageSelect{PickerTitle=UiText.T("Add target language"),HorizontalContentAlignment=HorizontalAlignment.Center};
+        AutomationProperties.SetAutomationId(add,"SetupAddTarget");rows.Children.Add(add);
         var indexState=IndexCapability.Status();
         if(main.HasIndexRuntime&&!indexState.available)Note(UiText.IndexReason(indexState.reason));
         var index=new CheckBox{Content=UiText.T("More accurate translation")+" · Index9B",IsChecked=indexState.available&&(quickSetup?.Accurate??(localRequired&&main.AccuratePreference)),IsEnabled=indexState.available,Margin=new Thickness(8)};
@@ -592,7 +601,7 @@ internal sealed class DesktopPanels : Window
         var autoVoice=new CheckBox{Content=UiText.T("Speak automatically"),IsChecked=main.RuntimeSettings.SpeakAutomatically(true),Margin=new Thickness(8)};
         var recognitionDraft=main.RuntimeSettings.Recognition;
         foreach(var (check,id) in new[]{(twoWay,"SetupTwoWay"),(speech,"SetupSpeech"),(autoVoice,"SetupAutomaticSpeech"),(index,"SetupIndex"),(image,"SetupImage"),(voices,"SetupVoices")}){AutomationProperties.SetAutomationId(check,id);rows.Children.Add(check);}
-        var routeLabel=new TextBlock{Text=UiText.T("Selected speech engine"),Foreground=muted,Margin=new Thickness(9)};rows.Children.Add(routeLabel);
+        var routeLabel=new TextBlock{Text=UiText.T("Selected speech engine"),TextWrapping=TextWrapping.Wrap,Foreground=muted,Margin=new Thickness(9)};rows.Children.Add(routeLabel);
         var routePicker=new ComboBox{Margin=new Thickness(9)};
         var choices=new[]{"Auto"}.Concat(main.HasSpeechRuntime?new[]{"Whisper"}:Array.Empty<string>()).Concat(TinyRecognizer.RuntimeAvailable?new[]{"TinyASR"}:Array.Empty<string>()).Concat(NemoRecognizer.RuntimeAvailable?NemoPackages.All.Select(p=>p.Id):Array.Empty<string>()).Append(recognitionDraft).Distinct().ToArray();
         foreach(string choice in choices){var item=new ComboBoxItem{Tag=choice,Content=RecognitionRoute.Label(choice)};routePicker.Items.Add(item);}
@@ -607,18 +616,12 @@ internal sealed class DesktopPanels : Window
             image.Visibility=speech.Visibility=index.Visibility=Visibility.Collapsed;
         }
         else if(recognitionDraft=="Auto"&&!LocalHistory.Options.Diagnostics){routeLabel.Visibility=routePicker.Visibility=Visibility.Collapsed;Note(UiText.T("Auto speech model selected. Test speed and quality for your chosen languages."));}
-        if(quickSetup==null)ActionRow(UiText.T("Test speech speed and quality")+" ›","SetupSpeechCalibration",()=>{
-            if(activeDownload==null){
-                string primaryCode=(primary.SelectedItem as Language)?.Code??first.Code;
-                string[] scope=twoWay.IsChecked==true?new[]{primaryCode}.Concat(targets.Select(l=>l.Code)).ToArray():new[]{primaryCode};
-                Navigate(Setup,()=>SpeechPerformance(primaryCode,scope));
-            }
-        });
         var details=new StackPanel();rows.Children.Add(details);
         var remember=new CheckBox{Content=UiText.T("Remember consent for these exact packages on unrestricted networks"),Margin=new Thickness(8)};
         AutomationProperties.SetAutomationId(remember,"SetupRememberConsent");rows.Children.Add(remember);
         var revoke=new Button{Content=UiText.T("Forget automatic download permissions"),HorizontalAlignment=HorizontalAlignment.Left};
         AutomationProperties.SetAutomationId(revoke,"SetupForgetConsent");rows.Children.Add(revoke);
+        foreach(var option in new ContentControl[]{index,autoVoice,twoWay,voices,speech,image,remember,revoke})WrapLabel(option);
         revoke.Click+=(_,_)=>{try{ModelSetupConsent.Save(Array.Empty<string>());remember.IsChecked=false;}catch(IOException){summaryFailure();}catch(UnauthorizedAccessException){summaryFailure();}};
         void summaryFailure()=>KatDialog.Show(this,UiText.T("Could not save setting."));
         var summary=new TextBlock{Foreground=muted,Margin=new Thickness(8),TextWrapping=TextWrapping.Wrap};AutomationProperties.SetAutomationId(summary,"SetupSummary");rows.Children.Add(summary);
@@ -629,17 +632,14 @@ internal sealed class DesktopPanels : Window
         var apply=new Button{Content=UiText.T(quickSetup==null?"Apply first language pair":"Done"),IsEnabled=false};AutomationProperties.SetAutomationId(apply,"SetupApply");
         var actions=new WrapPanel();
         foreach(var button in new[]{verify,download,localInstall,cancel,apply}){
-            if(button.Content is string label){
-                AutomationProperties.SetName(button,label);
-                button.Content=new TextBlock{Text=label,TextWrapping=TextWrapping.Wrap,TextAlignment=TextAlignment.Center};
-            }
+            WrapLabel(button);
             actions.Children.Add(button);
         }
         rows.Children.Add(actions);
         var transferView=new ModelTransferView("Setup");rows.Children.Add(transferView.Element);
         SetupPlan? plan=null;var missing=new List<SetupRequirement>();var statuses=new Dictionary<string,TextBlock>();bool verified=false;
         var importVox=new Button{Content=UiText.T("Import verified translation package"),HorizontalContentAlignment=HorizontalAlignment.Left};
-        AutomationProperties.SetAutomationId(importVox,"SetupTranslation");rows.Children.Add(importVox);
+        WrapLabel(importVox);AutomationProperties.SetAutomationId(importVox,"SetupTranslation");rows.Children.Add(importVox);
         importVox.Click+=async(_,_)=>{
             if(activeDownload!=null)return;
             if(quickSetup==null){Close();main.OpenModelImport("text");return;}
@@ -654,19 +654,47 @@ internal sealed class DesktopPanels : Window
                 index.IsEnabled=indexState.available;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;}
             if(IsVisible){Render();if(installed)await Work(false);else if(failure!=null)summary.Text=failure;}
         };
-        ActionRow(UiText.T("Local model performance")+" ›","SetupVoxPerformance",()=>{if(activeDownload==null)Navigate(Setup,()=>VoxPerformance(targets.FirstOrDefault()?.Code??main.CurrentTargetCode));});
-        if(indexState.available)ActionRow(UiText.T("Benchmark Index9B locally")+" ›","SetupIndexPerformance",()=>{if(activeDownload==null)Navigate(Setup,IndexPerformance);});
-        if(quickSetup==null)ActionRow(UiText.T("Models and voices")+" ›","SetupManage",()=>{if(activeDownload==null)Navigate(Setup,Models);});
+        if(quickSetup==null)ActionRow(UiText.T("Test speech speed and quality")+" ›","SetupSpeechCalibration",()=>{
+            if(activeDownload==null){
+                string primaryCode=(primary.SelectedItem as Language)?.Code??first.Code;
+                string[] scope=twoWay.IsChecked==true?new[]{primaryCode}.Concat(targets.Select(l=>l.Code)).ToArray():new[]{primaryCode};
+                VisitSetupPage(()=>SpeechPerformance(primaryCode,scope));
+            }
+        });
+        ActionRow(UiText.T("Local model performance")+" ›","SetupVoxPerformance",()=>VisitSetupPage(()=>VoxPerformance(targets[0].Code)));
+        if(indexState.available)ActionRow(UiText.T("Benchmark Index9B locally")+" ›","SetupIndexPerformance",()=>VisitSetupPage(IndexPerformance));
+        if(quickSetup==null)ActionRow(UiText.T("Models and voices")+" ›","SetupManage",()=>VisitSetupPage(Models));
+        void VisitSetupPage(Action open)
+        {
+            if(activeDownload!=null)return;
+            // Return to the in-memory draft, including its order and scroll
+            // position. A package may have changed, so re-plan on return.
+            var draft=rows.Children.Cast<UIElement>().ToArray();
+            double offset=scroll.VerticalOffset;
+            string priorRoute=main.RuntimeSettings.Recognition;
+            Navigate(()=>{
+                Start(UiText.T("Quick setup"));
+                foreach(var row in draft)rows.Children.Add(row);
+                if(priorRoute!=main.RuntimeSettings.Recognition)
+                    routePicker.SelectedItem=routePicker.Items.OfType<ComboBoxItem>().FirstOrDefault(i=>(string)i.Tag==main.RuntimeSettings.Recognition)??routePicker.SelectedItem;
+                Render();
+                scroll.ScrollToVerticalOffset(offset);
+            },open);
+        }
         void Render()
         {
             if(activeDownload!=null)return;
             details.Children.Clear();selectedList.Children.Clear();statuses.Clear();missing.Clear();verified=false;download.IsEnabled=localInstall.IsEnabled=apply.IsEnabled=false;localInstall.Visibility=Visibility.Collapsed;
             if(primary.SelectedItem is not Language src)return;
-            targets.RemoveAll(l=>l.Code==src.Code);
+            target.ItemsSource=languages.Where(l=>l.Code!=src.Code);
+            if(targets.Count>0&&!Equals(target.SelectedItem,targets[0]))target.SelectedItem=targets[0];
+            add.ItemsSource=languages.Where(l=>l.Code!=src.Code&&!targets.Any(t=>t.Code==l.Code));
+            add.Content=add.PickerTitle;WrapLabel(add);
+            if(quickSetup==null)add.Visibility=targets.Count<15?Visibility.Visible:Visibility.Collapsed;
             foreach(var language in targets)
             {
                 var remove=new Button{Content=LanguageSelect.Display(language,UiText.Current)+" ×"};
-                AutomationProperties.SetAutomationId(remove,"SetupRemove."+language.Code);remove.IsEnabled=targets.Count>1;
+                WrapLabel(remove);AutomationProperties.SetAutomationId(remove,"SetupRemove."+language.Code);remove.IsEnabled=targets.Count>1;
                 remove.Click+=(_,_)=>{targets.Remove(language);Render();};selectedList.Children.Add(remove);
             }
             if(targets.Count==0){summary.Text=UiText.T("Choose at least one target language.");verify.IsEnabled=false;plan=null;return;}
@@ -712,31 +740,59 @@ internal sealed class DesktopPanels : Window
             if(automatic){monitor.Tick+=(_,_)=>{if(!ModelSetupConsent.IsUnrestricted())token.Cancel();};monitor.Start();}
             try
             {
+                int revision=0;
                 foreach(var model in pending)
                 {
+                    token.Token.ThrowIfCancellationRequested();
                     if(automatic&&!ModelSetupConsent.IsUnrestricted())throw new OperationCanceledException();
                     statuses[model.Id].Text=model.Name+" · "+UiText.T(local?"Installing bundled model locally…":"Starting download…");
-                    long offset=transferred;
-                    var progress=new Progress<long>(n=>{if(activeDownload==token){statuses[model.Id].Text=model.Name+" · "+UiText.T(local?"Installing bundled model locally…":"Downloaded ")+(100d*n/model.TransferBytes).ToString("0")+"%";if(pause!=null)transferView.Update(pause,offset+n);}});
+                    long offset=transferred;int stage=revision;
+                    var progress=new Progress<long>(n=>{if(activeDownload==token&&stage==revision){statuses[model.Id].Text=model.Name+" · "+UiText.T(local?"Installing bundled model locally…":"Downloaded ")+(100d*n/model.TransferBytes).ToString("0")+"%";if(pause!=null)transferView.Update(pause,offset+n);}});
                     if(pause!=null){if(model.PausableDownload==null)throw new InvalidOperationException("Missing exact pausable transfer.");await model.PausableDownload(progress,token.Token,pause);transferred+=model.TransferBytes;}
                     else await model.LocalInstall!(progress,token.Token);
+                    revision++;
+                    if(pause!=null)transferView.Update(pause,transferred);
                 }
                 missing.Clear();
+                summary.Text=UiText.T("Checking model size and SHA-256…");
                 foreach(var model in plan.Requirements)
                 {
                     token.Token.ThrowIfCancellationRequested();
+                    statuses[model.Id].Text=model.Name+" · "+summary.Text;
                     try{await model.Verify(token.Token);statuses[model.Id].Text=model.Name+" · "+UiText.T("Installed · SHA-256 verified");}
                     catch(Exception ex) when(ex is IOException or InvalidDataException){missing.Add(model);statuses[model.Id].Text=model.Name+" · "+UiText.T("Missing or invalid model file. Import or download verified bytes.");}
                     catch(UnauthorizedAccessException){missing.Add(model);statuses[model.Id].Text=model.Name+" · "+UiText.T("Missing or invalid model file. Import or download verified bytes.");}
                 }
+                token.Token.ThrowIfCancellationRequested();
                 verified=true;
             }
             catch(OperationCanceledException){summary.Text=UiText.T("Cancelled. Verified installed files retained; verify again.");}
             catch(Exception){summary.Text=UiText.T(local?"Local bundle verification or installation failed. Existing model retained.":"Download failed. Existing model retained. Check publisher access, storage and retry.");}
             finally{monitor.Stop();transferView.Finish(pause);activeDownload=null;back.IsEnabled=primary.IsEnabled=target.IsEnabled=add.IsEnabled=twoWay.IsEnabled=autoVoice.IsEnabled=routePicker.IsEnabled=selectedList.IsEnabled=verify.IsEnabled=remember.IsEnabled=revoke.IsEnabled=importVox.IsEnabled=true;index.IsEnabled=indexState.available;speech.IsEnabled=main.HasSpeechRuntime;image.IsEnabled=main.HasOcrRuntime;voices.IsEnabled=SpeechService.RuntimeAvailable;cancel.IsEnabled=false;if(verified)RefreshActions();}
         }
-        add.Click+=(_,_)=>{if(target.SelectedItem is Language l&&l.Code!=(primary.SelectedItem as Language)?.Code&&!targets.Any(x=>x.Code==l.Code)&&targets.Count<15){targets.Add(l);Render();}};
-        primary.SelectionChanged+=(_,_)=>Render();
+        // The visible target is the first applied pair. Adding a second language
+        // must never silently change that pair or reuse a previous verification.
+        add.SelectionChanged+=(_,_)=>{
+            if(add.SelectedItem is not Language l)return;
+            add.SelectedItem=null;
+            if(targets.Count<15&&add.ItemsSource.Contains(l))targets.Add(l);
+            Render();
+        };
+        target.SelectionChanged+=(_,_)=>{
+            if(target.SelectedItem is not Language l||targets.FirstOrDefault()==l)return;
+            int existing=targets.IndexOf(l);
+            if(existing>0)targets[existing]=targets[0];
+            targets[0]=l;
+            Render();
+        };
+        var previousPrimary=first;
+        primary.SelectionChanged+=(_,_)=>{
+            if(primary.SelectedItem is not Language src||src==previousPrimary)return;
+            int existing=targets.IndexOf(src);
+            if(existing>=0)targets[existing]=previousPrimary;
+            previousPrimary=src;
+            Render();
+        };
         index.Checked+=(_,_)=>indexTouched=true;index.Unchecked+=(_,_)=>indexTouched=true;
         foreach(var check in new[]{twoWay,index,speech,image,voices}){check.Checked+=(_,_)=>Render();check.Unchecked+=(_,_)=>Render();}
         routePicker.SelectionChanged+=(_,_)=>{if(routePicker.SelectedItem is ComboBoxItem item&&item.Tag is string choice){recognitionDraft=choice;Render();}};

@@ -76,7 +76,7 @@ public sealed class LanguageSelect : Button
     {
         if(selected is not Language l)return;
         var panel=new StackPanel{VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Stretch};
-        if(!string.IsNullOrEmpty(caption))panel.Children.Add(new TextBlock{Text=caption,Foreground=new SolidColorBrush(Color.FromRgb(118,138,49)),FontSize=12,Margin=new Thickness(0,0,0,3)});
+        if(!string.IsNullOrEmpty(caption))panel.Children.Add(new TextBlock{Text=caption,TextTrimming=TextTrimming.CharacterEllipsis,Foreground=new SolidColorBrush(Color.FromRgb(118,138,49)),FontSize=12,Margin=new Thickness(0,0,0,3)});
         var value=new StackPanel{Orientation=Orientation.Horizontal,VerticalAlignment=VerticalAlignment.Center};
         var flag=Flag(l.Code,21);flag.Margin=new Thickness(0,0,4,0);value.Children.Add(flag);
         value.Children.Add(new TextBlock{Text=Display(l),MaxWidth=Math.Max(52,ActualWidth>0?ActualWidth-72:480),FontWeight=FontWeights.SemiBold,
@@ -136,7 +136,7 @@ public sealed class LanguageSelect : Button
         AutomationProperties.SetAutomationId(close,"LanguagePickerClose");
         AutomationProperties.SetName(close,UiText.T("Close language picker"));
         DockPanel.SetDock(close,Dock.Right);header.Children.Add(close);
-        header.Children.Add(new TextBlock{Text=PickerTitle,FontWeight=FontWeights.SemiBold,FontSize=15,VerticalAlignment=VerticalAlignment.Center});
+        header.Children.Add(new TextBlock{Text=PickerTitle,TextWrapping=TextWrapping.Wrap,FontWeight=FontWeights.SemiBold,FontSize=15,VerticalAlignment=VerticalAlignment.Center});
         DockPanel.SetDock(header,Dock.Top);body.Children.Add(header);
         var search=new TextBox{Margin=new Thickness(14,4,14,7),FontSize=15,MinHeight=36,
             ToolTip=UiText.T("Language name, native name or code")};

@@ -11,7 +11,7 @@ using System.Windows.Media;
 using System.Windows.Input;
 using System.Windows.Threading;
 
-internal static class Program
+internal static partial class Program
 {
     static IEnumerable<DependencyObject> Descendants(DependencyObject root)
     {
@@ -420,7 +420,7 @@ internal static class Program
         Check(body.ScrollableHeight>0&&download.ActualWidth<=body.ViewportWidth+1&&download.Content is TextBlock{TextWrapping:TextWrapping.Wrap},
             "Small setup window clips its download action or cannot scroll.");
         Console.WriteLine("SETUP_VIEW_PASS 380x310, scrollable content and wrapped actions.");
-        setup.Close();CloseDuringWork(main);
+        setup.Close();SetupInteractions(main);CloseDuringWork(main);
         Console.WriteLine("CLOSE_PASS inline cancellation in both windows.");
         Console.WriteLine("EDITORS_PASS main, quick, character count, empty input, shortcut and missing voice.");
     }
